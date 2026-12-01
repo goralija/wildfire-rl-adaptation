@@ -5,18 +5,18 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
-- [Šira action-value provjera završena](docs/research/ACTION_VALUE_ROBUSTNESS.md) - TASK-049/ADR-062, tri širenja i LOO61; pozitivan CA prosjek, near/better kriteriji false.
+- [Šira action-value provjera završena](docs/research/ACTION_VALUE_ROBUSTNESS.md) - TASK-049/ADR-062, tri širenja i LOO61; pozitivan, nestabilan CA prosjek, near/better kriteriji nisu prošli. Sljedeće je predložena CA parity specifikacija, bez aktivnog treninga.
 
 - [Završen action-value pokušaj](docs/research/ACTION_VALUE_PILOT.md) - TASK-047/ADR-060, pozitivan CA razvojni prosjek uz široku nesigurnost.
 
 - [Aktivno: manja SimFire/CA integracija](docs/research/CA_CORE_INTEGRATION.md) - Sačuvan research arhiv; izdvajaju se samo jezgra i testovi.
 
 - [Projekt i pokretanje](README.md) - Cilj istraživanja i minimalni setup.
-- [Sažeti projektni kontekst](knowledge/project-context.md) - Aktivni SimFire/FEDS pravac i crosswalk gate.
+- [Sažeti projektni kontekst](knowledge/project-context.md) - Najnoviji nalazi, ograničenja i predloženi nastavak.
 - [Handoff za kolegu](HANDOFF.md) - Prenosiv nastavak bez chat historije.
 - [Trenutno stanje](docs/STATUS.md) - Šta radi, dokazi i ograničenja.
-- [Naredna sesija](docs/NEXT_SESSION.md) - Ispravke nakon revizije (ADR-029) i redoslijed nastavka.
-- [Prioriteti i prihvat](docs/BACKLOG.md) - Dataset refinement prvi; adapter je tehnički nastavak.
+- [Naredna sesija](docs/NEXT_SESSION.md) - TASK-049 je zatvoren; predloženi TASK-048 prvo razjašnjava CA kontrolu i budžete.
+- [Prioriteti i prihvat](docs/BACKLOG.md) - Status zadataka i prijedlog TASK-048.
 
 ## Pronađi detalje i dokaze
 

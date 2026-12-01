@@ -1,5 +1,16 @@
 # Promjene baze znanja
 
+## 2026-12-01: usklađen handoff nakon TASK-049
+
+Osvježeni su [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md),
+[BACKLOG](docs/BACKLOG.md), [HANDOFF](HANDOFF.md), projektni kontekst i navigacija.
+TASK-049/ADR-062 ostaje posljednji nalaz; TASK-048 je označen kao prijedlog
+specifikacije CA native-control/budget parnosti, bez odobrenja za trening ili
+promjenu ponašanja. Nema novog ADR-a ili eksperimenta; TASK-049 i njegov audit
+već su zabilježeni u EXPERIMENT_LOG. Python 3.12 suite 266/266 uz35skip, smoke
+CLI i strict OKF85 fajlova PASS. Povezani Google Doc nije dostupan za izmjenu jer
+Google Drive konektor nije omogućen u ovom okruženju.
+
 ## 2026-11-28: šira action-value provjera završena
 
 [TASK049/ADR-062](docs/research/ACTION_VALUE_ROBUSTNESS.md): tri širenja zamrznutog
