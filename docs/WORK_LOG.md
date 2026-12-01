@@ -4,6 +4,14 @@ title: Work log
 ---
 # Work log
 
+2026-12-01 — Usklađeni STATUS, NEXT_SESSION, BACKLOG, HANDOFF, projektni kontekst
+i navigacija sa TASK-049/ADR-062. TASK-048 je eksplicitno prijedlog specifikacije
+CA native-control/budget parnosti, bez odobrenja za trening. Puni Python 3.12 suite:
+266 passed, 35 skipped, exit 0; smoke CLI i strict OKF 0.2 checker (85 Markdown
+fajlova) prošli. PyYAML je korišten iz postojećeg izolovanog SimFire venv-a jer ga
+sistemski Python nema. Povezani Google dokument nije ažuriran: Google Drive konektor
+je označen kao disabled by admin i nema aktivne Docs sesije.
+
 2026-11-28 — TASK049 širih provjera, plan6edb724c/kod e8ac6763 prije novih ishoda.
 Frozen CA tri širenja10,76/8,70%; LOO53/61 CA14,15/11,09%, SF2,21/7,30%.
 Spread1slabiji; svi near/better false. 1386mask-score i122fold audit PASS,

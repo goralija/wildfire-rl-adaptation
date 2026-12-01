@@ -1,8 +1,32 @@
 ---
 type: Handoff
-title: Naredni korak — pregled nakon faze 2 (2026-11-12)
+title: Naredni korak — TASK-048 specifikacija CA kontrole (2026-12-01)
 ---
 # Naredni korak
+
+## 2026-12-01 — TASK-049 je zatvoren; prije učenja razjasniti CA kontrolu
+
+Posljednji nalaz je [TASK-049/ADR-062](research/ACTION_VALUE_ROBUSTNESS.md).
+CA prosjek ostaje povoljan, ali jedna od tri spread realizacije je znatno slabija;
+near/better kriteriji nisu prošli. LOO je razvojna provjera na ranije korištenom
+TRAIN skupu, ne nezavisna potvrda. SimFire action-value rezultat je ispod reference.
+Nema aktivnog runa. Rezultate i njihove granice ne mijenjati; pregledati kompaktni
+JSON i audit opis u izvještaju prije planiranja novog eksperimenta.
+
+**Predloženi sljedeći zadatak — TASK-048, još nije odobren:** napraviti samo
+specifikaciju CA native-control i budžetske parnosti. Uporediti native CA s
+common-control bridgeom za observation/forcing vrijeme, legalne akcije i maske,
+potrošnju i trajanje linije, no-op, horizon, nagradu i završne maske. Prvi izlaz
+treba biti tabela razlika i mali skup provjerljivih parity uslova; promjena
+ponašanja ide tek poslije testa i zasebne odluke. Time bismo utvrdili šta agent
+zaista može kontrolisati prije novog treninga.
+
+Ne pokretati novi trening, parametrizaciju ili optimizer pretragu u sklopu ovog
+hand-offa. Ne otvarati VALIDATION/TEST 2024 i ne miješati CA širenja s nezavisnim
+požarima. Ako TASK-048 bude odobren, preregistrirati budžete i uparene scenarije
+prije računanja; zatim prvo ispitati parity, pa odlučiti da li vrijedi nastaviti
+učenje. `codex/action-value-pilot` commit `f14c35e5` je pushan; main/PR #22 nisu
+mijenjani i nema mergea.
 
 ## 2026-11-28 — TASK-049 završen; odabrati narednu fazu
 
@@ -42,7 +66,7 @@ ugovor; bez novog optimizer testa ili automatskog treninga. TEST2024/noviVALIDAT
 Raniji zapisi ispod su historija i ne predstavljaju aktivne zadatke.
 
 
-## Najnovije — 2026-11-12: pregled završen; prvo provjera gornje granice na TRAIN-u
+## Historijski handoff — 2026-11-12: prijedlog nakon faze 2
 
 Faze 1 i 2 su gotove, a [pregled 2026-11-11](research/review-2026-11-11/SUMMARY.md) je
 odgovorio na pet pitanja nakon ADR-032. Polazna tačka za novu osobu ili agenta je
