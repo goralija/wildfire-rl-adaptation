@@ -1,5 +1,14 @@
 # Promjene baze znanja
 
+## 2026-12-06: TASK-048 faza B, platforma izabrana
+
+Dodani su [plan i rezultat](docs/research/CA_PHASE_B_COMPARISON.md), ADR-064 (plan prije
+ishoda, s operativnom dopunom) i ADR-065 (odluka `timed`). Dodani su i zamrznut zapis,
+modul `ca_phase_b.py`, 19 testova, skripta za pokretanje i
+[izvještaj](reports/synthetic/ca-phase-b-comparison-v1.json). Osvježeni su STATUS,
+NEXT_SESSION (put do završetka), BACKLOG, EXPERIMENT_LOG, indeksi, mapa koda, projektni
+kontekst, HANDOFF, AGENTS i CLAUDE ulazi.
+
 ## 2026-12-06: TASK-048 faza A, paritet CA kontrole
 
 Dodana je [specifikacija pariteta](docs/research/CA_CONTROL_PARITY.md) native CA i
