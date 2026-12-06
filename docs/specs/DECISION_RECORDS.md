@@ -1761,3 +1761,28 @@ za `dispatch` na istih 36 slučajeva; `instant` je izostavljen.
 Obje varijante reaguju na budžet, a `timed` daje jači i jeftiniji signal. Ovo je opisno i ne
 mijenja odluku; promjena platforme bi tražila novi ADR i tim.
 [Izvještaj](../../reports/synthetic/budget-response-descriptive-v1.json).
+
+## ADR-069 — TASK-054: `dispatch` varijanta kao Gymnasium okruženje `dispatch-line-v1` (2026-12-06)
+
+**Status:** prihvaćeno kao tehnički ugovor; bez treninga i bez novog eksperimenta. Da li se
+koristi, odlučuje tim (scenariji A/B/C u HANDOFF-u).
+
+**Kontekst.** Korisnik je tražio da obje platforme budu spremne prije odluke. TASK-053
+(ADR-068 i opisna dopuna) je pokazao da na većim požarima budžet djeluje i na `timed`
+(+12,4 pp) i na `dispatch` (+6,6 pp).
+
+**Odluka.** `DispatchLineEnv` (`src/wildfire_rl/dispatch_control.py`) dijeli s
+`TimedLineEnv` ugovor akcija, budžeta, opažanja (`timed-line-v1`) i nagrade. Naredbu izvršava
+native ekipa koja putuje, gradi i povlači se, kao varijanta `dispatch` iz ADR-064. Sigurnost
+je u `info`. Ista politika se može ocijeniti na oba okruženja bez izmjene.
+
+**Dokaz.** 9 testova napisanih prije modula:
+- bit-identična reprodukcija zamrznutog runnera, uključujući sigurnosne brojače;
+- reprodukcija ADR-065 izvještaja na seedu 70000;
+- isto početno opažanje kao `timed`;
+- maske, budžet, determinizam i Gymnasium checker.
+
+[Specifikacija](../research/DISPATCH_CONTROL_ENV.md).
+
+**Granice.** Mjesto okupljanja i vođa ekipe su pretpostavke iz ADR-064. Opažanje ne sadrži
+stanje ekipe. VALIDATION i TEST 2024 su zatvoreni. Zamrznuti moduli nisu mijenjani.

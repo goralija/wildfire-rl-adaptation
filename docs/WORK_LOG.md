@@ -4,6 +4,10 @@ title: Work log
 ---
 # Work log
 
+2026-12-06 — TASK-054 (ADR-069): `DispatchLineEnv` na ugovoru `timed-line-v1`, da obje
+platforme budu spremne za odluku tima. Testovi prije modula; bit-identična reprodukcija
+zamrznutog `dispatch` runnera i izvještaja ADR-065. Zamrznuti moduli nisu mijenjani.
+
 2026-12-06 — TASK-053 (ADR-067/068): review PR-ova #22–#26 je pokazao da na `timed` ni najbolji
 fiksni sektor ne reaguje na budžet (oracle B4−B1 +0,46 pp). Korisnik je izabrao preregistrovanu
 provjeru prije TASK-051. Testovi su napisani prije modula, plan je zamrznut nakon timing pilota,

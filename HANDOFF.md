@@ -37,7 +37,7 @@ prethodnog.
 | #25 | `f/task-048-phase-b-comparison` | tri modela linije, izbor `timed` (TASK-048 B) | 064–065 |
 | #26 | `f/task-050-timed-env` | `TimedLineEnv` (TASK-050) | 066 |
 | #27 | `f/task-053-budget-response` | provjera budžeta: `timed`, plus `dispatch` opisno (TASK-053) i ispravke dokumentacije | 067–068 |
-| #28 | `f/task-054-dispatch-env` | `DispatchLineEnv` (TASK-054) | 069 |
+| #28 | `f/task-054-dispatch-env` | [`DispatchLineEnv`](docs/research/DISPATCH_CONTROL_ENV.md) (TASK-054) | 069 |
 
 **Šta spojiti, a šta zatvoriti:**
 

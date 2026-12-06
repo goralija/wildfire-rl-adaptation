@@ -5,6 +5,7 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
+- [TASK-054: dispatch okruženje](docs/research/DISPATCH_CONTROL_ENV.md) - ADR-069: `DispatchLineEnv`, isti ugovor kao `timed`; spaja se samo u scenariju B/C iz HANDOFF-a.
 - [TASK-053: da li budžet djeluje](docs/research/BUDGET_RESPONSE_CHECK.md) - ADR-067/068: na 36 većih sintetičkih požara `timed` reaguje na budžet (R1 +12,4 pp na drugom seedu); sljedeće plan TASK-051.
 - [TASK-050: timed okruženje](docs/research/TIMED_CONTROL_ENV.md) - ADR-066: Gymnasium `TimedLineEnv` (Discrete(9), B 0/1/2/4), reproducira ADR-065; sljedeće TASK-051.
 - [TASK-048 faza B: izbor platforme](docs/research/CA_PHASE_B_COMPARISON.md) - ADR-065: sve tri opcije isprobane na 59 sintetičkih požara; izabran `timed`, usklađivanje vjetra/CRN/rastera obavezno.

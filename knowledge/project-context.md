@@ -13,7 +13,12 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-06, TASK-053 (ADR-067/068)
+## Najnovije — 2026-12-06, TASK-054 (ADR-069)
+
+[`DispatchLineEnv`](../docs/research/DISPATCH_CONTROL_ENV.md) je spreman uz `TimedLineEnv`, s
+istim ugovorom. Tim bira platformu po [HANDOFF](../HANDOFF.md) planu.
+
+## 2026-12-06, TASK-053 (ADR-067/068)
 
 [Provjera budžeta](../docs/research/BUDGET_RESPONSE_CHECK.md): na 36 većih sintetičkih požara
 najbolji plan s 4 smjene spasi više od plana s 1 i na drugom seedu širenja (+12,4 pp

@@ -11,7 +11,7 @@ title: Naredni zadaci
 | TASK-048 faza B | završeno: sve tri opcije isprobane, izbor `timed`, usklađivanje P-10/12/13 obavezno ([rezultat](research/CA_PHASE_B_COMPARISON.md)) | — |
 | TASK-050 | završeno (ADR-066) | [`TimedLineEnv`](research/TIMED_CONTROL_ENV.md), 10 testova, reprodukcija ADR-065 |
 | TASK-053 | završeno (ADR-067/068) | [provjera budžeta](research/BUDGET_RESPONSE_CHECK.md): R1 +12,4 pp [+5,8; +20,0] na 36 većih požara; `timed` ostaje |
-| TASK-054 | otvoren PR #28, čeka odluku tima | `DispatchLineEnv` (ADR-069, dokument na grani `f/task-054-dispatch-env`): isti ugovor kao `timed`, ekipa putuje, gradi i povlači se; spaja se samo u scenarijima B/C iz [HANDOFF](../HANDOFF.md) |
+| TASK-054 | otvoren PR #28, čeka odluku tima | [`DispatchLineEnv`](research/DISPATCH_CONTROL_ENV.md) (ADR-069): isti ugovor kao `timed`, ekipa putuje, gradi i povlači se; spaja se samo u scenarijima B/C iz [HANDOFF](../HANDOFF.md) |
 | TASK-051 | sljedeće, traži ADR prije koda | sintetički pilot učenja i fine-tuninga po budžetu; uslovi iz ADR-068: no-op rast ≥ 500 ćelija, ocjena na drugim seedovima širenja; zavisi od TASK-050 i TASK-053 |
 | TASK-052 | predloženo, traži ADR | ista platforma na FEDS TRAIN; zavisi od TASK-050 i ulaza s Harunovog računara |
 | TASK-007 | odblokirano odlukom o P-11 | jedno pravilo za gorivo 91 na platformi, težinska metrika sekundarno; zavisi od TASK-050 |

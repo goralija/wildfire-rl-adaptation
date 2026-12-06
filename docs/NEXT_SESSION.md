@@ -4,6 +4,13 @@ title: Naredni korak — TASK-050 platforma timed i put do završetka (2026-12-0
 ---
 # Naredni korak
 
+## 2026-12-06 — obje platforme spremne; tim bira
+
+`TimedLineEnv` (#26) i `DispatchLineEnv` (#28, [spec](research/DISPATCH_CONTROL_ENV.md)) imaju
+isti ugovor. Prije TASK-051 tim bira scenarij A, B ili C i spaja PR-ove po tabeli u
+[HANDOFF](../HANDOFF.md). Preporuka autora je B: trening na `timed`, završna provjera
+zaključane politike na `dispatch`.
+
 ## 2026-12-06 — TASK-053 urađen; sljedeće je preregistracija TASK-051
 
 **Prije TASK-051:** tim odlučuje o platformi i spaja PR-ove po planu iz [HANDOFF](../HANDOFF.md):

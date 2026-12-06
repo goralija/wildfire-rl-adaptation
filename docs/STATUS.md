@@ -13,6 +13,13 @@ sources:
 ---
 # Trenutno stanje — 2026-12-06
 
+## 2026-12-06 — TASK-054: `dispatch` okruženje spremno (ADR-069)
+
+[`DispatchLineEnv`](research/DISPATCH_CONTROL_ENV.md) ima isti ugovor kao `TimedLineEnv`, ali
+naredbu izvršava native ekipa koja putuje, gradi i povlači se. 9 testova potvrđuje
+bit-identičnu reprodukciju zamrznutog `dispatch` runnera, uključujući sigurnosne brojače.
+Spaja se samo ako tim izabere scenarij B ili C iz [HANDOFF](../HANDOFF.md). Treninga nema.
+
 ## 2026-12-06 — TASK-053: budžet djeluje na većim požarima (ADR-067/068)
 
 Otvoreni PR-ovi #23–#28 su stacked. Tim bira `timed` i/ili `dispatch`, a tabela šta se spaja i

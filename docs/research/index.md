@@ -6,6 +6,7 @@
 
 ## Dokumenti
 
+- [Dispatch okruženje](DISPATCH_CONTROL_ENV.md) - TASK-054/ADR-069: ugovor `dispatch-line-v1`, isti kao `timed`, s pravom native ekipom.
 - [Da li budžet djeluje](BUDGET_RESPONSE_CHECK.md) - TASK-053/ADR-067: preregistrovana provjera prije TASK-051; najbolji plan s više smjena, ocijenjen na drugom seedu.
 - [Timed okruženje](TIMED_CONTROL_ENV.md) - TASK-050/ADR-066: ugovor `timed-line-v1` i provjere reprodukcije.
 - [Faza B: tri varijante kontrole linije](CA_PHASE_B_COMPARISON.md) - TASK-048/ADR-064–065: preregistrovano poređenje na 59 sintetičkih požara; izbor `timed`.
