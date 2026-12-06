@@ -62,8 +62,15 @@ def check_config(config):
 def run_case(seed, config):
     _lower_priority()
     started = time.perf_counter()
-    case = pb.make_synthetic_case(seed, shape=tuple(config["shape"]),
-                                  wind_adjustment=config["wind_adjustment"])
+    try:
+        case = pb.make_synthetic_case(seed, shape=tuple(config["shape"]),
+                                      wind_adjustment=config["wind_adjustment"])
+    except ValueError as exc:
+        # Operational addendum to ADR-064: a seed whose generator never yields a fire
+        # with the pre-registered no-op growth is excluded and recorded, not replaced.
+        # The test depends on the no-op only, never on any policy outcome.
+        return dict(seed=seed, case=None, excluded=str(exc), records=[],
+                    seconds=time.perf_counter() - started)
     noop = pb.noop_final(case)
     records = []
     for mode in config["modes"]:
@@ -113,10 +120,13 @@ def main():
             result = future.result()
             path = out_dir / ("case-%d.json" % result["seed"])
             path.write_text(json.dumps(result), encoding="utf-8")
-            print("[%d/%d] seed %d %.1fs (elapsed %.1f min)" % (
-                done, len(todo), result["seed"], result["seconds"], (time.time() - started) / 60),
+            print("[%d/%d] seed %d %.1fs (elapsed %.1f min)%s" % (
+                done, len(todo), result["seed"], result["seconds"], (time.time() - started) / 60,
+                " EXCLUDED: " + result["excluded"] if result.get("excluded") else ""),
                 flush=True)
-    results = [json.loads((out_dir / ("case-%d.json" % s)).read_text(encoding="utf-8")) for s in seeds]
+    loaded = [json.loads((out_dir / ("case-%d.json" % s)).read_text(encoding="utf-8")) for s in seeds]
+    excluded = [dict(seed=r["seed"], reason=r["excluded"]) for r in loaded if r.get("excluded")]
+    results = [r for r in loaded if not r.get("excluded")]
     if args.pilot:
         timing = {r["case"]: round(r["seconds"], 1) for r in results}
         per_mode = {}
@@ -125,10 +135,10 @@ def main():
                                        if x["mode"] == mode) / len(results), 1)
         print(json.dumps({"pilot_case_seconds": timing, "mean_seconds_per_case_by_mode": per_mode}, indent=1))
         return
-    write_report(config, config_sha, results, args)
+    write_report(config, config_sha, results, args, excluded)
 
 
-def write_report(config, config_sha, results, args):
+def write_report(config, config_sha, results, args, excluded=()):
     records = [x for r in results for x in r["records"]]
     cases = [r["case"] for r in results]
     metrics = pb.summarize(records, cases, modes=config["modes"], budgets=tuple(config["budgets"]))
@@ -168,6 +178,7 @@ def write_report(config, config_sha, results, args):
         config=args.config.replace("\\", "/"), config_sha256=config_sha, code_commit=git_commit(),
         environment=dict(python=platform.python_version(), platform=platform.platform(),
                          workers=args.workers),
+        seeds_planned=len(config["seeds"]), excluded_seeds=list(excluded),
         cases=len(cases), episodes=len(records),
         wall_seconds_per_case=dict(median=float(sorted(r["seconds"] for r in results)[len(results) // 2]),
                                    total=float(sum(r["seconds"] for r in results))),
