@@ -1,5 +1,11 @@
 # Promjene baze znanja
 
+## 2026-12-06: TASK-050, timed okruženje
+
+Dodani su [specifikacija](docs/research/TIMED_CONTROL_ENV.md), ADR-066, modul
+`timed_control.py` i 10 testova. Osvježeni su STATUS, NEXT_SESSION, BACKLOG, indeksi, mapa
+koda i projektni kontekst. Treninga i novog eksperimenta nema.
+
 ## 2026-12-06: TASK-048 faza B, platforma izabrana
 
 Dodani su [plan i rezultat](docs/research/CA_PHASE_B_COMPARISON.md), ADR-064 (plan prije

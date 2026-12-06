@@ -4,6 +4,9 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
+**2026-12-06, ADR-066:** [`TimedLineEnv`](docs/research/TIMED_CONTROL_ENV.md) (TASK-050) je
+spreman; sljedeće je preregistracija TASK-051.
+
 **2026-12-06, ADR-065:** TASK-048 je zatvoren. Studiju budžeta nosi `timed` iz
 [faze B](docs/research/CA_PHASE_B_COMPARISON.md); usklađivanje vjetra, CRN-a i rastera je
 obavezno. Sljedeće je TASK-050 ([NEXT_SESSION](docs/NEXT_SESSION.md)). Na Windowsu treba

@@ -4,6 +4,10 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
+**Dopuna — 2026-12-06, ADR-066:** TASK-050 je urađen.
+[`TimedLineEnv`](docs/research/TIMED_CONTROL_ENV.md) je spreman. Sljedeće je preregistracija
+TASK-051.
+
 **Stanje — 2026-12-06, ADR-065:** TASK-048 je zatvoren.
 - [Faza A](docs/research/CA_CONTROL_PARITY.md) je zapisala 17 razlika između native CA i
   bridgea.

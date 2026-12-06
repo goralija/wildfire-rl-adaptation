@@ -11,6 +11,13 @@ sources:
 ---
 # Trenutno stanje — 2026-12-06
 
+## 2026-12-06 — TASK-050: `timed` okruženje spremno (ADR-066)
+
+[`TimedLineEnv`](research/TIMED_CONTROL_ENV.md) je Gymnasium okruženje za platformu iz
+ADR-065: `Discrete(9)`, budžet B ∈ {0, 1, 2, 4}, opažanje od 57 vrijednosti, nagrada čiji je
+zbir tačno metrika ADR-065. 10 testova potvrđuje bit-identičnu reprodukciju zamrznutog
+runnera i commitovanog izvještaja. Treninga nema. Sljedeće je preregistracija TASK-051.
+
 ## 2026-12-06 — TASK-048 faza B: platforma za studiju budžeta izabrana (ADR-065)
 
 Sve tri opcije iz ADR-063 su isprobane na istih 59 sintetičkih požara (6.372 epizode,

@@ -1659,3 +1659,27 @@ Oracle na B=1: instant 45,6%, timed 19,9%, dispatch 10,8%. Headroom na B=1: 23,5
   validacije ni stvarnih FEDS slučajeva.
 - VALIDATION i TEST 2024 su zatvoreni.
 - Sljedeći koraci (TASK-050–052) traže vlastite preregistracije.
+
+## ADR-066 — TASK-050: `timed` platforma kao Gymnasium okruženje `timed-line-v1` (2026-12-06)
+
+**Status:** prihvaćeno kao tehnički ugovor; bez treninga i bez novog eksperimenta.
+
+**Odluka.** `TimedLineEnv` (`src/wildfire_rl/timed_control.py`) implementira platformu iz
+ADR-065:
+- `Discrete(9)`, budžet B ∈ {0, 1, 2, 4} smjena, odluke 0/12/24/36 h, 60 h s repom;
+- opažanje od 57 vrijednosti s vjetrom iz prethodnog sata;
+- nagrada po prozoru čiji je zbir tačno udio spašenog s naplatom linije;
+- nevažeća akcija se izvršava kao no-op i košta 0,01.
+
+Zamrznuti `ca_phase_b.py` nije mijenjan.
+
+**Dokaz.** 10 testova napisanih prije modula:
+- bit-identična reprodukcija zamrznutog runnera (2 slučaja × 3 budžeta × 3 politike);
+- reprodukcija commitovanog ADR-065 izvještaja na seedu 70000;
+- maske, budžet, determinizam i Gymnasium checker.
+
+[Specifikacija](../research/TIMED_CONTROL_ENV.md).
+
+**Granice.** Opažanje v1 je ručno odabran skup osobina. Da li je dovoljno za učenje, mjeri
+tek preregistrovani TASK-051. Builder za FEDS slučajeve (TASK-052) mora poštovati
+usklađivanje vjetra, CRN-a i rastera iz ADR-065. VALIDATION i TEST 2024 su zatvoreni.

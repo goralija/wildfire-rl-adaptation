@@ -9,8 +9,8 @@ title: Naredni zadaci
 | ID | Stanje | Sljedeće / zavisi od |
 | --- | --- | --- |
 | TASK-048 faza B | završeno: sve tri opcije isprobane, izbor `timed`, usklađivanje P-10/12/13 obavezno ([rezultat](research/CA_PHASE_B_COMPARISON.md)) | — |
-| TASK-050 | sljedeće | Gym okruženje `timed` s budžetom; test-prvo; bez računanja |
-| TASK-051 | predloženo, traži ADR | sintetički pilot učenja i fine-tuninga po budžetu, veći požari; zavisi od TASK-050 |
+| TASK-050 | završeno (ADR-066) | [`TimedLineEnv`](research/TIMED_CONTROL_ENV.md), 10 testova, reprodukcija ADR-065 |
+| TASK-051 | sljedeće, traži ADR prije koda | sintetički pilot učenja i fine-tuninga po budžetu, veći požari; zavisi od TASK-050 |
 | TASK-052 | predloženo, traži ADR | ista platforma na FEDS TRAIN; zavisi od TASK-050 i ulaza s Harunovog računara |
 | TASK-007 | odblokirano odlukom o P-11 | jedno pravilo za gorivo 91 na platformi, težinska metrika sekundarno; zavisi od TASK-050 |
 | TASK-009 | čeka | sinteza, grafikoni i poster; zavisi od TASK-051 (i TASK-052) |

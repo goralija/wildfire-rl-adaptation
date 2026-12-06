@@ -4,6 +4,17 @@ title: Naredni korak — TASK-050 platforma timed i put do završetka (2026-12-0
 ---
 # Naredni korak
 
+## 2026-12-06 — TASK-050 urađen; sljedeće je preregistracija TASK-051
+
+[`TimedLineEnv`](research/TIMED_CONTROL_ENV.md) (ADR-066) je spreman i reproducira ADR-065.
+Sljedeći korak je plan TASK-051, napisan prije koda i ishoda:
+- veći sintetički požari;
+- učenik treniran na jednom budžetu, zatim fine-tuning na drugom;
+- poređenje s istim učenikom bez fine-tuninga i s fiksnim politikama;
+- unaprijed zadani kriteriji i resursi.
+
+Lista ispod (TASK-050–052, definicija završetka) i dalje važi; TASK-050 je završen.
+
 ## 2026-12-06 — TASK-048 zatvoren; sljedeće je TASK-050
 
 ADR-065 je izabrao `timed` za platformu studije budžeta i propisao usklađivanje vjetra, CRN

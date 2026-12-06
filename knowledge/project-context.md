@@ -13,7 +13,12 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-06, TASK-048 faza B (ADR-065)
+## Najnovije — 2026-12-06, TASK-050 (ADR-066)
+
+[`TimedLineEnv`](../docs/research/TIMED_CONTROL_ENV.md) je Gymnasium okruženje za platformu
+iz ADR-065 i reproducira njen rezultat bit-identično. Sljedeće je preregistracija TASK-051.
+
+## 2026-12-06, TASK-048 faza B (ADR-065)
 
 [Sve tri opcije su isprobane](../docs/research/CA_PHASE_B_COMPARISON.md) na 59 sintetičkih
 požara, uz pravilo zamrznuto prije ishoda. Studiju budžeta nosi `timed`: linija se gradi
