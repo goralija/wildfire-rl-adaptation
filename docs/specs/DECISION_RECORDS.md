@@ -1570,3 +1570,38 @@ Prijedlog autora je (c), zatim (a), uz preregistraciju budžeta i scenarija prij
 
 **Šta ostaje zatvoreno.** Novi trening, VALIDATION, TEST 2024, budući FEDS holdout i
 promjena ranijih nalaza ADR-034–062. Paritet okruženja nije fizička validacija CA.
+
+## ADR-064 — TASK-048 faza B: preregistrovano poređenje opcija (a), (b) i (c) prije ishoda (2026-12-06)
+
+**Status:** prihvaćeno kao plan, prije ijednog analiziranog ishoda. Korisnik je 2026-12-06
+tražio da se sve opcije iz ADR-063 isprobaju i da se odluka donese na osnovu mjerenja.
+
+**Odluka.** Opcije se porede na 60 sintetičkih požara (seedovi 70000–70059, mapa 256×256,
+vjetar 0,1). Sve varijante dijele teren, početak, vrijeme, CRN seed i horizont 48 h + 12 h:
+- `instant` (referenca, bit-identičan `CABridgeEnv`);
+- `timed` (opcija b);
+- `timed_s2` (sekundarna, efekat udaljenosti);
+- `dispatch` (opcija a).
+
+Politike su 8 fiksnih sektora i `downwind`, za B ∈ {1, 2, 4}. Učenja nema.
+
+**Pravilo.**
+- Varijanta je prihvatljiva ako upareni `downwind`(B=4) − `downwind`(B=1) ima donju 95%
+  granicu > 0 i ako oracle na B=1 iznosi ≥ 1 pp.
+- `dispatch` se bira ako je prihvatljiv, ima ≥ 50% najboljeg headrooma i košta ≤ 20×
+  `instant`. Inače se bira prihvatljiva nova varijanta s najvećim headroomom, zatim
+  `instant`, pa „nijedna“.
+- Red usklađivanja P-10–P-13 je potreban ako medijan relativne promjene no-op rasta iznosi
+  ≥ 10%.
+
+**Dizajnerske odluke prije ishoda.**
+- Udaljenost linije je 4 ćelije za (a) i (b), jer se native ekipa povlači na 2 ćelije.
+- U (a) vođa ekipe bira akciju svakih 2 min.
+- Linija se ponovo sidri u istom sektoru najviše jednom na sat.
+
+Sve je potvrđeno testovima prije mjerenja. Pilot na 3 odvojena seeda je služio samo za
+mjerenje vremena.
+
+**Zatvoreno.** FEDS stvarni slučajevi (ulazi nisu na ovom računaru), VALIDATION, TEST 2024,
+trening i merge. Plan, kod i rezultat su na [CA_PHASE_B_COMPARISON](../research/CA_PHASE_B_COMPARISON.md)
+i u [zamrznutom zapisu](../../configs/frozen/ca-phase-b-comparison-v1.json).
