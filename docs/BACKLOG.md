@@ -4,6 +4,14 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-06 — TASK-048 faza A završena (ADR-063, predloženo)
+
+| ID | Stanje | Sljedeće |
+| --- | --- | --- |
+| TASK-048 faza A | završeno: [matrica P-01–P-17](research/CA_CONTROL_PARITY.md), 19 karakterizacijskih testova, bez promjene ponašanja | pregled i merge |
+| TASK-048 faza B | čeka odluku tima u ADR-063: (a) budžet u native CA, (b) gradnja u bridgeu, (c) usklađivanje P-10–P-13 | test prije koda; preregistracija prije treninga |
+| TASK-007 | blokirano P-11 | bridge ne broji urbano; prvo jedno pravilo za gorivo 91 |
+
 ## 2026-12-01 — TASK-049 završen, sljedeće je definirati CA kontrolu
 
 [ADR-061/062](research/ACTION_VALUE_ROBUSTNESS.md): frozen CA model tri širenja i

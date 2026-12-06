@@ -1,5 +1,13 @@
 # Promjene baze znanja
 
+## 2026-12-06: TASK-048 faza A, paritet CA kontrole
+
+Dodana je [specifikacija pariteta](docs/research/CA_CONTROL_PARITY.md) native CA i
+common-control bridgea: 17 redova razlika (P-01–P-17) s izvorima u kodu, uslovi za fazu B
+i tri opcije. Dodan je ADR-063 (predloženo) i 19 karakterizacijskih testova u
+`tests/test_ca_control_parity.py`. Osvježeni su STATUS, NEXT_SESSION, BACKLOG, indeksi i
+mapa koda. Nema promjene ponašanja, treninga ni otvaranja holdouta.
+
 ## 2026-12-01: usklađen handoff nakon TASK-049
 
 Osvježeni su [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md),
