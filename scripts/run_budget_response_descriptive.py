@@ -1,12 +1,12 @@
 """Post-hoc, descriptive TASK-053 addendum: the same budget-response measurement on
-``instant`` and ``dispatch`` for the 36 cases of the frozen ``timed`` run (ADR-068 addendum).
+``dispatch`` for the 36 cases of the frozen ``timed`` run (ADR-068 addendum).
 
 This is NOT a pre-registered decision run. The ADR-067 rule already fired on ``timed``.
 The addendum only describes how the three line-control variants compare on identical
 large fires; any platform change needs a new ADR and the team.
 
 Usage (repository root, PYTHONPATH=src):
-  python scripts/run_budget_response_descriptive.py --mode instant \
+  python scripts/run_budget_response_descriptive.py --mode dispatch \
       --timed-dir .local/budget-response/run-1/main/timed \
       --out-dir .local/budget-response/descriptive --workers 3
   python scripts/run_budget_response_descriptive.py --report \
@@ -34,7 +34,7 @@ from run_budget_response_check import _lower_priority, sha256_file  # noqa: E402
 
 CONFIG = ROOT / "configs" / "frozen" / "budget-response-check-v1.json"
 REPORT = ROOT / "reports" / "synthetic" / "budget-response-descriptive-v1.json"
-MODES = ("instant", "dispatch")
+MODES = ("dispatch",)  # the user excluded instant on 2026-12-06
 
 
 def run_case(seed, mode, config):
