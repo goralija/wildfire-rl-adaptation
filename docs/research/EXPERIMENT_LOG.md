@@ -4,6 +4,17 @@ title: Experiment log
 ---
 # Experiment log
 
+## TASK-053 — provjera da li budžet djeluje, 2026-12-06 (ADR-067/068)
+
+- **Plan:** `configs/frozen/budget-response-check-v1.json` (`10e098bc…`), commit `72624c7`,
+  zamrznut prije ishoda. Pilot na seedovima 70990–70995 je mjerio samo vrijeme i rast.
+- **Run:** `timed`, seedovi 71000–71059, 3 radnika, ~18 min. 24 seeda su isključena (rast < 500
+  ćelija), ostalo je 36 slučajeva i 3.608 epizoda. Lokalno: `.local/budget-response/run-2/`;
+  identičan prvom runu na `eb993d2` (arhiva `archive/task-053-first-run`), osim vremena.
+- **Rezultat:** R1 cross-seed B4−B1 = +12,4 pp [+5,8; +20,0], medijan +1,0 pp; `timed` reaguje,
+  pa `dispatch` nije pokrenut. [Izvještaj](../../reports/synthetic/budget-response-check-v1.json),
+  [tumačenje](BUDGET_RESPONSE_CHECK.md).
+
 ## TASK-048 faza B — poređenje varijanti kontrole linije, 2026-12-06
 
 - **Redoslijed prije ishoda:** kod i 19 testova (`dc6cdf9`) prije plana; plan, ADR-064 i

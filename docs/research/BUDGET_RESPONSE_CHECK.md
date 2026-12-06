@@ -2,7 +2,7 @@
 type: Experiment Plan
 title: "TASK-053 — da li budžet uopšte djeluje na izabranoj platformi"
 description: "Preregistrovana provjera prije TASK-051: na većim sintetičkim požarima, da li najbolji plan s više smjena spasi mjerljivo više, i da li se taj dobitak prenosi na drugi seed širenja; plan, rezultat i odluka."
-status: draft
+status: stable
 sources:
   - resource: /configs/frozen/budget-response-check-v1.json
   - resource: /src/wildfire_rl/budget_response.py
@@ -121,3 +121,66 @@ commitovanih prije modula:
 - pravilo odluke.
 
 Zamrznuti `ca_phase_b.py` nije mijenjan. Modul ne zavisi od okruženja TASK-050 ni TASK-054.
+
+## Rezultat — 2026-12-06, ADR-068
+
+[Kompaktan izvještaj](../../reports/synthetic/budget-response-check-v1.json) (kod `72624c7`,
+plan `10e098bc…`). Pokrenut je samo `timed`, jer je prošao; `dispatch` se po pravilu ne pokreće.
+
+**Porijeklo.** Prvi run je bio na commitu `eb993d2` (stara stacked grana, arhiva
+`archive/task-053-first-run`). Nakon prestrukturiranja PR-ova (2026-12-06) isti zamrznuti plan
+je ponovo pokrenut na `72624c7`. Sve brojke za svih 60 seedova su identične; razlikuju se samo
+mjerenja vremena.
+
+- **Uzorak:** 36 slučajeva, 3.608 epizoda, ~18 min na 3 radnika.
+  - 24 od 60 seedova je isključeno, jer ni u 32 pokušaja nisu dali požar od 500 ćelija. Pilot
+    (6/6 prihvaćeno) je to potcijenio. Pravilo zavisi samo od no-op rasta i nije mijenjano.
+  - No-op rast: medijan 1.465 ćelija (534–4.482), nijedan dodir s rubom. To je ~13× veće od
+    požara faze B.
+
+| Metrika (`timed`) | Vrijednost | 95% interval |
+|---|---:|---|
+| **R1** cross-seed B4 − B1 (primarna) | **+12,4 pp** | **[+5,8; +20,0]** |
+| R2 cross-seed B2 − B1 | +9,2 pp | [+2,7; +16,7] |
+| oracle B4 − B1, isti seed (pristrasno) | +17,4 pp | [+12,1; +23,2] |
+| `downwind` B4 − B1 | +7,7 pp | [+3,2; +13,0] |
+| oracle B=1 / 2 / 4, isti seed | 28,2 / 41,5 / 45,5% | |
+| cross-seed B=1 / 2 / 4 | 2,8 / 12,0 / 15,1% | |
+| headroom na B=4 | 32,3 pp | |
+| najbolji par koristi dva različita sektora | 83% slučajeva | |
+| dužina pohlepnog plana 2 / 3 / 4 smjene | 8 / 13 / 15 slučajeva | |
+
+**Primjena pravila (mehanički):** donja granica R1 je +5,8 pp > 0, a R1 = +12,4 pp ≥ 2 pp.
+`timed` **reaguje na budžet**. Izvještaj: `"choice": "timed"`. TASK-051 ostaje na `timed`,
+s filterom no-op rasta ≥ 500 ćelija.
+
+### Opisne provjere (nisu dio pravila)
+
+- **Raspodjela:** R1 je pozitivan u 25 slučajeva, negativan u 3, a nula u 8.
+  - **Medijan je samo +1,0 pp.** Prosjek nose požari na kojima dodatne smjene mnogo pomažu.
+  - Bez bilo kojeg jednog slučaja R1 ostaje između +10,1 i +13,1 pp.
+- **Mali nazivnik:** jedan slučaj ima alternativni no-op rast ispod 100 ćelija; tu je cross-seed
+  B=1 −64%. Bez njega R1 = +12,7 pp [+6,0; +20,4].
+
+### Šta rezultat znači (tumačenje)
+
+- **Na većim požarima budžet djeluje i na `timed` platformi.** Slab efekat u ADR-065 dolazi
+  uglavnom od malih požara i od oraclea koji je smio samo „isti sektor svaki put". Najbolji par
+  u 83% slučajeva koristi dva različita sektora.
+- **Važno upozorenje za učenje:** izbor sektora za B=1 se slabo prenosi na drugi seed širenja.
+  - Na istom seedu najbolji sektor spašava 28,2%, a na drugom seedu samo 2,8%.
+  - Dio „headrooma" je dakle sreća jedne realizacije vatre, a ne nešto što agent iz opažanja
+    može naučiti. To važi i za headroom od 12,8 pp u ADR-065, koji je mjeren na istom seedu.
+  - Planovi s više smjena se prenose bolje (15,1%), vjerovatno jer pokrivaju više mogućih
+    pravaca.
+- **Za TASK-051:**
+  - uzorak treba uzeti s ovim filterom;
+  - ocjenjivati treba na drugim seedovima širenja, ne samo na drugim požarima;
+  - studija budžeta je smislena, ali je efekat jako različit od požara do požara (medijan 1 pp).
+
+### Granice rezultata
+
+- Sintetički požari, oracle i fiksni planovi, bez učenja. Oracle nije dokaz da ga učenik dostiže.
+- Uzorak je 36 velikih požara. 40% seedova je isključeno, pa je populacija „veliki požari iz
+  ovog generatora".
+- Statistika je opisna, bez korekcije za više poređenja. Nema FEDS podataka, VALIDATION-a ni TEST-a 2024.
