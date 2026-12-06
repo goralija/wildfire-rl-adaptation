@@ -9,9 +9,10 @@ title: Naredni zadaci
 | ID | Stanje | Sljedeće / zavisi od |
 | --- | --- | --- |
 | TASK-048 faza B | završeno: sve tri opcije isprobane, izbor `timed`, usklađivanje P-10/12/13 obavezno ([rezultat](research/CA_PHASE_B_COMPARISON.md)) | — |
-| TASK-050 | sljedeće | Gym okruženje `timed` s budžetom; test-prvo; bez računanja |
-| TASK-053 | završeno (ADR-067/068) | [provjera budžeta](research/BUDGET_RESPONSE_CHECK.md): R1 +12,4 pp [+5,8; +20,0] na 36 većih požara; `timed` ostaje |
-| TASK-051 | predloženo, traži ADR prije koda | sintetički pilot učenja i fine-tuninga po budžetu; uslovi iz ADR-068: no-op rast ≥ 500 ćelija, ocjena na drugim seedovima širenja; zavisi od TASK-050 i TASK-053 |
+| TASK-050 | čeka izbor tima | Gym okruženje platforme s budžetom; dvije alternative: PR #26 `TimedLineEnv` (ADR-066) ili PR #28 `DispatchLineEnv` (TASK-054, ADR-069); spaja se tačno jedna, po [HANDOFF](../HANDOFF.md) |
+| TASK-054 | otvoren PR #28, alternativa za TASK-050 | `DispatchLineEnv`: ista vrsta akcija, budžeta, opažanja i nagrade, ali ekipa putuje, gradi i povlači se; samostalan modul |
+| TASK-053 | završeno (ADR-067/068) | [provjera budžeta](research/BUDGET_RESPONSE_CHECK.md): R1 +12,4 pp [+5,8; +20,0] na 36 većih požara; `timed` ostaje; `dispatch` opisno +6,6 pp [+2,2; +12,2] |
+| TASK-051 | čeka izbor platforme, traži ADR prije koda | sintetički pilot učenja i fine-tuninga po budžetu; uslovi iz ADR-068: no-op rast ≥ 500 ćelija, ocjena na drugim seedovima širenja; zavisi od TASK-050 (izbor #26 ili #28) i TASK-053 |
 | TASK-052 | predloženo, traži ADR | ista platforma na FEDS TRAIN; zavisi od TASK-050 i ulaza s Harunovog računara |
 | TASK-007 | odblokirano odlukom o P-11 | jedno pravilo za gorivo 91 na platformi, težinska metrika sekundarno; zavisi od TASK-050 |
 | TASK-009 | čeka | sinteza, grafikoni i poster; zavisi od TASK-051 (i TASK-052) |
@@ -53,8 +54,11 @@ Starije otvorene liste ispod su historijske; aktuelan je ADR-058 i NEXT_SESSION.
 
 ## Historijski prioritet — 2026-11-12 (pregled nakon faze 2)
 
-Plan i razlozi: [pregled 2026-11-11](research/review-2026-11-11/SUMMARY.md). Sve stavke čekaju
-Harunovo „da“; ništa nije pokrenuto.
+Plan i razlozi: [pregled 2026-11-11](research/review-2026-11-11/SUMMARY.md).
+
+**Napomena 2026-12-06:** tabela ispod je stanje od 12. 11. TASK-028–030 su kasnije urađeni na
+arhivskoj grani `codex/separate-clip-pilot` @ `c4062a84` (ADR-033–034, naplata linije i
+offline B=1 provjera). Na `main` su sažeti kroz ADR-058; puni zapisi su na arhivi.
 
 | ID | Stanje | Sljedeće |
 | --- | --- | --- |

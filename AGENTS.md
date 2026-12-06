@@ -4,28 +4,13 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**2026-12-06, ADR-068:** [provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md) (TASK-053):
-na većim požarima `timed` reaguje na budžet. TASK-051 se preregistruje s no-op rastom ≥ 500
-ćelija i ocjenom na drugim seedovima širenja.
-
-**2026-12-06, ADR-065:** TASK-048 je zatvoren. Studiju budžeta nosi `timed` iz
-[faze B](docs/research/CA_PHASE_B_COMPARISON.md); usklađivanje vjetra, CRN-a i rastera je
-obavezno. Sljedeće je TASK-050 ([NEXT_SESSION](docs/NEXT_SESSION.md)). Na Windowsu treba
+**Aktuelno — 2026-12-06, ADR-068:** sintetički CA put. Faza B je izabrala model linije `timed`
+(ADR-065), a [TASK-053](docs/research/BUDGET_RESPONSE_CHECK.md) je pokazao da na većim
+požarima budžet djeluje. Okruženje za učenje (TASK-050) postoji u dvije alternative: PR #26
+(`timed`) i PR #28 (`dispatch`). Tim bira jednu, a plan merganja je u [HANDOFF](HANDOFF.md).
+Zatim slijedi preregistracija TASK-051. `main` = PR #22 (ADR-058). Dugi poslovi: najviše
+3 radnika plus koordinator, niži prioritet procesa, uz najavu trajanja. Na Windowsu treba
 `core.autocrlf false` za hash testove.
-
-**2026-11-28, ADR-062:** [šira action-value provjera](docs/research/ACTION_VALUE_ROBUSTNESS.md) je završena.
-Frozen CA tri širenja 10,76% prema 8,70%; LOO53/61 CA14,15% prema11,09%,
-SF2,21% prema7,30%. Pozitivan CA razvojni prosjek uz spread nestabilnost i
-near/better=false; nije potvrđena RL/budget prednost ili fizička validacija.
-Audit i testovi se čuvaju uz nalaz; nema aktivnog treninga ili novog kandidata.
-PR22/main nisu mijenjani; merge i realni holdouti ostaju zatvoreni.
-
-**Aktuelno — 2026-11-24:** [sažeta integracija i nastavak](docs/research/CA_CORE_INTEGRATION.md), ADR-058.
-Za review koristiti `codex/ca-core-integration` izmaina; istraživačka historija je
-sačuvana na `codex/separate-clip-pilot`/c4062a84. Treninzi su završeni, nema aktivnog
-računanja ili nove optimizer iteracije. Nijedna varijanta nema potvrđenu RL prednost.
-Za duže odobrene poslove ostaje background/ETA preferenca; max3radnika+koordinator,nice19.
-
 
 Repo je OKF 0.2 knowledge bundle. Na početku sesije pročitaj [index.md](index.md),
 [projektni kontekst](knowledge/project-context.md), [STATUS](docs/STATUS.md),
@@ -33,20 +18,12 @@ Repo je OKF 0.2 knowledge bundle. Na početku sesije pročitaj [index.md](index.
 Zatim koristi [mapu zadataka/koda](knowledge/code-map.md) za relevantne izvore i testove.
 Korisnikove direktne upute imaju prednost; kasniji ADR može zamijeniti raniji.
 
-**Aktivno stanje je ADR-029 (2026-11-09): rezultati ADR-022–028 su nevažeći dok se ne
-ponove.** gridMET uzorkovanje je davalo svim požarima jedne godine vrijeme prvog požara
-(ispravljeno). PR-ovi #3–#5 (SimFire/FEDS gate, koraci 5–8, sintetički CA) su u `main`
-kao historija; njihovi brojevi se ne citiraju kao nalazi. Ispravke TASK-021–024 su
-spojene; odluke su u ADR-030 i dopunama. TASK-027 je spojen (PR #15: 98 TRAIN, FEDS `t` kao
-lokalni prolaz, novi gridMET fajl). Faze 1 i 2 ponovnog pokretanja (TASK-026) agent smije
-pokrenuti sam, fazu 2 samo ako faza 1 prođe; merge i faza 3 ostaju korisnikovi (dopuna ADR-030,
-[handoff](docs/HANDOFF_STAGE_1_2.md)). Faza 1 je prošla (ADR-031: zamrznut WAF 0.10 / ROS 1.0,
-VALIDATION ocijenjen jednom; unaprijed zadano pravilo, ne fizička validacija). Faza 2 je
-završena (ADR-032: nijedan od šest primarnih testova ne odbacuje; PPO se ne razlikuje od nasumične
-linije ni od najbolje heuristike; simulatorski rezultat). Faza 3 čeka korisnikovu odluku.
-Pregled nakon faze 2 ([sažetak](docs/research/review-2026-11-11/SUMMARY.md), 2026-11-11) predlaže
-TASK-028–030 (samo TRAIN, eksploratorno), također uz korisnikovo „da“. Ulaz za nastavak je [HANDOFF](HANDOFF.md).
-TEST 2024 ostaje zatvoren. TASK-012/CFSDS/Cell2Fire je historijski odvojeni pravac.
+**Trajna pravila iz ranijih faza.** Rezultati ADR-022–028 su nevažeći (ADR-029, greška u
+gridMET uzorkovanju) i ne citiraju se kao nalazi; PR-ovi #3–#5 su u `main`-u samo kao
+historija. Ponovljeni SimFire nalazi su ADR-031 (gate PASS, WAF 0.10 / ROS 1.0, nije fizička
+validacija) i ADR-032 (PPO se ne razlikuje od nasumične linije ni od heuristike).
+TEST 2024 ostaje zatvoren; VALIDATION samo uz preregistraciju. TASK-012/CFSDS/Cell2Fire je
+historijski odvojeni pravac.
 Runtime PASS nije dokaz fizičke validacije ili RL prednosti. Čuvaj ovu razliku u sažecima.
 
 Održavanje znanja: [maintenance](knowledge/maintenance.md), format:

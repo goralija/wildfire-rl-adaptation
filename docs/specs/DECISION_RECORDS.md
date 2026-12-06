@@ -1660,6 +1660,15 @@ Oracle na B=1: instant 45,6%, timed 19,9%, dispatch 10,8%. Headroom na B=1: 23,5
 - VALIDATION i TEST 2024 su zatvoreni.
 - Sljedeći koraci (TASK-050–052) traže vlastite preregistracije.
 
+Napomena o numeraciji (2026-12-06): naslov ADR-061 se u ovom fajlu pojavljuje dvaput, s istim
+datumom i istim sadržajem (dvije verzije plana TASK-049). Čitaju se kao jedan ADR-061; mjerodavan
+je drugi zapis. Tekst se ne mijenja, jer je fajl append-only.
+
+Napomena o numeraciji ADR-066 i ADR-069 (2026-12-06): to su dvije alternative za okruženje
+TASK-050, u odvojenim PR-ovima (#26 `timed`, ADR-066; #28 `dispatch`, ADR-069), oba bazirana na
+ovom PR-u. Tim spaja tačno jedan, pa u `main`-u ostaje rupa na broju drugog. Zatvoreni PR i
+arhivske grane ostaju trag. Brojevi se ne prenumerišu, jer su već citirani.
+
 ## ADR-067 — TASK-053: preregistrovana provjera da li budžet djeluje, prije TASK-051 (2026-12-06)
 
 **Status:** prihvaćeno kao plan, prije ijednog analiziranog ishoda. Korisnik je 2026-12-06,

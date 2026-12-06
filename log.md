@@ -1,5 +1,14 @@
 # Promjene baze znanja
 
+## 2026-12-06: usklađena ulazna dokumentacija i plan merganja
+
+HANDOFF ima jasno stanje i tabelu šta se spaja, a šta zatvara, za izbor `timed` ILI `dispatch`
+(PR #23–#28: #26 i #28 su alternative na #27, spaja se jedna). #27 je prebačen direktno na #25 i
+TASK-053 je ponovo pokrenut; brojke su identične. AGENTS, CLAUDE, GEMINI, copilot, README i projektni kontekst više ne tvrde staro
+stanje (ADR-029 kao aktivno, „PR #22 nije mergean", „PR #19 otvoren"). BACKLOG bilježi da su
+TASK-028–030 urađeni na arhivi; dodana je napomena o dvostrukom naslovu ADR-061; NEXT_SESSION
+usklađuje „minimum za predaju" s definicijom završetka.
+
 ## 2026-12-06: TASK-053, provjera budžeta
 
 Dodani su [plan i rezultat](docs/research/BUDGET_RESPONSE_CHECK.md), ADR-067 (plan prije
