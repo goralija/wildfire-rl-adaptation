@@ -29,12 +29,12 @@ TEST 2024 i VALIDATION ostaju zatvoreni.
 
 ## Otvoreni PR-ovi i plan merganja (tim bira `timed` ILI `dispatch`)
 
-`main` = merge PR-a #22 (`f0840e2`). PR-ovi #23–#25 i #27 su zajednička osnova i ulaze u oba
+`main` = merge PR-a #22 (`f0840e2`). PR-ovi #23–#25 i #29 su zajednička osnova i ulaze u oba
 izbora. #26 i #28 su **dvije alternative** za TASK-050 (okruženje za učenje). Obje su
-bazirane direktno na #27 i ne zavise jedna od druge, pa se spaja **tačno jedna**.
+bazirane direktno na #29 i ne zavise jedna od druge, pa se spaja **tačno jedna**.
 
 ```
-main ← #23 ← #24 ← #25 ← #27 (TASK-053: dokaz za izbor)
+main ← #23 ← #24 ← #25 ← #29 (TASK-053: dokaz za izbor)
                               ├─ #26  TimedLineEnv     (izbor A: timed)
                               └─ #28  DispatchLineEnv  (izbor B: dispatch)
 ```
@@ -44,7 +44,7 @@ main ← #23 ← #24 ← #25 ← #27 (TASK-053: dokaz za izbor)
 | #23 | `codex/action-value-pilot` | action-value pilot i robusnost (TASK-047/049) | 059–062 |
 | #24 | `f/task-048-ca-parity-spec` | paritet native CA i bridgea (TASK-048 A) | 063 |
 | #25 | `f/task-048-phase-b-comparison` | tri modela linije, pravilo bira `timed` (TASK-048 B) | 064–065 |
-| #27 | `f/task-053-budget-response` | provjera budžeta: `timed` po pravilu, `dispatch` opisno (TASK-053) | 067–068 |
+| #29 | `f/task-053-budget-response` | provjera budžeta: `timed` po pravilu, `dispatch` opisno (TASK-053) | 067–068 |
 | #26 | `f/task-050-timed-env` | alternativa A: `TimedLineEnv` (TASK-050) | 066 |
 | #28 | `f/task-054-dispatch-env` | alternativa B: `DispatchLineEnv` (TASK-054) | 069 |
 
@@ -52,8 +52,8 @@ main ← #23 ← #24 ← #25 ← #27 (TASK-053: dokaz za izbor)
 
 | Odluka tima | Spojiti, ovim redom | Zatvoriti |
 |---|---|---|
-| A. platforma `timed` | #23 → #24 → #25 → #27 → **#26** | #28 |
-| B. platforma `dispatch` | #23 → #24 → #25 → #27 → **#28** | #26 |
+| A. platforma `timed` | #23 → #24 → #25 → #29 → **#26** | #28 |
+| B. platforma `dispatch` | #23 → #24 → #25 → #29 → **#28** | #26 |
 
 Izbor B mijenja platformu koju je izabrao ADR-065. Zato prije TASK-051 treba novi ADR koji
 zapisuje odluku tima i razlog (npr. realističnija ekipa, +6,6 pp opisno u TASK-053). Izbor A
@@ -66,10 +66,14 @@ intervencije (putovanje, povlačenje, sigurnost u `info`), ali s manjim prostoro
 Oba okruženja imaju isti oblik akcija, budžeta, opažanja i nagrade.
 
 **Historija grana (2026-12-06).** Ranija verzija je imala #28 na #26, pa bi izbor `dispatch`
-povukao i `timed` u `main`. Zato je struktura prepravljena: #27 je prebačen direktno na #25,
+povukao i `timed` u `main`. Zato je struktura prepravljena: TASK-053 je prebačen direktno na #25,
 a TASK-053 je ponovo pokrenut na novim commitovima. Brojke su identične prvom runu; razlikuje
 se samo vrijeme. Stare verzije su sačuvane na granama `archive/task-053-first-run`,
 `archive/task-050-timed-env-v1` i `archive/task-054-dispatch-env-v1`. Ne spajati ih.
+Pri tom prebacivanju je GitHub PR #27 automatski označio kao „merged" u granu
+`f/task-050-timed-env` (ne u `main`), jer je ta grana tada sadržavala sve njegove commitove.
+Spojen PR se ne može ponovo otvoriti, pa TASK-053 sada nosi **PR #29** s istom granom
+`f/task-053-budget-response`. #27 se ignoriše.
 
 **Kako tačno spojiti, da se ne napravi greška:**
 1. Spajati **jedan po jedan, odozdo**, kao **„Create a merge commit"**, nikad „Squash" ni

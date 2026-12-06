@@ -15,7 +15,7 @@ sources:
 
 ## 2026-12-06 — TASK-053: budžet djeluje na većim požarima (ADR-067/068)
 
-Otvoreni PR-ovi #23–#28: #23–#25 i #27 su zajednička osnova, a #26 (`TimedLineEnv`) i #28
+Otvoreni PR-ovi #23–#26, #28 i #29: #23–#25 i #29 su zajednička osnova, a #26 (`TimedLineEnv`) i #28
 (`DispatchLineEnv`) su dvije alternative za okruženje TASK-050. Tim spaja tačno jednu;
 redoslijed i šta zatvoriti su u [HANDOFF](../HANDOFF.md). Starije sekcije ispod opisuju stanje na svoj datum
 (npr. „PR #22 nije mergean" više ne važi: spojen je 2026-12-06).
