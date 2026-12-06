@@ -1659,3 +1659,39 @@ Oracle na B=1: instant 45,6%, timed 19,9%, dispatch 10,8%. Headroom na B=1: 23,5
   validacije ni stvarnih FEDS slučajeva.
 - VALIDATION i TEST 2024 su zatvoreni.
 - Sljedeći koraci (TASK-050–052) traže vlastite preregistracije.
+
+## ADR-067 — TASK-053: preregistrovana provjera da li budžet djeluje, prije TASK-051 (2026-12-06)
+
+**Status:** prihvaćeno kao plan, prije ijednog analiziranog ishoda. Korisnik je 2026-12-06,
+nakon reviewa PR-ova #23–#26, izabrao da se ova provjera uradi prije treninga. ADR-065 ostaje
+na snazi; ovo je dodatni uslov prije TASK-051.
+
+**Kontekst.** U izvještaju ADR-065 ni najbolji fiksni sektor po požaru ne dobija mjerljivo
+više s 4 smjene nego s 1 na `timed`: oracle B4−B1 = +0,46 pp [−1,1; +2,1]. Na `dispatch` je
+taj dobitak +2,3 pp [+0,3; +4,9]. Pravilo ADR-064 je budžet mjerilo samo heuristikom
+`downwind`. Studija prilagodbe budžetu traži da najbolji plan reaguje na budžet.
+
+**Odluka.**
+- **Uzorak:** 60 sintetičkih seedova (71000–71059), 256×256, vjetar 0,1, no-op rast ≥ 500
+  ćelija (do 32 pokušaja). Seed bez takvog požara se isključuje, bez zamjene.
+- **Planovi:**
+  - B=1: 8 sektora i `downwind`;
+  - B=2: svih 64 uređenih parova sektora i `downwind`;
+  - B=4: fiksni sektori, `downwind` i pohlepno produženje najboljeg para.
+- **Ishod:** metrika faze B.
+- **Primarna metrika R1:** izabrani plan svakog budžeta se ponovo igra na drugom seedu širenja
+  istog požara, pa je R1 = cross-seed(B4) − cross-seed(B1), 95% bootstrap po slučajevima.
+  Oracle na istom seedu je pristrasan naviše i samo se prijavljuje.
+- **Pravilo:**
+  - varijanta reaguje ako je donja granica R1 > 0 i R1 ≥ 2 pp;
+  - `timed` prvi; ako reaguje, TASK-051 ostaje na `timed` s filterom većih požara;
+  - inače se `dispatch` pokreće na istim seedovima;
+  - ako reaguje samo `dispatch` → prijedlog timu u novom ADR-u;
+  - ako ne reaguje nijedna → negativan nalaz.
+
+**Pilot.** 6 odvojenih seedova, samo vrijeme i rast. Svi su dali ≥ 500 ćelija. Vrijeme po
+slučaju je ~70 s (`timed`) i ~205 s (`dispatch`).
+
+**Zatvoreno.** FEDS slučajevi, VALIDATION, TEST 2024, trening i merge.
+[Plan](../research/BUDGET_RESPONSE_CHECK.md),
+[zamrznut zapis](../../configs/frozen/budget-response-check-v1.json) (sha256 `10e098bc…`).
