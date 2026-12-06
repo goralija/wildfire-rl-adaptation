@@ -182,11 +182,10 @@ s filterom no-op rasta ≥ 500 ćelija.
 
 ## Naknadna opisna dopuna — plan prije pokretanja (2026-12-06)
 
-Korisnik je, nakon rezultata ADR-068, pitao da li bi `instant` (u praksi opcija (c): bridge s
-usklađivanjem, bez promjene modela linije) ili `dispatch` bili bolja platforma od `timed`. Na
-istih 36 slučajeva i istom procedurom
-([`run_budget_response_descriptive.py`](../../scripts/run_budget_response_descriptive.py)) mjere
-se i ove dvije varijante.
+Korisnik je, nakon rezultata ADR-068, pitao da li bi `dispatch` (ekipa putuje, gradi i povlači
+se) bio bolja platforma od `timed`. `instant` je na korisnikov zahtjev izostavljen: nije
+pokrenut i nijedan njegov ishod nije gledan. `dispatch` se mjeri na istih 36 slučajeva i istom
+procedurom ([`run_budget_response_descriptive.py`](../../scripts/run_budget_response_descriptive.py)).
 
 - Ovo je **naknadno i opisno**. Pravilo ADR-067 je već primijenjeno na `timed`, a ova dopuna ga
   ne mijenja.
