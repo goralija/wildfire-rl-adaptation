@@ -13,7 +13,16 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-06, TASK-048 faza A (ADR-063, predloženo)
+## Najnovije — 2026-12-06, TASK-048 faza B (ADR-065)
+
+[Sve tri opcije su isprobane](../docs/research/CA_PHASE_B_COMPARISON.md) na 59 sintetičkih
+požara, uz pravilo zamrznuto prije ishoda. Studiju budžeta nosi `timed`: linija se gradi
+brzinom jedne ekipe tokom smjene od 12 h. Obavezni su jedan faktor vjetra, isti CRN seed i
+isti raster. `dispatch` je tijesno drugi, a `instant` je optimistična referenca. Budžet slabo
+djeluje na malim požarima. Sljedeće je TASK-050; definicija završetka je u
+[NEXT_SESSION](../docs/NEXT_SESSION.md).
+
+## 2026-12-06, TASK-048 faza A (ADR-063)
 
 [Paritet native CA i bridgea](../docs/research/CA_CONTROL_PARITY.md) je zapisan kao 17 redova
 razlika s testovima. Native CA i common-control bridge nisu isti zadatak: razlikuju se po

@@ -1605,3 +1605,57 @@ mjerenje vremena.
 **Zatvoreno.** FEDS stvarni slučajevi (ulazi nisu na ovom računaru), VALIDATION, TEST 2024,
 trening i merge. Plan, kod i rezultat su na [CA_PHASE_B_COMPARISON](../research/CA_PHASE_B_COMPARISON.md)
 i u [zamrznutom zapisu](../../configs/frozen/ca-phase-b-comparison-v1.json).
+
+Operativna dopuna ADR-064 (2026-12-06, prije analize): seed 70033 ni u 16 pokušaja nije
+dao požar s 30 ćelija no-op rasta. Takav seed se isključuje i bilježi, bez zamjenskog seeda
+(commit `8aaaa76`). Pravilo zavisi samo od no-op rasta. Pokretanje je nastavljeno nad istim
+zapisom plana, a 31 već sačuvan slučaj je ponovo iskorišten.
+
+## ADR-065 — TASK-048 faza B završena: studiju budžeta nosi `timed` (opcija b), uz obavezno usklađivanje vjetra i CRN-a (2026-12-06)
+
+**Status:** prihvaćeno mehaničkom primjenom pravila iz ADR-064. Ovim se zatvaraju opcije
+iz ADR-063.
+
+**Rezultat.** 59 sintetičkih požara, 6.372 epizode (1 seed isključen); kod `8aaaa76`, plan
+`4b387863…`, [izvještaj](../../reports/synthetic/ca-phase-b-comparison-v1.json).
+
+M1 (`downwind` B4−B1, 95% CI):
+- `instant`: +4,8 pp [1,8; 8,2];
+- `timed`: +1,7 pp [0,1; 3,8];
+- `dispatch`: +1,2 pp [−0,04; 3,0], dakle nije prihvatljiv.
+
+Oracle na B=1: instant 45,6%, timed 19,9%, dispatch 10,8%. Headroom na B=1: 23,5 / 12,8 /
+8,1 pp. Dispatch: 0 izgubljenih jedinica, 153 bliska susreta, ~3× sporiji.
+
+**Odluka.**
+1. **Platforma za studiju budžeta je `timed`.** To je bridge akcija `Discrete(9)` sa
+   sljedećim pravilima:
+   - jedna budžetska jedinica je 12 h rada jedne ekipe od 20 ljudi NWCG brzinom u izabranom
+     sektoru;
+   - udaljenost 4 ćelije, bez putovanja;
+   - ponovno sidrenje u istom sektoru najviše jednom na sat;
+   - odluke na 0/12/24/36 h, horizont 48 h + 12 h repa;
+   - naplaćena netežinska šteta prema no-opu s istim seedom.
+
+   `instant` ostaje samo referenca, jer je optimističan (linija se pojavi odmah). `dispatch`
+   je tijesno drugi i ostaje razvojni kandidat, ne platforma.
+2. **Usklađivanje (c), obavezno za svako poređenje backendova ili verzija:**
+   - P-12: jedan faktor vjetra; promjena ×3 mijenja no-op rast za 566%;
+   - P-13: isti CRN seed (54%);
+   - P-10: isti raster i indeksiranje ćelija. Efekat od 47% je promjena slučajnih brojeva
+     zbog indeksiranja po ćeliji, ne dodir s rubom.
+3. **P-11 (urbano)** nije materijalan za rast vatre na ovom uzorku (0%). Ostaje definicijski
+   preduslov za TASK-007.
+
+**Tumačenje (nije dio pravila).**
+- Realnija gradnja linije smanjuje efekat intervencije, a udaljenost (2 naspram 4 ćelije)
+  objašnjava veći dio razlike instant–timed.
+- Budžet slabo mijenja ishod na malim sintetičkim požarima (oracle B4−B1 ≤ 2,8 pp).
+  Studija budžeta zato treba veće požare ili politiku koja raspoređuje budžet po sektorima.
+- Headroom od 12,8 pp pokazuje da postoji prostor za izbor sektora prema stanju.
+
+**Granice.**
+- Sintetički požari, fiksne politike i opisna statistika. Nema RL tvrdnje, fizičke
+  validacije ni stvarnih FEDS slučajeva.
+- VALIDATION i TEST 2024 su zatvoreni.
+- Sljedeći koraci (TASK-050–052) traže vlastite preregistracije.

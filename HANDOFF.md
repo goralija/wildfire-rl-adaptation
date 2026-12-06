@@ -4,6 +4,20 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
+**Stanje — 2026-12-06, ADR-065:** TASK-048 je zatvoren.
+- [Faza A](docs/research/CA_CONTROL_PARITY.md) je zapisala 17 razlika između native CA i
+  bridgea.
+- [Faza B](docs/research/CA_PHASE_B_COMPARISON.md) je isprobala sve tri opcije na 59
+  sintetičkih požara uz pravilo zamrznuto prije ishoda.
+- Studiju budžeta nosi `timed` (gradnja linije brzinom jedne ekipe). Vjetar, CRN seed i
+  raster moraju biti usklađeni.
+- Sljedeće je TASK-050, a definicija završetka projekta i procjena preostalog posla su u
+  [NEXT_SESSION](docs/NEXT_SESSION.md).
+
+PR-ovi: #23 (`codex/action-value-pilot` → `main`), #24 (TASK-048 faza A, stacked na #23) i
+PR faze B (stacked na #24). Merge radi Harun. Na Windows klonu treba
+`git config core.autocrlf false`, jer hash testovi zamrznutih zapisa inače padaju.
+
 **Stanje — 2026-12-01, ADR-062:** [TASK-049/šira action-value provjera](docs/research/ACTION_VALUE_ROBUSTNESS.md)
 je završena. Frozen CA model kroz tri širenja daje 10,76% prema 8,70% najjače reference,
 ali replika 1 daje 5,24% prema 12,43%. LOO na 61 TRAIN slučaju daje CA 14,15% prema

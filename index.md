@@ -5,6 +5,7 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
+- [TASK-048 faza B: izbor platforme](docs/research/CA_PHASE_B_COMPARISON.md) - ADR-065: sve tri opcije isprobane na 59 sintetičkih požara; izabran `timed`, usklađivanje vjetra/CRN/rastera obavezno.
 - [TASK-048 faza A: paritet CA kontrole](docs/research/CA_CONTROL_PARITY.md) - ADR-063 (predloženo): native CA i bridge su različiti zadaci; urbano, vjetar, izrez, seed i forcing se razlikuju. Tim bira fazu B.
 - [Šira action-value provjera završena](docs/research/ACTION_VALUE_ROBUSTNESS.md) - TASK-049/ADR-062, tri širenja i LOO61; pozitivan, nestabilan CA prosjek, near/better kriteriji nisu prošli. Sljedeće je predložena CA parity specifikacija, bez aktivnog treninga.
 
@@ -16,7 +17,7 @@ okf_version: "0.2"
 - [Sažeti projektni kontekst](knowledge/project-context.md) - Najnoviji nalazi, ograničenja i predloženi nastavak.
 - [Handoff za kolegu](HANDOFF.md) - Prenosiv nastavak bez chat historije.
 - [Trenutno stanje](docs/STATUS.md) - Šta radi, dokazi i ograničenja.
-- [Naredna sesija](docs/NEXT_SESSION.md) - TASK-048 faza A je završena; tim bira opciju faze B (ADR-063).
+- [Naredna sesija](docs/NEXT_SESSION.md) - TASK-050 (timed Gym okruženje) i definicija završetka projekta.
 - [Prioriteti i prihvat](docs/BACKLOG.md) - Status zadataka i prijedlog TASK-048.
 
 ## Pronađi detalje i dokaze

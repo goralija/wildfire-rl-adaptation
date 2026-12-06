@@ -4,6 +4,11 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
+**2026-12-06, ADR-065:** TASK-048 je zatvoren. Studiju budžeta nosi `timed` iz
+[faze B](docs/research/CA_PHASE_B_COMPARISON.md); usklađivanje vjetra, CRN-a i rastera je
+obavezno. Sljedeće je TASK-050 ([NEXT_SESSION](docs/NEXT_SESSION.md)). Na Windowsu treba
+`core.autocrlf false` za hash testove.
+
 **2026-11-28, ADR-062:** [šira action-value provjera](docs/research/ACTION_VALUE_ROBUSTNESS.md) je završena.
 Frozen CA tri širenja 10,76% prema 8,70%; LOO53/61 CA14,15% prema11,09%,
 SF2,21% prema7,30%. Pozitivan CA razvojni prosjek uz spread nestabilnost i

@@ -4,6 +4,18 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-06 — TASK-048 zatvoren (ADR-065); put do završetka
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-048 faza B | završeno: sve tri opcije isprobane, izbor `timed`, usklađivanje P-10/12/13 obavezno ([rezultat](research/CA_PHASE_B_COMPARISON.md)) | — |
+| TASK-050 | sljedeće | Gym okruženje `timed` s budžetom; test-prvo; bez računanja |
+| TASK-051 | predloženo, traži ADR | sintetički pilot učenja i fine-tuninga po budžetu, veći požari; zavisi od TASK-050 |
+| TASK-052 | predloženo, traži ADR | ista platforma na FEDS TRAIN; zavisi od TASK-050 i ulaza s Harunovog računara |
+| TASK-007 | odblokirano odlukom o P-11 | jedno pravilo za gorivo 91 na platformi, težinska metrika sekundarno; zavisi od TASK-050 |
+| TASK-009 | čeka | sinteza, grafikoni i poster; zavisi od TASK-051 (i TASK-052) |
+| dispatch | razvojni kandidat | nije platforma; moguća kasnija verzija s boljim vođom ekipe |
+
 ## 2026-12-06 — TASK-048 faza A završena (ADR-063, predloženo)
 
 | ID | Stanje | Sljedeće |

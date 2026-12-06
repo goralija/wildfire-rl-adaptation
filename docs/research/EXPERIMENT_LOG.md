@@ -4,6 +4,22 @@ title: Experiment log
 ---
 # Experiment log
 
+## TASK-048 faza B — poređenje varijanti kontrole linije, 2026-12-06
+
+- **Redoslijed prije ishoda:** kod i 19 testova (`dc6cdf9`) prije plana; plan, ADR-064 i
+  zamrznut zapis (`e6d9e4d`, sha256 `4b387863…`) prije ijednog analiziranog ishoda.
+- **Pilot:** samo vrijeme, na seedovima 69990–69992; ~100 s po slučaju.
+- **Glavno pokretanje:** stalo na seedu 70033, koji nema požar koji raste. Operativno pravilo
+  „isključi i zabilježi“ (`8aaaa76`) je dodano prije analize, pa je pokretanje nastavljeno.
+- **Obim:** 59 slučajeva, 6.372 epizode, ~100 CPU-minuta, 3 radnika s nižim prioritetom.
+- **Rezultat:** `instant` daje M1 +4,8 pp, `timed` +1,7 pp [0,1; 3,8], `dispatch` +1,2 pp
+  [−0,04; 3,0]. Pravilo bira `timed` (ADR-065).
+- **Usklađivanje:** potrebno za P-12, P-13 i P-10; nije potrebno za P-11.
+- **Granice:** sintetički požari, bez učenja i bez FEDS, VALIDATION ili TEST podataka.
+
+[Plan i rezultat](CA_PHASE_B_COMPARISON.md),
+[izvještaj](../../reports/synthetic/ca-phase-b-comparison-v1.json).
+
 ## TASK-049 — šira action-value provjera, 2026-11-28
 
 Plan6edb724c/kod e8ac6763 prije ishoda; sedam novih testova prije implementacije.
