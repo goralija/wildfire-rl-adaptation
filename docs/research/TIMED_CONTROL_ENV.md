@@ -17,7 +17,7 @@ učenici (action-value selektor, MaskablePPO) i fiksne politike pod istim ugovor
 **Nema treninga ni novog eksperimenta.**
 
 Ovo je **alternativa A** za TASK-050 (PR #26). Alternativa B je `DispatchLineEnv` (PR #28,
-ADR-069), s pravom native ekipom. Oba PR-a su bazirana na #27 (TASK-053) i tim spaja tačno
+ADR-069), s pravom native ekipom. Oba PR-a su bazirana na #29 (TASK-053) i tim spaja tačno
 jedan; plan je u [HANDOFF](../../HANDOFF.md).
 
 ## Ugovor `timed-line-v1`
