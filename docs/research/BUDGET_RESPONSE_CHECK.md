@@ -184,3 +184,16 @@ s filterom no-op rasta ≥ 500 ćelija.
 - Uzorak je 36 velikih požara. 40% seedova je isključeno, pa je populacija „veliki požari iz
   ovog generatora".
 - Statistika je opisna, bez korekcije za više poređenja. Nema FEDS podataka, VALIDATION-a ni TEST-a 2024.
+
+## Naknadna opisna dopuna — plan prije pokretanja (2026-12-06)
+
+Korisnik je, nakon rezultata ADR-068, pitao da li bi `instant` (u praksi opcija (c): bridge s
+usklađivanjem, bez promjene modela linije) ili `dispatch` bili bolja platforma od `timed`. Na
+istih 36 slučajeva i istom procedurom
+([`run_budget_response_descriptive.py`](../../scripts/run_budget_response_descriptive.py)) mjere
+se i ove dvije varijante.
+
+- Ovo je **naknadno i opisno**. Pravilo ADR-067 je već primijenjeno na `timed`, a ova dopuna ga
+  ne mijenja.
+- Promjena platforme bi tražila novi ADR i odluku tima.
+- Prijavljuju se iste metrike kao za `timed`. Nema novog praga ni pravila.
