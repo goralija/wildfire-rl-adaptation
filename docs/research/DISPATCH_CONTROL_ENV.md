@@ -16,7 +16,7 @@ učenja (TASK-050), da tim kroz review izabere **jedno**:
 - **A:** `TimedLineEnv` (PR #26, ADR-066): linija koju gradi jedna ekipa, bez putovanja;
 - **B:** `DispatchLineEnv` (ovaj PR, #28): prava native ekipa koja putuje, gradi i povlači se.
 
-Oba PR-a su bazirana direktno na #27 (TASK-053) i ne zavise jedan od drugog. Spaja se tačno
+Oba PR-a su bazirana direktno na #29 (TASK-053) i ne zavise jedan od drugog. Spaja se tačno
 jedan. Plan je u [HANDOFF](../../HANDOFF.md). **Nema treninga ni novog eksperimenta.**
 
 ## Ugovor (`dispatch-line-v1`)
