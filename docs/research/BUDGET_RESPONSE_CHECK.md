@@ -196,3 +196,32 @@ procedurom ([`run_budget_response_descriptive.py`](../../scripts/run_budget_resp
   ne mijenja.
 - Promjena platforme bi tražila novi ADR i odluku tima.
 - Prijavljuju se iste metrike kao za `timed`. Nema novog praga ni pravila.
+
+### Rezultat dopune: `timed` naspram `dispatch` na istih 36 požara
+
+[Izvještaj](../../reports/synthetic/budget-response-descriptive-v1.json); `dispatch` je trajao
+42 min na 3 radnika, ~192 s po slučaju naspram ~65 s za `timed`.
+Ponovljen na commitu `dbada1d` nakon prestrukturiranja PR-ova; sve brojke su identične prvom
+runu na `ff57a16`, a razlikuje se samo vrijeme (~216 s po slučaju).
+
+| Metrika | `timed` | `dispatch` |
+|---|---:|---:|
+| **R1** cross-seed B4 − B1 | **+12,4 pp [+5,8; +20,0]** | +6,6 pp [+2,2; +12,2] |
+| R1 medijan; pozitivno / negativno / nula | +1,0 pp; 25 / 3 / 8 | +0,1 pp; 20 / 2 / 14 |
+| R2 cross-seed B2 − B1 | +9,2 pp | +4,4 pp |
+| oracle B=1 / 2 / 4, isti seed | 28,2 / 41,5 / 45,5% | 9,8 / 15,7 / 19,4% |
+| cross-seed B=1 / 2 / 4 | 2,8 / 12,0 / 15,1% | 0,8 / 5,1 / 7,3% |
+| `downwind` B4 − B1 | +7,7 pp | +1,3 pp |
+| headroom na B=4 | 32,3 pp | 14,8 pp |
+| najbolji par s dva sektora | 83% | 81% |
+
+Upareno po slučaju, R1 `timed` − R1 `dispatch` iznosi +5,8 pp [+1,8; +10,4] (opisno).
+
+**Tumačenje (opisno, ne mijenja ADR-068):**
+- Obje varijante reaguju na budžet na velikim požarima.
+- `dispatch` ima otprilike upola manji efekat i upola manji prostor za učenje, a ~3× je sporiji.
+- Razlog je vjerovatno u modelu `dispatch`: ekipa prvo putuje i povlači se pred vatrom, pa
+  realno gradi manje linije.
+- Za učenje i studiju budžeta `timed` daje jači signal uz manju cijenu; `dispatch` je
+  realističniji model intervencije.
+- Sigurnosni događaji (bliski susreti) se u ovoj proceduri ne bilježe.
