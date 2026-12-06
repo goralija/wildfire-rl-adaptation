@@ -4,6 +4,10 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
+**2026-12-06, ADR-068:** [provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md) (TASK-053):
+na većim požarima `timed` reaguje na budžet. TASK-051 se preregistruje s no-op rastom ≥ 500
+ćelija i ocjenom na drugim seedovima širenja.
+
 **2026-12-06, ADR-066:** [`TimedLineEnv`](docs/research/TIMED_CONTROL_ENV.md) (TASK-050) je
 spreman; sljedeće je preregistracija TASK-051.
 

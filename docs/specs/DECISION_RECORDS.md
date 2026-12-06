@@ -1719,3 +1719,30 @@ slučaju je ~70 s (`timed`) i ~205 s (`dispatch`).
 **Zatvoreno.** FEDS slučajevi, VALIDATION, TEST 2024, trening i merge.
 [Plan](../research/BUDGET_RESPONSE_CHECK.md),
 [zamrznut zapis](../../configs/frozen/budget-response-check-v1.json) (sha256 `10e098bc…`).
+
+## ADR-068 — TASK-053 rezultat: na većim požarima `timed` reaguje na budžet; TASK-051 ostaje na `timed` (2026-12-06)
+
+**Status:** prihvaćeno mehaničkom primjenom pravila iz ADR-067.
+
+**Rezultat.** 36 sintetičkih požara (24 od 60 seedova isključeno po zamrznutom pravilu rasta),
+3.608 epizoda, no-op rast medijan 1.465 ćelija. Kod `eb993d2`, plan `10e098bc…`,
+[izvještaj](../../reports/synthetic/budget-response-check-v1.json).
+- R1 (cross-seed B4 − B1): **+12,4 pp [+5,8; +20,0]** → `timed` reaguje.
+- R2 (B2 − B1): +9,2 pp [+2,7; +16,7].
+- Oracle na istom seedu: +17,4 pp. `downwind`: +7,7 pp.
+- `dispatch` nije pokrenut, jer `timed` prolazi.
+
+**Odluka.**
+- TASK-051 ostaje na `timed` (ADR-065), sa uzorkom no-op rasta ≥ 500 ćelija (generator kao
+  ovdje).
+- Plan TASK-051 mora ocjenjivati na drugim seedovima širenja, ne samo na drugim požarima.
+
+**Tumačenje (nije dio pravila).**
+- Medijan R1 je samo +1,0 pp (25 pozitivnih, 3 negativna, 8 nula slučajeva), pa je efekat
+  koncentrisan na dio požara.
+- Najbolji B=1 sektor s jednog seeda daje na drugom seedu 2,8% umjesto 28,2%. Veliki dio
+  headrooma na istom seedu, uključujući 12,8 pp iz ADR-065, nije naučiv iz opažanja.
+- Najbolji B=2 par u 83% slučajeva koristi dva različita sektora.
+
+**Granice.** Sintetički požari, oracle bez učenja, 36 velikih požara, opisna statistika. Nema
+FEDS podataka, VALIDATION-a, TEST-a 2024 ni treninga. [Plan i tumačenje](../research/BUDGET_RESPONSE_CHECK.md).

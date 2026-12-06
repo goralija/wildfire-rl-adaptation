@@ -1,5 +1,13 @@
 # Promjene baze znanja
 
+## 2026-12-06: TASK-053, provjera budžeta
+
+Dodani su [plan i rezultat](docs/research/BUDGET_RESPONSE_CHECK.md), ADR-067 (plan prije
+ishoda) i ADR-068 (rezultat). Dodani su i zamrznut zapis, modul `budget_response.py`, 15 testova,
+runner i [izvještaj](reports/synthetic/budget-response-check-v1.json). Osvježeni su STATUS,
+NEXT_SESSION, BACKLOG, EXPERIMENT_LOG, WORK_LOG, indeksi, mapa koda, projektni kontekst, HANDOFF,
+AGENTS i CLAUDE ulazi. Bez treninga.
+
 ## 2026-12-06: TASK-050, timed okruženje
 
 Dodani su [specifikacija](docs/research/TIMED_CONTROL_ENV.md), ADR-066, modul

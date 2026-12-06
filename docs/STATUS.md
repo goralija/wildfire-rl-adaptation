@@ -2,6 +2,8 @@
 type: Project Status
 title: Trenutno stanje — 2026-12-06
 sources:
+- resource: /docs/research/BUDGET_RESPONSE_CHECK.md
+- resource: /reports/synthetic/budget-response-check-v1.json
 - resource: /docs/research/CA_PHASE_B_COMPARISON.md
 - resource: /reports/synthetic/ca-phase-b-comparison-v1.json
 - resource: /docs/research/CA_CONTROL_PARITY.md
@@ -10,6 +12,20 @@ sources:
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
 # Trenutno stanje — 2026-12-06
+
+## 2026-12-06 — TASK-053: budžet djeluje na većim požarima (ADR-067/068)
+
+Prije TASK-051 je urađena preregistrovana provjera na 36 većih sintetičkih požara (no-op rast
+≥ 500 ćelija). Najbolji plan se bira na jednom seedu širenja i ocjenjuje na drugom.
+[Plan i rezultat](research/BUDGET_RESPONSE_CHECK.md).
+- **R1 (B4 − B1, drugi seed): +12,4 pp [+5,8; +20,0].** `timed` reaguje na budžet, pa TASK-051
+  ostaje na `timed`, s filterom većih požara.
+- **Medijan R1 je samo +1,0 pp:** efekat nosi dio požara.
+- **Najbolji B=1 sektor se slabo prenosi na drugi seed** (28,2% → 2,8%). Dio headrooma je
+  sreća jedne realizacije, ne naučiv signal.
+- 24 od 60 seedova je isključeno po pravilu rasta. `dispatch` nije pokrenut.
+
+Nema učenja, FEDS podataka, VALIDATION-a ni TEST-a 2024.
 
 ## 2026-12-06 — TASK-050: `timed` okruženje spremno (ADR-066)
 

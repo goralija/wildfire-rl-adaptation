@@ -13,7 +13,14 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-06, TASK-050 (ADR-066)
+## Najnovije — 2026-12-06, TASK-053 (ADR-067/068)
+
+[Provjera budžeta](../docs/research/BUDGET_RESPONSE_CHECK.md): na 36 većih sintetičkih požara
+najbolji plan s 4 smjene spasi više od plana s 1 i na drugom seedu širenja (+12,4 pp
+[+5,8; +20,0], medijan +1,0 pp). TASK-051 ostaje na `timed`, s većim požarima i ocjenom na
+drugim seedovima.
+
+## 2026-12-06, TASK-050 (ADR-066)
 
 [`TimedLineEnv`](../docs/research/TIMED_CONTROL_ENV.md) je Gymnasium okruženje za platformu
 iz ADR-065 i reproducira njen rezultat bit-identično. Sljedeće je preregistracija TASK-051.

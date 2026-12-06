@@ -4,6 +4,18 @@ title: Naredni korak — TASK-050 platforma timed i put do završetka (2026-12-0
 ---
 # Naredni korak
 
+## 2026-12-06 — TASK-053 urađen; sljedeće je preregistracija TASK-051
+
+ADR-068: na većim sintetičkim požarima budžet djeluje na `timed`. R1 = +12,4 pp [+5,8; +20,0],
+mjereno na drugom seedu širenja ([rezultat](research/BUDGET_RESPONSE_CHECK.md)). Plan TASK-051,
+napisan prije koda, treba da:
+- uzme uzorak s no-op rastom ≥ 500 ćelija (`budget_response.make_large_case`);
+- ocjenjuje na **drugim seedovima širenja** i drugim požarima, jer se izbor za B=1 slabo prenosi
+  između seedova;
+- prijavi i medijan, ne samo prosjek, jer efekat nosi dio požara;
+- zadrži poređenje: fine-tune na drugom B, isti učenik bez fine-tuninga, fiksne politike i
+  oracle kao gornju granicu.
+
 ## 2026-12-06 — TASK-050 urađen; sljedeće je preregistracija TASK-051
 
 [`TimedLineEnv`](research/TIMED_CONTROL_ENV.md) (ADR-066) je spreman i reproducira ADR-065.

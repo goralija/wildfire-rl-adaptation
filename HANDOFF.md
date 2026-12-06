@@ -4,6 +4,11 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
+**Dopuna — 2026-12-06, ADR-068:** TASK-053 je urađen. Na 36 većih sintetičkih požara
+`timed` reaguje na budžet (R1 +12,4 pp [+5,8; +20,0]); detalji i uslovi za TASK-051 su u
+[planu i rezultatu](docs/research/BUDGET_RESPONSE_CHECK.md). Grana `f/task-053-budget-response`
+je stacked na PR #26.
+
 **Dopuna — 2026-12-06, ADR-066:** TASK-050 je urađen.
 [`TimedLineEnv`](docs/research/TIMED_CONTROL_ENV.md) je spreman. Sljedeće je preregistracija
 TASK-051.
