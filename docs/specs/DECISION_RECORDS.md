@@ -1746,3 +1746,14 @@ slučaju je ~70 s (`timed`) i ~205 s (`dispatch`).
 
 **Granice.** Sintetički požari, oracle bez učenja, 36 velikih požara, opisna statistika. Nema
 FEDS podataka, VALIDATION-a, TEST-a 2024 ni treninga. [Plan i tumačenje](../research/BUDGET_RESPONSE_CHECK.md).
+
+Naknadna opisna dopuna ADR-068 (2026-12-06): na korisnikov zahtjev je ista procedura urađena
+za `dispatch` na istih 36 slučajeva; `instant` je izostavljen.
+- `dispatch`: R1 +6,6 pp [+2,2; +12,2], medijan +0,1 pp; headroom na B=4 14,8 pp; ~192 s po
+  slučaju.
+- `timed`: R1 +12,4 pp, headroom 32,3 pp, ~65 s po slučaju.
+- Upareno: R1 `timed` − R1 `dispatch` = +5,8 pp [+1,8; +10,4].
+
+Obje varijante reaguju na budžet, a `timed` daje jači i jeftiniji signal. Ovo je opisno i ne
+mijenja odluku; promjena platforme bi tražila novi ADR i tim.
+[Izvještaj](../../reports/synthetic/budget-response-descriptive-v1.json).

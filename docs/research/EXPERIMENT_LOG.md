@@ -13,6 +13,9 @@ title: Experiment log
 - **Rezultat:** R1 cross-seed B4−B1 = +12,4 pp [+5,8; +20,0], medijan +1,0 pp; `timed` reaguje,
   pa `dispatch` nije pokrenut. [Izvještaj](../../reports/synthetic/budget-response-check-v1.json),
   [tumačenje](BUDGET_RESPONSE_CHECK.md).
+- **Naknadno, opisno:** `dispatch` na istih 36 slučajeva, 42 min: R1 +6,6 pp [+2,2; +12,2].
+  [Izvještaj](../../reports/synthetic/budget-response-descriptive-v1.json). `instant` je na zahtjev
+  korisnika izostavljen; 3 započeta slučaja su obrisana bez gledanja.
 
 ## TASK-048 faza B — poređenje varijanti kontrole linije, 2026-12-06
 

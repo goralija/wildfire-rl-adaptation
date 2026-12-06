@@ -23,7 +23,9 @@ Prije TASK-051 je urađena preregistrovana provjera na 36 većih sintetičkih po
 - **Medijan R1 je samo +1,0 pp:** efekat nosi dio požara.
 - **Najbolji B=1 sektor se slabo prenosi na drugi seed** (28,2% → 2,8%). Dio headrooma je
   sreća jedne realizacije, ne naučiv signal.
-- 24 od 60 seedova je isključeno po pravilu rasta. `dispatch` nije pokrenut.
+- 24 od 60 seedova je isključeno po pravilu rasta.
+- **Naknadno, opisno:** `dispatch` na istih 36 požara daje R1 +6,6 pp [+2,2; +12,2], otprilike
+  upola manje od `timed`, i ~3× je sporiji. `instant` nije pokrenut.
 
 Nema učenja, FEDS podataka, VALIDATION-a ni TEST-a 2024.
 
