@@ -1684,6 +1684,10 @@ Zamrznuti `ca_phase_b.py` nije mijenjan.
 tek preregistrovani TASK-051. Builder za FEDS slučajeve (TASK-052) mora poštovati
 usklađivanje vjetra, CRN-a i rastera iz ADR-065. VALIDATION i TEST 2024 su zatvoreni.
 
+Napomena o numeraciji (2026-12-06): naslov ADR-061 se u ovom fajlu pojavljuje dvaput, s istim
+datumom i istim sadržajem (dvije verzije plana TASK-049). Čitaju se kao jedan ADR-061; mjerodavan
+je drugi zapis. Tekst se ne mijenja, jer je fajl append-only.
+
 ## ADR-067 — TASK-053: preregistrovana provjera da li budžet djeluje, prije TASK-051 (2026-12-06)
 
 **Status:** prihvaćeno kao plan, prije ijednog analiziranog ishoda. Korisnik je 2026-12-06,

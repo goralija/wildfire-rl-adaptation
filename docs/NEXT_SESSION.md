@@ -6,6 +6,10 @@ title: Naredni korak — TASK-050 platforma timed i put do završetka (2026-12-0
 
 ## 2026-12-06 — TASK-053 urađen; sljedeće je preregistracija TASK-051
 
+**Prije TASK-051:** tim odlučuje o platformi i spaja PR-ove po planu iz [HANDOFF](../HANDOFF.md):
+A = samo `timed`; B = `timed` za trening i `dispatch` za završnu provjeru; C = `dispatch` glavni,
+uz novi ADR.
+
 ADR-068: na većim sintetičkim požarima budžet djeluje na `timed`. R1 = +12,4 pp [+5,8; +20,0],
 mjereno na drugom seedu širenja ([rezultat](research/BUDGET_RESPONSE_CHECK.md)). Plan TASK-051,
 napisan prije koda, treba da:
@@ -63,7 +67,9 @@ Projekat je završen kad su ispunjena sva četiri uslova:
 4. Repozitorij i Google dokument opisuju konačno stanje i ograničenja.
 
 **Procjena preostalog posla:**
-- **Minimum za predaju** (TASK-050, 051 i 009): oko 4–5 radnih dana.
+- **Minimum za predaju** (TASK-050, 051 i 009): oko 4–5 radnih dana. *Napomena 2026-12-06:*
+  ovaj minimum ne ispunjava uslov 2 definicije (provjera na stvarnim TRAIN početcima traži
+  TASK-052), pa minimum s uslovom 2 uključuje i TASK-052.
 - **Puna verzija** (plus TASK-052, TASK-007 i završni VALIDATION/TEST): oko 8–10 dana.
 
 Ovo je procjena autora, ne mjerenje. Zavisi od pregleda PR-ova i odluka tima.

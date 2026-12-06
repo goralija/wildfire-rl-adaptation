@@ -4,77 +4,81 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-**Dopuna — 2026-12-06, ADR-068:** TASK-053 je urađen. Na 36 većih sintetičkih požara
-`timed` reaguje na budžet (R1 +12,4 pp [+5,8; +20,0]); detalji i uslovi za TASK-051 su u
-[planu i rezultatu](docs/research/BUDGET_RESPONSE_CHECK.md). Grana `f/task-053-budget-response`
-je stacked na PR #26.
+Stanje **2026-12-06**. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
 
-**Dopuna — 2026-12-06, ADR-066:** TASK-050 je urađen.
-[`TimedLineEnv`](docs/research/TIMED_CONTROL_ENV.md) je spreman. Sljedeće je preregistracija
-TASK-051.
+## Gdje je projekat (jedan pasus)
 
-**Stanje — 2026-12-06, ADR-065:** TASK-048 je zatvoren.
-- [Faza A](docs/research/CA_CONTROL_PARITY.md) je zapisala 17 razlika između native CA i
-  bridgea.
-- [Faza B](docs/research/CA_PHASE_B_COMPARISON.md) je isprobala sve tri opcije na 59
-  sintetičkih požara uz pravilo zamrznuto prije ishoda.
-- Studiju budžeta nosi `timed` (gradnja linije brzinom jedne ekipe). Vjetar, CRN seed i
-  raster moraju biti usklađeni.
-- Sljedeće je TASK-050, a definicija završetka projekta i procjena preostalog posla su u
-  [NEXT_SESSION](docs/NEXT_SESSION.md).
+Pitanje: može li RL agent s budžetom od B ekipa/smjena smanjiti izgorjelu površinu više od
+jednostavnih pravila, i pomaže li fine-tuning za zadani B.
+- **SimFire na stvarnim počecima** (ADR-031/032 na `main`-u, ADR-033–057 na arhivi): nijedan
+  naučeni pristup nije pouzdano bolji od heuristike.
+- **Sintetički CA:**
+  - action-value selektor je razvojno obećavajući, ali kriteriji nisu prošli (ADR-059–062);
+  - zapisane su razlike native CA i bridgea (ADR-063);
+  - od tri modela linije izabran je `timed`, linija koju gradi jedna ekipa (ADR-064/065);
+  - `TimedLineEnv` je spreman (ADR-066).
+- **TASK-053 (ADR-067/068)** je provjerio da na većim požarima budžet zaista djeluje:
+  - `timed`: R1 +12,4 pp [+5,8; +20,0];
+  - `dispatch`, opisno: +6,6 pp [+2,2; +12,2].
+- **Sljedeće:** preregistracija TASK-051 (učenje i fine-tuning po budžetu).
 
-PR-ovi: #23 (`codex/action-value-pilot` → `main`), #24 (TASK-048 faza A, stacked na #23) i
-PR faze B (stacked na #24). Merge radi Harun. Na Windows klonu treba
-`git config core.autocrlf false`, jer hash testovi zamrznutih zapisa inače padaju.
+Nema dokaza o RL prednosti, fizičkoj validnosti simulatora ni koristi u stvarnom gašenju.
+TEST 2024 i VALIDATION ostaju zatvoreni.
 
-**Stanje — 2026-12-01, ADR-062:** [TASK-049/šira action-value provjera](docs/research/ACTION_VALUE_ROBUSTNESS.md)
-je završena. Frozen CA model kroz tri širenja daje 10,76% prema 8,70% najjače reference,
-ali replika 1 daje 5,24% prema 12,43%. LOO na 61 TRAIN slučaju daje CA 14,15% prema
-11,09%, a SimFire 2,21% prema 7,30%. Near/better uslovi nisu prošli. Ovo je razvojni
-simulatorski nalaz bez nezavisnog holdouta, fizičke validacije, potvrđene RL prednosti ili
-adaptacije budžetu. TASK-049 audit je prošao; legacy test proces je zapeo pri gašenju nakon
-344 uspješna testa i zaustavljen je sa exit 143, pa nema tvrdnje o urednom legacy exit 0.
+## Otvoreni PR-ovi i plan merganja (odluka tima: `timed` i/ili `dispatch`)
 
-Nema aktivnog treninga ili runa. TASK-049 je na pushanoj grani `codex/action-value-pilot`
-(commit `f14c35e5`). `main` i PR #22 nisu mijenjani; ništa nije mergeano. TEST 2024 i
-VALIDATION ostaju zatvoreni.
+`main` = merge PR-a #22 (`f0840e2`). PR-ovi su **stacked**: svaki je baziran na grani
+prethodnog.
 
-## Gdje je projekat
+| PR | Grana | Sadržaj | ADR |
+|---|---|---|---|
+| #23 | `codex/action-value-pilot` | action-value pilot i robusnost (TASK-047/049) | 059–062 |
+| #24 | `f/task-048-ca-parity-spec` | paritet native CA i bridgea (TASK-048 A) | 063 |
+| #25 | `f/task-048-phase-b-comparison` | tri modela linije, izbor `timed` (TASK-048 B) | 064–065 |
+| #26 | `f/task-050-timed-env` | `TimedLineEnv` (TASK-050) | 066 |
+| #27 | `f/task-053-budget-response` | provjera budžeta: `timed`, plus `dispatch` opisno (TASK-053) i ispravke dokumentacije | 067–068 |
+| #28 | `f/task-054-dispatch-env` | `DispatchLineEnv` (TASK-054) | 069 |
 
-Cilj ostaje ispitati može li politika birati korisne vatrogasne linije pri različitim
-budžetima i nadmašiti jednostavne reference. SimFire je prvobitni real-case benchmark;
-CA je zaseban model koji u trenutnom poređenju koristi zajednički B1 bridge. Posljednji
-action-value eksperimenti rješavaju samo izbor prve linije pri B=1. Ne pokazuju budžetsku
-adaptaciju, a dobitak u CA varira među spread realizacijama.
+**Šta spojiti, a šta zatvoriti:**
 
-## Grane i pull requestovi
+| Odluka tima | Spojiti, ovim redom | Zatvoriti |
+|---|---|---|
+| A. Samo `timed` | #23 → #24 → #25 → #26 → #27 | #28 |
+| B. `timed` za trening, `dispatch` za završnu provjeru zaključane politike | #23 → #24 → #25 → #26 → #27 → #28 | — |
+| C. `dispatch` kao glavna platforma | kao B, plus novi ADR koji to zapiše prije TASK-051 | — |
 
-- `codex/action-value-pilot` (`f14c35e5`) sadrži TASK-047/049 rezultate i dokumentaciju;
-  grana je pushana.
-- Glavni klon `main` i PR #22 nisu mijenjani ovim radom; merge nije urađen.
-- Ranija istraživačka historija ostaje na sačuvanim granama. Ne spajati je automatski s
-  manjom runtime integracijom.
+`TimedLineEnv` (#26) i TASK-053 (#27) ulaze u sva tri scenarija. #27 nosi dokaz koji važi za obje
+platforme, a #26 ostaje referenca i za C.
 
-Prije novog koda provjeri `git worktree list`, `git status --short --branch` i stanje PR-a.
-Nastavi u odgovarajućem postojećem worktreeu; ne prepisuj tuđe izmjene.
+**Kako tačno spojiti, da se ne napravi greška:**
+1. Spajati **jedan po jedan, odozdo**, kao **„Create a merge commit"**, nikad „Squash" ni
+   „Rebase". Squash bi prepisao commitove pa bi se sljedeći PR-ovi sukobili, a hashovi
+   preregistracije u izvještajima ne bi postojali u `main`-u.
+2. Na repou je `delete_branch_on_merge` isključen, pa GitHub **ne** prebacuje sljedeći PR na
+   `main` sam. Nakon svakog mergea, u sljedećem PR-u: **Edit → base: `main`**, sačekati CI, pa
+   spojiti. Ako se ovo preskoči, PR se spaja u granu prethodnog PR-a, a ne u `main`.
+3. Poslije posljednjeg mergea: `git fetch origin`, provjeriti da `origin/main` sadrži
+   `reports/synthetic/budget-response-check-v1.json` (i `src/wildfire_rl/dispatch_control.py`
+   u B/C), pa zatvoriti nespojene PR-ove s komentarom koji navodi odluku.
+
+Merge radi Harun. Na Windows klonu treba `git config core.autocrlf false`, jer hash testovi
+zamrznutih zapisa inače padaju.
 
 ## Šta pročitati, redom
 
 1. [AGENTS](AGENTS.md), [index](index.md), [projektni kontekst](knowledge/project-context.md).
 2. [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) i [BACKLOG](docs/BACKLOG.md).
-3. [TASK-049/ADR-061–062](docs/research/ACTION_VALUE_ROBUSTNESS.md) za puni plan, nalaz i
-   ograničenja; [ADR-058](docs/research/CA_CORE_INTEGRATION.md) za opseg integracijske jezgre.
+   Najnovije sekcije su na vrhu; starije opisuju stanje na svoj datum. Na primjer, rečenice
+   „PR #22 nije mergean" ili „PR #19 čeka merge" više ne važe: oba su spojena.
+3. [TASK-053](docs/research/BUDGET_RESPONSE_CHECK.md), [faza B](docs/research/CA_PHASE_B_COMPARISON.md),
+   [paritet](docs/research/CA_CONTROL_PARITY.md), [timed okruženje](docs/research/TIMED_CONTROL_ENV.md).
 4. Najnoviji zapisi u [odlukama](docs/specs/DECISION_RECORDS.md) i
    [experiment logu](docs/research/EXPERIMENT_LOG.md).
 5. [Mapa koda](knowledge/code-map.md) za provjere ili implementaciju.
 
-## Šta je predloženo, ali još nije odobreno
-
-TASK-048 je prijedlog da se prije novog treninga napiše CA native-control/budget parity
-specifikacija: porediti forcing i observation vrijeme, akcije/masku, budžet i trajanje
-intervencije, no-op, horizon, nagradu i terminalna stanja između native CA i bridgea.
-Prvi deliverable je provjerljiva matrica razlika. Ne pokretati promjene ponašanja, novi
-trening, hiperparametarsku pretragu ili novi run bez zasebnog plana i odobrenja.
+Prije novog koda provjeri `git worktree list`, `git status --short --branch` i stanje PR-ova.
+Ranija istraživačka historija (ADR-033–057) je na arhivskoj grani `codex/separate-clip-pilot`
+@ `c4062a84`; ne spajati je automatski.
 
 ## Pravila koja važe za svakog ko nastavlja
 

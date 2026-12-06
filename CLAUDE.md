@@ -9,6 +9,7 @@ Follow [AGENTS.md](AGENTS.md). Read [index.md](index.md) and
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) and task-specific links.
 Current state lives in docs/STATUS.md and docs/NEXT_SESSION.md (latest: 2026-12-06,
 ADR-068: TASK-053 shows a budget response on larger fires; next is the TASK-051 plan).
+Open PRs #23-#28 are stacked; the merge plan for either choice is in HANDOFF.md.
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the
 repository, following [maintenance](knowledge/maintenance.md). This file is a routing

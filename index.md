@@ -20,7 +20,7 @@ okf_version: "0.2"
 - [Handoff za kolegu](HANDOFF.md) - Prenosiv nastavak bez chat historije.
 - [Trenutno stanje](docs/STATUS.md) - Šta radi, dokazi i ograničenja.
 - [Naredna sesija](docs/NEXT_SESSION.md) - preregistracija TASK-051 i definicija završetka projekta.
-- [Prioriteti i prihvat](docs/BACKLOG.md) - Status zadataka i prijedlog TASK-048.
+- [Prioriteti i prihvat](docs/BACKLOG.md) - Status zadataka; sljedeće TASK-051.
 
 ## Pronađi detalje i dokaze
 

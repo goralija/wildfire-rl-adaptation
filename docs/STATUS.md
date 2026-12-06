@@ -15,6 +15,10 @@ sources:
 
 ## 2026-12-06 — TASK-053: budžet djeluje na većim požarima (ADR-067/068)
 
+Otvoreni PR-ovi #23–#28 su stacked. Tim bira `timed` i/ili `dispatch`, a tabela šta se spaja i
+šta se zatvara je u [HANDOFF](../HANDOFF.md). Starije sekcije ispod opisuju stanje na svoj datum
+(npr. „PR #22 nije mergean" više ne važi: spojen je 2026-12-06).
+
 Prije TASK-051 je urađena preregistrovana provjera na 36 većih sintetičkih požara (no-op rast
 ≥ 500 ćelija). Najbolji plan se bira na jednom seedu širenja i ocjenjuje na drugom.
 [Plan i rezultat](research/BUDGET_RESPONSE_CHECK.md).

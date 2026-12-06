@@ -18,7 +18,8 @@ sources:
 [Provjera budžeta](../docs/research/BUDGET_RESPONSE_CHECK.md): na 36 većih sintetičkih požara
 najbolji plan s 4 smjene spasi više od plana s 1 i na drugom seedu širenja (+12,4 pp
 [+5,8; +20,0], medijan +1,0 pp). TASK-051 ostaje na `timed`, s većim požarima i ocjenom na
-drugim seedovima.
+drugim seedovima. `dispatch` na istim požarima opisno daje +6,6 pp. Plan merganja otvorenih
+PR-ova #23–#28 za izbor `timed` i/ili `dispatch` je u [HANDOFF](../HANDOFF.md).
 
 ## 2026-12-06, TASK-050 (ADR-066)
 
@@ -51,9 +52,8 @@ kriteriji nisu prošli. To je razvojna usporedba na ranije korištenim slučajev
 ne nezavisni holdout, fizička validacija ili potvrda RL/budžetske prednosti.
 
 Nema aktivnog runa. Rezultat je na pushanoj grani `codex/action-value-pilot`
-(`f14c35e5`); `main` i PR #22 nisu mijenjani niti mergeani. Sljedeći prijedlog je
-TASK-048, specifikacija razlika između native CA kontrole i common-control bridgea
-prije novog treninga. Zadatak nije odobren za implementaciju ili računanje.
+(`5fa32e25`, PR #23). U to vrijeme PR #22 nije bio spojen; spojen je 2026-12-06. TASK-048
+je kasnije urađen (ADR-063–065).
 TEST 2024 i stvarni VALIDATION ostaju zatvoreni.
 
 **Ranija integracijska osnova — ADR-058:** [sažeta jezgra](../docs/research/CA_CORE_INTEGRATION.md)
