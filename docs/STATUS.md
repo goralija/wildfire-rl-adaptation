@@ -13,6 +13,14 @@ sources:
 ---
 # Trenutno stanje — 2026-12-06
 
+## 2026-12-06 — TASK-050: `timed` okruženje (ADR-066, PR #26, alternativa A za TASK-050)
+
+[`TimedLineEnv`](research/TIMED_CONTROL_ENV.md) je Gymnasium okruženje: `Discrete(9)`, budžet
+B ∈ {0, 1, 2, 4}, opažanje od 57 vrijednosti, nagrada čiji je zbir tačno metrika faze B.
+Model: linija koju gradi jedna ekipa, bez putovanja; platforma koju je izabrao ADR-065. 10 testova potvrđuje bit-identičnu reprodukciju zamrznutog runnera
+i izvještaja ADR-065. Ovaj PR je jedna od dvije alternative; ako se spoji, PR #28 se
+zatvara ([HANDOFF](../HANDOFF.md)). Treninga nema.
+
 ## 2026-12-06 — TASK-053: budžet djeluje na većim požarima (ADR-067/068)
 
 Otvoreni PR-ovi #23–#26, #28 i #29: #23–#25 i #29 su zajednička osnova, a #26 (`TimedLineEnv`) i #28

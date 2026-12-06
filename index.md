@@ -5,6 +5,7 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
+- [TASK-050: `timed` okruženje](docs/research/TIMED_CONTROL_ENV.md) - ADR-066: `TimedLineEnv`, alternativa A za TASK-050; spaja se ovaj PR (#26) ili #28.
 - [TASK-053: da li budžet djeluje](docs/research/BUDGET_RESPONSE_CHECK.md) - ADR-067/068: na 36 većih sintetičkih požara `timed` reaguje na budžet (R1 +12,4 pp na drugom seedu); sljedeće plan TASK-051.
 - [TASK-048 faza B: izbor platforme](docs/research/CA_PHASE_B_COMPARISON.md) - ADR-065: sve tri opcije isprobane na 59 sintetičkih požara; izabran `timed`, usklađivanje vjetra/CRN/rastera obavezno.
 - [TASK-048 faza A: paritet CA kontrole](docs/research/CA_CONTROL_PARITY.md) - ADR-063 (predloženo): native CA i bridge su različiti zadaci; urbano, vjetar, izrez, seed i forcing se razlikuju. Tim bira fazu B.

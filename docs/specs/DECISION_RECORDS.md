@@ -1743,3 +1743,30 @@ za `dispatch` na istih 36 slučajeva; `instant` je izostavljen.
 Obje varijante reaguju na budžet, a `timed` daje jači i jeftiniji signal. Ovo je opisno i ne
 mijenja odluku; promjena platforme bi tražila novi ADR i tim.
 [Izvještaj](../../reports/synthetic/budget-response-descriptive-v1.json).
+
+## ADR-066 — TASK-050: `timed` platforma kao Gymnasium okruženje `timed-line-v1` (2026-12-06)
+
+**Status:** prihvaćeno kao tehnički ugovor; bez treninga i bez novog eksperimenta. Ovo je
+alternativa A za TASK-050 (PR #26); alternativa B je `DispatchLineEnv` (ADR-069, PR #28).
+Tim spaja tačno jednu. Zapis je napisan prije TASK-053 i stoji iza ADR-068 samo zbog
+prestrukturiranja PR-ova.
+
+**Odluka.** `TimedLineEnv` (`src/wildfire_rl/timed_control.py`) implementira platformu iz
+ADR-065:
+- `Discrete(9)`, budžet B ∈ {0, 1, 2, 4} smjena, odluke 0/12/24/36 h, 60 h s repom;
+- opažanje od 57 vrijednosti s vjetrom iz prethodnog sata;
+- nagrada po prozoru čiji je zbir tačno udio spašenog s naplatom linije;
+- nevažeća akcija se izvršava kao no-op i košta 0,01.
+
+Zamrznuti `ca_phase_b.py` nije mijenjan.
+
+**Dokaz.** 10 testova napisanih prije modula:
+- bit-identična reprodukcija zamrznutog runnera (2 slučaja × 3 budžeta × 3 politike);
+- reprodukcija commitovanog ADR-065 izvještaja na seedu 70000;
+- maske, budžet, determinizam i Gymnasium checker.
+
+[Specifikacija](../research/TIMED_CONTROL_ENV.md).
+
+**Granice.** Opažanje v1 je ručno odabran skup osobina. Da li je dovoljno za učenje, mjeri
+tek preregistrovani TASK-051. Builder za FEDS slučajeve (TASK-052) mora poštovati
+usklađivanje vjetra, CRN-a i rastera iz ADR-065. VALIDATION i TEST 2024 su zatvoreni.

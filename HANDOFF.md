@@ -27,6 +27,9 @@ jednostavnih pravila, i pomaže li fine-tuning za zadani B.
 Nema dokaza o RL prednosti, fizičkoj validnosti simulatora ni koristi u stvarnom gašenju.
 TEST 2024 i VALIDATION ostaju zatvoreni.
 
+**Ova grana je PR #26, alternativa A za TASK-050** ([`TimedLineEnv`](docs/research/TIMED_CONTROL_ENV.md)). Ako je
+spojena, PR #28 se zatvara.
+
 ## Otvoreni PR-ovi i plan merganja (tim bira `timed` ILI `dispatch`)
 
 `main` = merge PR-a #22 (`f0840e2`). PR-ovi #23–#25 i #29 su zajednička osnova i ulaze u oba

@@ -4,6 +4,12 @@ title: Naredni korak — izbor okruženja (TASK-050) i TASK-051 (2026-12-06)
 ---
 # Naredni korak
 
+## 2026-12-06 — TASK-050 (alternativa A za TASK-050): `TimedLineEnv`
+
+Ako je ovaj PR (#26) spojen, platforma za TASK-051 je [`TimedLineEnv`](research/TIMED_CONTROL_ENV.md)
+(ADR-066). Sljedeće je preregistracija
+TASK-051 po uslovima iz ADR-068 ispod. Efekat budžeta na ovoj platformi u TASK-053: R1 +12,4 pp.
+
 ## 2026-12-06 — TASK-053 urađen; sljedeće je izbor okruženja, pa preregistracija TASK-051
 
 **Prije TASK-051:** tim bira jedno od dva okruženja za TASK-050 i spaja PR-ove po planu iz
