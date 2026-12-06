@@ -13,6 +13,14 @@ sources:
 ---
 # Trenutno stanje — 2026-12-06
 
+## 2026-12-06 — TASK-054: `dispatch` okruženje (ADR-069, PR #28, alternativa B za TASK-050)
+
+[`DispatchLineEnv`](research/DISPATCH_CONTROL_ENV.md) je Gymnasium okruženje: `Discrete(9)`, budžet
+B ∈ {0, 1, 2, 4}, opažanje od 57 vrijednosti, nagrada čiji je zbir tačno metrika faze B.
+Model: prava native ekipa koja putuje, gradi i povlači se; mijenja izbor iz ADR-065 i traži novi ADR prije TASK-051. 10 testova potvrđuje bit-identičnu reprodukciju zamrznutog runnera
+i izvještaja ADR-065. Ovaj PR je jedna od dvije alternative; ako se spoji, PR #26 se
+zatvara ([HANDOFF](../HANDOFF.md)). Treninga nema.
+
 ## 2026-12-06 — TASK-053: budžet djeluje na većim požarima (ADR-067/068)
 
 Otvoreni PR-ovi #23–#26, #28 i #29: #23–#25 i #29 su zajednička osnova, a #26 (`TimedLineEnv`) i #28

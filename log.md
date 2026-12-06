@@ -1,5 +1,11 @@
 # Promjene baze znanja
 
+## 2026-12-06: TASK-054, `dispatch` okruženje (alternativa B za TASK-050)
+
+Dodani su [specifikacija](docs/research/DISPATCH_CONTROL_ENV.md), ADR-069, modul `dispatch_control.py` i
+10 testova. Osvježeni su STATUS, NEXT_SESSION, BACKLOG, indeksi, mapa koda i projektni
+kontekst. Treninga nema.
+
 ## 2026-12-06: usklađena ulazna dokumentacija i plan merganja
 
 HANDOFF ima jasno stanje i tabelu šta se spaja, a šta zatvara, za izbor `timed` ILI `dispatch`
