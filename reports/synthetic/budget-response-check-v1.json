@@ -1,0 +1,1920 @@
+{
+ "adr": "ADR-067",
+ "code_commit": "72624c71701aa6b7c8bce3e6eeb5c46900842f4e",
+ "config": "configs/frozen/budget-response-check-v1.json",
+ "config_sha256": "10e098bc64766b4d8f8ae5637f9a9d414f427bd77ad8b287681b93fa8e64eb54",
+ "data": "synthetic procedural fires only; no FEDS, VALIDATION or TEST data",
+ "decision": {
+  "choice": "timed",
+  "reason": "timed responds to budget; TASK-051 stays on timed"
+ },
+ "environment": {
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "workers": 3
+ },
+ "schema_version": "budget-response-check/1.0",
+ "seeds_planned": 60,
+ "stages": {
+  "timed": {
+   "edge_contact_cases": 0,
+   "excluded_seeds": [
+    {
+     "reason": "no growing synthetic fire for seed 71002",
+     "seed": 71002
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71004",
+     "seed": 71004
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71007",
+     "seed": 71007
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71008",
+     "seed": 71008
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71009",
+     "seed": 71009
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71010",
+     "seed": 71010
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71011",
+     "seed": 71011
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71013",
+     "seed": 71013
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71014",
+     "seed": 71014
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71016",
+     "seed": 71016
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71017",
+     "seed": 71017
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71021",
+     "seed": 71021
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71024",
+     "seed": 71024
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71025",
+     "seed": 71025
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71029",
+     "seed": 71029
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71033",
+     "seed": 71033
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71034",
+     "seed": 71034
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71038",
+     "seed": 71038
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71039",
+     "seed": 71039
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71044",
+     "seed": 71044
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71046",
+     "seed": 71046
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71049",
+     "seed": 71049
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71055",
+     "seed": 71055
+    },
+    {
+     "reason": "no growing synthetic fire for seed 71059",
+     "seed": 71059
+    }
+   ],
+   "noop_new_cells": {
+    "max": 4482,
+    "median": 1465.0,
+    "min": 534
+   },
+   "per_case": {
+    "phaseb-71000-30": {
+     "alt_noop_new_cells": 2674,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        0,
+        2
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": -0.043755,
+      "2": 0.424832,
+      "4": 0.426328
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.42083333333333334,
+      "4": 0.5041666666666667
+     },
+     "greedy_b4_plan": [
+      2,
+      0,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1200,
+     "oracle": {
+      "1": 0.694167,
+      "2": 0.694167,
+      "4": 0.705833
+     },
+     "seed": 71000
+    },
+    "phaseb-71001-19": {
+     "alt_noop_new_cells": 1117,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        6,
+        6
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "name": "sector4",
+       "shifts": 4,
+       "type": "policy"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.078782,
+      "4": 0.582811
+     },
+     "downwind": {
+      "1": 0.022099447513812154,
+      "2": 0.06708760852407261,
+      "4": 0.06156274664561957
+     },
+     "greedy_b4_plan": [
+      6,
+      6,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1267,
+     "oracle": {
+      "1": 0.023678,
+      "2": 0.067088,
+      "4": 0.082084
+     },
+     "seed": 71001
+    },
+    "phaseb-71003-19": {
+     "alt_noop_new_cells": 1045,
+     "chosen_plan": {
+      "1": {
+       "name": "sector3",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        3,
+        2
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        3,
+        2
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.30622,
+      "4": 0.30622
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": -0.0010893246187363835,
+      "4": -0.0010893246187363835
+     },
+     "greedy_b4_plan": [
+      3,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 918,
+     "oracle": {
+      "1": 0.244009,
+      "2": 0.3878,
+      "4": 0.3878
+     },
+     "seed": 71003
+    },
+    "phaseb-71005-18": {
+     "alt_noop_new_cells": 322,
+     "chosen_plan": {
+      "1": {
+       "name": "sector1",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        1,
+        2
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        1,
+        2
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.015528,
+      "4": 0.015528
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0
+     },
+     "greedy_b4_plan": [
+      1,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 537,
+     "oracle": {
+      "1": 0.1527,
+      "2": 0.424581,
+      "4": 0.424581
+     },
+     "seed": 71005
+    },
+    "phaseb-71006-27": {
+     "alt_noop_new_cells": 1124,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        7
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        7,
+        0,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.008897,
+      "4": 0.120107
+     },
+     "downwind": {
+      "1": -0.034582775546630966,
+      "2": -0.034582775546630966,
+      "4": -0.03324408746095493
+     },
+     "greedy_b4_plan": [
+      2,
+      7,
+      0,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 4482,
+     "oracle": {
+      "1": 0.162874,
+      "2": 0.223115,
+      "4": 0.247657
+     },
+     "seed": 71006
+    },
+    "phaseb-71012-2": {
+     "alt_noop_new_cells": 702,
+     "chosen_plan": {
+      "1": {
+       "name": "sector3",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        3,
+        7
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        3,
+        7,
+        7
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.002849,
+      "2": 0.002849,
+      "4": 0.002849
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.07311028500619579
+     },
+     "greedy_b4_plan": [
+      3,
+      7,
+      7
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 807,
+     "oracle": {
+      "1": 0.468401,
+      "2": 0.5886,
+      "4": 0.711276
+     },
+     "seed": 71012
+    },
+    "phaseb-71015-8": {
+     "alt_noop_new_cells": 3521,
+     "chosen_plan": {
+      "1": {
+       "name": "sector0",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        0,
+        5
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        0,
+        5,
+        3
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.002556,
+      "4": 0.002556
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.036369386464263125,
+      "4": 0.03795066413662239
+     },
+     "greedy_b4_plan": [
+      0,
+      5,
+      3
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 3162,
+     "oracle": {
+      "1": 0.174257,
+      "2": 0.210626,
+      "4": 0.210942
+     },
+     "seed": 71015
+    },
+    "phaseb-71018-12": {
+     "alt_noop_new_cells": 706,
+     "chosen_plan": {
+      "1": {
+       "name": "sector0",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        0,
+        5
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        0,
+        5,
+        0,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.195467,
+      "2": 0.195467,
+      "4": 0.188385
+     },
+     "downwind": {
+      "1": -0.00554016620498615,
+      "2": 0.02631578947368421,
+      "4": 0.01662049861495845
+     },
+     "greedy_b4_plan": [
+      0,
+      5,
+      0,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 722,
+     "oracle": {
+      "1": 0.227147,
+      "2": 0.322715,
+      "4": 0.353186
+     },
+     "seed": 71018
+    },
+    "phaseb-71019-1": {
+     "alt_noop_new_cells": 5163,
+     "chosen_plan": {
+      "1": {
+       "name": "sector3",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        3,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        3,
+        0,
+        3,
+        1
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.000194
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0018395033340997931
+     },
+     "greedy_b4_plan": [
+      3,
+      0,
+      3,
+      1
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 4349,
+     "oracle": {
+      "1": 0.00023,
+      "2": 0.032191,
+      "4": 0.051276
+     },
+     "seed": 71019
+    },
+    "phaseb-71020-15": {
+     "alt_noop_new_cells": 363,
+     "chosen_plan": {
+      "1": {
+       "name": "sector6",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        6,
+        2
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        6,
+        2,
+        3
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.008264,
+      "4": 0.022039
+     },
+     "downwind": {
+      "1": 0.0033783783783783786,
+      "2": 0.037162162162162164,
+      "4": 0.03209459459459459
+     },
+     "greedy_b4_plan": [
+      6,
+      2,
+      3
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 592,
+     "oracle": {
+      "1": 0.432432,
+      "2": 0.521959,
+      "4": 0.530405
+     },
+     "seed": 71020
+    },
+    "phaseb-71022-11": {
+     "alt_noop_new_cells": 1397,
+     "chosen_plan": {
+      "1": {
+       "name": "sector3",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        3,
+        6
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        3,
+        6,
+        0,
+        2
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.002863,
+      "4": 0.151754
+     },
+     "downwind": {
+      "1": 0.102803738317757,
+      "2": 0.1032487761459724,
+      "4": 0.11259457053849577
+     },
+     "greedy_b4_plan": [
+      3,
+      6,
+      0,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 2247,
+     "oracle": {
+      "1": 0.102804,
+      "2": 0.108589,
+      "4": 0.172675
+     },
+     "seed": 71022
+    },
+    "phaseb-71023-22": {
+     "alt_noop_new_cells": 3291,
+     "chosen_plan": {
+      "1": {
+       "name": "sector0",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        0,
+        2
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        0,
+        2,
+        1
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.750836,
+      "2": 0.838043,
+      "4": 0.832574
+     },
+     "downwind": {
+      "1": 0.007157464212678937,
+      "2": 0.007157464212678937,
+      "4": 0.016359918200409
+     },
+     "greedy_b4_plan": [
+      0,
+      2,
+      1
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 978,
+     "oracle": {
+      "1": 0.41002,
+      "2": 0.421268,
+      "4": 0.462168
+     },
+     "seed": 71023
+    },
+    "phaseb-71026-1": {
+     "alt_noop_new_cells": 993,
+     "chosen_plan": {
+      "1": {
+       "name": "sector1",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        3,
+        1
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        3,
+        1,
+        0,
+        4
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.009063,
+      "4": 0.004028
+     },
+     "downwind": {
+      "1": 0.23826934795856186,
+      "2": 0.24314442413162707,
+      "4": 0.24070688604509446
+     },
+     "greedy_b4_plan": [
+      3,
+      1,
+      0,
+      4
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1641,
+     "oracle": {
+      "1": 0.32663,
+      "2": 0.340646,
+      "4": 0.464351
+     },
+     "seed": 71026
+    },
+    "phaseb-71027-26": {
+     "alt_noop_new_cells": 1224,
+     "chosen_plan": {
+      "1": {
+       "name": "sector6",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        7,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        7,
+        0,
+        0,
+        2
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.220588,
+      "2": -0.115196,
+      "4": 0.093954
+     },
+     "downwind": {
+      "1": 0.04095720202485044,
+      "2": 0.05890473999079614,
+      "4": 0.07225034514496088
+     },
+     "greedy_b4_plan": [
+      7,
+      0,
+      0,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 2173,
+     "oracle": {
+      "1": 0.084215,
+      "2": 0.694892,
+      "4": 0.780488
+     },
+     "seed": 71027
+    },
+    "phaseb-71028-4": {
+     "alt_noop_new_cells": 1378,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        0,
+        2,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": -0.042816,
+      "2": -0.039187,
+      "4": -0.037736
+     },
+     "downwind": {
+      "1": 0.0039548022598870055,
+      "2": 0.0039548022598870055,
+      "4": 0.0039548022598870055
+     },
+     "greedy_b4_plan": [
+      2,
+      0,
+      2,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1770,
+     "oracle": {
+      "1": 0.038983,
+      "2": 0.29548,
+      "4": 0.426554
+     },
+     "seed": 71028
+    },
+    "phaseb-71030-5": {
+     "alt_noop_new_cells": 1250,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        2
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        2,
+        1,
+        2
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0048,
+      "2": 0.1184,
+      "4": 0.1136
+     },
+     "downwind": {
+      "1": 0.48720066061106526,
+      "2": 0.532617671345995,
+      "4": 0.5458298926507019
+     },
+     "greedy_b4_plan": [
+      2,
+      2,
+      1,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1211,
+     "oracle": {
+      "1": 0.487201,
+      "2": 0.532618,
+      "4": 0.578035
+     },
+     "seed": 71030
+    },
+    "phaseb-71031-11": {
+     "alt_noop_new_cells": 1077,
+     "chosen_plan": {
+      "1": {
+       "name": "sector1",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        1,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        1,
+        0,
+        7
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0
+     },
+     "greedy_b4_plan": [
+      1,
+      0,
+      7
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1222,
+     "oracle": {
+      "1": 0.143208,
+      "2": 0.351882,
+      "4": 0.354337
+     },
+     "seed": 71031
+    },
+    "phaseb-71032-5": {
+     "alt_noop_new_cells": 451,
+     "chosen_plan": {
+      "1": {
+       "name": "sector7",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        0,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        0,
+        0,
+        7,
+        6
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": -0.08204,
+      "2": 0.423503,
+      "4": 0.423503
+     },
+     "downwind": {
+      "1": 0.02972972972972973,
+      "2": 0.4925675675675676,
+      "4": 0.6182432432432432
+     },
+     "greedy_b4_plan": [
+      0,
+      0,
+      7,
+      6
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1480,
+     "oracle": {
+      "1": 0.133784,
+      "2": 0.492568,
+      "4": 0.644595
+     },
+     "seed": 71032
+    },
+    "phaseb-71035-22": {
+     "alt_noop_new_cells": 1800,
+     "chosen_plan": {
+      "1": {
+       "name": "sector1",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        4,
+        4
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        4,
+        4,
+        4,
+        3
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.001111,
+      "2": 0.031667,
+      "4": 0.071111
+     },
+     "downwind": {
+      "1": 0.0005192107995846313,
+      "2": 0.0005192107995846313,
+      "4": 0.0264797507788162
+     },
+     "greedy_b4_plan": [
+      4,
+      4,
+      4,
+      3
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1926,
+     "oracle": {
+      "1": 0.007269,
+      "2": 0.207684,
+      "4": 0.298027
+     },
+     "seed": 71035
+    },
+    "phaseb-71036-5": {
+     "alt_noop_new_cells": 1013,
+     "chosen_plan": {
+      "1": {
+       "name": "sector3",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        3,
+        4
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        3,
+        4,
+        5,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.05232,
+      "2": 0.054294,
+      "4": 0.054294
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.0012135922330097086,
+      "4": 0.0024271844660194173
+     },
+     "greedy_b4_plan": [
+      3,
+      4,
+      5,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 824,
+     "oracle": {
+      "1": 0.01699,
+      "2": 0.020631,
+      "4": 0.027913
+     },
+     "seed": 71036
+    },
+    "phaseb-71037-2": {
+     "alt_noop_new_cells": 1024,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        0,
+        4
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.077148,
+      "2": 0.077148,
+      "4": 0.077148
+     },
+     "downwind": {
+      "1": 0.0842745438748914,
+      "2": 0.12337098175499565,
+      "4": 0.11989574283231973
+     },
+     "greedy_b4_plan": [
+      2,
+      0,
+      4
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1151,
+     "oracle": {
+      "1": 0.200695,
+      "2": 0.325804,
+      "4": 0.362294
+     },
+     "seed": 71037
+    },
+    "phaseb-71040-29": {
+     "alt_noop_new_cells": 5,
+     "chosen_plan": {
+      "1": {
+       "name": "sector1",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        0,
+        2
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        0,
+        2
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0
+     },
+     "downwind": {
+      "1": 0.13575757575757577,
+      "2": 0.13333333333333333,
+      "4": 0.4484848484848485
+     },
+     "greedy_b4_plan": [
+      0,
+      2
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 825,
+     "oracle": {
+      "1": 0.293333,
+      "2": 0.836364,
+      "4": 0.836364
+     },
+     "seed": 71040
+    },
+    "phaseb-71041-16": {
+     "alt_noop_new_cells": 761,
+     "chosen_plan": {
+      "1": {
+       "name": "sector0",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        0,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        0,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.144547,
+      "2": 0.141919,
+      "4": 0.141919
+     },
+     "downwind": {
+      "1": 0.0043821209465381246,
+      "2": 0.009640666082383873,
+      "4": 0.009640666082383873
+     },
+     "greedy_b4_plan": [
+      0,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1141,
+     "oracle": {
+      "1": 0.185802,
+      "2": 0.221735,
+      "4": 0.221735
+     },
+     "seed": 71041
+    },
+    "phaseb-71042-23": {
+     "alt_noop_new_cells": 2064,
+     "chosen_plan": {
+      "1": {
+       "name": "sector1",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        1,
+        3
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        1,
+        3,
+        0,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.078004,
+      "2": 0.078004,
+      "4": 0.080426
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.0036607687614399025
+     },
+     "greedy_b4_plan": [
+      1,
+      3,
+      0,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 3278,
+     "oracle": {
+      "1": 0.171446,
+      "2": 0.372178,
+      "4": 0.417328
+     },
+     "seed": 71042
+    },
+    "phaseb-71043-0": {
+     "alt_noop_new_cells": 754,
+     "chosen_plan": {
+      "1": {
+       "name": "sector4",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        4,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        4,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.046419,
+      "2": 0.086207,
+      "4": 0.086207
+     },
+     "downwind": {
+      "1": 0.0,
+      "2": 0.1838006230529595,
+      "4": 0.5218068535825545
+     },
+     "greedy_b4_plan": [
+      4,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 642,
+     "oracle": {
+      "1": 0.919003,
+      "2": 0.919003,
+      "4": 0.919003
+     },
+     "seed": 71043
+    },
+    "phaseb-71045-12": {
+     "alt_noop_new_cells": 528,
+     "chosen_plan": {
+      "1": {
+       "name": "sector0",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        0,
+        6
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        0,
+        6
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.183712,
+      "2": 0.645833,
+      "4": 0.645833
+     },
+     "downwind": {
+      "1": 0.1568627450980392,
+      "2": 0.15082956259426847,
+      "4": 0.2383107088989442
+     },
+     "greedy_b4_plan": [
+      0,
+      6
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 663,
+     "oracle": {
+      "1": 0.625943,
+      "2": 0.761689,
+      "4": 0.761689
+     },
+     "seed": 71045
+    },
+    "phaseb-71047-1": {
+     "alt_noop_new_cells": 3287,
+     "chosen_plan": {
+      "1": {
+       "name": "sector5",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        5,
+        7
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        5,
+        7,
+        6,
+        6
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.009431,
+      "2": 0.008823,
+      "4": 0.010952
+     },
+     "downwind": {
+      "1": 0.013128491620111732,
+      "2": 0.022067039106145252,
+      "4": 0.021787709497206705
+     },
+     "greedy_b4_plan": [
+      5,
+      7,
+      6,
+      6
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 3580,
+     "oracle": {
+      "1": 0.113687,
+      "2": 0.117318,
+      "4": 0.184637
+     },
+     "seed": 71047
+    },
+    "phaseb-71048-23": {
+     "alt_noop_new_cells": 957,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        3
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        3,
+        3
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.026123,
+      "2": 0.026123,
+      "4": 0.026123
+     },
+     "downwind": {
+      "1": 0.0020477815699658703,
+      "2": 0.0027303754266211604,
+      "4": 0.007508532423208191
+     },
+     "greedy_b4_plan": [
+      2,
+      3,
+      3
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1465,
+     "oracle": {
+      "1": 0.002048,
+      "2": 0.004096,
+      "4": 0.019795
+     },
+     "seed": 71048
+    },
+    "phaseb-71050-13": {
+     "alt_noop_new_cells": 314,
+     "chosen_plan": {
+      "1": {
+       "name": "sector7",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        7,
+        5
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        7,
+        5,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.003185,
+      "2": 0.003185,
+      "4": 0.003185
+     },
+     "downwind": {
+      "1": 0.0011723329425556857,
+      "2": 0.0011723329425556857,
+      "4": 0.0076201641266119575
+     },
+     "greedy_b4_plan": [
+      7,
+      5,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1706,
+     "oracle": {
+      "1": 0.122509,
+      "2": 0.18347,
+      "4": 0.184642
+     },
+     "seed": 71050
+    },
+    "phaseb-71051-0": {
+     "alt_noop_new_cells": 516,
+     "chosen_plan": {
+      "1": {
+       "name": "sector6",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        6,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        6,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": -0.643411,
+      "2": -0.643411,
+      "4": -0.643411
+     },
+     "downwind": {
+      "1": 0.5648535564853556,
+      "2": 0.5774058577405857,
+      "4": 0.5920502092050209
+     },
+     "greedy_b4_plan": [
+      6,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 956,
+     "oracle": {
+      "1": 0.564854,
+      "2": 0.872385,
+      "4": 0.872385
+     },
+     "seed": 71051
+    },
+    "phaseb-71052-20": {
+     "alt_noop_new_cells": 1766,
+     "chosen_plan": {
+      "1": {
+       "name": "sector2",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        5
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        5,
+        6
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.007928,
+      "2": 0.105889,
+      "4": 0.125708
+     },
+     "downwind": {
+      "1": 0.8846778559826746,
+      "2": 0.8835950189496481,
+      "4": 0.8835950189496481
+     },
+     "greedy_b4_plan": [
+      2,
+      5,
+      6
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1847,
+     "oracle": {
+      "1": 0.884678,
+      "2": 0.886302,
+      "4": 0.893341
+     },
+     "seed": 71052
+    },
+    "phaseb-71053-15": {
+     "alt_noop_new_cells": 995,
+     "chosen_plan": {
+      "1": {
+       "name": "sector4",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        4,
+        4
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        4,
+        4,
+        6,
+        7
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.0,
+      "2": 0.0,
+      "4": 0.067337
+     },
+     "downwind": {
+      "1": 0.04752206381534284,
+      "2": 0.12355736591989137,
+      "4": 0.12695179904955872
+     },
+     "greedy_b4_plan": [
+      4,
+      4,
+      6,
+      7
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1473,
+     "oracle": {
+      "1": 0.062458,
+      "2": 0.205024,
+      "4": 0.284453
+     },
+     "seed": 71053
+    },
+    "phaseb-71054-8": {
+     "alt_noop_new_cells": 987,
+     "chosen_plan": {
+      "1": {
+       "name": "sector5",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        7,
+        5
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        7,
+        5,
+        4
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.002026,
+      "2": 0.932118,
+      "4": 0.930091
+     },
+     "downwind": {
+      "1": 0.22698320787492762,
+      "2": 0.2565141864504922,
+      "4": 0.25709322524609146
+     },
+     "greedy_b4_plan": [
+      7,
+      5,
+      4
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1727,
+     "oracle": {
+      "1": 0.407643,
+      "2": 0.775333,
+      "4": 0.888246
+     },
+     "seed": 71054
+    },
+    "phaseb-71056-10": {
+     "alt_noop_new_cells": 217,
+     "chosen_plan": {
+      "1": {
+       "name": "sector1",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        1,
+        0
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        1,
+        0
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.004608,
+      "2": 0.004608,
+      "4": 0.004608
+     },
+     "downwind": {
+      "1": 0.020599250936329586,
+      "2": 0.020599250936329586,
+      "4": 0.20973782771535582
+     },
+     "greedy_b4_plan": [
+      1,
+      0
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 534,
+     "oracle": {
+      "1": 0.625468,
+      "2": 0.625468,
+      "4": 0.625468
+     },
+     "seed": 71056
+    },
+    "phaseb-71057-0": {
+     "alt_noop_new_cells": 1107,
+     "chosen_plan": {
+      "1": {
+       "name": "sector6",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        6,
+        5
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        6,
+        5,
+        2,
+        5
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.00542,
+      "2": 0.326107,
+      "4": 0.36766
+     },
+     "downwind": {
+      "1": 0.05579665220086795,
+      "2": 0.06323620582765034,
+      "4": 0.08431494110353378
+     },
+     "greedy_b4_plan": [
+      6,
+      5,
+      2,
+      5
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 1613,
+     "oracle": {
+      "1": 0.110353,
+      "2": 0.246125,
+      "4": 0.32796
+     },
+     "seed": 71057
+    },
+    "phaseb-71058-8": {
+     "alt_noop_new_cells": 4506,
+     "chosen_plan": {
+      "1": {
+       "name": "sector3",
+       "shifts": 1,
+       "type": "policy"
+      },
+      "2": {
+       "sectors": [
+        2,
+        3
+       ],
+       "type": "sequence"
+      },
+      "4": {
+       "sectors": [
+        2,
+        3,
+        1
+       ],
+       "type": "sequence"
+      }
+     },
+     "cross_seed": {
+      "1": 0.00111,
+      "2": 0.153795,
+      "4": 0.153795
+     },
+     "downwind": {
+      "1": 0.0026839633191679713,
+      "2": 0.006709908297919929,
+      "4": 0.010064862446879893
+     },
+     "greedy_b4_plan": [
+      2,
+      3,
+      1
+     ],
+     "noop_edge": false,
+     "noop_new_cells": 4471,
+     "oracle": {
+      "1": 0.516439,
+      "2": 0.666518,
+      "4": 0.670767
+     },
+     "seed": 71058
+    }
+   },
+   "summary": {
+    "R2_cross_seed_b2_minus_b1": {
+     "ci95": [
+      0.027332331278293247,
+      0.16672961491857885
+     ],
+     "mean": 0.09187729770890019
+    },
+    "best_pair_switch_share": 0.8333333333333334,
+    "cases": 36,
+    "cross_seed_mean": {
+     "1": 0.027933645684433368,
+     "2": 0.11981094339333355,
+     "4": 0.15143558307828126
+    },
+    "downwind_b4_minus_b1": {
+     "ci95": [
+      0.032482702408195334,
+      0.1304695193457334
+     ],
+     "mean": 0.07715813433814632
+    },
+    "episodes": 3608,
+    "greedy_plan_length": {
+     "2": 8,
+     "3": 13,
+     "4": 15
+    },
+    "headroom_b4": 0.3234840909233754,
+    "in_sample_oracle_b4_minus_b1": {
+     "ci95": [
+      0.12066475972021391,
+      0.23198152447000941
+     ],
+     "mean": 0.17352586360977662
+    },
+    "oracle_mean": {
+     "1": 0.2815932761709247,
+     "2": 0.41549752327221656,
+     "4": 0.4551191397807014
+    },
+    "primary_R1_cross_seed_b4_minus_b1": {
+     "ci95": [
+      0.057730262448909865,
+      0.199970676479404
+     ],
+     "mean": 0.1235019373938479,
+     "n": 36,
+     "responds": true
+    },
+    "seconds_per_case_median": 64.92655464995187
+   }
+  }
+ },
+ "task": "TASK-053"
+}

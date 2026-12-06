@@ -13,7 +13,14 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-06, TASK-048 faza B (ADR-065)
+## Najnovije — 2026-12-06, TASK-053 (ADR-067/068)
+
+[Provjera budžeta](../docs/research/BUDGET_RESPONSE_CHECK.md): na 36 većih sintetičkih požara
+najbolji plan s 4 smjene spasi više od plana s 1 i na drugom seedu širenja (+12,4 pp
+[+5,8; +20,0], medijan +1,0 pp). TASK-051 ostaje na `timed`, s većim požarima i ocjenom na
+drugim seedovima.
+
+## 2026-12-06, TASK-048 faza B (ADR-065)
 
 [Sve tri opcije su isprobane](../docs/research/CA_PHASE_B_COMPARISON.md) na 59 sintetičkih
 požara, uz pravilo zamrznuto prije ishoda. Studiju budžeta nosi `timed`: linija se gradi
