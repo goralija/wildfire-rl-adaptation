@@ -4,6 +4,12 @@ title: Naredni korak — izbor okruženja (TASK-050) i TASK-051 (2026-12-06)
 ---
 # Naredni korak
 
+## 2026-12-06 — TASK-054 (alternativa B za TASK-050): `DispatchLineEnv`
+
+Ako je ovaj PR (#28) spojen, platforma za TASK-051 je [`DispatchLineEnv`](research/DISPATCH_CONTROL_ENV.md)
+(ADR-069) i prvo treba novi ADR koji bilježi odluku tima. Sljedeće je preregistracija
+TASK-051 po uslovima iz ADR-068 ispod. Efekat budžeta na ovoj platformi u TASK-053: R1 +6,6 pp, opisno.
+
 ## 2026-12-06 — TASK-053 urađen; sljedeće je izbor okruženja, pa preregistracija TASK-051
 
 **Prije TASK-051:** tim bira jedno od dva okruženja za TASK-050 i spaja PR-ove po planu iz
