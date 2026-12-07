@@ -7,6 +7,7 @@ unittest.loader.ModuleSkipped.test_common_control_rl
 test_gym_env.GymTests.test_masks_save_load_and_short_learning
 test_dispatch_control.TrainingReadinessTests.test_maskable_ppo_smoke
 test_budget_learning.TrainingTests.test_train_finetune_save_and_load
+test_budget_learning.TrainingTests.test_runner_jobs_end_to_end_and_resume
 
 # Needs the pinned SimFire runtime (Python 3.9 venv); runs locally, not in CI.
 unittest.loader.ModuleSkipped.test_feds_simfire_spread

@@ -185,6 +185,53 @@ class TrainingTests(unittest.TestCase):
         row = bl.run_policy(env, 0, 1, bl.model_actor(loaded))
         self.assertLessEqual(row["lines"], 1)
 
+    def test_runner_jobs_end_to_end_and_resume(self):
+        try:
+            import sb3_contrib  # noqa: F401
+        except ImportError as exc:
+            self.skipTest("sb3_contrib/torch (RL extra) not installed: %s" % exc)
+        import json
+        import pickle
+        from concurrent.futures import ThreadPoolExecutor
+        runner = _runner()
+        cases, _ = small_cases()
+        cfg = dict(min_noop_growth_cells=SMALL["min_growth"], base_budget=2, target_budgets=[1, 4],
+                   eval_budgets=[1, 2, 4],
+                   learner=dict(settings=None, base_decisions=16, finetune_decisions=16,
+                                training_seeds=[0, 1]),
+                   statistics=dict(sign_flip_resamples=200, bootstrap_resamples=100, seed=0,
+                                   min_effect=0.01),
+                   safety=dict(close_call_margin=0.25))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            path = tmp / "sample.pkl"
+            with open(path, "wb") as fh:
+                pickle.dump(dict(train=cases, eval=cases), fh)
+            plan = runner.job_plan(cfg, 1, str(tmp / "ckpt"))
+            self.assertEqual(len(plan), 2 + 6 + 14 + 54 + 1)
+            log = []
+            with ThreadPoolExecutor(3) as pool:
+                done = runner.run_jobs(pool, plan, str(path), cfg, tmp / "jobs", 3, log=log.append)
+            self.assertEqual(len(log), len(plan))
+            agents = [r for n, d in done.items() if n.startswith("eval-") for r in d["rows"]]
+            self.assertEqual(len(agents), 2 * 7 * len(cases))
+            rules = [r for n, d in done.items() if n.startswith("rules-eval-") for r in d["rows"]]
+            best = {str(b): bl.choose_best_fixed(
+                [r for n, d in done.items() if n.startswith("rules-train-") for r in d["rows"]], b)[0]
+                for b in (1, 2, 4)}
+            out = runner.analyse(cfg, agents, rules, best, [done["oracle-0"]])
+            self.assertEqual(len(out["primary_tests"]), 6)
+            # Resume: nothing finished runs again; a lost result reruns over its stale checkpoint.
+            (tmp / "jobs" / "ft1-0.json").unlink()
+            log = []
+            with ThreadPoolExecutor(3) as pool:
+                again = runner.run_jobs(pool, plan, str(path), cfg, tmp / "jobs", 3, log=log.append)
+            self.assertEqual(len(log), 1)
+            self.assertIn("ft1-0", log[0])
+            self.assertTrue(Path(again["ft1-0"]["checkpoint"]["path"]).exists())
+            self.assertEqual(json.loads((tmp / "jobs" / "base-0.json").read_text())["checkpoint"],
+                             done["base-0"]["checkpoint"])
+
 
 def _runner():
     import importlib.util
