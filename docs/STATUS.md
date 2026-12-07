@@ -2,6 +2,8 @@
 type: Project Status
 title: Trenutno stanje — 2026-12-06
 sources:
+- resource: /docs/research/BUDGET_RESPONSE_CHECK.md
+- resource: /reports/synthetic/budget-response-check-v1.json
 - resource: /docs/research/CA_PHASE_B_COMPARISON.md
 - resource: /reports/synthetic/ca-phase-b-comparison-v1.json
 - resource: /docs/research/CA_CONTROL_PARITY.md
@@ -10,6 +12,27 @@ sources:
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
 # Trenutno stanje — 2026-12-06
+
+## 2026-12-06 — TASK-053: budžet djeluje na većim požarima (ADR-067/068)
+
+Otvoreni PR-ovi #23–#26, #28 i #29: #23–#25 i #29 su zajednička osnova, a #26 (`TimedLineEnv`) i #28
+(`DispatchLineEnv`) su dvije alternative za okruženje TASK-050. Tim spaja tačno jednu;
+redoslijed i šta zatvoriti su u [HANDOFF](../HANDOFF.md). Starije sekcije ispod opisuju stanje na svoj datum
+(npr. „PR #22 nije mergean" više ne važi: spojen je 2026-12-06).
+
+Prije TASK-051 je urađena preregistrovana provjera na 36 većih sintetičkih požara (no-op rast
+≥ 500 ćelija). Najbolji plan se bira na jednom seedu širenja i ocjenjuje na drugom.
+[Plan i rezultat](research/BUDGET_RESPONSE_CHECK.md).
+- **R1 (B4 − B1, drugi seed): +12,4 pp [+5,8; +20,0].** `timed` reaguje na budžet, pa TASK-051
+  ostaje na `timed`, s filterom većih požara.
+- **Medijan R1 je samo +1,0 pp:** efekat nosi dio požara.
+- **Najbolji B=1 sektor se slabo prenosi na drugi seed** (28,2% → 2,8%). Dio headrooma je
+  sreća jedne realizacije, ne naučiv signal.
+- 24 od 60 seedova je isključeno po pravilu rasta.
+- **Naknadno, opisno:** `dispatch` na istih 36 požara daje R1 +6,6 pp [+2,2; +12,2], otprilike
+  upola manje od `timed`, i ~3× je sporiji. `instant` nije pokrenut.
+
+Nema učenja, FEDS podataka, VALIDATION-a ni TEST-a 2024.
 
 ## 2026-12-06 — TASK-048 faza B: platforma za studiju budžeta izabrana (ADR-065)
 

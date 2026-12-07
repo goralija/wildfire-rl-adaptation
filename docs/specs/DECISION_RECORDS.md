@@ -1659,3 +1659,87 @@ Oracle na B=1: instant 45,6%, timed 19,9%, dispatch 10,8%. Headroom na B=1: 23,5
   validacije ni stvarnih FEDS slučajeva.
 - VALIDATION i TEST 2024 su zatvoreni.
 - Sljedeći koraci (TASK-050–052) traže vlastite preregistracije.
+
+Napomena o numeraciji (2026-12-06): naslov ADR-061 se u ovom fajlu pojavljuje dvaput, s istim
+datumom i istim sadržajem (dvije verzije plana TASK-049). Čitaju se kao jedan ADR-061; mjerodavan
+je drugi zapis. Tekst se ne mijenja, jer je fajl append-only.
+
+Napomena o numeraciji ADR-066 i ADR-069 (2026-12-06): to su dvije alternative za okruženje
+TASK-050, u odvojenim PR-ovima (#26 `timed`, ADR-066; #28 `dispatch`, ADR-069), oba bazirana na
+ovom PR-u. Tim spaja tačno jedan, pa u `main`-u ostaje rupa na broju drugog. Zatvoreni PR i
+arhivske grane ostaju trag. Brojevi se ne prenumerišu, jer su već citirani.
+
+## ADR-067 — TASK-053: preregistrovana provjera da li budžet djeluje, prije TASK-051 (2026-12-06)
+
+**Status:** prihvaćeno kao plan, prije ijednog analiziranog ishoda. Korisnik je 2026-12-06,
+nakon reviewa PR-ova #23–#26, izabrao da se ova provjera uradi prije treninga. ADR-065 ostaje
+na snazi; ovo je dodatni uslov prije TASK-051.
+
+**Kontekst.** U izvještaju ADR-065 ni najbolji fiksni sektor po požaru ne dobija mjerljivo
+više s 4 smjene nego s 1 na `timed`: oracle B4−B1 = +0,46 pp [−1,1; +2,1]. Na `dispatch` je
+taj dobitak +2,3 pp [+0,3; +4,9]. Pravilo ADR-064 je budžet mjerilo samo heuristikom
+`downwind`. Studija prilagodbe budžetu traži da najbolji plan reaguje na budžet.
+
+**Odluka.**
+- **Uzorak:** 60 sintetičkih seedova (71000–71059), 256×256, vjetar 0,1, no-op rast ≥ 500
+  ćelija (do 32 pokušaja). Seed bez takvog požara se isključuje, bez zamjene.
+- **Planovi:**
+  - B=1: 8 sektora i `downwind`;
+  - B=2: svih 64 uređenih parova sektora i `downwind`;
+  - B=4: fiksni sektori, `downwind` i pohlepno produženje najboljeg para.
+- **Ishod:** metrika faze B.
+- **Primarna metrika R1:** izabrani plan svakog budžeta se ponovo igra na drugom seedu širenja
+  istog požara, pa je R1 = cross-seed(B4) − cross-seed(B1), 95% bootstrap po slučajevima.
+  Oracle na istom seedu je pristrasan naviše i samo se prijavljuje.
+- **Pravilo:**
+  - varijanta reaguje ako je donja granica R1 > 0 i R1 ≥ 2 pp;
+  - `timed` prvi; ako reaguje, TASK-051 ostaje na `timed` s filterom većih požara;
+  - inače se `dispatch` pokreće na istim seedovima;
+  - ako reaguje samo `dispatch` → prijedlog timu u novom ADR-u;
+  - ako ne reaguje nijedna → negativan nalaz.
+
+**Pilot.** 6 odvojenih seedova, samo vrijeme i rast. Svi su dali ≥ 500 ćelija. Vrijeme po
+slučaju je ~70 s (`timed`) i ~205 s (`dispatch`).
+
+**Zatvoreno.** FEDS slučajevi, VALIDATION, TEST 2024, trening i merge.
+[Plan](../research/BUDGET_RESPONSE_CHECK.md),
+[zamrznut zapis](../../configs/frozen/budget-response-check-v1.json) (sha256 `10e098bc…`).
+
+## ADR-068 — TASK-053 rezultat: na većim požarima `timed` reaguje na budžet; TASK-051 ostaje na `timed` (2026-12-06)
+
+**Status:** prihvaćeno mehaničkom primjenom pravila iz ADR-067.
+
+**Rezultat.** 36 sintetičkih požara (24 od 60 seedova isključeno po zamrznutom pravilu rasta),
+3.608 epizoda, no-op rast medijan 1.465 ćelija. Kod `72624c7` (ponovljen run, identičan
+prvom na `eb993d2`), plan `10e098bc…`,
+[izvještaj](../../reports/synthetic/budget-response-check-v1.json).
+- R1 (cross-seed B4 − B1): **+12,4 pp [+5,8; +20,0]** → `timed` reaguje.
+- R2 (B2 − B1): +9,2 pp [+2,7; +16,7].
+- Oracle na istom seedu: +17,4 pp. `downwind`: +7,7 pp.
+- `dispatch` nije pokrenut, jer `timed` prolazi.
+
+**Odluka.**
+- TASK-051 ostaje na `timed` (ADR-065), sa uzorkom no-op rasta ≥ 500 ćelija (generator kao
+  ovdje).
+- Plan TASK-051 mora ocjenjivati na drugim seedovima širenja, ne samo na drugim požarima.
+
+**Tumačenje (nije dio pravila).**
+- Medijan R1 je samo +1,0 pp (25 pozitivnih, 3 negativna, 8 nula slučajeva), pa je efekat
+  koncentrisan na dio požara.
+- Najbolji B=1 sektor s jednog seeda daje na drugom seedu 2,8% umjesto 28,2%. Veliki dio
+  headrooma na istom seedu, uključujući 12,8 pp iz ADR-065, nije naučiv iz opažanja.
+- Najbolji B=2 par u 83% slučajeva koristi dva različita sektora.
+
+**Granice.** Sintetički požari, oracle bez učenja, 36 velikih požara, opisna statistika. Nema
+FEDS podataka, VALIDATION-a, TEST-a 2024 ni treninga. [Plan i tumačenje](../research/BUDGET_RESPONSE_CHECK.md).
+
+Naknadna opisna dopuna ADR-068 (2026-12-06): na korisnikov zahtjev je ista procedura urađena
+za `dispatch` na istih 36 slučajeva; `instant` je izostavljen.
+- `dispatch`: R1 +6,6 pp [+2,2; +12,2], medijan +0,1 pp; headroom na B=4 14,8 pp; ~192 s po
+  slučaju.
+- `timed`: R1 +12,4 pp, headroom 32,3 pp, ~65 s po slučaju.
+- Upareno: R1 `timed` − R1 `dispatch` = +5,8 pp [+1,8; +10,4].
+
+Obje varijante reaguju na budžet, a `timed` daje jači i jeftiniji signal. Ovo je opisno i ne
+mijenja odluku; promjena platforme bi tražila novi ADR i tim.
+[Izvještaj](../../reports/synthetic/budget-response-descriptive-v1.json).

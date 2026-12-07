@@ -7,20 +7,11 @@ title: Gemini project entry point
 Follow [AGENTS.md](AGENTS.md). Read [index.md](index.md) and
 [knowledge/project-context.md](knowledge/project-context.md), then the current
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) and task-specific links.
-Current state (2026-11-09, ADR-029): the results of ADR-022 to ADR-028 are invalid
-until rerun. The gridMET sampler gave every fire in a year the weather of that year's
-first fire (fixed). PRs #3–#5 (SimFire/FEDS gate, steps 5–8, synthetic CA) are merged
-into main as history; do not cite their numbers as findings. The fix tasks
-TASK-021–024 and TASK-027 are merged (PR #15: 98 TRAIN, FEDS `t` read as the local-solar
-overpass, regenerated gridMET file); decisions are in ADR-030 and its addenda. Stages 1 and 2
-of the TASK-026 rerun may run without a further go-ahead (stage 2 only if stage 1 passes);
-merges and stage 3 stay with the user (see docs/HANDOFF_STAGE_1_2.md). Stage 1 passed
-(ADR-031: WAF 0.10 / ROS 1.0 frozen, VALIDATION scored once; a pre-set gate, not a physical
-validation). Stage 2 is complete (ADR-032: none of the six primary tests rejects; base PPO is
-not distinguishable from a random legal line or the best TRAIN heuristic; a simulator result). Stage 3
-waits for the user's decision.
-The post-stage-2 review (docs/research/review-2026-11-11/SUMMARY.md, 2026-11-11) proposes
-TASK-028–030 (TRAIN only, exploratory), also only with the user's go-ahead. Start from HANDOFF.md. TEST 2024 stays closed.
+Current state lives in docs/STATUS.md and docs/NEXT_SESSION.md (latest: 2026-12-06,
+ADR-068: TASK-053 shows a budget response on larger fires; next is the TASK-051 plan).
+Open PRs #23-#26, #28, #29: #23-#25 and #29 are the shared base; #26 (timed) and #28 (dispatch) are
+alternative environments, merge exactly one. The plan is in HANDOFF.md.
+TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 See NEXT_SESSION.md
 and the latest ADR for the current state.
 Preserve the shared rules and knowledge maintenance workflow in AGENTS.md;

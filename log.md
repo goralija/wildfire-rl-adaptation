@@ -1,5 +1,22 @@
 # Promjene baze znanja
 
+## 2026-12-06: usklađena ulazna dokumentacija i plan merganja
+
+HANDOFF ima jasno stanje i tabelu šta se spaja, a šta zatvara, za izbor `timed` ILI `dispatch`
+(PR #23–#26, #28, #29: #26 i #28 su alternative na #29, spaja se jedna). TASK-053 (ranije #29, sada #29) je prebačen direktno na #25 i
+TASK-053 je ponovo pokrenut; brojke su identične. AGENTS, CLAUDE, GEMINI, copilot, README i projektni kontekst više ne tvrde staro
+stanje (ADR-029 kao aktivno, „PR #22 nije mergean", „PR #19 otvoren"). BACKLOG bilježi da su
+TASK-028–030 urađeni na arhivi; dodana je napomena o dvostrukom naslovu ADR-061; NEXT_SESSION
+usklađuje „minimum za predaju" s definicijom završetka.
+
+## 2026-12-06: TASK-053, provjera budžeta
+
+Dodani su [plan i rezultat](docs/research/BUDGET_RESPONSE_CHECK.md), ADR-067 (plan prije
+ishoda) i ADR-068 (rezultat). Dodani su i zamrznut zapis, modul `budget_response.py`, 15 testova,
+runner i [izvještaj](reports/synthetic/budget-response-check-v1.json). Osvježeni su STATUS,
+NEXT_SESSION, BACKLOG, EXPERIMENT_LOG, WORK_LOG, indeksi, mapa koda, projektni kontekst, HANDOFF,
+AGENTS i CLAUDE ulazi. Bez treninga.
+
 ## 2026-12-06: TASK-048 faza B, platforma izabrana
 
 Dodani su [plan i rezultat](docs/research/CA_PHASE_B_COMPARISON.md), ADR-064 (plan prije

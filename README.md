@@ -8,10 +8,13 @@ Istražujemo može li prilagodba unaprijed treniranog RL agenta **različitim bu
 intervencija** smanjiti opožarenu površinu u odnosu na početni agent i heuristike,
 uz posebno ispitivanje zaštite prioritetnih područja.
 
-**Stanje (2026-11-24):** [manja SimFire/CA integracija](docs/research/CA_CORE_INTEGRATION.md)
-čuva runtime ispravke i zajednički kontrolni interfejs. Istraživačka historija je
-sačuvana odvojeno; PPO varijante nisu dale pouzdanu prednost na razvojnom TRAIN uzorku.
-Simulatori nisu fizički validirani, TEST2024 i novi VALIDATION ostaju zatvoreni.
+**Stanje (2026-12-06):** aktivni pravac je sintetički CA. Faza B je izabrala model linije
+`timed` (ADR-065); okruženje za učenje postoji u dvije alternative, `timed` (PR #26) i
+`dispatch` (PR #28), a tim spaja jednu. [Provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md)
+pokazuje da na većim požarima budžet djeluje (ADR-068); nakon izbora
+slijedi preregistrovan pilot učenja po budžetu (TASK-051). SimFire put (ADR-031/032) nije dao pouzdanu RL prednost. Simulatori nisu
+fizički validirani; TEST 2024 i novi VALIDATION ostaju zatvoreni. Otvoreni PR-ovi i plan
+merganja: [HANDOFF](HANDOFF.md).
 
 Tim: Amar Hodžić, Belmin Durmo, Harun Goralija. Predmet MPVI.
 
@@ -30,16 +33,16 @@ prijedloge i otvorene odluke. [Pravila održavanja](knowledge/maintenance.md) i
    [trenutno stanje](docs/STATUS.md) i [upute za narednu sesiju](docs/NEXT_SESSION.md).
 2. Pogledaj [istraživački protokol](docs/research/PROTOCOL.md),
    [provjeru simulatora](docs/research/SIMULATOR_AUDIT.md) i [odluke](docs/specs/DECISION_RECORDS.md).
-3. Za aktivni FPA-FOD/FEDS-CONUS pravac vidi
-   [crosswalk i cohort no-op gate](docs/research/FPA_FEDS_CROSSWALK.md), zatim
-   [TRAIN no-op rezultat](reports/real-fire-data/feds-simfire-train-noop-screen-v1.json)
-   i [sljedeći korak](docs/NEXT_SESSION.md). Data coverage je prošla, ali no-op
-   screening nije; ne tretirati PPO smoke kao benchmark. CFSDS/Cell2Fire replayi su
+3. Za FPA-FOD/FEDS-CONUS podatke vidi
+   [crosswalk](docs/research/FPA_FEDS_CROSSWALK.md) i [SimFire okruženje](docs/research/SIMFIRE_ENVIRONMENT.md).
+   Raniji TRAIN no-op screen je poništen (ADR-029); važeći gate je ADR-031, a benchmark
+   ADR-032. Ne tretirati PPO smoke kao benchmark. CFSDS/Cell2Fire replayi su
    historijski nalazi opisani u [starom X/Y pipelineu](docs/research/REAL_CASE_PIPELINE.md).
 
 ## Pokretanje bez dodatnih biblioteka
 
-Python >=3.11. Najnoviji lokalni environment receipt koristi Python 3.12.4/macOS
+Python >=3.11 za jezgru i CA put; SimFire put traži pinovani Python 3.9
+([SIMFIRE_ENVIRONMENT](docs/research/SIMFIRE_ENVIRONMENT.md)). Najnoviji lokalni environment receipt koristi Python 3.12.4/macOS
 ARM64; u repozitoriju postoji i raniji Python 3.13 snapshot.
 Iz korijena repozitorija:
 

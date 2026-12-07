@@ -1,8 +1,24 @@
 ---
 type: Handoff
-title: Naredni korak — TASK-050 platforma timed i put do završetka (2026-12-06)
+title: Naredni korak — izbor okruženja (TASK-050) i TASK-051 (2026-12-06)
 ---
 # Naredni korak
+
+## 2026-12-06 — TASK-053 urađen; sljedeće je izbor okruženja, pa preregistracija TASK-051
+
+**Prije TASK-051:** tim bira jedno od dva okruženja za TASK-050 i spaja PR-ove po planu iz
+[HANDOFF](../HANDOFF.md): A = `timed` (#26, zatvoriti #28); B = `dispatch` (#28, zatvoriti #26,
+uz novi ADR jer mijenja izbor iz ADR-065).
+
+ADR-068: na većim sintetičkim požarima budžet djeluje na `timed`. R1 = +12,4 pp [+5,8; +20,0],
+mjereno na drugom seedu širenja ([rezultat](research/BUDGET_RESPONSE_CHECK.md)). Okruženje TASK-050 nije u ovoj
+grani; dolazi s izabranim PR-om. Plan TASK-051, napisan prije koda, treba da:
+- uzme uzorak s no-op rastom ≥ 500 ćelija (`budget_response.make_large_case`);
+- ocjenjuje na **drugim seedovima širenja** i drugim požarima, jer se izbor za B=1 slabo prenosi
+  između seedova;
+- prijavi i medijan, ne samo prosjek, jer efekat nosi dio požara;
+- zadrži poređenje: fine-tune na drugom B, isti učenik bez fine-tuninga, fiksne politike i
+  oracle kao gornju granicu.
 
 ## 2026-12-06 — TASK-048 zatvoren; sljedeće je TASK-050
 
@@ -40,7 +56,9 @@ Projekat je završen kad su ispunjena sva četiri uslova:
 4. Repozitorij i Google dokument opisuju konačno stanje i ograničenja.
 
 **Procjena preostalog posla:**
-- **Minimum za predaju** (TASK-050, 051 i 009): oko 4–5 radnih dana.
+- **Minimum za predaju** (TASK-050, 051 i 009): oko 4–5 radnih dana. *Napomena 2026-12-06:*
+  ovaj minimum ne ispunjava uslov 2 definicije (provjera na stvarnim TRAIN početcima traži
+  TASK-052), pa minimum s uslovom 2 uključuje i TASK-052.
 - **Puna verzija** (plus TASK-052, TASK-007 i završni VALIDATION/TEST): oko 8–10 dana.
 
 Ovo je procjena autora, ne mjerenje. Zavisi od pregleda PR-ova i odluka tima.

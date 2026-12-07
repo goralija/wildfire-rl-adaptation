@@ -4,6 +4,12 @@ title: Work log
 ---
 # Work log
 
+2026-12-06 — TASK-053 (ADR-067/068): review PR-ova #22–#26 je pokazao da na `timed` ni najbolji
+fiksni sektor ne reaguje na budžet (oracle B4−B1 +0,46 pp). Korisnik je izabrao preregistrovanu
+provjeru prije TASK-051. Testovi su napisani prije modula, plan je zamrznut nakon timing pilota,
+a `timed` run (36 većih požara) daje R1 +12,4 pp [+5,8; +20,0]. Zamrznuti `ca_phase_b.py` nije
+mijenjan. Bez treninga i bez FEDS/VALIDATION/TEST podataka.
+
 2026-12-01 — Usklađeni STATUS, NEXT_SESSION, BACKLOG, HANDOFF, projektni kontekst
 i navigacija sa TASK-049/ADR-062. TASK-048 je eksplicitno prijedlog specifikacije
 CA native-control/budget parnosti, bez odobrenja za trening. Puni Python 3.12 suite:
