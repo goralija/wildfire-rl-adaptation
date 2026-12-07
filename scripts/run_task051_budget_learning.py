@@ -366,7 +366,6 @@ def pilot(args):
 
 def check_config(cfg):
     """The frozen plan must match the tested module constants and the learner defaults."""
-    from wildfire_rl.common_control_rl import PPO_SETTINGS
     expected = dict(
         task="TASK-051",
         seeds=dict(train=list(bl.TRAIN_SEEDS), eval=list(bl.EVAL_SEEDS)),
@@ -378,6 +377,7 @@ def check_config(cfg):
     for key, value in expected.items():
         if cfg.get(key) != value:
             raise SystemExit("config %r differs from the tested module" % key)
+    from wildfire_rl.common_control_rl import PPO_SETTINGS  # needs torch (RL extra)
     if cfg["learner"]["settings"] != PPO_SETTINGS:
         raise SystemExit("learner settings differ from common_control_rl.PPO_SETTINGS")
     if len(cfg["learner"]["training_seeds"]) != 10:
