@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-06
+title: Trenutno stanje — 2026-12-07
 sources:
 - resource: /docs/research/BUDGET_RESPONSE_CHECK.md
 - resource: /reports/synthetic/budget-response-check-v1.json
@@ -11,7 +11,35 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-06
+# Trenutno stanje — 2026-12-07
+
+## 2026-12-07 — review PR-ova #24–#29: obje alternative spremne za preregistraciju i trening
+
+`main` = PR #22 (`f0840e2`). PR-ovi #23–#26, #28 i #29 su otvoreni; ništa nije spojeno ni
+zatvoreno. Tim još bira `timed` (#26) ili `dispatch` (#28); plan merganja je nepromijenjen
+([HANDOFF](../HANDOFF.md)). Review je dodao commitove na #24, #25, #29, #26 i #28; #23 nije diran.
+- **#24:** testovi pinuju stvarni faktor vjetra bridgea (0,1) i tačno 4 odluke × 12 h;
+  reference na arhivske ADR-ove su označene.
+- **#25:** testovi za pravilo izbora, metrike i ograničenja `timed` ekipe. Izbor ADR-065 je
+  pao na granici (`dispatch` ispao za −0,04 pp donje granice M1), pa `timed` i `dispatch`
+  na tom uzorku nisu razdvojivi. Headroom 12,8 pp je mjeren na istom seedu.
+- **#25, dijagnostika radnog vremena:** zamrznuti `timed` runner čuva minute koje ekipa ne
+  iskoristi i troši ih kasnije. Ako se te minute gube, prosjeci se gotovo ne mijenjaju, ali
+  donja granica M1 u fazi B pada s +0,12 na −0,17 pp, pa bi pravilo zadržalo `instant`. Na
+  većim požarima TASK-053 budžetski efekat ostaje (+7,7 naspram +7,4 pp). Da li `timed`
+  okruženje zadržava ovo ponašanje, bira preregistracija TASK-051.
+- **#29:** medijan no-op rasta je 1.366 ćelija (ne 1.465); slučaj s −64% je `phaseb-71051-0`;
+  prag od 500 ćelija važio je samo za originalni seed. Novo: `budget_response.spread_variant`
+  za nove seedove širenja. R1 i odluka ADR-068 se ne mijenjaju.
+- **#26 i #28:** ugovor v2 u oba okruženja (74 vrijednosti, s historijom smjena i ćelija
+  linije po sektoru), filter `min_noop_new_cells`, testovi za vektorizovan rollout i
+  MaskablePPO smoke (bez `sb3` se preskače) i izmjerena brzina.
+  [Checklista za preregistraciju TASK-051](research/TASK_051_PREREG_CHECKLIST.md) je ista u oba.
+
+Ispravke su zapisane kao dopune na kraju [DECISION_RECORDS](specs/DECISION_RECORDS.md)
+(ADR-065, ADR-068 i ADR-066/069 v2). Ostaju odluke tima: platforma, sadržaj preregistracije
+TASK-051, ko spaja, i da li TASK-051 zamjenjuje fazu 3 iz ADR-030 (ponovni trening na CA), koja
+formalno još čeka odluku. Nema treninga, FEDS podataka, VALIDATION-a ni TEST-a 2024.
 
 ## 2026-12-06 — TASK-050: `timed` okruženje (ADR-066, PR #26, alternativa A za TASK-050)
 
