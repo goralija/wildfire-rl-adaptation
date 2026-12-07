@@ -4,6 +4,14 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-07 — review PR-ova #24–#29; obje platforme spremne
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-050 / TASK-054 | otvoreni PR #26 (`timed-line-v2`) i #28 (`dispatch-line-v2`), spremni za review i trening | tim bira jedno; plan merganja u [HANDOFF](../HANDOFF.md); za `dispatch` novi ADR |
+| TASK-051 | čeka izbor platforme; traži preregistraciju prije koda | [checklista](research/TASK_051_PREREG_CHECKLIST.md): okruženje, kontrola, učenik, novi seedovi i soli, prag rasta na svakom seedu, medijan, računanje |
+| faza 3 (ADR-030) | formalno čeka odluku | tim odlučuje da li je TASK-051 zamjenjuje |
+
 ## 2026-12-06 — TASK-048 zatvoren (ADR-065); put do završetka
 
 | ID | Stanje | Sljedeće / zavisi od |

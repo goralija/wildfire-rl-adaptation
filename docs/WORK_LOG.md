@@ -4,6 +4,14 @@ title: Work log
 ---
 # Work log
 
+2026-12-07 — Review PR-ova #24–#29 (korisnikov zahtjev: oba okruženja spremna za
+preregistraciju i trening, ništa se ne spaja ni zatvara, #23 se ne dira). Commitovi na #24
+(testovi vjetra i 48 h), #25 (testovi pravila i `timed` ekipe, dijagnostika radnog vremena,
+kvalifikacija headrooma), #29 (pravi medijan, ispravljen slučaj osjetljivosti,
+`spread_variant`) i na oba lista (ugovor v2, filter, testovi spremnosti, brzina, checklista
+TASK-051, zajednička dokumentacija). Zamrznuti kod, configi i commitovani izvještaji nisu
+mijenjani. Bez treninga.
+
 2026-12-06 — TASK-053 (ADR-067/068): review PR-ova #22–#26 je pokazao da na `timed` ni najbolji
 fiksni sektor ne reaguje na budžet (oracle B4−B1 +0,46 pp). Korisnik je izabrao preregistrovanu
 provjeru prije TASK-051. Testovi su napisani prije modula, plan je zamrznut nakon timing pilota,
