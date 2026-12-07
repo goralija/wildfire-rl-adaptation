@@ -1772,3 +1772,74 @@ zamrznutog `ca_phase_b.py`, ne od `timed_control.py`.
 
 **Granice.** Mjesto okupljanja i vođa ekipe su pretpostavke iz ADR-064. Opažanje ne sadrži
 stanje ekipe. VALIDATION i TEST 2024 su zatvoreni. Zamrznuti moduli nisu mijenjani.
+
+### ADR-065 addendum — review: izbor na granici, headroom na istom seedu, radno vrijeme `timed` ekipe, recorded 2026-12-07
+
+Ovaj zapis ne mijenja odluku ni brojke ADR-065. Dopunjuje ih nalazima reviewa PR-ova #24–#29.
+- **Izbor je pao na granici.** `dispatch` je ispao samo zbog donje granice M1 od −0,04 pp. Da
+  je bila iznad nule, pravilo bi izabralo `dispatch` (headroom 63% od `timed`, prag 50%). Na
+  uzorku faze B `timed` i `dispatch` zato nisu razdvojivi. Izbor `timed` slijedi iz unaprijed
+  zapisanog pravila, a ne iz dokaza da je bolja platforma.
+- **Headroom 12,8 pp je mjeren na istom seedu** na kojem je najbolji sektor izabran. To je
+  gornja granica, a ne naučiv prostor. TASK-053 (ADR-068) na drugom seedu: najbolji B=1
+  sektor 28,2% → 2,8%.
+- **Prijedlog autora u ADR-063** („(c), zatim (a)“) više ne važi: ADR-065 je izabrao (b), uz
+  obavezno usklađivanje iz (c). Varijanta (a) je danas alternativa B (`dispatch`, ADR-069).
+- **Radno vrijeme `timed` ekipe.** Zamrznuti runner dodaje 2 minute rada u svakom podkoraku
+  smjene, i dok ekipa čeka novo sidrenje ili nema gradive ćelije. Ušteđene minute potroši
+  kasnije, ukupno najviše 12 h rada po smjeni. Dijagnostika u PR #25
+  (`scripts/diagnose_timed_idle_carryover.py`, izvještaj
+  `reports/synthetic/timed-idle-carryover-diagnostic-v1.json`) poredi to s varijantom u kojoj
+  se neiskorištene minute gube, na istim požarima, seedovima i politikama:
+  - prosjeci se gotovo ne mijenjaju (najviše +0,31 pp), ali pojedine epizode da, do 35 pp
+    na većim požarima;
+  - na uzorku faze B donja granica M1 za `timed` pada s +0,12 na −0,17 pp. S izgubljenim
+    minutama ni `timed` ni `dispatch` ne bi bili prihvatljivi, pa bi pravilo ADR-064 zadržalo
+    `instant`. Izbor `timed` zato stoji na dvije tijesne granice;
+  - na 36 većih požara TASK-053 `downwind` B4−B1 ostaje pozitivan u obje varijante
+    (+7,7 pp [+3,2; +13,0] naspram +7,4 pp [+3,1; +12,4]).
+  Runner se ne mijenja, jer bi promjena tražila ponovno pokretanje faze B i TASK-053. Oba
+  okruženja (ADR-066, ADR-069) ostaju bit-identična runneru; testovi u PR #25 pinuju ovo
+  ponašanje.
+
+### ADR-068 addendum — review: medijan rasta, slučaj osjetljivosti, prag na drugom seedu, recorded 2026-12-07
+
+R1, njegov interval i odluka ADR-068 se ne mijenjaju. Ispravke činjenica iz reviewa (PR #29):
+- Medijan no-op rasta 36 slučajeva je **1.366** ćelija, ne 1.465 (~12× faza B, ne ~13×).
+  Skripta je uzimala gornji srednji element; ispravljena je, a commitovani izvještaj nije
+  regenerisan i njegovo polje medijana još nosi 1.465.
+- Slučaj s cross-seed B=1 −64% je `phaseb-71051-0` (alternativni no-op rast 516), ne slučaj
+  s rastom ispod 100 ćelija. R1 bez njega, +12,7 pp [+6,0; +20,4], ostaje tačan.
+- Prag od 500 ćelija važio je samo za originalni seed. Na drugom seedu 6 od 36 slučajeva raste
+  manje, a `phaseb-71040-29` samo 5 ćelija. TASK-051 treba prag na svakom ocijenjenom seedu.
+- `dispatch` dopuna traje ~216 s po slučaju na ponovljenom runu (prvi run ~192 s).
+- Novo: `budget_response.spread_variant(case, salt, k)` daje isti požar s drugim
+  determinističkim seedom širenja i odbija već potrošene soli (`TASK048-alt`, `TASK040`).
+
+### ADR-069 addendum — ugovor `dispatch-line-v2`: historija linija, filter malih požara, spremnost za trening, accepted 2026-12-07
+
+Dinamika i nagrada se ne mijenjaju; svi testovi reprodukcije ADR-065 i dalje prolaze bit za bit.
+- **Opažanje v2, 74 vrijednosti** (10 globalnih + 8 × 8): dodane su izgrađene ćelije linije
+  (globalno), te broj smjena i izgrađene ćelije po sektoru. Razlog: u TASK-053 (`dispatch`,
+  opisno) najbolji plan za B=2 u 81% slučajeva koristi dva sektora, a geometrija sektora se
+  računa ispred trenutnog fronta, pa bez historije opažanje ne vidi gdje je linija već građena. Smjena traje tačno
+  jedan prozor od 12 h, pa je pripisivanje ćelija sektoru tačno; okruženje to provjerava u
+  svakom koraku.
+- **`min_noop_new_cells`** (podrazumijevano 0): premali slučajevi se odbijaju u konstruktoru,
+  da nazivnik nagrade ne bude nekoliko ćelija.
+- **Drugi seedovi širenja** ulaze kao novi slučajevi preko `budget_response.spread_variant`
+  (ADR-068 dopuna); ugovor okruženja se zbog toga ne mijenja.
+- **Nagrada ostaje `score_line_damage`, ne `ChargedLedger`,** da povrat bude bit-identičan
+  izvještaju ADR-065. Provjere iz `ChargedLedger` (naplaćena šteta ne opada, linija ne nestaje)
+  postoje i ovdje.
+- **Spremnost za trening:** testovi za vektorizovan rollout (`SyncVectorEnv`) i MaskablePPO smoke
+  (preskače se bez `sb3_contrib`, upisano u `tests/ci_expected_skips.txt`); 20 testova.
+- **Samo `dispatch`:** opažanje namjerno ne sadrži položaj ni putovanje ekipe; mjesto
+  okupljanja se izvlači tek pri slanju. Prethodna ekipa se oslobađa na početku sljedećeg
+  koraka, pa `info["units_active"]` u trenutku odluke može biti 1. Sigurnost (bliski susreti,
+  povlačenja, gubici) je samo u `info`, ne u nagradi; tretman u treningu bira preregistracija
+  TASK-051. Svaki `reset` plaća i native no-op rollout; to je poznat trošak zamrznutog
+  `_DispatchEnv`.
+- **Brzina:** ~1,49 s po epizodi i ~0,39 s po odluci na većim požarima, oko 2,5× sporije od
+  `timed`; 100.000 odluka je ~10,7 CPU-sati (mjerenje i mašina u specifikaciji).
+- Šta preregistracija TASK-051 mora fiksirati: [checklista](../research/TASK_051_PREREG_CHECKLIST.md).

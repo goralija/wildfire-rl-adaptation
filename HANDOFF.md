@@ -4,7 +4,7 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-Stanje **2026-12-06**. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
+Stanje **2026-12-07**. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
 
 ## Gdje je projekat (jedan pasus)
 
@@ -78,6 +78,13 @@ Pri tom prebacivanju je GitHub PR #27 automatski označio kao „merged" u granu
 Spojen PR se ne može ponovo otvoriti, pa TASK-053 sada nosi **PR #29** s istom granom
 `f/task-053-budget-response`. #27 se ignoriše.
 
+**Review 2026-12-07.** PR-ovi #24, #25, #29, #26 i #28 dobili su commitove s ispravkama i
+testovima; #23 nije diran, ništa nije spojeno ni zatvoreno, baze PR-ova su iste. Spajanje
+ide istim redom kao u tabeli ispod, običnim merge commitom. Ispravke roditelja su u njihovim
+fajlovima, a zajednička dokumentacija stanja je samo u listovima #26 i #28, s istim tekstom,
+pa redoslijed iz tabele ne daje konflikte (provjereno `git merge-tree` za oba izbora).
+Sažetak je u [STATUS](docs/STATUS.md).
+
 **Kako tačno spojiti, da se ne napravi greška:**
 1. Spajati **jedan po jedan, odozdo**, kao **„Create a merge commit"**, nikad „Squash" ni
    „Rebase". Squash bi prepisao commitove pa bi se sljedeći PR-ovi sukobili, a hashovi
@@ -89,6 +96,9 @@ Spojen PR se ne može ponovo otvoriti, pa TASK-053 sada nosi **PR #29** s istom 
    `reports/synthetic/budget-response-check-v1.json` i tačno jedan od
    `src/wildfire_rl/timed_control.py` (A) ili `src/wildfire_rl/dispatch_control.py` (B), pa
    zatvoriti nespojeni PR s komentarom koji navodi odluku. Grana zatvorenog PR-a se ne briše.
+4. Zatim, u zasebnom malom PR-u, ažurirati trenutne blokove (STATUS, NEXT_SESSION, HANDOFF,
+   AGENTS, README, ulazi za agente i BACKLOG): spojeni list opisuje stanje *prije* izbora, s
+   obje alternative otvorene. Za izbor B taj PR nosi i novi ADR.
 
 Merge radi Harun. Na Windows klonu treba `git config core.autocrlf false`, jer hash testovi
 zamrznutih zapisa inače padaju.

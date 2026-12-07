@@ -1,8 +1,27 @@
 ---
 type: Handoff
-title: Naredni korak — izbor okruženja (TASK-050) i TASK-051 (2026-12-06)
+title: Naredni korak — izbor okruženja (TASK-050) i TASK-051 (2026-12-07)
 ---
 # Naredni korak
+
+## 2026-12-07 — review PR-ova završen; čeka se izbor platforme, pa preregistracija TASK-051
+
+Oba okruženja su spremna za preregistraciju i trening: `timed-line-v2` (#26) i
+`dispatch-line-v2` (#28) imaju isto opažanje od 74 vrijednosti, filter malih požara i testove
+spremnosti za trening ([STATUS](STATUS.md)). Sljedeći koraci, redom:
+1. **Tim bira platformu** i spaja PR-ove po [HANDOFF](../HANDOFF.md) (A: #26, B: #28; za B
+   novi ADR). Merge radi Harun.
+   - `timed`: oko 2× jači budžetski signal u TASK-053 (R1 +12,4 naspram +6,6 pp) i ~3× brži.
+   - `dispatch`: realističnija ekipa (putovanje, povlačenje, sigurnost u `info`).
+   - Na uzorku faze B dvije platforme nisu razdvojive (ADR-065 dopuna 2026-12-07).
+2. **Preregistracija TASK-051** prije koda i ishoda, po
+   [checklisti](research/TASK_051_PREREG_CHECKLIST.md): okruženje, poređenja i kontrola,
+   učenik, novi seedovi požara i soli za `spread_variant`, prag rasta na svakom ocijenjenom
+   seedu, statistika s medijanom, procjena računanja iz izmjerene brzine; za `timed` model
+   radnog vremena ekipe (dopuna ADR-065), a za `dispatch` tretman sigurnosti.
+3. **Učenik:** MaskablePPO traži `torch` i `sb3_contrib`, kojih nema u Windows `.venv` ni u
+   CI; postoji zamrznut macOS RL environment. Alternativa bez njih je numpy action-value.
+4. **Otvoreno pitanje za tim:** da li TASK-051 zamjenjuje fazu 3 iz ADR-030.
 
 ## 2026-12-06 — TASK-054 (alternativa B za TASK-050): `DispatchLineEnv`
 
