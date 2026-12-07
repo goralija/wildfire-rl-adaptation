@@ -4,16 +4,33 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-01 — TASK-049 završen, sljedeće je definirati CA kontrolu
+
+[ADR-061/062](research/ACTION_VALUE_ROBUSTNESS.md): frozen CA model tri širenja i
+LOO61 oba backenda. Pozitivan CA prosjek, ali spread1 slabiji i svi kriteriji false.
+Bez aktivnog računanja, holdouta ili mergea. TASK-048 je prijedlog za izradu
+native-control/budget parity specifikacije prije treninga. Očekivani izlaz:
+matrica razlika između native CA i common-control bridgea (observation i vrijeme
+forcinga, akcije/maske, budžet, trajanje intervencije, no-op, horizon, nagrada i
+završna stanja) te mali broj provjerljivih parity uslova. To još nije odobren task
+za implementaciju ili računanje. Vidi [NEXT_SESSION](NEXT_SESSION.md).
+
+## 2026-11-28 — dopuna TASK047 prije mergea
+
+[ADR-059/action-value pokušaj](research/ACTION_VALUE_PILOT.md) završio je dopunu integracijskog
+TASK047 jednim ograničenim TRAIN45/16 eksperimentom na zasebnoj grani (ADR-060).
+CA povoljan prosjek, frozen kriteriji false; audit PASS. Bez daljeg kandidata; TASK-048 CA control/native parity ugovor ostaje odvojeni prijedlog.
+
 ## 2026-11-24 — završetak ove faze
 
 Završeni B1/optimizer rad do TASK046 je na sačuvanoj research grani. Odgođeni
 TASK037/039 i native parity nisu proglašeni završenim. TASK047 izdvaja malu jezgru za
 review/merge; [sažetak](research/CA_CORE_INTEGRATION.md). Nema novog optimizer testa.
-Predloženi TASK048 je zaseban CA control/native unit parity ugovor poslije integracije.
+Predloženi TASK-048 je zaseban CA control/native unit parity ugovor poslije integracije.
 Starije otvorene liste ispod su historijske; aktuelan je ADR-058 i NEXT_SESSION.
 
 
-## Aktivni prioritet — 2026-11-12 (pregled nakon faze 2)
+## Historijski prioritet — 2026-11-12 (pregled nakon faze 2)
 
 Plan i razlozi: [pregled 2026-11-11](research/review-2026-11-11/SUMMARY.md). Sve stavke čekaju
 Harunovo „da“; ništa nije pokrenuto.

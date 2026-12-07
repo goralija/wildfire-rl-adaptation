@@ -1,5 +1,30 @@
 # Promjene baze znanja
 
+## 2026-12-01: usklađen handoff nakon TASK-049
+
+Osvježeni su [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md),
+[BACKLOG](docs/BACKLOG.md), [HANDOFF](HANDOFF.md), projektni kontekst i navigacija.
+TASK-049/ADR-062 ostaje posljednji nalaz; TASK-048 je označen kao prijedlog
+specifikacije CA native-control/budget parnosti, bez odobrenja za trening ili
+promjenu ponašanja. Nema novog ADR-a ili eksperimenta; TASK-049 i njegov audit
+već su zabilježeni u EXPERIMENT_LOG. Python 3.12 suite 266/266 uz35skip, smoke
+CLI i strict OKF85 fajlova PASS. Povezani Google Doc nije dostupan za izmjenu jer
+Google Drive konektor nije omogućen u ovom okruženju.
+
+## 2026-11-28: šira action-value provjera završena
+
+[TASK049/ADR-062](docs/research/ACTION_VALUE_ROBUSTNESS.md): tri širenja zamrznutog
+CA modela iLOO61 oba backenda. Pozitivan CA prosjek, ali jedna realizacija znatno
+slabija i kriteriji false. Audit1386mask-score/122folda PASS; bez novog kandidata,
+realnog holdouta ili mergea. Novi nalaz čuva sve slučajeve u jednom kompaktnom JSON-u.
+
+## 2026-11-28: action-value pokušaj završen
+
+[ADR-059/060 i nalaz](docs/research/ACTION_VALUE_PILOT.md): jedan zaključan pokušaj,
+CA14,74% prema najjačoj referenci9,49%, SimFire2,40% prema11,29%. Povoljan CA
+razvojni prosjek, ali oba near/better kriterija false. 337pinned, audit1098maski,
+CLI/knowledge PASS. Nema aktivnog treninga; PR22 neizmijenjen, realni holdouti zatvoreni.
+
 ## 2026-11-24: manja integracija iz maina
 
 [ADR-058/opseg](docs/research/CA_CORE_INTEGRATION.md): zadržana jezgra i testovi, opširna istraživačka historija sačuvana na c4062a84. Encoder456opažaja i native maske identični; nema aktivnog treninga ili promovirane PPO prednosti.

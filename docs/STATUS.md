@@ -1,11 +1,65 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-11-12
+title: Trenutno stanje — 2026-12-01
 sources:
-- resource: /reports/firehose-verification/verification.json
-- resource: /docs/WORK_LOG.md
+- resource: /docs/research/ACTION_VALUE_ROBUSTNESS.md
+- resource: /reports/real-fire-data/action-value-robustness-v1.json
+- resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-11-12
+# Trenutno stanje — 2026-12-01
+
+## 2026-12-01 — stanje nakon dokumentacijske provjere
+
+[TASK-049/ADR-062](research/ACTION_VALUE_ROBUSTNESS.md) je posljednja završena
+istraživačka provjera. Zamrznuti CA model na tri širenja daje 10,76% spašene
+naplaćene površine prema 8,70% najjače reference, ali rezultat po širenju varira:
+replika 1 daje 5,24% prema 12,43%. LOO na 61 TRAIN slučaju daje CA 14,15% prema
+11,09%, a SimFire 2,21% prema 7,30%. Near/better kriteriji nisu prošli. To su
+razvojni simulatorski nalazi; nema nezavisnog holdouta, fizičke validacije,
+potvrđene RL prednosti ni dokaza adaptacije budžetu.
+
+Audit TASK-049 je PASS za 1.386 mask-score ishoda, 48 zamrznutih odluka i 122
+fold modela. Moderne/core/knowledge provjere, CLI i strict knowledge checker su
+prošli. Legacy Python 3.9 suite je ispisao 344 uspješna testa, ali se zaglavio pri
+gašenju; PID je zaustavljen sa SIGTERM-om (exit 143), pa se ne tvrdi uredan exit 0.
+Nema aktivnog računanja.
+
+Rezultati i kompaktan izvještaj su na `codex/action-value-pilot` (commit
+`f14c35e5`, pushan). `main` i PR #22 nisu promijenjeni niti mergeani. Sljedeći
+predloženi posao je TASK-048: prvo specifikovati CA native-control/budget parity;
+to nije odobren novi trening. Detalji i granice su u [NEXT_SESSION](NEXT_SESSION.md)
+i [BACKLOG](BACKLOG.md). TEST 2024 i stvarni VALIDATION ostaju zatvoreni.
+
+## 2026-11-28 — šira provjera CA nalaza završena
+
+[TASK-049/ADR-062](research/ACTION_VALUE_ROBUSTNESS.md): zamrznuti CA model kroz
+tri širenja na istih14pozitivnih požara daje10,76% prema8,70% najjače reference.
+Jedno širenje je znatno slabije (5,24% prema12,43%). LOO na svih61TRAIN, primarno
+istih53pozitivnih: CA14,15% prema11,09%, SF2,21% prema7,30%. CA pozitivan razvojni
+prosjek opstaje, ali intervali ne prolaze near/better uslove; nema nezavisnog
+holdouta, potvrđene RL prednosti, fizičke validacije ili adaptacije budžetu.
+Puni posao138,93s i audit1386mask-score ishoda/122folda PASS. Testovi344pinned assertionsOK (shutdown hang, zaustavljen exit143);329modern(3skip)/266core(35skip),15knowledge,CLI/strict uredno PASS. Nema aktivnog računanja.
+Grana ostaje `codex/action-value-pilot`; PR22/main nisu mijenjani i nema mergea.
+
+## 2026-11-28 — TASK-049 šira provjera u pripremi
+
+[Plan ADR-061](research/ACTION_VALUE_ROBUSTNESS.md): korisnik odobrava provjeru
+zamrznutog CA modela kroz još dvije realizacije i istog algoritma kroz LOO61 na
+oba backend-a. Bez novog kandidata ili realnih holdouta. Plan6edb724c prije koda
+i novih ishoda; sedam novih testova za odvajanje foldova/agregaciju PASS.
+Novi nalaz se ne tvrdi prije potpunog audita. PR22 ostaje neizmijenjen.
+
+## 2026-11-28 — action-value pokušaj završen, pozitivan CA prosjek
+
+[TASK-047 dopuna / ADR-060](research/ACTION_VALUE_PILOT.md): CA selektor 14,74%
+spašene charged no-op površine prema najjačoj referenci 9,49% (155,4% učinka).
+SimFire 2,40% prema 11,29%. CA bira šest smjerova i dva puta no-op; nije PPO.
+Opisni CA raspon prema max-reference [−10,42; +9,96] pp: frozen near/better kriteriji
+ne prolaze. Isti ranije istraženi TRAIN45/16, primarno 14 zajedničkih požara;
+nema fizičke validacije ili potvrđene RL/budget prednosti. Puni run 4,23 min,
+337 pinned / 322 modern (3 skip) / 259 core (35 skip), CLI/knowledge/audit PASS.
+Nema aktivnog računanja. Nova grana je zasebna, PR22 neizmijenjen i nije mergean.
+Ovaj pokušaj zatvoren bez dodatnog kandidata; realni holdouti ostaju zatvoreni.
 
 ## 2026-11-24 — manja grana spremna za provjeru
 
@@ -17,7 +71,7 @@ ugovor; bez novog optimizer testa ili automatskog treninga. TEST2024/noviVALIDAT
 Raniji zapisi ispod su historija i ne predstavljaju aktivne zadatke.
 
 
-## Najnovije — 2026-11-12: pregled nakon faze 2, bez novih treninga
+## Historijski pregled — 2026-11-12: analiza nakon faze 2
 
 Harun je nakon ADR-032 postavio pet pitanja; odgovori su u
 [pregledu 2026-11-11](research/review-2026-11-11/SUMMARY.md). Nijedan trening nije pokrenut,

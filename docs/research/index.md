@@ -6,6 +6,10 @@
 
 ## Dokumenti
 
+- [Šira action-value provjera](ACTION_VALUE_ROBUSTNESS.md) - TASK-049/ADR-062, tri CA širenja i svih 61 TRAIN LOO; pozitivan, nestabilan razvojni prosjek, kriteriji nisu prošli.
+
+- [Završni B1 action-value pokušaj](ACTION_VALUE_PILOT.md) - TASK-047 plan prije ishoda.
+
 - [Sažeta SimFire/CA integracija](CA_CORE_INTEGRATION.md) - Opseg manje grane i provjere.
 
 - [Dataset: šta imamo i šta ćemo koristiti](DATASET.md) - Dataset Review

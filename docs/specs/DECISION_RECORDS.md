@@ -1442,3 +1442,95 @@ nezavisna statistika PASS. Manja jezgra: encoder456opažaja byte-exact, native2b
 no-op/finalmaske identične arhivi;326pinned/311modern(3skip)/248core(35skip) PASS.
 Ovo nije freshfullrestore96putanja ili fizička validacija. Dalje review manje grane
 i odluka o mergeu, zatim odvojeni CAcontrol/native parity ugovor.
+
+## ADR-059 — Jedan action-value pokušaj prije odluke o mergeu (2026-11-28)
+
+Korisnik želi pokazati blizak ili bolji učinak prije mergea. Odobrava nastavak malog
+lokalnog istraživanja; [TASK-047 plan](../research/ACTION_VALUE_PILOT.md) i JSON dizajn
+zamrznuti su prije koda/novih ishoda. Jedan shared-direction ridge po backendu,
+isti45/16TRAIN i B1/48h, potpune početne kontrafaktualne oznake umjesto PPO uzorkovanja.
+Near: ≥90% najjače od zamrznutih referenci i donja paired bootstrap granica ≥−2pp;
+better: donja granica >0. Sve reference ponovo birane unutar bootstrap uzorka.
+Razvojni nalaz, ne fizička validacija; nema novog PPO-a ili otvaranja holdouta.
+Ovaj izuzetak od završene B1 faze u ADR-058 ne mijenja njene negativne rezultate.
+PR22 ostaje neizmijenjen, nova grana `codex/action-value-pilot`; bez mergea.
+
+## ADR-060 — Action-value pokušaj završen: povoljan CA prosjek, nepotvrđena prednost (2026-11-28)
+
+[TASK-047 dopuna](../research/ACTION_VALUE_PILOT.md) po planu eb96badb; numerički kod
+17ef653f prije prvog fittinga/razvojne ocjene. Tehnička ispravka front reference
+dbcddb6d prethodila je fittingu, poslije prvo padajućeg testa i 61/61 početnih
+parity provjera. Kandidat, podaci, kriteriji i alpha nisu podešavani po rezultatu.
+
+Jedan deterministički model po backendu; 39 od 45 joint-positive fitting požara,
+16 razvojnih, primarno istih 14 s pozitivnim no-opom u oba simulatora. Run 4,23 min.
+CA selektor 14,74% saved prema max-reference 9,49% (155,4% učinka), SimFire
+2,40% prema 11,29% (21,3%). CA bira šest smjerova i dva no-opa. Opisni raspon
+learner−max-reference CA [−10,42; +9,96] pp, SF [−26,78; −2,07] pp; reference se
+ponovo maksimiziraju u svakom uzorku. Oba frozen near/better kriterija false.
+Povoljan CA razvojni signal nije dokaz neinferiornosti, PPO napretka, fizičke
+validacije ili adaptacije budžetu; primarno poređenje ostaje B1 početni potez.
+
+[Nalaz i svi slučajevi](../../reports/real-fire-data/action-value-summary-v1.json).
+1098 stored mask-score ishoda, dva fit-only refita, 32 razvojne odluke i zasebna
+statistika audit PASS; 16 dodatnih fresh SF replayeva PASS, svi CA ishodi fresh
+u ovom runu. 337 pinned, 322 modern (3 skip), 259 core (35 skip), 15 knowledge,
+CLI/strict PASS. Arhiva i mali PR22 ostaju sačuvani, bez mergea/novog treninga.
+Zatvoriti ovaj pokušaj bez novog kandidata; šira provjera CA i native parity
+traže sljedeći zaseban plan. VALIDATION/TEST2024 ostaju zatvoreni.
+
+## ADR-061 — Šira provjera fiksnog action-value nalaza (2026-11-28)
+
+Korisnik traži širu provjeru nakon ADR-060. [TASK-049 plan](../research/ACTION_VALUE_ROBUSTNESS.md)
+6edb724c prethodi kodu i novim ishodima. Postojeći CA model ostaje zamrznut na
+istih 16 požara kroz spread replike0/1/2. Sekundarno LOO61 u oba backend-a koristi
+isti learner/alpha10, svaki požar isključen iz fittinga i skaliranja svog folda.
+Dodati fitting-only izabranu referencu; čuvati sve ishode, omjere i delete-one
+osjetljivost. Bootstrap klaster je požar, ne replika ili fold-fit. Raniji near/better
+uslovi ostaju; nova analiza je razvojna, s preklapajućim fitovima i bez nezavisnog
+holdouta. Nema novog kandidata, pretrage parametara, PPO treninga ili mergea.
+Max3nice19 radnika plus koordinator; stvarni VALIDATION/TEST2024 ostaju zatvoreni.
+
+## ADR-061 — Šira provjera istog action-value algoritma (2026-11-28)
+
+Korisnik izričito traži širu provjeru nakon ADR-060. [TASK-049 plan](../research/ACTION_VALUE_ROBUSTNESS.md)
+prethodi novim ishodima. Primarno postojeći CA model bez fittinga na istih16požara,
+replike0/1/2 sa paired-fire statistikom. Sekundarno isti algoritam/alpha10, svih61
+TRAIN u LOO po požaru, oba backenda i fitting-only izabrana referenca. Čuvati sve
+foldove/replike i raspon osjetljivosti na pojedinačni požar. Bez novih kandidata,
+parametara, stvarnih holdouta ili promjene postojećih rezultata. Razvojno,
+ne nezavisna fizička/RL validacija. TASK048 native parity ostaje zaseban prijedlog.
+
+
+## ADR-062 — Šira provjera završena: pozitivan CA prosjek uz spread nestabilnost (2026-11-28)
+
+TASK-049 po planu6edb724c i kodu e8ac6763 prije novih ishoda; nema izmjene learnera,
+alpha10, pragova ili izbora najboljeg seeda. Pilot r1/r2 PASS8,08s, puni32run
+završen138,93s. Zamrznuti model/16požara kroz3širenja daje10,76% prema8,70%
+najjače reference (+23,8% relativno), isti14joint-positive; svaka realizacija
+prvo ulazi kao postotak unutar požara. R0=14,74/9,49%, R1=5,24/12,43%,
+R2=12,32/7,62%: jedna realizacija jasno slabija. Aggregate opisni raspon prema
+max-reference [−4,58;+5,26]pp; near/better false.
+
+LOO61, isti53joint-positive: CA14,15% prema11,09% (+27,6%, raspon[−2,56;+7,58]pp),
+SimFire2,21% prema7,30% (raspon[−11,68;−1,28]pp). Svih122foldova isključuje svoj
+požar iz fittinga i skaliranja; fitting-only izbor reference potvrđen. Svi61ostaju
+u apsolutnom/pooled obračunu. CA prosječni efekt ostaje pozitivan pri svakoj
+pojedinačnoj delete-one ocjeni bez refita: frozen[0,37;3,21]pp iLOO[1,66;4,22]pp.
+To nije nezavisan holdout, potpuna nesigurnost refittinga ili potvrđena prednost.
+
+[Plan/nalaz](../research/ACTION_VALUE_ROBUSTNESS.md),
+[kompaktan izvještaj i svi slučajevi](../../reports/real-fire-data/action-value-robustness-v1.json).
+Audit1098parent+288novih mask-score ishoda,48frozen putanja i122fit-only refita/
+modelhasha/statistike PASS. Oba stara modela ostala byte-identična. Ovo opravdava
+nastavak CA istraživanja uz ograničenja; ne dokazuje PPO/budget korist ili fizičku
+validaciju. Zatvoriti TASK-049 bez nove pretrage; holdouti i merge ostaju zatvoreni.
+
+Završna provjera ADR-062:344pinned/0skip,329modern/3skip,266core/35skip,
+15knowledge/CLI/strict85Markdown PASS. Samo kompaktan izvještaj i izvori u Gitu;
+maske i NPZ težine ostaju lokalno.
+
+Operativna dopuna ADR-062: legacy344assertionsOK, ali Python je zatim zapeo u
+finalization/GC. Sample sačuvan lokalno, vlastiti test PID zaustavljen SIGTERM-om,
+exit143; ne tvrdi se clean legacy exit0. Modern/core/CLI/knowledge i numerical
+run/audit clean exit. Nalazi i pragovi nisu mijenjani zbog runtime gašenja.

@@ -4,60 +4,54 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-**Aktuelno — 2026-11-24:** [sažeta integracija i nastavak](docs/research/CA_CORE_INTEGRATION.md), ADR-058.
-Za review koristiti `codex/ca-core-integration` izmaina; istraživačka historija je
-sačuvana na `codex/separate-clip-pilot`/c4062a84. Treninzi su završeni, nema aktivnog
-računanja ili nove optimizer iteracije. Nijedna varijanta nema potvrđenu RL prednost.
-Za duže odobrene poslove ostaje background/ETA preferenca; max3radnika+koordinator,nice19.
+**Stanje — 2026-12-01, ADR-062:** [TASK-049/šira action-value provjera](docs/research/ACTION_VALUE_ROBUSTNESS.md)
+je završena. Frozen CA model kroz tri širenja daje 10,76% prema 8,70% najjače reference,
+ali replika 1 daje 5,24% prema 12,43%. LOO na 61 TRAIN slučaju daje CA 14,15% prema
+11,09%, a SimFire 2,21% prema 7,30%. Near/better uslovi nisu prošli. Ovo je razvojni
+simulatorski nalaz bez nezavisnog holdouta, fizičke validacije, potvrđene RL prednosti ili
+adaptacije budžetu. TASK-049 audit je prošao; legacy test proces je zapeo pri gašenju nakon
+344 uspješna testa i zaustavljen je sa exit 143, pa nema tvrdnje o urednom legacy exit 0.
 
+Nema aktivnog treninga ili runa. TASK-049 je na pushanoj grani `codex/action-value-pilot`
+(commit `f14c35e5`). `main` i PR #22 nisu mijenjani; ništa nije mergeano. TEST 2024 i
+VALIDATION ostaju zatvoreni.
 
-Stanje **2026-11-12**. Ovaj dokument je ulaz za kolegu ili agenta koji preuzima projekat bez
-chat historije. Repozitorij je kanonski izvor; artifact za tim (link ispod) je sažetak za
-čitanje.
+## Gdje je projekat
 
-## Gdje je projekat (jedan pasus)
-
-Pitanje: može li RL agent s budžetom od B vatrogasnih linija smanjiti izgorjelu površinu
-više od jednostavnih pravila, i pomaže li fine-tuning za zadani B. Glavni simulator je SimFire
-pokrenut od stvarnih početnih stanja 118 američkih požara (98 TRAIN 2018/19, 20 VALIDATION
-2023; TEST 2024 zatvoren). Raniji rezultati su poništeni (ADR-029, greška u vremenskim
-podacima), greške su ispravljene, a ponovno pokretanje je dalo: **faza 1** gate PASS, zamrznut
-WAF 0.10 / ROS 1.0 (ADR-031); **faza 2** nijedan od šest primarnih testova ne odbacuje, PPO
-se ne razlikuje od nasumične linije ni od najbolje TRAIN heuristike, fine-tuning po budžetu
-ne daje mjerljiv dobitak (ADR-032). **Pregled 2026-11-11** (literatura i dijagnoza, bez novih
-treninga) kaže da je to očekivano i predlaže jeftinu TRAIN-only provjeru gornje granice
-prije bilo kakvog novog treninga: [sažetak i plan](docs/research/review-2026-11-11/SUMMARY.md).
+Cilj ostaje ispitati može li politika birati korisne vatrogasne linije pri različitim
+budžetima i nadmašiti jednostavne reference. SimFire je prvobitni real-case benchmark;
+CA je zaseban model koji u trenutnom poređenju koristi zajednički B1 bridge. Posljednji
+action-value eksperimenti rješavaju samo izbor prve linije pri B=1. Ne pokazuju budžetsku
+adaptaciju, a dobitak u CA varira među spread realizacijama.
 
 ## Grane i pull requestovi
 
-Faze 1 i 2 su u `main`-u: PR #18 je spojen 10. 11., a PR #17 11. 11. (merge commit `a1c3dfc`).
-Otvoren je samo PR #19 (`docs/research-review` → `main`): pregled 2026-11-11 i ovaj HANDOFF.
-Dok nije spojen, najnovije stanje dokumentacije je na toj grani; kod je isti kao u `main`-u.
+- `codex/action-value-pilot` (`f14c35e5`) sadrži TASK-047/049 rezultate i dokumentaciju;
+  grana je pushana.
+- Glavni klon `main` i PR #22 nisu mijenjani ovim radom; merge nije urađen.
+- Ranija istraživačka historija ostaje na sačuvanim granama. Ne spajati je automatski s
+  manjom runtime integracijom.
 
-Provjera prije rada: `git fetch origin` pa `gh pr list --state all --limit 5`. Lokalni `main`
-na Harunovom računaru može zaostajati za `origin/main`; nove grane praviti iz `origin/main`.
+Prije novog koda provjeri `git worktree list`, `git status --short --branch` i stanje PR-a.
+Nastavi u odgovarajućem postojećem worktreeu; ne prepisuj tuđe izmjene.
 
 ## Šta pročitati, redom
 
-1. [AGENTS](AGENTS.md) (pravila), [index](index.md), [projektni kontekst](knowledge/project-context.md).
-2. [STATUS](docs/STATUS.md) i [NEXT_SESSION](docs/NEXT_SESSION.md): najnovije sekcije su na vrhu.
-3. [Pregled 2026-11-11](docs/research/review-2026-11-11/SUMMARY.md): odgovori na pet pitanja,
-   odluke koje čekaju, redoslijed TASK-028–033.
-4. ADR-029 do ADR-032 s dopunama u [odlukama](docs/specs/DECISION_RECORDS.md).
-5. [Šta politika smije raditi](docs/research/review-2026-11-11/INTERVENTIONS.md): tačan opis
-   okruženja, akcija i heuristika (dokumentacija na nekoliko mjesta zaostaje za kodom).
-6. Za pokretanje: [HANDOFF_STAGE_1_2](docs/HANDOFF_STAGE_1_2.md) §4–§6 samo kao referenca
-   komandi (njegova dozvola za samostalno pokretanje je iskorištena) i [mapa koda](knowledge/code-map.md).
+1. [AGENTS](AGENTS.md), [index](index.md), [projektni kontekst](knowledge/project-context.md).
+2. [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) i [BACKLOG](docs/BACKLOG.md).
+3. [TASK-049/ADR-061–062](docs/research/ACTION_VALUE_ROBUSTNESS.md) za puni plan, nalaz i
+   ograničenja; [ADR-058](docs/research/CA_CORE_INTEGRATION.md) za opseg integracijske jezgre.
+4. Najnoviji zapisi u [odlukama](docs/specs/DECISION_RECORDS.md) i
+   [experiment logu](docs/research/EXPERIMENT_LOG.md).
+5. [Mapa koda](knowledge/code-map.md) za provjere ili implementaciju.
 
-## Šta čeka odluku (Harun)
+## Šta je predloženo, ali još nije odobreno
 
-- Merge PR-a #19.
-- Arhiviranje lokalnih rezultata faza 1 i 2 (vidi „Šta postoji samo lokalno“ ispod), npr. kao
-  privatni GitHub release kakav je `synthetic-policy-v1`.
-- Kako se računa šteta kad linija zauzme ćelije koje bi izgorjele (sada se računaju kao spašene).
-- Da li pokrenuti TASK-029/030 (iscrpna B=1 tablica i offline ocjena, samo TRAIN).
-- Koji je simulator glavni za poster; da li sintetički CA smije vidjeti vrijeme tekućeg
-  koraka; faza 3 (trening CA). Detalji: [NEXT_SESSION](docs/NEXT_SESSION.md), [BACKLOG](docs/BACKLOG.md).
+TASK-048 je prijedlog da se prije novog treninga napiše CA native-control/budget parity
+specifikacija: porediti forcing i observation vrijeme, akcije/masku, budžet i trajanje
+intervencije, no-op, horizon, nagradu i terminalna stanja između native CA i bridgea.
+Prvi deliverable je provjerljiva matrica razlika. Ne pokretati promjene ponašanja, novi
+trening, hiperparametarsku pretragu ili novi run bez zasebnog plana i odobrenja.
 
 ## Pravila koja važe za svakog ko nastavlja
 
@@ -91,9 +85,11 @@ gitu. Rezultati faza 1 i 2 se ne mogu obnoviti bez ponovnog pokretanja (vidi isp
    fajl čiji se hash ne slaže sa zamrznutim zapisom; na TRAIN-u se hash samo bilježi u
    izvještaj. Za poređenje s fazama 1 i 2 treba kopija tog fajla od Haruna; novi hash traži
    novi ADR prije korištenja VALIDATION-a. Manifest epizoda je u gitu (sha256 `013be9a1…`).
-4. Provjera: `$P -m unittest discover -s tests` (282 testa; u čistom checkoutu bez `.local/` dva
-   testa lokalnih podataka se preskaču),
-   `python3 scripts/validate_knowledge.py --strict`, `git diff --check`.
+4. Za završnu predaju prati provjere iz [AGENTS](AGENTS.md): puni unittest suite,
+   smoke CLI, `python3 scripts/validate_knowledge.py --strict` i `git diff --check`.
+   Posljednji TASK-049 legacy suite ispisao je 344 uspješna testa, ali nije uredno
+   završio proces; moderne/core i knowledge provjere su završile uredno. Vidi
+   [TASK-049 izvještaj](docs/research/ACTION_VALUE_ROBUSTNESS.md).
 
 **Šta postoji samo lokalno, na Harunovom računaru** (lokacije za orijentaciju, nisu preduslov
 za rad; za poređenje s fazama 1 i 2 treba kopija od Haruna, inače ~15 h ponovnog treninga i

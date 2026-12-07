@@ -1,8 +1,60 @@
 ---
 type: Handoff
-title: Naredni korak — pregled nakon faze 2 (2026-11-12)
+title: Naredni korak — TASK-048 specifikacija CA kontrole (2026-12-01)
 ---
 # Naredni korak
+
+## 2026-12-01 — TASK-049 je zatvoren; prije učenja razjasniti CA kontrolu
+
+Posljednji nalaz je [TASK-049/ADR-062](research/ACTION_VALUE_ROBUSTNESS.md).
+CA prosjek ostaje povoljan, ali jedna od tri spread realizacije je znatno slabija;
+near/better kriteriji nisu prošli. LOO je razvojna provjera na ranije korištenom
+TRAIN skupu, ne nezavisna potvrda. SimFire action-value rezultat je ispod reference.
+Nema aktivnog runa. Rezultate i njihove granice ne mijenjati; pregledati kompaktni
+JSON i audit opis u izvještaju prije planiranja novog eksperimenta.
+
+**Predloženi sljedeći zadatak — TASK-048, još nije odobren:** napraviti samo
+specifikaciju CA native-control i budžetske parnosti. Uporediti native CA s
+common-control bridgeom za observation/forcing vrijeme, legalne akcije i maske,
+potrošnju i trajanje linije, no-op, horizon, nagradu i završne maske. Prvi izlaz
+treba biti tabela razlika i mali skup provjerljivih parity uslova; promjena
+ponašanja ide tek poslije testa i zasebne odluke. Time bismo utvrdili šta agent
+zaista može kontrolisati prije novog treninga.
+
+Ne pokretati novi trening, parametrizaciju ili optimizer pretragu u sklopu ovog
+hand-offa. Ne otvarati VALIDATION/TEST 2024 i ne miješati CA širenja s nezavisnim
+požarima. Ako TASK-048 bude odobren, preregistrirati budžete i uparene scenarije
+prije računanja; zatim prvo ispitati parity, pa odlučiti da li vrijedi nastaviti
+učenje. `codex/action-value-pilot` commit `f14c35e5` je pushan; main/PR #22 nisu
+mijenjani i nema mergea.
+
+## 2026-11-28 — TASK-049 završen; odabrati narednu fazu
+
+[Šira provjera i ograničenja](research/ACTION_VALUE_ROBUSTNESS.md), ADR-062.
+CA pozitivan prosjek ostaje kroz tri širenja i LOO53/61, ali jedna realizacija
+je znatno slabija i svi near/better kriteriji false. Nema aktivnog posla ili
+razloga da se ponavlja isti run. Sve stare težine i nalazi sačuvani su nepromijenjeni.
+Legacy suite je poslije344assertionsOK zapeo pri gašenju (SIGTERM/143); napomena i sample su u izvještaju. Za review koristiti kompaktan izvještaj; dalji kandidati ili učenje na više spread
+realizacija zahtijevaju novi plan. TASK048 native control/budget parity ostaje
+odvojen predloženi zadatak. Bez automatskog mergea ili otvaranja holdouta.
+
+## 2026-11-28 — dovršiti TASK-049
+
+[Plan i pokretanje](research/ACTION_VALUE_ROBUSTNESS.md). Jedan zamrznuti CA model,
+dva dodatna spread seeda na16požara, pa LOO61 istog learnera. Prvo provjeriti lokalni
+status aktivnog runa; ne pokretati duplikat ili pretraživati parametre. Poslije
+audita zapisati sve rezultate i zaključiti širu provjeru. Realni holdouti zatvoreni.
+
+## 2026-11-28 — pokušaj završen; review nalaza prije nove faze
+
+[Rezultat, komande i ograničenja](research/ACTION_VALUE_PILOT.md), ADR-060.
+Nema aktivnog računanja ili razloga za ponovno treniranje istog kandidata.
+CA 14,74% prema 9,49% je pozitivan razvojni prosjek, ali frozen near/better kriterij
+nije prošao zbog nesigurnosti. SimFire rezultat je slab. Za review prikazati oba.
+`codex/action-value-pilot` čuva ovaj mali dodatak, PR22 ostaje neizmijenjen.
+Sljedeći korak je odluka o integraciji i odvojenom planu za širu CA provjeru /
+native control i budžete. Nema dodatne pretrage modela, automatskog mergea ili
+novog otvaranja realnog VALIDATION/TEST2024. Lokalni audit i sve provjere su gotovi.
 
 ## 2026-11-24 — manja grana spremna za provjeru
 
@@ -14,7 +66,7 @@ ugovor; bez novog optimizer testa ili automatskog treninga. TEST2024/noviVALIDAT
 Raniji zapisi ispod su historija i ne predstavljaju aktivne zadatke.
 
 
-## Najnovije — 2026-11-12: pregled završen; prvo provjera gornje granice na TRAIN-u
+## Historijski handoff — 2026-11-12: prijedlog nakon faze 2
 
 Faze 1 i 2 su gotove, a [pregled 2026-11-11](research/review-2026-11-11/SUMMARY.md) je
 odgovorio na pet pitanja nakon ADR-032. Polazna tačka za novu osobu ili agenta je

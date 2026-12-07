@@ -4,6 +4,26 @@ title: Work log
 ---
 # Work log
 
+2026-12-01 — Usklađeni STATUS, NEXT_SESSION, BACKLOG, HANDOFF, projektni kontekst
+i navigacija sa TASK-049/ADR-062. TASK-048 je eksplicitno prijedlog specifikacije
+CA native-control/budget parnosti, bez odobrenja za trening. Puni Python 3.12 suite:
+266 passed, 35 skipped, exit 0; smoke CLI i strict OKF 0.2 checker (85 Markdown
+fajlova) prošli. PyYAML je korišten iz postojećeg izolovanog SimFire venv-a jer ga
+sistemski Python nema. Povezani Google dokument nije ažuriran: Google Drive konektor
+je označen kao disabled by admin i nema aktivne Docs sesije.
+
+2026-11-28 — TASK049 širih provjera, plan6edb724c/kod e8ac6763 prije novih ishoda.
+Frozen CA tri širenja10,76/8,70%; LOO53/61 CA14,15/11,09%, SF2,21/7,30%.
+Spread1slabiji; svi near/better false. 1386mask-score i122fold audit PASS,
+bez novih hyperparametara/PPO-a/holdouta/mergea. Stari modeli ostali isti. Legacy344assertionsOK, naknadni shutdownzastoj zaustavljen SIGTERM143 i dokumentovan.
+
+2026-11-28 — Iz male integracije izdvojen codex/action-value-pilot. Plan eb96badb
+prije ishoda; prvo padajući test za front referencu, fix dbcddb6d i61/61parity,
+operativni17ef653f prije fittinga. Jedan ridge po backendu, run4,23min, CA14,74%
+prema9,49%, SF2,40% prema11,29%; široka CA nesigurnost ne prolazi frozen kriterije.
+1098mask-score / fit-only / statistički audit i337pinned/322modern/259core/CLI/knowledge
+PASS. Dopuna završena bez novog kandidata; PR22 neizmijenjen, nema aktivnog računanja.
+
 2026-11-24 — Na korisnikov zahtjev izdvojena mala integracija izmainf96f744f. Archive c4062a84 ostaje; bez optimizer/offline drivera i opširnih reporta. Encoder456opažaja byte-exact, native2backend maske jednake arhivi;326pinned/311modern(3skip)/248core(35skip) PASS. TASK046audit3072steps/384clipupdates/96storednativepaths PASS, oba kriterija false; bez novog treninga.
 
 2026-11-12 — Na Harunov zahtjev pet analiza nakon ADR-032 (subagenti, samo čitanje i TRAIN-only

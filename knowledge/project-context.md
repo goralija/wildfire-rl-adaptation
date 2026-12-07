@@ -1,9 +1,9 @@
 ---
 type: Project Context
 title: Projektni kontekst i stanje istraživanja
-description: Sažetak aktivnog SimFire/FEDS benchmarka, ADR-029 ispravki i otvorenih odluka.
+description: Sažetak posljednjih CA/SimFire nalaza, njihovih ograničenja i predloženog nastavka.
 status: stable
-generated: {by: "process:claude-code", at: "2026-11-04T03:45:00Z"}
+generated: {by: "process:codex", at: "2026-12-01T14:36:13Z"}
 sources:
   - resource: /docs/STATUS.md
   - resource: /docs/NEXT_SESSION.md
@@ -13,11 +13,24 @@ sources:
 ---
 # Projektni kontekst
 
-**Aktuelno — 2026-11-24:** [sažeta integracija i nastavak](../docs/research/CA_CORE_INTEGRATION.md), ADR-058.
-Za review koristiti `codex/ca-core-integration` izmaina; istraživačka historija je
-sačuvana na `codex/separate-clip-pilot`/c4062a84. Treninzi su završeni, nema aktivnog
-računanja ili nove optimizer iteracije. Nijedna varijanta nema potvrđenu RL prednost.
-Za duže odobrene poslove ostaje background/ETA preferenca; max3radnika+koordinator,nice19.
+## Trenutno stanje — 2026-12-01, ADR-062
+
+[TASK-049](../docs/research/ACTION_VALUE_ROBUSTNESS.md) je zadnja završena provjera.
+Frozen CA model daje 10,76% prema 8,70% najjače reference preko tri širenja, ali
+rezultat nije stabilan: u jednoj replici je 5,24% prema 12,43%. LOO na 61 TRAIN
+slučaju daje CA 14,15% prema 11,09%, a SimFire 2,21% prema 7,30%. Near/better
+kriteriji nisu prošli. To je razvojna usporedba na ranije korištenim slučajevima,
+ne nezavisni holdout, fizička validacija ili potvrda RL/budžetske prednosti.
+
+Nema aktivnog runa. Rezultat je na pushanoj grani `codex/action-value-pilot`
+(`f14c35e5`); `main` i PR #22 nisu mijenjani niti mergeani. Sljedeći prijedlog je
+TASK-048, specifikacija razlika između native CA kontrole i common-control bridgea
+prije novog treninga. Zadatak nije odobren za implementaciju ili računanje.
+TEST 2024 i stvarni VALIDATION ostaju zatvoreni.
+
+**Ranija integracijska osnova — ADR-058:** [sažeta jezgra](../docs/research/CA_CORE_INTEGRATION.md)
+zadržava runtime i testove; njena istorija je odvojena od action-value istraživanja.
+CA observation/native-unit parity nije riješena samim postojanjem te jezgre.
 
 
 MPVI projekat istražuje prilagodbu RL agenta različitim budžetima intervencija pri
@@ -26,14 +39,16 @@ su sažeti u [rubrici](../docs/research/REQUIREMENTS_AND_RUBRIC.md). Aktivni ben
 koristi SimFire, FPA-FOD početne uslove i FEDS-CONUS vremenske obode; stariji
 CFSDS/Cell2Fire rad ostaje odvojen i historijski.
 
-## Aktivni pravac
+## Istraživački pravac
 
 Korisnik je odabrao **SimFire + FPA-FOD + FEDS-CONUS**, uz FLE/ICS-209 samo kao
-ograničeni post-hoc kontekst. Split je po godini: train 2018/2019 (99 požara), validation
-2023 (20), test 2024 (zatvoren). Okvir obuhvata veće požare u deset zapadnih država i nije
-reprezentativan za sve požare. FEDS/FPA veza ostaje provisionalna.
+ograničeni post-hoc kontekst. Split je po godini: train 2018/2019 (98 aktivnih slučajeva),
+validation 2023 (20), test 2024 (zatvoren). Okvir obuhvata veće požare u deset zapadnih
+država i nije reprezentativan za sve požare. FEDS/FPA veza ostaje provisionalna. CA je
+drugi eksperimentalni backend, a u posljednjim action-value nalazima korišten je B1
+common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
 
-## Aktuelno — ADR-029, 2026-11-09: rezultati nevažeći, prvo ispravke
+## Historija SimFire/FEDS ponovnog pokretanja — ADR-029, 2026-11-09
 
 - **Greška.** gridMET uzorkovanje je svim požarima jedne godine davalo vrijeme prvog
   požara te godine (97/99 TRAIN, 19/20 VALIDATION). Ispravljeno u PR #3.
@@ -53,9 +68,9 @@ reprezentativan za sve požare. FEDS/FPA veza ostaje provisionalna.
   Većina politika nauči jedan fiksan smjer. Simulatorski rezultat, ne dokaz o gašenju. Faza 3
   čeka korisnikovu odluku; redoslijed je u [NEXT_SESSION](../docs/NEXT_SESSION.md).
 
-- **Pregled 2026-11-11.** Literatura i dijagnoza nakon faze 2, bez treninga: rezultat je
+- **Pregled 2026-11-11 (historijski).** Literatura i dijagnoza nakon faze 2, bez treninga: rezultat je
   očekivan; kratke epizode vjerovatno nisu uzrok; ključno je da li se najbolja linija može
-  predvidjeti iz opservacije. Plan TASK-028–033 i odluke koje čekaju:
+  predvidjeti iz opservacije. Tadašnji plan TASK-028–033 i odluke:
   [sažetak](../docs/research/review-2026-11-11/SUMMARY.md).
 
 ## Ranije — sintetički CA trening (ADR-028), 2026-11-05
@@ -103,9 +118,9 @@ reprezentativan za sve požare. FEDS/FPA veza ostaje provisionalna.
 
 ## Šta prvo raditi
 
-Aktuelni redoslijed je u [NEXT_SESSION](../docs/NEXT_SESSION.md) i
-[pregledu 2026-11-11](../docs/research/review-2026-11-11/SUMMARY.md); lista ispod je iz
-2026-11-04 i historijska.
+Aktuelni prijedlog i granice su u [NEXT_SESSION](../docs/NEXT_SESSION.md) i
+[BACKLOG](../docs/BACKLOG.md). Stari TASK-028–033 prijedlozi ispod potiču iz
+pregleda 2026-11-11 i historijski su; ne određuju naredni posao nakon ADR-062.
 
 1. Timski odlučiti o growth-aware gateu ili modelu zaustavljanja prije tvrdnje o
    kalibraciji, i o tome da li stress scenarij ostaje radni simulator.
