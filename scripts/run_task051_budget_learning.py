@@ -297,9 +297,30 @@ def pilot(args):
     print(json.dumps(timing, indent=2))
 
 
+def check_config(cfg):
+    """The frozen plan must match the tested module constants and the learner defaults."""
+    from wildfire_rl.common_control_rl import PPO_SETTINGS
+    expected = dict(
+        task="TASK-051",
+        seeds=dict(train=list(bl.TRAIN_SEEDS), eval=list(bl.EVAL_SEEDS)),
+        salts=dict(train=bl.TRAIN_SALT, eval=bl.EVAL_SALT),
+        variants=dict(train=list(bl.TRAIN_VARIANTS), eval=list(bl.EVAL_VARIANTS)),
+        min_noop_growth_cells=bl.MIN_GROWTH_CELLS, max_attempts=bl.MAX_ATTEMPTS,
+        base_budget=bl.BASE_BUDGET, target_budgets=list(bl.TARGET_BUDGETS),
+        eval_budgets=list(bl.EVAL_BUDGETS), policies=list(bl.RULES))
+    for key, value in expected.items():
+        if cfg.get(key) != value:
+            raise SystemExit("config %r differs from the tested module" % key)
+    if cfg["learner"]["settings"] != PPO_SETTINGS:
+        raise SystemExit("learner settings differ from common_control_rl.PPO_SETTINGS")
+    if len(cfg["learner"]["training_seeds"]) != 10:
+        raise SystemExit("ADR-030 requires 10 training seeds")
+
+
 def full(args):
     cfg_path = Path(args.config)
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    check_config(cfg)
     digest = sha256_file(cfg_path)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

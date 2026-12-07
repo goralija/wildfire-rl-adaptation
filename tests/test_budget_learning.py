@@ -244,6 +244,10 @@ class RunnerAnalysisTests(unittest.TestCase):
         self.assertFalse(out["safety"]["ft1_B1"]["non_inferior"])
         self.assertFalse(out["conclusions"]["finetuning_helps_B1"])
 
+    def test_config_must_match_the_tested_constants(self):
+        with self.assertRaises(SystemExit):
+            _runner().check_config(dict(task="TASK-051", seeds=dict(train=[1], eval=[2])))
+
     def test_unpaired_agent_rows_are_refused(self):
         self.agents = [r for r in self.agents if not (r["seed"] == 2 and r["case"] == "f0@e:1")]
         with self.assertRaises(ValueError):
