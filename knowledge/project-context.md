@@ -13,12 +13,19 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-07, ADR-070: `dispatch` je platforma
+## Najnovije — 2026-12-08, ADR-072: plan TASK-051 zamrznut
+
+[Plan TASK-051](../docs/research/TASK_051_PLAN.md) je zamrznut poslije timing pilota
+(`configs/frozen/task-051-budget-learning-v1.json`): 10 MaskablePPO agenata na `dispatch`,
+osnova na B=2, fine-tune na B=1 i B=4, kontrola, 6 primarnih testova uz Holm, sigurnost kao
+uslov. Procjena je ~35 h na 3 radnika. Trening nije pokrenut.
+
+## 2026-12-07, ADR-070: `dispatch` je platforma
 
 Tim je izabrao `DispatchLineEnv`; `timed` je mjerno jači, ali `dispatch` reaguje na budžet i
 realniji je ([sva mjerenja](../docs/research/PLATFORM_CHOICE.md)). PR-ovi #23–#25, #29 i #28 su
 u `main`-u, a #26 je otvoren kao rezerva. [Plan TASK-051](../docs/research/TASK_051_PLAN.md)
-(ADR-071) je predložen i čeka odobrenje tima. Postojeći dokazi CA naspram SimFire-a i plan
+(ADR-071) je tada bio predložen. Postojeći dokazi CA naspram SimFire-a i plan
 poštenog mjerenja: [TASK-056](../docs/research/CA_VS_SIMFIRE_EVIDENCE.md).
 
 ## 2026-12-07, review PR-ova #24–#29

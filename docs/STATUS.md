@@ -1,7 +1,9 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-07
+title: Trenutno stanje — 2026-12-08
 sources:
+- resource: /docs/research/TASK_051_PLAN.md
+- resource: /configs/frozen/task-051-budget-learning-v1.json
 - resource: /docs/research/BUDGET_RESPONSE_CHECK.md
 - resource: /reports/synthetic/budget-response-check-v1.json
 - resource: /docs/research/CA_PHASE_B_COMPARISON.md
@@ -11,7 +13,26 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-07
+# Trenutno stanje — 2026-12-08
+
+## 2026-12-08 — plan TASK-051 zamrznut (ADR-072); trening nije pokrenut
+
+- **Kod i testovi:**
+  - `src/wildfire_rl/budget_learning.py` i `scripts/run_task051_budget_learning.py`;
+  - testovi napisani prije koda, uključujući paritet pravila sa zamrznutim runnerom na
+    B ∈ {1, 2, 4} i cijeli lanac poslova s nastavkom poslije prekida.
+- **Nalaz:** kad se požar ugasi prije 36 h, `DispatchLineEnv.policy_view()` nema sat odluke.
+  Pravila tada igraju no-op, kao zamrznuti runner. Okruženje nije mijenjano.
+- **Timing pilot** (samo vrijeme, posebni seedovi), 3 radnika istovremeno: trening 0,73 s po
+  odluci, ocjena 2,7 s po epizodi, oracle 442 s po požaru. Procjena je ~106 radnih sati, oko
+  35 h. Korisnik je izabrao plan bez skraćenja, pa je granica 40 h.
+- **Freeze:** [`configs/frozen/task-051-budget-learning-v1.json`](../configs/frozen/task-051-budget-learning-v1.json)
+  (`ef29c0bf…`), [plan](research/TASK_051_PLAN.md), ADR-072. Trening kreće tek na korisnikov znak.
+- **TASK-056 podaci (TRAIN 2018/2019) preuzeti na ovom računaru:**
+  - FEDS perimetri i fireline (MD5 provjeren) i gridMET;
+  - LANDFIRE za svih 98 TRAIN požara: fuel i teren su identični commitovanom izvještaju;
+  - maske početnog stanja se razlikuju jer je taj izvještaj iz 2026-11-03, prije popravke
+    ADR-029/030; commitovani izvještaj nije mijenjan.
 
 ## 2026-12-07 — tim je izabrao `dispatch` (ADR-070); PR-ovi spojeni; plan TASK-051 predložen
 

@@ -4,10 +4,10 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**Aktuelno — 2026-12-07, ADR-070:** sintetički CA put. Tim je izabrao `dispatch` platformu
-([izbor i sva mjerenja](docs/research/PLATFORM_CHOICE.md)); PR-ovi #23–#25, #29 i #28 su u
-`main`-u, a #26 (`timed`) je otvoren kao rezerva. Sljedeće je odobrenje
-[plana TASK-051](docs/research/TASK_051_PLAN.md) (ADR-071, predloženo), pa trening po planu.
+**Aktuelno — 2026-12-08, ADR-072:** sintetički CA put na `dispatch` platformi
+([izbor i sva mjerenja](docs/research/PLATFORM_CHOICE.md), ADR-070; #26 `timed` je otvoren kao
+rezerva). [Plan TASK-051](docs/research/TASK_051_PLAN.md) je zamrznut poslije timing pilota
+(~35 h na 3 radnika). Trening nije pokrenut i kreće tek na korisnikov znak.
 Dugi poslovi: najviše 4 procesa (3 radnika i koordinator), niži prioritet procesa, uz najavu
 trajanja. Na Windowsu treba `core.autocrlf false` za hash testove.
 

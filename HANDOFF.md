@@ -4,7 +4,7 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-Stanje **2026-12-07** (poslije mergea). Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
+Stanje **2026-12-08** (plan TASK-051 zamrznut). Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
 
 ## Gdje je projekat (jedan pasus)
 
@@ -22,8 +22,9 @@ jednostavnih pravila, i pomaže li fine-tuning za zadani B.
 - **Platforma (ADR-070, 2026-12-07):** tim je izabrao `dispatch` ([`DispatchLineEnv`](docs/research/DISPATCH_CONTROL_ENV.md),
   prava ekipa koja putuje, kopa i povlači se). `timed` je mjerno jači, ali je izbor `dispatch`
   jer reaguje na budžet i mnogo je realniji ([sva mjerenja](docs/research/PLATFORM_CHOICE.md)).
-- **Sljedeće:** tim odobrava [plan TASK-051](docs/research/TASK_051_PLAN.md) (ADR-071,
-  predloženo), pa testovi, runner, timing pilot, freeze i trening.
+- **TASK-051 (ADR-072, 2026-12-08):** [plan](docs/research/TASK_051_PLAN.md) je zamrznut;
+  testovi, runner i timing pilot su urađeni. Trening (~35 h na 3 radnika) kreće tek na
+  korisnikov znak.
 
 Nema dokaza o RL prednosti, fizičkoj validnosti simulatora ni koristi u stvarnom gašenju.
 TEST 2024 i VALIDATION ostaju zatvoreni.

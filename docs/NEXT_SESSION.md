@@ -1,8 +1,23 @@
 ---
 type: Handoff
-title: Naredni korak — plan TASK-051 na `dispatch` platformi (2026-12-07)
+title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
+
+## 2026-12-08 — plan TASK-051 zamrznut; sljedeće je trening na korisnikov znak
+
+1. **Trening TASK-051** (~35 h na 3 radnika, niži prioritet), komandom iz
+   [plana](research/TASK_051_PLAN.md#zamrznuto-2026-12-08-adr-072). Prekinut run se nastavlja
+   istom komandom.
+2. **Poslije runa:**
+   - izvještaj `reports/synthetic/task-051-budget-learning-v1.json`;
+   - ADR s rezultatom, mehanički po pravilu iz ADR-072;
+   - dokumentacija;
+   - PR na `f/task-055-dispatch-platform` (#30).
+3. **TASK-056:** ulazi su preuzeti. Sljedeće:
+   - preregistracija poređenja;
+   - kopiranje audit modula iz arhive `c4062a84`;
+   - SimFire runtime (Python 3.9 i C++ Build Tools), uz odobrenje.
 
 ## 2026-12-07 — `dispatch` izabran i spojen; sljedeće je odobrenje plana TASK-051
 
