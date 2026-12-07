@@ -135,8 +135,13 @@ mjerenja vremena.
 - **Uzorak:** 36 slučajeva, 3.608 epizoda, ~18 min na 3 radnika.
   - 24 od 60 seedova je isključeno, jer ni u 32 pokušaja nisu dali požar od 500 ćelija. Pilot
     (6/6 prihvaćeno) je to potcijenio. Pravilo zavisi samo od no-op rasta i nije mijenjano.
-  - No-op rast: medijan 1.465 ćelija (534–4.482), nijedan dodir s rubom. To je ~13× veće od
-    požara faze B.
+  - No-op rast: medijan 1.366 ćelija (534–4.482), nijedan dodir s rubom. To je ~12× veće od
+    požara faze B (medijan 110).
+  - *Ispravka 2026-12-07 (review):* ranije je ovdje pisalo 1.465 i ~13×. Skripta je za paran
+    broj slučajeva uzimala gornji srednji element, a ne medijan. Polje
+    `stages.timed.noop_new_cells.median` u commitovanom izvještaju još nosi 1.465, jer izvještaj
+    nije regenerisan. Skripta je ispravljena (`growth_summary`), a test računa 1.366 iz
+    per-case vrijednosti istog izvještaja. Nijedna druga brojka ni odluka se ne mijenja.
 
 | Metrika (`timed`) | Vrijednost | 95% interval |
 |---|---:|---|
@@ -159,8 +164,13 @@ s filterom no-op rasta ≥ 500 ćelija.
 - **Raspodjela:** R1 je pozitivan u 25 slučajeva, negativan u 3, a nula u 8.
   - **Medijan je samo +1,0 pp.** Prosjek nose požari na kojima dodatne smjene mnogo pomažu.
   - Bez bilo kojeg jednog slučaja R1 ostaje između +10,1 i +13,1 pp.
-- **Mali nazivnik:** jedan slučaj ima alternativni no-op rast ispod 100 ćelija; tu je cross-seed
-  B=1 −64%. Bez njega R1 = +12,7 pp [+6,0; +20,4].
+- **Najveći negativni slučaj:** u `phaseb-71051-0` (alternativni no-op rast 516 ćelija) plan je
+  na drugom seedu −64% na svim budžetima, pa mu je R1 = 0. Bez njega R1 = +12,7 pp [+6,0; +20,4].
+- **Mali nazivnik na drugom seedu:** prag od 500 ćelija važi samo za originalni seed. Na drugom
+  seedu 6 od 36 slučajeva raste manje od 500 ćelija, a `phaseb-71040-29` samo 5 ćelija (tamo su
+  sve cross-seed vrijednosti 0). TASK-051 zato treba prag primijeniti na svaki evaluirani seed.
+- *Ispravka 2026-12-07 (review):* ranije je ova stavka −64% pripisivala slučaju s alternativnim
+  no-op rastom ispod 100 ćelija. To je bio drugi slučaj; brojka +12,7 pp je ostala tačna.
 
 ### Šta rezultat znači (tumačenje)
 
@@ -177,6 +187,11 @@ s filterom no-op rasta ≥ 500 ćelija.
   - uzorak treba uzeti s ovim filterom;
   - ocjenjivati treba na drugim seedovima širenja, ne samo na drugim požarima;
   - studija budžeta je smislena, ali je efekat jako različit od požara do požara (medijan 1 pp).
+  - *Dopuna 2026-12-07 (review):* `budget_response.spread_variant(case, salt, k)` daje isti
+    požar s drugim determinističkim seedom širenja. Funkcija odbija već potrošene „soli“
+    (`TASK048-alt` iz faze B i TASK-053, `TASK040`), pa TASK-051 mora deklarisati svoje, npr.
+    odvojene za trening i za ocjenu. Ime slučaja dobija `@sol:k`, pa se varijante u izvještajima
+    ne miješaju.
 
 ### Granice rezultata
 
@@ -200,7 +215,7 @@ procedurom ([`run_budget_response_descriptive.py`](../../scripts/run_budget_resp
 ### Rezultat dopune: `timed` naspram `dispatch` na istih 36 požara
 
 [Izvještaj](../../reports/synthetic/budget-response-descriptive-v1.json); `dispatch` je trajao
-42 min na 3 radnika, ~192 s po slučaju naspram ~65 s za `timed`.
+42 min na 3 radnika u prvom runu, ~192 s po slučaju naspram ~65 s za `timed`.
 Ponovljen na commitu `dbada1d` nakon prestrukturiranja PR-ova; sve brojke su identične prvom
 runu na `ff57a16`, a razlikuje se samo vrijeme (~216 s po slučaju).
 

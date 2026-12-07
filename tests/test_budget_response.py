@@ -13,8 +13,22 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("optional NumPy/SciPy/Gym required: %s" % exc)
 
+import importlib.util
+import json
+from pathlib import Path
+
 from wildfire_rl import budget_response as br
 from wildfire_rl import ca_phase_b as pb
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_runner():
+    path = ROOT / "scripts" / "run_budget_response_check.py"
+    spec = importlib.util.spec_from_file_location("run_budget_response_check", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 _CASE = {}
 
@@ -64,6 +78,19 @@ class SequencePolicyTests(unittest.TestCase):
         short = pb.run_episode(case, "timed", br.sequence_policy((3, 1)), 2, noop=noop)
         long = pb.run_episode(case, "timed", br.sequence_policy((3, 1)), 4, noop=noop)
         self.assertEqual(short["charged_damage_cells"], long["charged_damage_cells"])
+
+    def test_unused_budget_equals_the_shorter_budget_in_dispatch(self):
+        # The descriptive dispatch stage (ADR-068) relies on the same invariant.
+        case = small_case()
+        noop = pb.noop_final(case)
+        short = pb.run_episode(case, "dispatch", br.sequence_policy((3, 1)), 2, noop=noop,
+                               keep_masks=True)
+        long = pb.run_episode(case, "dispatch", br.sequence_policy((3, 1)), 4, noop=noop,
+                              keep_masks=True)
+        self.assertEqual(short["charged_damage_cells"], long["charged_damage_cells"])
+        np.testing.assert_array_equal(short["line_mask"], long["line_mask"])
+        np.testing.assert_array_equal(short["burned_mask"], long["burned_mask"])
+        self.assertEqual(short["close_calls"], long["close_calls"])
 
 
     def test_capped_policy_plan_keeps_its_number_of_shifts(self):
@@ -129,6 +156,57 @@ class CaseSelectionTests(unittest.TestCase):
         case, info = br.make_large_case(70001, shape=(64, 64), min_growth_cells=10 ** 6, max_attempts=2)
         self.assertIsNone(case)
         self.assertIn("no growing synthetic fire", info["excluded"])
+
+
+class SpreadVariantTests(unittest.TestCase):
+    """Fresh spread seeds for TASK-051 (review 2026-12-07)."""
+
+    def test_variant_keeps_the_fire_and_changes_only_seed_and_name(self):
+        case = small_case()
+        v = br.spread_variant(case, "TASK051-train", 0)
+        self.assertNotEqual(v.seed, case.seed)
+        self.assertEqual(v.name, case.name + "@TASK051-train:0")
+        np.testing.assert_array_equal(v.landscape.fuel, case.landscape.fuel)
+        np.testing.assert_array_equal(v.front, case.front)
+        np.testing.assert_array_equal(v.scar, case.scar)
+        self.assertEqual(v.weather, case.weather)
+        self.assertEqual(v.params, case.params)
+
+    def test_variants_are_deterministic_and_distinct(self):
+        case = small_case()
+        seeds = [br.spread_variant(case, "TASK051-train", k).seed for k in range(5)]
+        self.assertEqual(seeds, [br.spread_variant(case, "TASK051-train", k).seed for k in range(5)])
+        self.assertEqual(len(set(seeds)), 5)
+        other = br.spread_variant(case, "TASK051-eval", 0).seed
+        self.assertNotIn(other, seeds)
+        self.assertNotIn(pb.with_other_seed(case).seed, seeds + [other])
+        self.assertTrue(all(0 <= s < 2 ** 31 for s in seeds))
+
+    def test_salts_already_used_are_refused(self):
+        case = small_case()
+        for salt in ("TASK048-alt", "TASK040", "", "a:b"):
+            with self.assertRaises(ValueError):
+                br.spread_variant(case, salt, 0)
+        with self.assertRaises(ValueError):
+            br.spread_variant(case, "TASK051-train", -1)
+
+
+class ReportTests(unittest.TestCase):
+    def test_growth_summary_uses_the_true_median(self):
+        runner = load_runner()
+        self.assertEqual(runner.growth_summary([4, 1, 3, 2]), dict(median=2.5, min=1, max=4))
+        self.assertEqual(runner.growth_summary([5, 1, 3]), dict(median=3.0, min=1, max=5))
+
+    def test_committed_report_median_is_corrected_in_the_text(self):
+        # The committed report (run before the fix) stores the upper middle element of
+        # 36 values; the true median of its own per-case values is 1366 (ADR-068 note).
+        report = json.loads((ROOT / "reports" / "synthetic" / "budget-response-check-v1.json")
+                            .read_text(encoding="utf-8"))
+        timed = report["stages"]["timed"]
+        values = [c["noop_new_cells"] for c in timed["per_case"].values()]
+        self.assertEqual(len(values), 36)
+        self.assertEqual(load_runner().growth_summary(values)["median"], 1366.0)
+        self.assertEqual(timed["noop_new_cells"]["median"], 1465.0)
 
 
 class SummaryTests(unittest.TestCase):
