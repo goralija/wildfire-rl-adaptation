@@ -2,12 +2,36 @@
 type: Project Status
 title: Trenutno stanje — 2026-12-06
 sources:
+- resource: /docs/research/CA_PHASE_B_COMPARISON.md
+- resource: /reports/synthetic/ca-phase-b-comparison-v1.json
 - resource: /docs/research/CA_CONTROL_PARITY.md
 - resource: /docs/research/ACTION_VALUE_ROBUSTNESS.md
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
 # Trenutno stanje — 2026-12-06
+
+## 2026-12-06 — TASK-048 faza B: platforma za studiju budžeta izabrana (ADR-065)
+
+Sve tri opcije iz ADR-063 su isprobane na istih 59 sintetičkih požara (6.372 epizode,
+CRN, 48 h + 12 h). Plan i pravilo su zamrznuti prije ishoda (ADR-064).
+[Plan, rezultat i tumačenje](research/CA_PHASE_B_COMPARISON.md).
+
+- **Izbor: `timed` (opcija b).** Linija se gradi brzinom jedne ekipe tokom smjene od 12 h,
+  na 4 ćelije od fronta.
+  - Budžet ima mjerljiv efekat: `downwind` B4−B1 = +1,7 pp [0,1; 3,8].
+  - Headroom za izbor sektora je 12,8 pp.
+- **`dispatch` (opcija a) je tijesno drugi.** M1 [−0,04; 3,0] nije prošao; 153 bliska
+  susreta, 0 gubitaka. Ostaje razvojni kandidat.
+- **`instant` (sadašnji bridge) je optimističan:** oracle 45,6% naspram 19,9% za `timed`.
+  Veći dio razlike dolazi od udaljenosti linije od fronta.
+- **Usklađivanje (c):** obavezni su jedan faktor vjetra (P-12, efekat 566%), isti CRN seed
+  (P-13, 54%) i isti raster (P-10, 47%, mehanizam su slučajni brojevi). Urbano (P-11) ne
+  mijenja rast na ovom uzorku.
+- **Budžet slabo mijenja ishod na malim sintetičkim požarima.** Sljedeći plan mora to uzeti
+  u obzir.
+
+Nema učenja, VALIDATION-a ni TEST-a 2024. Rezultat je sintetički, ne fizička validacija.
 
 ## 2026-12-06 — TASK-048 faza A: paritet CA kontrole zapisan (ADR-063, predloženo)
 

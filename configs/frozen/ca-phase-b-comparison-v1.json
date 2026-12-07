@@ -1,0 +1,58 @@
+{
+  "schema_version": "ca-phase-b-comparison-plan/1.0",
+  "task": "TASK-048 phase B",
+  "adr": "ADR-064",
+  "status": "frozen before any analysed outcome",
+  "pilot_timing": "3 pilot seeds, timing only (outcomes not analysed): about 100 s per case on one worker (instant 14 s, timed 15 s, timed_s2 14 s, dispatch 48 s); 60 cases with 3 workers estimated at 35 min",
+  "data": "synthetic procedural fires only (native generator); no FEDS, VALIDATION or TEST 2024 data",
+  "question": "Which line-control variant should carry the budget-adaptation study, and which ADR-063 alignment rows are materially needed?",
+  "version": "ca-phase-b-v1",
+  "shape": [256, 256],
+  "wind_adjustment": 0.1,
+  "min_noop_growth_cells": 30,
+  "seeds": [70000, 70001, 70002, 70003, 70004, 70005, 70006, 70007, 70008, 70009, 70010, 70011, 70012, 70013, 70014, 70015, 70016, 70017, 70018, 70019, 70020, 70021, 70022, 70023, 70024, 70025, 70026, 70027, 70028, 70029, 70030, 70031, 70032, 70033, 70034, 70035, 70036, 70037, 70038, 70039, 70040, 70041, 70042, 70043, 70044, 70045, 70046, 70047, 70048, 70049, 70050, 70051, 70052, 70053, 70054, 70055, 70056, 70057, 70058, 70059],
+  "pilot_seeds": [69990, 69991, 69992],
+  "seed_namespace_note": "70000-70059 analysed, 69990-69992 timing pilot only; disjoint from the documented synthetic acceptance seeds 0-255 and training draws >= 1,000,000",
+  "modes": ["instant", "timed", "timed_s2", "dispatch"],
+  "primary_modes": ["instant", "timed", "dispatch"],
+  "mode_roles": {
+    "instant": "reference: current bridge geometry, reproduces CABridgeEnv",
+    "timed": "option (b): bridge line built at one hand crew's rate, no travel, standoff 4",
+    "timed_s2": "secondary: option (b) at the bridge standoff 2 (standoff effect only)",
+    "dispatch": "option (a): native crew dispatch, travel, build and LCES retreat, standoff 4"
+  },
+  "standoff": {"instant": 2, "timed": 4, "timed_s2": 2, "dispatch": 4},
+  "budgets": [1, 2, 4],
+  "policies": ["sector0", "sector1", "sector2", "sector3", "sector4", "sector5", "sector6", "sector7", "downwind"],
+  "decision_hours": [0, 12, 24, 36],
+  "horizon_hours": 48,
+  "tail_hours": 12,
+  "shift_hours": 12,
+  "outcome": "charged saved fraction = (no-op new cells - charged agent damage) / no-op new cells, unweighted, line-footprint charge, same-seed no-op at 60 h",
+  "metrics": {
+    "M0_effect": "mean over cases of the per-case best policy (oracle) at B=1",
+    "M1_budget_response": "paired mean downwind(B=4) - downwind(B=1), 95% case bootstrap 10000 resamples seed 0",
+    "M2_headroom": "mean per-case best fixed sector minus best single fixed sector over all cases, B=1",
+    "M3_signal_to_noise": "mean within-case sd across the 8 fixed sectors / between-case sd, B=1",
+    "M4_cost": "median wall seconds per B=1 fixed-sector episode",
+    "M5_safety": "dispatch units lost and close calls (reported, not a criterion)",
+    "M6_line_cells_per_shift": "mean line cells per dispatched shift, B=1"
+  },
+  "decision": {
+    "eligible": "M1 lower 95% bound > 0 and M0 >= 0.01",
+    "rule": "among eligible new modes (timed, dispatch): choose dispatch if its headroom >= headroom_ratio x best eligible headroom and its cost <= max_cost_ratio x instant cost; otherwise the eligible new mode (cost-admissible) with the largest headroom; if no new mode is eligible keep instant if eligible, else none",
+    "headroom_ratio": 0.5,
+    "max_cost_ratio": 20.0,
+    "min_oracle_b1": 0.01,
+    "alignment_threshold": 0.10,
+    "alignment_rule": "an ADR-063 row (P-10 crop 128, P-11 urban nonfuel, P-12 wind x3, P-13 other seed) is required to be aligned when the median relative change of no-op new cells versus the aligned case is >= alignment_threshold"
+  },
+  "resources": {"workers": 3, "priority": "nice 19 or Windows BELOW_NORMAL", "threads": 1, "paid_compute": false},
+  "closed": ["FEDS real cases (inputs not on this machine)", "VALIDATION", "TEST 2024", "training", "merge"],
+  "limitations": [
+    "synthetic fires are not real fires; this decides an environment design, not a field effect",
+    "dispatch uses a scripted foreman steering every 2-minute substep; physics, rates and retreat are native",
+    "timed and dispatch re-anchor the sector line on the current front at most once per hour when the target is exhausted",
+    "B=4 uses every decision; per-shift budgets are numerically comparable across modes, unlike the native roster"
+  ]
+}

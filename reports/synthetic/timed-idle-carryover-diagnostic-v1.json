@@ -1,0 +1,190 @@
+{
+  "budgets": [
+    1,
+    2,
+    4
+  ],
+  "change": "charged saved fraction with banked idle minutes (frozen) minus with idle minutes lost; positive = banking helps",
+  "code_commit": "4189a18dc1329d0aad43c4fdbc8e3489be68e5ee",
+  "data": "synthetic procedural fires only; no FEDS, VALIDATION or TEST 2024 data",
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9",
+    "workers": 3
+  },
+  "policies": [
+    "sector0",
+    "sector1",
+    "sector2",
+    "sector3",
+    "sector4",
+    "sector5",
+    "sector6",
+    "sector7",
+    "downwind"
+  ],
+  "purpose": "review diagnostic of the frozen ca_phase_b timed build clock; not a pre-registered experiment and not used for any decision rule",
+  "samples": {
+    "phase-b": {
+      "generator": {
+        "config": "configs/frozen/ca-phase-b-comparison-v1.json",
+        "max_attempts": 16,
+        "min_noop_growth_cells": 30,
+        "seeds": [
+          70000,
+          70059
+        ]
+      },
+      "summary": {
+        "B1": {
+          "episodes_changed": 16,
+          "episodes_with_a_line": 531,
+          "idle_minutes_per_shift": 55.42372881355932,
+          "line_cells_per_shift_banked": 11.76647834274953,
+          "line_cells_per_shift_lost": 11.418079096045197,
+          "max_change_pp": 3.0303030303030303,
+          "mean_change_pp": -0.05409912180194612,
+          "min_change_pp": -12.121212121212121,
+          "oracle_mean_banked": 0.19856371007478596,
+          "oracle_mean_lost": 0.20123241945727627
+        },
+        "B2": {
+          "episodes_changed": 26,
+          "episodes_with_a_line": 531,
+          "idle_minutes_per_shift": 92.07532956685499,
+          "line_cells_per_shift_banked": 10.850282485875706,
+          "line_cells_per_shift_lost": 10.468926553672317,
+          "max_change_pp": 9.392265193370164,
+          "mean_change_pp": -0.004137216202756498,
+          "min_change_pp": -6.818181818181815,
+          "oracle_mean_banked": 0.20620190436797906,
+          "oracle_mean_lost": 0.2075668308019868
+        },
+        "B4": {
+          "episodes_changed": 39,
+          "episodes_with_a_line": 531,
+          "idle_minutes_per_shift": 111.42278719397363,
+          "line_cells_per_shift_banked": 10.325172630257375,
+          "line_cells_per_shift_lost": 10.268675455116131,
+          "max_change_pp": 2.826855123674912,
+          "mean_change_pp": -0.017003625574614684,
+          "min_change_pp": -6.81818181818182,
+          "oracle_mean_banked": 0.20314545780960244,
+          "oracle_mean_lost": 0.20602688982765777
+        },
+        "cases": 59,
+        "downwind_b4_minus_b1_banked": {
+          "ci95": [
+            0.0012271810123085467,
+            0.038454721522296974
+          ],
+          "mean": 0.017346437265967476
+        },
+        "downwind_b4_minus_b1_lost": {
+          "ci95": [
+            -0.0016798869376711593,
+            0.037328288870835356
+          ],
+          "mean": 0.015864316863941793
+        },
+        "episodes": 1593,
+        "excluded_seeds": [
+          70033
+        ]
+      }
+    },
+    "task-053-large": {
+      "generator": {
+        "config": "configs/frozen/budget-response-check-v1.json",
+        "max_attempts": 32,
+        "min_noop_growth_cells": 500,
+        "seeds": [
+          71000,
+          71059
+        ]
+      },
+      "summary": {
+        "B1": {
+          "episodes_changed": 21,
+          "episodes_with_a_line": 324,
+          "idle_minutes_per_shift": 26.117283950617285,
+          "line_cells_per_shift_banked": 11.222222222222221,
+          "line_cells_per_shift_lost": 10.959876543209877,
+          "max_change_pp": 11.385199240986719,
+          "mean_change_pp": 0.05291204584866782,
+          "min_change_pp": -1.1294526498696777,
+          "oracle_mean_banked": 0.2815932761709247,
+          "oracle_mean_lost": 0.2785867552702634
+        },
+        "B2": {
+          "episodes_changed": 34,
+          "episodes_with_a_line": 324,
+          "idle_minutes_per_shift": 28.660493827160494,
+          "line_cells_per_shift_banked": 11.108024691358025,
+          "line_cells_per_shift_lost": 10.88425925925926,
+          "max_change_pp": 35.47297297297297,
+          "mean_change_pp": 0.3140178138104524,
+          "min_change_pp": -4.138851802403204,
+          "oracle_mean_banked": 0.3212740077026873,
+          "oracle_mean_lost": 0.31603280564496533
+        },
+        "B4": {
+          "episodes_changed": 56,
+          "episodes_with_a_line": 324,
+          "idle_minutes_per_shift": 40.26800411522633,
+          "line_cells_per_shift_banked": 10.89017489711934,
+          "line_cells_per_shift_lost": 10.83641975308642,
+          "max_change_pp": 17.54487550665894,
+          "mean_change_pp": 0.17791255415548166,
+          "min_change_pp": -4.361370716510904,
+          "oracle_mean_banked": 0.3514125517854378,
+          "oracle_mean_lost": 0.34750876552644483
+        },
+        "cases": 36,
+        "downwind_b4_minus_b1_banked": {
+          "ci95": [
+            0.032482702408195334,
+            0.1304695193457334
+          ],
+          "mean": 0.07715813433814632
+        },
+        "downwind_b4_minus_b1_lost": {
+          "ci95": [
+            0.03119345111111556,
+            0.12449709626180605
+          ],
+          "mean": 0.07402395613974971
+        },
+        "episodes": 972,
+        "excluded_seeds": [
+          71002,
+          71004,
+          71007,
+          71008,
+          71009,
+          71010,
+          71011,
+          71013,
+          71014,
+          71016,
+          71017,
+          71021,
+          71024,
+          71025,
+          71029,
+          71033,
+          71034,
+          71038,
+          71039,
+          71044,
+          71046,
+          71049,
+          71055,
+          71059
+        ]
+      }
+    }
+  },
+  "schema_version": "timed-idle-carryover-diagnostic/1.0",
+  "wall_seconds": 1955.7
+}

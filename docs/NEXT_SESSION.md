@@ -1,8 +1,49 @@
 ---
 type: Handoff
-title: Naredni korak — odluka o TASK-048 fazi B (2026-12-06)
+title: Naredni korak — TASK-050 platforma timed i put do završetka (2026-12-06)
 ---
 # Naredni korak
+
+## 2026-12-06 — TASK-048 zatvoren; sljedeće je TASK-050
+
+ADR-065 je izabrao `timed` za platformu studije budžeta i propisao usklađivanje vjetra, CRN
+seeda i rastera ([rezultat](research/CA_PHASE_B_COMPARISON.md)). Redoslijed dalje; svaki
+korak je zaseban PR, a eksperimenti traže preregistraciju:
+
+1. **TASK-050: `timed` kao Gym okruženje.** Bez računanja, oko 1 dan.
+   - `Discrete(9)`, budžet B ∈ {0, 1, 2, 4} u opažanju, isti ugovor kao `CommonControlEnv`;
+   - logika iz `ca_phase_b.py` se ponovo koristi;
+   - testovi prvo: CRN, budžet, gradnja ekipe, reprodukcija ishoda iz ADR-065.
+2. **TASK-051: preregistrovan sintetički pilot učenja i adaptacije budžetu.** 1–2 dana,
+   računanje nekoliko sati.
+   - Uzorak su veći požari, jer budžet na malim požarima slabo djeluje (ADR-065).
+   - Učenik se trenira na jednom B, a zatim se poredi: fine-tune na drugom B, isti učenik
+     bez fine-tuninga i fiksne politike.
+   - To je pitanje profesora.
+   - `torch` i `sb3` nisu instalirani na Windows računaru; action-value učenik (`numpy`) radi.
+3. **TASK-052: ista platforma na stvarnim FEDS TRAIN početcima.** 1–2 dana. Traži ulaze s
+   Harunovog računara ili ponovnu izgradnju iz javnih izvora, kao i preregistraciju.
+4. **TASK-007: prioritetna (urbana) područja na platformi.** Oko 1 dan. Prvo jedno pravilo
+   za gorivo 91 (P-11), pa težinska metrika kao sekundarni ishod.
+5. **TASK-009: sinteza, grafikoni i poster.** 1–2 dana.
+6. **Opcionalno, odluka tima:** jedan unaprijed registrovan VALIDATION, pa TEST 2024 samo
+   za zaključane politike, kao završni obračun.
+
+### Kada je projekat završen (definicija)
+
+Projekat je završen kad su ispunjena sva četiri uslova:
+1. Na izabranoj platformi postoji preregistrovan odgovor na pitanje da li fine-tuning za
+   zadani budžet pomaže u odnosu na zamrznutog agenta i heuristike. Pozitivan ili negativan
+   ishod je jednako validan.
+2. Odgovor je provjeren bar na stvarnim TRAIN početcima.
+3. Poster i grafikoni su gotovi.
+4. Repozitorij i Google dokument opisuju konačno stanje i ograničenja.
+
+**Procjena preostalog posla:**
+- **Minimum za predaju** (TASK-050, 051 i 009): oko 4–5 radnih dana.
+- **Puna verzija** (plus TASK-052, TASK-007 i završni VALIDATION/TEST): oko 8–10 dana.
+
+Ovo je procjena autora, ne mjerenje. Zavisi od pregleda PR-ova i odluka tima.
 
 ## 2026-12-06 — TASK-048 faza A završena; tim bira fazu B
 

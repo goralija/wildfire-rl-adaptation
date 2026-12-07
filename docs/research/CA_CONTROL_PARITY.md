@@ -17,6 +17,9 @@ sources:
 ---
 # TASK-048 faza A: šta agent zaista kontroliše u dva CA okruženja
 
+> **Nastavak:** faza B je izvedena; opcije su odlučene u ADR-065
+> ([poređenje](CA_PHASE_B_COMPARISON.md)).
+
 Stanje 2026-12-06. Grana `f/task-048-ca-parity-spec`, baza `codex/action-value-pilot`
 (`5fa32e25`). Ovo je **specifikacija i karakterizacija**:
 - nema treninga;
