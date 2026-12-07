@@ -1843,3 +1843,69 @@ Dinamika i nagrada se ne mijenjaju; svi testovi reprodukcije ADR-065 i dalje pro
 - **Brzina:** ~1,49 s po epizodi i ~0,39 s po odluci na većim požarima, oko 2,5× sporije od
   `timed`; 100.000 odluka je ~10,7 CPU-sati (mjerenje i mašina u specifikaciji).
 - Šta preregistracija TASK-051 mora fiksirati: [checklista](../research/TASK_051_PREREG_CHECKLIST.md).
+
+## ADR-070 — Platforma za studiju budžeta je `dispatch` (TASK-055); faza 3 iz ADR-030 zatvorena (2026-12-07)
+
+**Status:** prihvaćeno, odluka tima (2026-12-07). PR-ovi #23, #24, #25, #29 i #28 su spojeni u
+`main` po planu iz HANDOFF-a; PR #26 (`timed`) nije spojen i ostaje otvoren kao rezerva.
+
+**Kontekst.** Dvije alternative za TASK-050 bile su spremne u istom ugovoru (v2, 74
+vrijednosti): `TimedLineEnv` (ADR-066) i `DispatchLineEnv` (ADR-069). Pravilo ADR-064 je u fazi
+B izabralo `timed` (ADR-065), ali na granici: `dispatch` je ispao za −0,04 pp donje granice M1,
+a prihvatljivost `timed` zavisi od nezapisanog modela radnog vremena ekipe (dopuna ADR-065).
+
+**Mjerenja** ([sva na jednom mjestu](../research/PLATFORM_CHOICE.md)). `timed` je jači na svim
+mjernim osama:
+- TASK-053 R1 +12,4 pp [+5,8; +20,0] naspram +6,6 pp [+2,2; +12,2] za `dispatch`; upareno
+  +5,8 pp [+1,8; +10,4] za `timed`;
+- headroom na B=4: 32,3 naspram 14,8 pp;
+- brzina okruženja: 0,57 naspram 1,49 s po epizodi.
+
+**Odluka.** Platforma za TASK-051 je `dispatch` (`dispatch-line-v2`), jer:
+1. reaguje na budžet: donja granica R1 je +2,2 pp, iznad nule;
+2. mnogo je realniji model intervencije: ekipa putuje, kopa brzinom goriva, povlači se i ima
+   mjerljive sigurnosne događaje; isti model treba i za stvarne početke (TASK-052).
+
+Mjerna prednost `timed` je stvarna i ostaje zapisana; dolazi iz pojednostavljenja (linija bez
+putovanja i povlačenja).
+
+**Šta ovo zamjenjuje.**
+- Izbor platforme iz ADR-065 i zaključak ADR-067/068 „TASK-051 ostaje na `timed`“. Brojke tih
+  ADR-ova se ne mijenjaju. Historijski tekst u zamrznutom planu TASK-053 i u izlazu
+  `budget_response.py` ostaje kao zapis tadašnjeg pravila.
+- Faza 3 iz ADR-030 §7 (ponovni trening na sintetičkom CA) se zatvara; zamjenjuje je TASK-051
+  na ovoj platformi, s vlastitom preregistracijom.
+
+**Posljedice za TASK-051.**
+- Slabiji signal: plan mora imati dovoljan uzorak i seedove.
+- Računanje je ~2,5× skuplje od `timed`: 100.000 odluka ≈ 10,7 CPU-sati, bez učenika.
+- Sigurnost nije u nagradi; plan mora zapisati kako se tretira (checklista §7).
+- Stavka checkliste o modelu radnog vremena `timed` ekipe se ne primjenjuje.
+
+**Numeracija.** ADR-066 nije na `main`-u (rupa); trag su PR #26 i grana
+`f/task-050-timed-env`. VALIDATION i TEST 2024 ostaju zatvoreni.
+
+## ADR-071 — TASK-051: prijedlog plana učenja i fine-tuninga po budžetu na `dispatch` platformi (predloženo, 2026-12-07)
+
+**Status:** predloženo. Plan nije zamrznut; nijedan trening ni ocjena nisu pokrenuti. Freeze
+(JSON u `configs/frozen/` i zaseban ADR) dolazi poslije timing pilota i odobrenja tima.
+
+**Prijedlog** ([plan](../research/TASK_051_PLAN.md)):
+- **C1:** osnovni MaskablePPO (B=2) naspram `downwind` i najboljeg fiksnog sektora izabranog
+  samo na trening požarima.
+- **C2:** fine-tune na B ∈ {1, 4} naspram iste osnove bez fine-tuninga i naspram kontrole iste
+  dužine na B=2 (ADR-030 §4). „Pomaže“ samo ako prođu oba poređenja.
+- **C3:** sigurnost kao uslov neinferiornosti prema `downwind` (ADR-030 §5); nagrada se ne
+  mijenja.
+- 6 primarnih testova, upareni sign-flip po požarima, Holm; dvonivojski bootstrap; prag
+  ≥ 1 pp i donja granica > 0; uvijek medijan i broj +/−/0.
+- Uzorak: novi seedovi 72000–72199 (trening) i 73000–73099 (ocjena), `make_large_case`,
+  `spread_variant` sa solima `TASK051-train` i `TASK051-eval`, prag 500 ćelija na svakoj
+  varijanti.
+- 10 seedova treninga; predložene dužine 20.000 i 5.000 odluka, ~47 CPU-sati bez učenika.
+
+**Provjereno prije plana.** MaskablePPO radi na Windowsu (`requirements/rl-windows-py311.freeze.txt`,
+smoke test na `DispatchLineEnv` prolazi), pa trening ne zavisi od macOS računara.
+
+**Otvoreno za tim:** dužine treninga i gornja granica računanja, prag neinferiornosti za
+bliske susrete.
