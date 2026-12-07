@@ -19,8 +19,10 @@ no-op at 60 h.
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import time
+from dataclasses import replace
 from typing import Callable, Dict, List, Optional, Sequence
 
 import numpy as np
@@ -73,6 +75,28 @@ def plan_policy(plan: dict) -> Callable[[pb.PolicyView], Optional[int]]:
 
 
 # ------------------------------------------------------------------------- cases
+
+# Seed salts already spent on analysed outcomes: phase B and TASK-053 (``with_other_seed``)
+# and the TASK-040 common-line replicates. A new experiment must declare its own salt.
+USED_SALTS = ("TASK048-alt", "TASK040")
+
+
+def spread_variant(case: pb.LineCase, salt: str, index: int) -> pb.LineCase:
+    """The same fire with another deterministic spread seed (added in review, 2026-12-07).
+
+    Terrain, start, forcing and spread parameters stay identical; only the CA random
+    numbers change. ``salt`` names the experiment (for example ``"TASK051-train"``), so
+    training and evaluation seeds of different experiments never coincide with seeds
+    already analysed. The name gets ``@salt:index`` so reports keep variants apart.
+    """
+    if not salt or ":" in salt or "@" in salt or salt in USED_SALTS:
+        raise ValueError("salt must be a new, non-empty name without ':' or '@'")
+    if type(index) is not int or index < 0:
+        raise ValueError("index must be a non-negative integer")
+    digest = hashlib.sha256(("%s:%s:%d" % (salt, case.name, index)).encode()).digest()
+    return replace(case, name="%s@%s:%d" % (case.name, salt, index),
+                   seed=int.from_bytes(digest[:8], "big") % (2 ** 31))
+
 
 def make_large_case(seed: int, shape=(256, 256), min_growth_cells: int = 500,
                     max_attempts: int = 16, wind_adjustment: float = pb.ALIGNED_WIND_ADJUSTMENT):

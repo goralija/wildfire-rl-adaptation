@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import platform
+import statistics
 import subprocess
 import sys
 import time
@@ -44,6 +45,12 @@ def _lower_priority():
             import ctypes
             handle = ctypes.windll.kernel32.GetCurrentProcess()
             ctypes.windll.kernel32.SetPriorityClass(handle, 0x4000)  # BELOW_NORMAL
+
+
+def growth_summary(values):
+    """Median, minimum and maximum of per-case no-op growth (true median for even n)."""
+    values = list(values)
+    return dict(median=float(statistics.median(values)), min=min(values), max=max(values))
 
 
 def sha256_file(path):
@@ -176,10 +183,7 @@ def write_report(config, config_sha, out_dir, seeds, args):
         stages[mode] = dict(summary=summary,
                             excluded_seeds=[dict(seed=r["seed"], reason=r["excluded"])
                                             for r in rows if r.get("excluded")],
-                            noop_new_cells=dict(
-                                median=float(sorted(r["noop_new_cells"] for r in kept)[len(kept) // 2]),
-                                min=min(r["noop_new_cells"] for r in kept),
-                                max=max(r["noop_new_cells"] for r in kept)),
+                            noop_new_cells=growth_summary(r["noop_new_cells"] for r in kept),
                             edge_contact_cases=int(sum(r["noop_edge"] for r in kept)),
                             per_case=per_case)
     report = dict(
