@@ -1909,3 +1909,43 @@ smoke test na `DispatchLineEnv` prolazi), pa trening ne zavisi od macOS računar
 
 **Otvoreno za tim:** dužine treninga i gornja granica računanja, prag neinferiornosti za
 bliske susrete.
+
+## ADR-072 — TASK-051: plan zamrznut prije treninga (2026-12-08)
+
+**Status:** prihvaćeno kao plan, prije ijednog treninga i ishoda. Korisnik je 2026-12-07
+odobrio vrijednosti iz ADR-071: 20.000 i 5.000 odluka, prag od 0,25 bliskih susreta po epizodi.
+Poslije timing pilota 2026-12-08 je izabrao da se ide po planu sa svim dijelovima (~35 h).
+Granica računanja je zato podignuta s 30 na 40 h. ADR-071 je ovim prihvaćen.
+
+**Zamrznuto** ([zapis](../../configs/frozen/task-051-budget-learning-v1.json), sha256
+`ef29c0bf…`; [plan](../research/TASK_051_PLAN.md)):
+- **Ciljevi i testovi:** C1, C2, C2k i C3 kao u ADR-071; 6 primarnih testova, upareni sign-flip
+  po požarima, Holm, dvonivojski bootstrap. „Pomaže“ znači: p < 0,05 poslije Holma, prosjek
+  ≥ 1 pp i donja granica > 0. Fine-tuning pomaže na B samo ako prođu oba poređenja (s osnovom
+  i s kontrolom) i sigurnosni uslov.
+- **Uzorak:** požari 72000–72199 (trening) i 73000–73099 (ocjena), soli `TASK051-train` i
+  `TASK051-eval`, prag 500 ćelija na svakoj varijanti, bez zamjene isključenih.
+- **Učenik:** MaskablePPO 64×64 s postavkama `common_control_rl.PPO_SETTINGS`, seedovi učenika
+  0–9, osnova na B=2, fine-tune na B=1 i B=4, kontrola na B=2.
+- **Oracle** na požarima za ocjenu je samo gornja granica.
+
+**Pilot (samo vrijeme).** Seedovi 72990–72992, posebne soli; ishodi su odbačeni u radnicima.
+Kad 3 radnika rade istovremeno: trening 0,73 s po odluci, ocjena 2,7 s po epizodi, oracle
+442 s po požaru. Prvi pilot se preklopio s drugim lokalnim poslovima i odbačen je. Procjena:
+~106 radnih sati, ~35 h na 3 radnika.
+
+**Promjene prema ADR-071, prije ishoda:**
+- **Checkpointi:** MaskablePPO `.zip` sa sha256 umjesto `save_policy_arrays` (`.npz`). Zip čuva
+  stanje optimizatora potrebno za nastavak treninga. `load_policy_arrays` pravi model s
+  opažanjem od 536 vrijednosti, a `dispatch` ih ima 74.
+- **Rano gašenje požara:** kad se požar ugasi prije 36 h, `DispatchLineEnv.policy_view()` nema
+  sat odluke. Skriptovana pravila tada vraćaju no-op, kao zamrznuti runner
+  (`ca_phase_b._run_dispatch` prestaje pitati). Paritet je testiran na B ∈ {1, 2, 4}.
+  Okruženje na `main`-u nije mijenjano.
+- **No-op referenca:** dijeli se po listi slučajeva unutar procesa. Rezultat je isti kao sa
+  svježim okruženjem (test), a prag se provjerava jednako.
+- **Raspored poslova:** posao je podijeljen na osnovu, fine-tune/kontrolu, ocjenu, pravila i
+  oracle; svaki posao kreće kad mu je checkpoint gotov i odmah se upisuje, pa se prekinut run
+  nastavlja.
+
+**Zatvoreno.** FEDS slučajevi, VALIDATION, TEST 2024 i merge.
