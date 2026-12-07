@@ -74,15 +74,21 @@ class SampleTests(unittest.TestCase):
 class PolicyTests(unittest.TestCase):
     def test_rule_in_the_env_matches_the_frozen_dispatch_runner(self):
         cases, _ = small_cases()
-        env = bl.make_env(cases, 2, min_growth=SMALL["min_growth"])
-        for i, case in enumerate(cases[:2]):
-            for name in ("downwind", "sector3"):
-                row = bl.run_policy(env, i, 2, bl.rule_actor(name))
-                ref = pb.run_episode(case, "dispatch", pb.make_policy(name), 2)
-                self.assertAlmostEqual(row["saved"], ref["charged_saved_fraction"], places=12)
-                self.assertEqual(row["close_calls"], ref["close_calls"])
-                self.assertEqual(row["units_lost"], ref["units_lost"])
-                self.assertEqual(row["lines"], ref["lines_dispatched"])
+        early = 0
+        for budget in (1, 2, 4):
+            env = bl.make_env(cases, budget, min_growth=SMALL["min_growth"])
+            for i, case in enumerate(cases):
+                for name in ("downwind", "sector3"):
+                    row = bl.run_policy(env, i, budget, bl.rule_actor(name))
+                    ref = pb.run_episode(case, "dispatch", pb.make_policy(name), budget)
+                    self.assertAlmostEqual(row["saved"], ref["charged_saved_fraction"], places=12)
+                    self.assertEqual(row["close_calls"], ref["close_calls"])
+                    self.assertEqual(row["units_lost"], ref["units_lost"])
+                    self.assertEqual(row["lines"], ref["lines_dispatched"])
+                    self.assertEqual(row["invalid"], 0)
+                    early += row["fire_out_early"]
+        # The small sample includes a fire that goes out before the last decision.
+        self.assertGreater(early, 0)
 
     def test_noop_model_saves_nothing(self):
         class Noop:
@@ -93,6 +99,22 @@ class PolicyTests(unittest.TestCase):
         rows = bl.evaluate(env, bl.model_actor(Noop()), (4,), "noop")
         self.assertEqual(len(rows), len(cases))
         self.assertTrue(all(abs(r["saved"]) < 1e-12 and r["lines"] == 0 for r in rows))
+
+    def test_shared_noop_cache_matches_a_fresh_environment(self):
+        from wildfire_rl.dispatch_control import DispatchLineEnv
+        cases, _ = small_cases()
+        a = bl.make_env(cases, 2, min_growth=SMALL["min_growth"])
+        b = bl.make_env(cases, 4, min_growth=SMALL["min_growth"])
+        self.assertIs(a._noop_cache, b._noop_cache)
+        fresh = DispatchLineEnv(cases, budgets=(4,), min_noop_new_cells=SMALL["min_growth"])
+        for i in range(len(cases)):
+            self.assertEqual(b._noop_reference(i)[0], fresh._noop_reference(i)[0])
+            self.assertTrue((b._noop_reference(i)[1] == fresh._noop_reference(i)[1]).all())
+            act = bl.rule_actor("downwind")
+            self.assertEqual(bl.run_policy(b, i, 4, act), bl.run_policy(fresh, i, 4, act))
+        top = max(bl.noop_growth(c) for c in cases)
+        with self.assertRaises(ValueError):
+            bl.make_env(cases, 2, min_growth=top + 1)
 
     def test_best_fixed_rule_is_the_argmax_of_train_means(self):
         rows = [dict(policy=n, budget=2, saved=0.1 * k, case="f%d@s:0" % k)
