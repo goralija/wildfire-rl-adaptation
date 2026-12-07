@@ -1,12 +1,26 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-01
+title: Trenutno stanje — 2026-12-06
 sources:
+- resource: /docs/research/CA_CONTROL_PARITY.md
 - resource: /docs/research/ACTION_VALUE_ROBUSTNESS.md
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-01
+# Trenutno stanje — 2026-12-06
+
+## 2026-12-06 — TASK-048 faza A: paritet CA kontrole zapisan (ADR-063, predloženo)
+
+[Specifikacija](research/CA_CONTROL_PARITY.md) poredi native CA (roster jedinica, satne
+odluke, gradnja, sigurnost) i common-control bridge (B=1, trenutna linija, 4 × 12 h).
+Ima 17 redova razlika (P-01–P-17), a 19 karakterizacijskih testova fiksira sadašnje ugovore.
+Kod, dinamika, nagrada i opažanja nisu mijenjani, i nema novih brojki o politikama.
+
+- Urbano (91) u bridgeu nije gorivo, pa TASK-007 tamo nije mjerljiv.
+- Isti stvarni požar ima drugi vjetar, izrez, seed i rep u dva CA puta.
+- Opažanje vremena: native vidi trenutno, bridge prethodno.
+
+Dalje: tim bira opciju faze B u ADR-063. Treninga nema; VALIDATION i TEST 2024 su zatvoreni.
 
 ## 2026-12-01 — stanje nakon dokumentacijske provjere
 

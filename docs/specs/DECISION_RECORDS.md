@@ -1534,3 +1534,39 @@ Operativna dopuna ADR-062: legacy344assertionsOK, ali Python je zatim zapeo u
 finalization/GC. Sample sačuvan lokalno, vlastiti test PID zaustavljen SIGTERM-om,
 exit143; ne tvrdi se clean legacy exit0. Modern/core/CLI/knowledge i numerical
 run/audit clean exit. Nalazi i pragovi nisu mijenjani zbog runtime gašenja.
+
+## ADR-063 — TASK-048 faza A: paritet native CA i bridgea zapisan; opcije za fazu B (predloženo, 2026-12-06)
+
+**Status:** predloženo. Faza A je specifikacija; o fazi B odlučuje tim prije bilo kakve
+izmjene ponašanja ili treninga.
+
+**Kontekst.** Svi learning rezultati od TASK-040 do TASK-049 su na common-control bridgeu
+(B=1, jedna trenutna linija, 4 × 12 h). Native CA (ADR-028) je drugi zadatak: roster
+jedinica, satne odluke, gradnja kroz vrijeme i sigurnost. Razlike nisu bile sistematski
+zapisane, a glavno pitanje predmeta (prilagodba budžetu) traži jasno definisan budžet.
+
+**Odluka faze A.** Zapisana je matrica od 17 razlika (P-01–P-17) u
+[CA_CONTROL_PARITY](../research/CA_CONTROL_PARITY.md), a 19 karakterizacijskih testova
+(`tests/test_ca_control_parity.py`) fiksira sadašnje ugovore. Kod, dinamika, nagrada i
+opažanja nisu mijenjani. Nema novih brojki o učinku politika.
+
+**Najvažniji nalazi.**
+- Gorivo 91 (urbano) u native CA gori s težinom ×50, a u bridgeu postaje negorivo. Zato
+  bridge ne može mjeriti zaštitu prioritetnih područja (TASK-007).
+- Isti stvarni požar u dva CA puta ima različit faktor vjetra (0,3 naspram 0,1), izrez
+  (128 naspram 256), CRN seed i pravilo repa i kraja epizode. Native i bridge ishodi zato
+  nisu uparena simulacija.
+- Native opažanje sadrži trenutno vrijeme („perfect-current-forcing“), a bridge prethodni
+  zapis.
+- „Budžet“ je u nativeu roster jedinica, a u bridgeu broj linija. Ti brojevi nisu
+  zamjenjivi.
+
+**Opcije za fazu B.**
+- (a) budžetski B-linija režim u native CA, s odlukama na 12 h;
+- (b) gradnja linije kroz vrijeme u bridgeu;
+- (c) samo usklađivanje P-10–P-13, uz odvojeno prijavljivanje.
+
+Prijedlog autora je (c), zatim (a), uz preregistraciju budžeta i scenarija prije treninga.
+
+**Šta ostaje zatvoreno.** Novi trening, VALIDATION, TEST 2024, budući FEDS holdout i
+promjena ranijih nalaza ADR-034–062. Paritet okruženja nije fizička validacija CA.

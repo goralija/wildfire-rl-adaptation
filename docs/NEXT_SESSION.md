@@ -1,8 +1,23 @@
 ---
 type: Handoff
-title: Naredni korak — TASK-048 specifikacija CA kontrole (2026-12-01)
+title: Naredni korak — odluka o TASK-048 fazi B (2026-12-06)
 ---
 # Naredni korak
+
+## 2026-12-06 — TASK-048 faza A završena; tim bira fazu B
+
+[Matrica pariteta](research/CA_CONTROL_PARITY.md) i ADR-063 (predloženo) su spremni za
+pregled. Prije bilo kakvog koda tim bira jednu od opcija:
+- (a) budžetski B-linija režim u native CA;
+- (b) gradnja linije kroz vrijeme u bridgeu;
+- (c) samo usklađivanje urbanog goriva, vjetra, izreza i seeda (P-10–P-13).
+
+Prijedlog autora je (c) kao mali PR, pa (a) uz preregistraciju budžeta i scenarija.
+
+Svaka promjena ponašanja ide test-prvo. Promijenjeni ugovor mora prvo promijeniti
+odgovarajući test u `tests/test_ca_control_parity.py`, a zatim matricu. Nema treninga ni
+otvaranja VALIDATION/TEST 2024 u ovom koraku. Ova grana je izvedena iz
+`codex/action-value-pilot`, koji još nije u `main`-u.
 
 ## 2026-12-01 — TASK-049 je zatvoren; prije učenja razjasniti CA kontrolu
 

@@ -13,6 +13,13 @@ sources:
 ---
 # Projektni kontekst
 
+## Najnovije — 2026-12-06, TASK-048 faza A (ADR-063, predloženo)
+
+[Paritet native CA i bridgea](../docs/research/CA_CONTROL_PARITY.md) je zapisan kao 17 redova
+razlika s testovima. Native CA i common-control bridge nisu isti zadatak: razlikuju se po
+budžetu (roster jedinica naspram broja linija), ritmu odluka, urbanom gorivu, vjetru,
+izrezu, seedu i vremenu u opažanju. Bez promjene ponašanja i bez treninga; tim bira fazu B.
+
 ## Trenutno stanje — 2026-12-01, ADR-062
 
 [TASK-049](../docs/research/ACTION_VALUE_ROBUSTNESS.md) je zadnja završena provjera.

@@ -5,6 +5,7 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
+- [TASK-048 faza A: paritet CA kontrole](docs/research/CA_CONTROL_PARITY.md) - ADR-063 (predloženo): native CA i bridge su različiti zadaci; urbano, vjetar, izrez, seed i forcing se razlikuju. Tim bira fazu B.
 - [Šira action-value provjera završena](docs/research/ACTION_VALUE_ROBUSTNESS.md) - TASK-049/ADR-062, tri širenja i LOO61; pozitivan, nestabilan CA prosjek, near/better kriteriji nisu prošli. Sljedeće je predložena CA parity specifikacija, bez aktivnog treninga.
 
 - [Završen action-value pokušaj](docs/research/ACTION_VALUE_PILOT.md) - TASK-047/ADR-060, pozitivan CA razvojni prosjek uz široku nesigurnost.
@@ -15,7 +16,7 @@ okf_version: "0.2"
 - [Sažeti projektni kontekst](knowledge/project-context.md) - Najnoviji nalazi, ograničenja i predloženi nastavak.
 - [Handoff za kolegu](HANDOFF.md) - Prenosiv nastavak bez chat historije.
 - [Trenutno stanje](docs/STATUS.md) - Šta radi, dokazi i ograničenja.
-- [Naredna sesija](docs/NEXT_SESSION.md) - TASK-049 je zatvoren; predloženi TASK-048 prvo razjašnjava CA kontrolu i budžete.
+- [Naredna sesija](docs/NEXT_SESSION.md) - TASK-048 faza A je završena; tim bira opciju faze B (ADR-063).
 - [Prioriteti i prihvat](docs/BACKLOG.md) - Status zadataka i prijedlog TASK-048.
 
 ## Pronađi detalje i dokaze
