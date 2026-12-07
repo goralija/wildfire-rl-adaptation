@@ -1,0 +1,227 @@
+"""TASK-051: budget learning and fine-tuning on the dispatch platform (ADR-070/071).
+
+Sample building, scripted and learned policy evaluation in ``DispatchLineEnv``, and the
+pre-registered statistics. Training helpers import ``sb3_contrib`` lazily, so the rest of
+the module runs without torch (CI).
+"""
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+from . import ca_phase_b as pb
+from .budget_response import USED_SALTS, make_large_case, spread_variant
+from .dispatch_control import CONTRACT_VERSION, DispatchLineEnv
+
+TRAIN_SALT = "TASK051-train"
+EVAL_SALT = "TASK051-eval"
+TRAIN_SEEDS = tuple(range(72000, 72200))
+EVAL_SEEDS = tuple(range(73000, 73100))
+PILOT_SEEDS = (72990, 72991, 72992)
+TRAIN_VARIANTS = (0, 1, 2, 3)
+EVAL_VARIANTS = (0, 1)
+MIN_GROWTH_CELLS = 500
+MAX_ATTEMPTS = 32
+BASE_BUDGET = 2
+TARGET_BUDGETS = (1, 4)
+EVAL_BUDGETS = (1, 2, 4)
+RULES = pb.POLICIES  # sector0..sector7 and downwind
+# Fire seeds already used by earlier work (ADR-064/067 and older); TASK-051 must not touch them.
+USED_SEED_RANGES = ((0, 255), (69990, 69992), (70000, 70059), (70990, 70995), (71000, 71059))
+USED_SEED_FLOOR = 1_000_000
+
+
+def check_seeds(seeds: Sequence[int]) -> None:
+    for s in seeds:
+        if type(s) is not int or s < 0:
+            raise ValueError("seeds must be non-negative integers")
+        if s >= USED_SEED_FLOOR or any(lo <= s <= hi for lo, hi in USED_SEED_RANGES):
+            raise ValueError("seed %d was already used before TASK-051" % s)
+
+
+def noop_growth(case: pb.LineCase) -> int:
+    """New no-op cells over the full 60 h, as DispatchLineEnv's reward denominator."""
+    prior = case.scar | case.front
+    return int((pb.noop_final(case).ever_burned & ~prior).sum())
+
+
+def build_cases(seeds: Sequence[int], salt: str, variants: Sequence[int], *,
+                shape=(256, 256), min_growth: int = MIN_GROWTH_CELLS,
+                max_attempts: int = MAX_ATTEMPTS) -> Tuple[List[pb.LineCase], dict]:
+    """Large fires with spread variants; every variant must itself grow >= min_growth."""
+    check_seeds(seeds)
+    if salt in USED_SALTS:
+        raise ValueError("salt %r was already used" % salt)
+    cases, log = [], dict(excluded_seeds=[], excluded_variants=[], fires=0)
+    for seed in seeds:
+        case, meta = make_large_case(seed, shape=shape, min_growth_cells=min_growth,
+                                     max_attempts=max_attempts)
+        if case is None:
+            log["excluded_seeds"].append(int(seed))
+            continue
+        log["fires"] += 1
+        for k in variants:
+            v = spread_variant(case, salt, int(k))
+            growth = noop_growth(v)
+            if growth < min_growth:
+                log["excluded_variants"].append(dict(case=v.name, noop_new_cells=growth))
+            else:
+                cases.append(v)
+    log["cases"] = [c.name for c in cases]
+    return cases, log
+
+
+def fire_of(case_name: str) -> str:
+    """The fire a spread variant belongs to (the name before '@')."""
+    return case_name.split("@", 1)[0]
+
+
+# ---------------------------------------------------------------- policies
+
+def rule_actor(name: str) -> Callable[[DispatchLineEnv, np.ndarray], int]:
+    policy = pb.make_policy(name)
+
+    def act(env, _obs):
+        sector = policy(env.policy_view())
+        return 0 if sector is None else int(sector) + 1
+    return act
+
+
+def model_actor(model) -> Callable[[DispatchLineEnv, np.ndarray], int]:
+    def act(env, obs):
+        action, _ = model.predict(obs, action_masks=env.action_masks(), deterministic=True)
+        return int(action)
+    return act
+
+
+def run_policy(env: DispatchLineEnv, case_index: int, budget: int, act) -> dict:
+    obs, _ = env.reset(options=dict(case_index=int(case_index), budget=int(budget)))
+    done, total, info = False, 0.0, {}
+    while not done:
+        obs, reward, done, _, info = env.step(act(env, obs))
+        total += reward
+    return dict(case=info["case"], budget=int(budget), saved=float(info["saved_fraction"]),
+                ret=float(total), lines=int(info["lines"]), units_lost=int(info["units_lost"]),
+                close_calls=int(info["close_calls"]), retreats=int(info["retreats"]),
+                invalid=False)
+
+
+def evaluate(env: DispatchLineEnv, act, budgets: Sequence[int], label: str) -> List[dict]:
+    rows = []
+    for b in budgets:
+        for i in range(len(env.cases)):
+            row = run_policy(env, i, b, act)
+            row["policy"] = label
+            rows.append(row)
+    return rows
+
+
+def choose_best_fixed(rows: Sequence[dict], budget: int) -> Tuple[str, Dict[str, float]]:
+    """Best single rule by mean saved fraction at one budget (TRAIN rows only)."""
+    means = {}
+    for name in RULES:
+        vals = [r["saved"] for r in rows if r["policy"] == name and r["budget"] == budget]
+        if vals:
+            means[name] = float(np.mean(vals))
+    if not means:
+        raise ValueError("no rows for budget %d" % budget)
+    best = max(RULES, key=lambda n: (means.get(n, -np.inf), -RULES.index(n)))
+    return best, means
+
+
+# -------------------------------------------------------------- statistics
+
+def per_fire(rows: Sequence[dict], key: str = "saved") -> Dict[str, float]:
+    """Mean over spread variants for each fire."""
+    acc: Dict[str, List[float]] = {}
+    for r in rows:
+        acc.setdefault(fire_of(r["case"]), []).append(float(r[key]))
+    return {f: float(np.mean(v)) for f, v in acc.items()}
+
+
+def sign_flip_test(diffs, n: int = 10_000, seed: int = 0) -> float:
+    """Two-sided paired sign-flip p-value for the mean difference."""
+    d = np.asarray(diffs, dtype=float)
+    if not len(d):
+        raise ValueError("no differences")
+    observed = abs(d.mean())
+    if observed == 0.0:
+        return 1.0
+    rng = np.random.default_rng(seed)
+    signs = rng.choice((-1.0, 1.0), size=(n, len(d)))
+    null = np.abs((signs * d).mean(axis=1))
+    return float((1 + np.sum(null >= observed - 1e-15)) / (n + 1))
+
+
+def holm(pvalues: Dict[str, float]) -> Dict[str, float]:
+    items = sorted(pvalues.items(), key=lambda kv: kv[1])
+    m, running, out = len(items), 0.0, {}
+    for i, (name, p) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * p))
+        out[name] = running
+    return out
+
+
+def two_level_bootstrap(matrix, n: int = 10_000, seed: int = 0, alpha: float = 0.05):
+    """CI of the grand mean of a (training seed x fire) matrix, resampling seeds then fires."""
+    m = np.asarray(matrix, dtype=float)
+    if m.ndim != 2 or not m.size:
+        raise ValueError("matrix must be 2-D and non-empty")
+    rng = np.random.default_rng(seed)
+    s = rng.integers(m.shape[0], size=(n, m.shape[0]))
+    f = rng.integers(m.shape[1], size=(n, m.shape[1]))
+    means = np.array([m[s[i]][:, f[i]].mean() for i in range(n)])
+    lo, hi = np.quantile(means, [alpha / 2, 1 - alpha / 2])
+    return float(lo), float(hi)
+
+
+def describe(diffs) -> dict:
+    d = np.asarray(diffs, dtype=float)
+    worst = int(np.argmax(np.abs(d)))
+    rest = np.delete(d, worst)
+    return dict(mean=float(d.mean()), median=float(np.median(d)), positive=int((d > 1e-12).sum()),
+                negative=int((d < -1e-12).sum()), zero=int((np.abs(d) <= 1e-12).sum()),
+                mean_without_largest=float(rest.mean()) if len(rest) else None)
+
+
+def helps(adjusted_p: float, mean: float, ci_low: float, min_effect: float = 0.01) -> bool:
+    return adjusted_p < 0.05 and mean >= min_effect and ci_low > 0.0
+
+
+# ---------------------------------------------------------------- training
+
+def make_env(cases: Sequence[pb.LineCase], budget: int, min_growth: int = MIN_GROWTH_CELLS):
+    return DispatchLineEnv(cases, budgets=(int(budget),), min_noop_new_cells=int(min_growth))
+
+
+def train(env, steps: int, seed: int, model=None, settings: Optional[dict] = None):
+    """Train a new MaskablePPO (64x64, common_control_rl settings) or continue ``model``."""
+    from .common_control_rl import create_model
+    if model is None:
+        model = create_model(env=env, seed=int(seed), settings=settings)
+    else:
+        model.set_random_seed(int(seed))
+        model.set_env(env)
+    model.learn(total_timesteps=int(steps), reset_num_timesteps=True)
+    return model
+
+
+def save_model(model, path) -> dict:
+    path = Path(path)
+    if path.exists():
+        raise FileExistsError(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    model.save(str(path))
+    return dict(path=path.as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                contract=CONTRACT_VERSION)
+
+
+def load_model(path, sha256: str):
+    from sb3_contrib import MaskablePPO
+    data = Path(path).read_bytes()
+    if hashlib.sha256(data).hexdigest() != sha256:
+        raise ValueError("checkpoint hash mismatch: %s" % path)
+    return MaskablePPO.load(str(path), device="cpu")
