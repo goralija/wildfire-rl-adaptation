@@ -5,7 +5,10 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
-- [TASK-054: `dispatch` okruženje](docs/research/DISPATCH_CONTROL_ENV.md) - ADR-069: `DispatchLineEnv`, alternativa B za TASK-050; spaja se ovaj PR (#28) ili #26.
+- [TASK-051: plan učenja i fine-tuninga po budžetu](docs/research/TASK_051_PLAN.md) - ADR-071 (predloženo): ciljevi C1–C3, uzorak, učenik, statistika i računanje; čeka odobrenje tima.
+- [TASK-055: izbor platforme `dispatch`](docs/research/PLATFORM_CHOICE.md) - ADR-070: sva mjerenja `timed` naspram `dispatch`; `timed` jači, `dispatch` izabran jer reaguje na budžet i realniji je.
+- [TASK-056: CA naspram SimFire-a](docs/research/CA_VS_SIMFIRE_EVIDENCE.md) - postojeći dokazi na 61 TRAIN požaru (ADR-048, arhiva), ograde i plan poštenog mjerenja; preflight podataka.
+- [TASK-054: `dispatch` okruženje](docs/research/DISPATCH_CONTROL_ENV.md) - ADR-069/070: `DispatchLineEnv`, izabrana platforma za TASK-051 (PR #28, spojen).
 - [TASK-051: checklista za preregistraciju](docs/research/TASK_051_PREREG_CHECKLIST.md) - šta plan mora fiksirati prije koda i ishoda, ista za `timed` i `dispatch`; ne donosi odluke.
 - [TASK-053: da li budžet djeluje](docs/research/BUDGET_RESPONSE_CHECK.md) - ADR-067/068: na 36 većih sintetičkih požara `timed` reaguje na budžet (R1 +12,4 pp na drugom seedu); sljedeće plan TASK-051.
 - [TASK-048 faza B: izbor platforme](docs/research/CA_PHASE_B_COMPARISON.md) - ADR-065: sve tri opcije isprobane na 59 sintetičkih požara; izabran `timed`, usklađivanje vjetra/CRN/rastera obavezno.

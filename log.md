@@ -1,5 +1,13 @@
 # Promjene baze znanja
 
+## 2026-12-07: `dispatch` izabran i spojen, plan TASK-051, dokazi CA naspram SimFire-a
+
+PR-ovi #23–#25, #29 i #28 spojeni u `main`; #26 otvoren kao rezerva. Dodani su
+[izbor platforme](docs/research/PLATFORM_CHOICE.md) (ADR-070), [plan TASK-051](docs/research/TASK_051_PLAN.md)
+(ADR-071, predloženo), [CA naspram SimFire-a](docs/research/CA_VS_SIMFIRE_EVIDENCE.md) (TASK-056)
+i `requirements/rl-windows-py311.freeze.txt`. Osvježeni su STATUS, NEXT_SESSION, HANDOFF,
+BACKLOG, AGENTS, ulazi za agente, README, projektni kontekst, indeksi, mapa koda i checklista.
+
 ## 2026-12-07: review PR-ova #24–#29, obje alternative spremne za trening
 
 Commitovi s ispravkama i testovima na #24, #25, #29, #26 i #28 (#23 nije diran, ništa nije
