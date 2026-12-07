@@ -35,7 +35,8 @@ Projekat danas ima **dva različita CA zadatka** koji se u izvještajima lako po
    - kreću se i grade liniju ćeliju po ćeliju, svaki sat dobijaju novu naredbu;
    - povlače se pred vatrom;
    - nagrada je težinska (urbano ×50), uz sigurnosne kazne.
-2. **Common-control bridge** (`CABridgeEnv` + `CommonControlEnv`, ADR-043/049, TASK-040–049).
+2. **Common-control bridge** (`CABridgeEnv` + `CommonControlEnv`, ADR-043/049 i TASK-040–046 na arhivi
+   `codex/separate-clip-pilot` @ `c4062a84`; TASK-047/049 na ovoj grani).
    Ovo je SimFire akcija (jedna trenutna linija od oko 1,26 km u jednom od 8 sektora, B=1,
    4 odluke po 12 h) primijenjena na CA dinamiku. Svrha je pošteno uporediti SimFire i CA na
    *istom* zadatku.
@@ -89,7 +90,7 @@ između ova dva okruženja.
 Ova procjena je pretpostavka, ne odluka:
 
 - **Namjerno (svrha bridgea):** P-01, P-04, P-05, P-06 i P-09. Bridge je napravljen baš da
-  CA dobije SimFire akciju (ADR-043).
+  CA dobije SimFire akciju (ADR-043, arhiva `c4062a84`).
 - **Vjerovatno nenamjerno ili nedokumentovano kao izbor:**
   - P-11 (urbano nestaje u bridgeu);
   - P-12 (dva faktora vjetra za isti stvarni požar);
@@ -130,7 +131,7 @@ Svaki uslov treba test **prije** promjene koda (AGENTS.md):
 
 **Preporuka autora:** prvo (c), jer je to mali PR i preduslov za svako poređenje, a zatim
 (a), uz preregistraciju budžeta i scenarija prije bilo kakvog treninga. Opcija (b)
-vjerovatno ne vrijedi truda, jer su SimFire B=1 rezultati već iscrpno istraženi (ADR-034).
+vjerovatno ne vrijedi truda, jer su SimFire B=1 rezultati već iscrpno istraženi (ADR-034, arhiva `c4062a84`).
 
 ## Provjera
 
@@ -146,5 +147,6 @@ pokriva.
 ## Granice
 
 - Ništa ovdje ne mjeri da li je native ili bridge „bolji“ za učenje.
-- Ništa ne mijenja ranije brojke (ADR-034–062).
+- Ništa ne mijenja ranije brojke (ADR-034–057 na arhivi `c4062a84`, ADR-058 na `main`-u,
+  ADR-059–062 u PR-u #23).
 - CA nije fizički validiran simulator; paritet okruženja nije fizička validacija.

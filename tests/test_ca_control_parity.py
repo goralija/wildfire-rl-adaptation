@@ -106,16 +106,18 @@ class DecisionClockParity(unittest.TestCase):
         self.assertIn("episode_summary", info)
 
     def test_bridge_has_exactly_four_decisions_and_no_tail(self):
-        env = bridge()
+        # Fuel 9 keeps the fixture fire burning past 48 h. The bridge stops substepping
+        # once a fire is out, so only a fire that is still burning at the end turns the
+        # substep counter into a clock and lets the test pin "exactly 48 h, no tail".
+        env = bridge(np.full((256, 256), 9, dtype=np.int16))
         env.reset()
         for k in range(1, BRIDGE_DECISIONS + 1):
             _, _, done, _, _ = env.step(0)
             self.assertEqual(done, k == BRIDGE_DECISIONS)
         base = env.unwrapped
         self.assertEqual(base.decision_index, BRIDGE_DECISIONS)
-        # No tail: at most 48 simulated hours; the bridge also stops substepping once
-        # the fire is out, so the substep counter is an upper bound, not a clock.
-        self.assertLessEqual(base.fire.substep, BRIDGE_DECISIONS * 12 * 30)
+        self.assertGreater(int(base.fire.burning.sum()), 0)
+        self.assertEqual(base.fire.substep, BRIDGE_DECISIONS * BRIDGE_HOURS_PER_DECISION * 30)
 
     def test_native_terminates_when_the_fire_dies_but_the_bridge_does_not(self):
         fuel = np.full((32, 32), 99)
@@ -242,9 +244,35 @@ class LandscapeAndSeedParity(unittest.TestCase):
 
     def test_real_case_wind_adjustment_differs_between_backends(self):
         self.assertEqual(REAL_WIND_ADJUSTMENT, 0.3)
-        # The bridge builds its hourly series with wind_adjustment=.1 (control_factory.ca_bridge),
-        # matching the frozen SimFire WAF; asserting the literal needs FEDS inputs, so the
-        # matrix records the source line instead.
+        try:
+            from wildfire_rl import control_factory
+        except ImportError as exc:  # geo stack absent
+            self.skipTest(str(exc))
+        # The bridge builds its hourly series in control_factory.ca_bridge. Capture the
+        # wind_adjustment it passes, without FEDS inputs, by stopping at that call.
+        captured = {}
+
+        class Captured(Exception):
+            pass
+
+        def fake_weather(*args, **kwargs):
+            captured.update(kwargs)
+            raise Captured
+
+        saved = (control_factory.crop_centre_lonlat, control_factory.episode_start_utc,
+                 control_factory.weather_from_segments)
+        control_factory.crop_centre_lonlat = lambda *a, **k: (0.0, 0.0)
+        control_factory.episode_start_utc = lambda *a, **k: None
+        control_factory.weather_from_segments = fake_weather
+        try:
+            with self.assertRaises(Captured):
+                control_factory.ca_bridge({"receipt": {"grid": None},
+                                           "weather": {"segments": []}})
+        finally:
+            (control_factory.crop_centre_lonlat, control_factory.episode_start_utc,
+             control_factory.weather_from_segments) = saved
+        self.assertEqual(captured["wind_adjustment"], 0.1)
+        self.assertNotEqual(captured["wind_adjustment"], REAL_WIND_ADJUSTMENT)
 
     def test_the_same_case_gets_different_spread_seeds_in_each_backend(self):
         try:
