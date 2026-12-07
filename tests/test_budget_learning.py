@@ -185,6 +185,39 @@ class TrainingTests(unittest.TestCase):
         row = bl.run_policy(env, 0, 1, bl.model_actor(loaded))
         self.assertLessEqual(row["lines"], 1)
 
+    def test_finetune_from_a_checkpoint_is_reproducible(self):
+        # ADR-072 addendum: a loaded model has no env, so the fine-tune env must be seeded
+        # after set_env; otherwise case sampling uses OS entropy and a resumed job differs.
+        try:
+            import sb3_contrib  # noqa: F401
+        except ImportError as exc:
+            self.skipTest("sb3_contrib/torch (RL extra) not installed: %s" % exc)
+        from wildfire_rl.common_control_rl import policy_digest
+        cases, _ = small_cases()
+        base = bl.train(bl.make_env(cases, 2, SMALL["min_growth"]), 16, seed=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            rec = bl.save_model(base, Path(tmp) / "base.zip")
+            digests = []
+            for _ in range(2):
+                model = bl.load_model(rec["path"], rec["sha256"])
+                model = bl.train(bl.make_env(cases, 4, SMALL["min_growth"]), 32, seed=3, model=model)
+                digests.append(policy_digest(model))
+        self.assertEqual(digests[0], digests[1])
+
+    def test_training_writes_learning_diagnostics(self):
+        try:
+            import sb3_contrib  # noqa: F401
+        except ImportError as exc:
+            self.skipTest("sb3_contrib/torch (RL extra) not installed: %s" % exc)
+        cases, _ = small_cases()
+        with tempfile.TemporaryDirectory() as tmp:
+            bl.train(bl.make_env(cases, 2, SMALL["min_growth"]), 32, seed=0, log_dir=Path(tmp) / "log")
+            text = (Path(tmp) / "log" / "progress.csv").read_text(encoding="utf-8")
+        header = text.splitlines()[0].split(",")
+        for key in ("train/entropy_loss", "train/approx_kl", "train/clip_fraction",
+                    "train/explained_variance", "time/total_timesteps"):
+            self.assertIn(key, header)
+
     def test_runner_jobs_end_to_end_and_resume(self):
         try:
             import sb3_contrib  # noqa: F401
