@@ -85,58 +85,125 @@ def _load(path):
     return _SAMPLE[path]
 
 
-def _rule_job(args):
-    path, which, name, budget, min_growth = args
+# --------------------------------------------------------------- agents
+
+def _fresh(path):
+    """A checkpoint left by a job that did not finish (no result file) is removed first."""
+    path = Path(path)
+    if path.exists():
+        path.unlink()
+    return path
+
+
+def _base_job(path, cfg, ckpt, seed):
+    train, g = _load(path)["train"], cfg["min_noop_growth_cells"]
+    model = bl.train(bl.make_env(train, cfg["base_budget"], g), cfg["learner"]["base_decisions"],
+                     seed=seed, settings=cfg["learner"]["settings"])
+    return dict(checkpoint=bl.save_model(model, _fresh(Path(ckpt) / ("seed%d-base.zip" % seed))))
+
+
+def _finetune_job(path, cfg, ckpt, seed, label, budget, base):
+    train, g = _load(path)["train"], cfg["min_noop_growth_cells"]
+    model = bl.load_model(base["path"], base["sha256"])
+    model = bl.train(bl.make_env(train, budget, g), cfg["learner"]["finetune_decisions"], seed=seed, model=model)
+    return dict(checkpoint=bl.save_model(model, _fresh(Path(ckpt) / ("seed%d-%s.zip" % (seed, label)))))
+
+
+def _eval_job(path, cfg, seed, label, budget, rec):
+    evals, g = _load(path)["eval"], cfg["min_noop_growth_cells"]
+    model = bl.load_model(rec["path"], rec["sha256"])
+    rows = bl.evaluate(bl.make_env(evals, budget, g), bl.model_actor(model), (budget,), label)
+    for row in rows:
+        row["seed"] = seed
+    return dict(rows=rows)
+
+
+def _rules_job(path, cfg, which, name, budget):
     cases = _load(path)[which]
-    env = bl.make_env(cases, budget, min_growth)
-    return bl.evaluate(env, bl.rule_actor(name), (budget,), name)
+    env = bl.make_env(cases, budget, cfg["min_noop_growth_cells"])
+    return dict(rows=bl.evaluate(env, bl.rule_actor(name), (budget,), name))
 
 
-def _oracle_job(args):
+def _oracle_job(path, cfg, index):
     """Per-case oracle of ADR-067 (upper bound only, biased upwards) and its cross-seed replay."""
-    path, index = args
     res = br.evaluate_case(_load(path)["eval"][index], "dispatch")
     return dict(case=res["case"], oracle=res["oracle"], cross_seed=res["cross_seed"],
                 episodes=res["episodes"])
 
 
-# --------------------------------------------------------------- agents
+_JOBS = dict(base=_base_job, finetune=_finetune_job, eval=_eval_job, rules=_rules_job,
+             oracle=_oracle_job)
 
-def _seed_job(args):
-    path, seed, cfg, ckpt_dir = args
-    sample = _load(path)
-    train, evals, g = sample["train"], sample["eval"], cfg["min_noop_growth_cells"]
-    settings = cfg["learner"]["settings"]
+
+def _run_job(job):
+    kind, path, cfg, args, kwargs = job
     started = time.time()
-    out = dict(seed=seed, checkpoints={}, rows=[], seconds={})
-    t = time.time()
-    base = bl.train(bl.make_env(train, cfg["base_budget"], g), cfg["learner"]["base_decisions"],
-                    seed=seed, settings=settings)
-    out["seconds"]["base"] = time.time() - t
-    out["checkpoints"]["base"] = bl.save_model(base, Path(ckpt_dir) / ("seed%d-base.zip" % seed))
-    variants = {"ft%d" % b: b for b in cfg["target_budgets"]}
-    variants["control"] = cfg["base_budget"]
-    for label, budget in variants.items():
-        t = time.time()
-        model = bl.load_model(out["checkpoints"]["base"]["path"], out["checkpoints"]["base"]["sha256"])
-        model = bl.train(bl.make_env(train, budget, g), cfg["learner"]["finetune_decisions"],
-                         seed=seed, model=model)
-        out["seconds"][label] = time.time() - t
-        out["checkpoints"][label] = bl.save_model(model, Path(ckpt_dir) / ("seed%d-%s.zip" % (seed, label)))
-    plan = [("base", b) for b in cfg["eval_budgets"]]
-    plan += [("ft%d" % b, b) for b in cfg["target_budgets"]]
-    plan += [("control", b) for b in cfg["target_budgets"]]
-    t = time.time()
-    for label, budget in plan:
-        rec = out["checkpoints"][label]
-        model = bl.load_model(rec["path"], rec["sha256"])
-        env = bl.make_env(evals, budget, g)
-        for row in bl.evaluate(env, bl.model_actor(model), (budget,), label):
-            row["seed"] = seed
-            out["rows"].append(row)
-    out["seconds"]["eval"] = time.time() - t
-    out["seconds"]["total"] = time.time() - started
-    return out
+    result = _JOBS[kind](path, cfg, *args, **kwargs)
+    result["seconds"] = time.time() - started
+    return result
+
+
+def job_plan(cfg, n_eval, ckpt):
+    """All jobs as (name, kind, deps, build). ``build(done)`` returns (args, kwargs).
+
+    Listed in scheduling priority: the learner chain first, rules and oracle fill idle workers."""
+    plan = []
+    for s in cfg["learner"]["training_seeds"]:
+        plan.append(("base-%d" % s, "base", (), lambda done, s=s: ((ckpt, s), {})))
+    tuned = [("ft%d" % b, b) for b in cfg["target_budgets"]] + [("control", cfg["base_budget"])]
+    for s in cfg["learner"]["training_seeds"]:
+        for label, b in tuned:
+            plan.append(("%s-%d" % (label, s), "finetune", ("base-%d" % s,),
+                         lambda done, s=s, label=label, b=b:
+                         ((ckpt, s, label, b, done["base-%d" % s]["checkpoint"]), {})))
+    evals = [("base", b) for b in cfg["eval_budgets"]]
+    evals += [("ft%d" % b, b) for b in cfg["target_budgets"]]
+    evals += [("control", b) for b in cfg["target_budgets"]]
+    for s in cfg["learner"]["training_seeds"]:
+        for label, b in evals:
+            dep = "%s-%d" % (label, s)
+            plan.append(("eval-%s-B%d-%d" % (label, b, s), "eval", (dep,),
+                         lambda done, s=s, label=label, b=b, dep=dep:
+                         ((s, label, b, done[dep]["checkpoint"]), {})))
+    for which in ("train", "eval"):
+        for b in cfg["eval_budgets"]:
+            for name in bl.RULES:
+                plan.append(("rules-%s-%s-B%d" % (which, name, b), "rules", (),
+                             lambda done, which=which, name=name, b=b: ((which, name, b), {})))
+    for i in range(n_eval):
+        plan.append(("oracle-%d" % i, "oracle", (), lambda done, i=i: ((i,), {})))
+    return plan
+
+
+def run_jobs(pool, plan, path, cfg, jobs_dir, workers, log=print):
+    """Dependency-aware scheduling; each finished job is written at once, so a run resumes."""
+    from concurrent.futures import FIRST_COMPLETED, wait
+    jobs_dir.mkdir(parents=True, exist_ok=True)
+    done = {}
+    for name, *_ in plan:
+        f = jobs_dir / (name + ".json")
+        if f.exists():
+            done[name] = json.loads(f.read_text(encoding="utf-8"))
+    running = {}
+    waiting = [p for p in plan if p[0] not in done]
+    while waiting or running:
+        for item in list(waiting):
+            if len(running) >= workers:
+                break
+            name, kind, deps, build = item
+            if all(d in done for d in deps):
+                args, kwargs = build(done)
+                running[pool.submit(_run_job, (kind, path, cfg, args, kwargs))] = name
+                waiting.remove(item)
+        if not running:
+            raise RuntimeError("unschedulable jobs: %s" % [w[0] for w in waiting])
+        finished, _ = wait(running, return_when=FIRST_COMPLETED)
+        for fut in finished:
+            name = running.pop(fut)
+            done[name] = fut.result()
+            (jobs_dir / (name + ".json")).write_text(json.dumps(done[name]) + "\n", encoding="utf-8")
+            log("%s done in %.0f s (%d/%d)" % (name, done[name]["seconds"], len(done), len(plan)))
+    return done
 
 
 # --------------------------------------------------------------- analysis
@@ -344,29 +411,18 @@ def full(args):
                 pickle.dump(sample, fh)
         print("sample: %d train / %d eval cases" % (len(sample["train"]), len(sample["eval"])), flush=True)
         path = str(sample_path)
-        rules_path = out / "rules.json"
-        if rules_path.exists():
-            rules = json.loads(rules_path.read_text(encoding="utf-8"))
-        else:
-            g = cfg["min_noop_growth_cells"]
-            jobs = [(path, w, n, b, g) for w in ("train", "eval") for b in cfg["eval_budgets"] for n in bl.RULES]
-            parts = list(pool.map(_rule_job, jobs))
-            rules = dict(train=[r for (j, p) in zip(jobs, parts) if j[1] == "train" for r in p],
-                         eval=[r for (j, p) in zip(jobs, parts) if j[1] == "eval" for r in p])
-            rules["oracle"] = list(pool.map(_oracle_job, [(path, i) for i in range(len(sample["eval"]))]))
-            rules_path.write_text(json.dumps(rules) + "\n", encoding="utf-8")
-        print("rules done", flush=True)
-        ckpt = out / "checkpoints"
-        todo = [s for s in cfg["learner"]["training_seeds"] if not (out / ("seed%d.json" % s)).exists()]
-        jobs = [(path, s, cfg, str(ckpt)) for s in todo]
-        for res in pool.map(_seed_job, jobs):
-            (out / ("seed%d.json" % res["seed"])).write_text(json.dumps(res) + "\n", encoding="utf-8")
-            print("seed %d done in %.0f s" % (res["seed"], res["seconds"]["total"]), flush=True)
-    agent_rows, seeds_info = [], {}
-    for s in cfg["learner"]["training_seeds"]:
-        res = json.loads((out / ("seed%d.json" % s)).read_text(encoding="utf-8"))
-        agent_rows += res["rows"]
-        seeds_info[str(s)] = dict(checkpoints=res["checkpoints"], seconds=res["seconds"])
+        plan = job_plan(cfg, len(sample["eval"]), str(out / "checkpoints"))
+        done = run_jobs(pool, plan, path, cfg, out / "jobs", args.workers,
+                        log=lambda m: print(m, flush=True))
+    rules = dict(train=[r for n, d in done.items() if n.startswith("rules-train-") for r in d["rows"]],
+                 eval=[r for n, d in done.items() if n.startswith("rules-eval-") for r in d["rows"]],
+                 oracle=[d for n, d in done.items() if n.startswith("oracle-")])
+    agent_rows = [r for n, d in done.items() if n.startswith("eval-") for r in d["rows"]]
+    seeds_info = {str(s): {label: dict(checkpoint=done["%s-%d" % (label, s)]["checkpoint"],
+                                       seconds=done["%s-%d" % (label, s)]["seconds"])
+                           for label in ["base", "control"] + ["ft%d" % b for b in cfg["target_budgets"]]}
+                  for s in cfg["learner"]["training_seeds"]}
+    job_seconds = round(sum(d["seconds"] for d in done.values()), 1)
     best_fixed = {str(b): bl.choose_best_fixed(rules["train"], b)[0] for b in cfg["eval_budgets"]}
     report = dict(
         schema_version="task-051-budget-learning/1.0", task="TASK-051", adr=cfg["adr"],
@@ -381,6 +437,7 @@ def full(args):
         seeds=seeds_info,
         environment=dict(platform=platform.platform(), processor=platform.processor(),
                          python=platform.python_version(), workers=args.workers),
+        cpu_seconds_all_jobs=job_seconds,
         wall_seconds_this_invocation=round(time.time() - started, 1))
     report_path = Path(args.report)
     report_path.parent.mkdir(parents=True, exist_ok=True)
