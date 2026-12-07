@@ -183,6 +183,13 @@ politika. Pokretanje je nastavljeno nad istim zapisom plana (provjera hash-a `4b
 3. **Izbor: `timed`, odnosno opcija (b).** Izvještaj: `"choice": "timed"`, `"reason":
    "largest headroom among eligible new modes"`.
 
+*Dopuna 2026-12-07 (review):* pravilo je primijenjeno tačno, ali je odlučilo na granici.
+`dispatch` je ispao zbog donje granice M1 od −0,04 pp. Da je ta granica bila iznad nule,
+pravilo bi izabralo `dispatch` (headroom 63% od `timed`, a prag je 50%). Na ovom uzorku
+`timed` i `dispatch` zato nisu razdvojivi; izbor je posljedica unaprijed zapisanog pravila,
+a ne dokaz da je `timed` bolja platforma. Test `test_phase_b_choice_turned_on_dispatch_eligibility`
+to pinuje na brojkama iz izvještaja.
+
 ### Usklađivanje (opcija c), red po red
 
 | Red | Varijanta | Medijan relativne promjene no-op rasta | Potrebno po pravilu (≥10%) | Tumačenje |
@@ -207,17 +214,54 @@ politika. Pokretanje je nastavljeno nad istim zapisom plana (provjera hash-a `4b
   To je važan nalaz za glavno pitanje predmeta. Studiju budžeta treba raditi na većim
   požarima ili s politikom koja budžet koristi u različitim sektorima. Ponavljanje istog
   sektora ga slabo iskorištava.
-- **Prostor za učenje postoji:**
+- **Prostor za izbor sektora postoji na istom seedu:**
   - headroom u `timed` je 12,8 pp: najbolji sektor po požaru je mnogo bolji od jednog
     pravila za sve;
+  - *dopuna 2026-12-07 (review):* najbolji sektor je izabran i ocijenjen na istoj realizaciji
+    požara, pa je headroom gornja granica, a ne dokaz naučivog prostora. TASK-053 (PR #29)
+    to mjeri na drugom seedu širenja: najbolji B=1 sektor spašava 28,2% na istom seedu, a
+    2,8% na drugom;
   - u udjelima je varijacija između sektora unutar požara veća od varijacije između požara
     (M3 > 1);
-  - TASK-044 je na stvarnim startovima mjerio u apsolutnim jedinicama i našao suprotno, pa
-    ova dva broja nisu direktno uporediva. Normalizacija po no-opu je upravo ono što
-    smanjuje razlike između požara.
+  - TASK-044 (arhiva `codex/separate-clip-pilot` @ `c4062a84`) je na stvarnim startovima
+    mjerio u apsolutnim jedinicama i našao suprotno, pa ova dva broja nisu direktno
+    uporediva. Normalizacija po no-opu je upravo ono što smanjuje razlike između požara.
 - **Dispatch je tijesno drugi.**
   - Ima realne sigurnosne događaje (153 bliska susreta, 0 gubitaka) i košta ~3× više.
   - Ostaje razvojni kandidat za kasniju verziju, ali po pravilu nije izabran.
+
+### Dopuna 2026-12-07: radno vrijeme `timed` ekipe (dijagnostika reviewa, opisno)
+
+U zamrznutom `_run_line` (`timed`) ekipa dobija 2 minute rada u svakom podkoraku smjene, i
+dok čeka novo sidrenje ili nema gradive ćelije. Ušteđene minute potroši kasnije, ukupno
+najviše 12 h rada po smjeni. Plan ADR-064 ovaj detalj nije zapisao.
+[`diagnose_timed_idle_carryover.py`](../../scripts/diagnose_timed_idle_carryover.py) ga poredi
+s varijantom u kojoj se neiskorištene minute gube. Poređenje koristi iste požare, seedove i 9
+fiksnih politika, za B ∈ {1, 2, 4}. Kopija runnera je na svakoj epizodi provjerena bit za bit
+protiv zamrznutog. Ovo nije preregistrovan eksperiment i ne mijenja ishod ADR-065
+([izvještaj](../../reports/synthetic/timed-idle-carryover-diagnostic-v1.json), commit
+`4189a18`, 3 radnika, ~33 min).
+
+| | Faza B (59 požara) | TASK-053 (36 većih požara) |
+|---|---:|---:|
+| Promijenjene epizode, B=1 / 2 / 4 (od 531, odnosno 324) | 16 / 26 / 39 | 21 / 34 / 56 |
+| Prosječna promjena, B=1 / 2 / 4 (pp, „čuva“ − „gubi“) | −0,05 / −0,004 / −0,02 | +0,05 / +0,31 / +0,18 |
+| Najveća promjena jedne epizode (pp) | −12,1 / +9,4 | −4,4 / +35,5 |
+| Oracle B=1, „čuva“ naspram „gubi“ | 19,9% / 20,1% | 28,2% / 27,9% |
+| Neiskorištene minute po smjeni, B=1 / 4 | 55 / 111 | 26 / 40 |
+| `downwind` B4−B1, „čuva“ (zamrznuto) | +1,7 pp [+0,12; +3,8] | +7,7 pp [+3,2; +13,0] |
+| `downwind` B4−B1, „gubi“ | +1,6 pp **[−0,17; +3,7]** | +7,4 pp [+3,1; +12,4] |
+
+Tumačenje:
+- **Prosjeci se gotovo ne mijenjaju**, ali pojedine epizode da: do 35 pp na većim požarima.
+- **Prihvatljivost `timed` u fazi B zavisi od ovog detalja.** S „čuva“ je donja granica M1
+  +0,12 pp; s „gubi“ je −0,17 pp. U tom slučaju ni `timed` ni `dispatch` ne bi bili
+  prihvatljivi, pa bi pravilo ADR-064 zadržalo `instant`. Izbor `timed` zato stoji na dvije
+  tijesne granice: ovoj i granici `dispatch` (−0,04 pp).
+- **Na većim požarima zaključak ostaje:** `downwind` reaguje na budžet u obje varijante.
+- Zamrznuti runner, ADR-065 i TASK-053 se ne mijenjaju. Okruženje `timed` (TASK-050) je
+  bit-identično runneru, pa nosi isto ponašanje. Da li ga zadržati radi pariteta s ADR-065/068
+  ili promijeniti prije učenja, odluka je za preregistraciju TASK-051.
 
 ### Granice
 
