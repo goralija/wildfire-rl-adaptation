@@ -85,6 +85,10 @@ def rule_actor(name: str) -> Callable[[DispatchLineEnv, np.ndarray], int]:
     policy = pb.make_policy(name)
 
     def act(env, _obs):
+        # The frozen runner stops asking once the fire is out or the budget is spent
+        # (ca_phase_b._run_dispatch); policy_view() has no decision hour after an early end.
+        if env.native_done or env.remaining_budget <= 0:
+            return 0
         sector = policy(env.policy_view())
         return 0 if sector is None else int(sector) + 1
     return act
@@ -99,14 +103,15 @@ def model_actor(model) -> Callable[[DispatchLineEnv, np.ndarray], int]:
 
 def run_policy(env: DispatchLineEnv, case_index: int, budget: int, act) -> dict:
     obs, _ = env.reset(options=dict(case_index=int(case_index), budget=int(budget)))
-    done, total, info = False, 0.0, {}
+    done, total, info, invalid = False, 0.0, {}, 0
     while not done:
         obs, reward, done, _, info = env.step(act(env, obs))
         total += reward
+        invalid += int(info["invalid_action"])
     return dict(case=info["case"], budget=int(budget), saved=float(info["saved_fraction"]),
                 ret=float(total), lines=int(info["lines"]), units_lost=int(info["units_lost"]),
                 close_calls=int(info["close_calls"]), retreats=int(info["retreats"]),
-                invalid=False)
+                invalid=invalid, fire_out_early=bool(env.fire_out_early))
 
 
 def evaluate(env: DispatchLineEnv, act, budgets: Sequence[int], label: str) -> List[dict]:
@@ -193,8 +198,25 @@ def helps(adjusted_p: float, mean: float, ci_low: float, min_effect: float = 0.0
 
 # ---------------------------------------------------------------- training
 
+_NOOP_CACHES: Dict[Tuple[str, ...], dict] = {}
+
+
 def make_env(cases: Sequence[pb.LineCase], budget: int, min_growth: int = MIN_GROWTH_CELLS):
-    return DispatchLineEnv(cases, budgets=(int(budget),), min_noop_new_cells=int(min_growth))
+    """A one-budget ``DispatchLineEnv`` whose no-op references are shared in this process.
+
+    The no-op run depends only on the case, so environments over the same case list (other
+    budgets, fine-tuning, evaluation) reuse it instead of recomputing it. The growth floor is
+    checked exactly as ``DispatchLineEnv(min_noop_new_cells=...)`` does.
+    """
+    env = DispatchLineEnv(cases, budgets=(int(budget),), min_noop_new_cells=0)
+    key = tuple(c.name for c in env.cases)
+    env._noop_cache = _NOOP_CACHES.setdefault(key, {})
+    if min_growth:
+        small = [c.name for i, c in enumerate(env.cases)
+                 if env._noop_reference(i)[0][-1] < int(min_growth)]
+        if small:
+            raise ValueError("no-op growth below %d cells: %s" % (int(min_growth), small))
+    return env
 
 
 def train(env, steps: int, seed: int, model=None, settings: Optional[dict] = None):

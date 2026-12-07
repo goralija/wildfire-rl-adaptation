@@ -241,38 +241,58 @@ def analyse(cfg, agent_rows, rule_eval_rows, best_fixed, oracle_rows=()):
 
 # --------------------------------------------------------------- main
 
+def _pilot_worker(args):
+    """One worker's timing; returns seconds only (outcomes are dropped here)."""
+    path, worker, steps, episodes = args
+    sample = _load(path)
+    train, evals = sample["train"], sample["eval"]
+    out = {}
+    t = time.time()
+    model = bl.train(bl.make_env(train, bl.BASE_BUDGET), steps, seed=worker)
+    out["train_seconds_per_decision"] = (time.time() - t) / steps
+    env = bl.make_env(evals, bl.BASE_BUDGET)
+    for name, act in (("agent", bl.model_actor(model)), ("rule", bl.rule_actor("downwind"))):
+        t = time.time()
+        for k in range(episodes):
+            bl.run_policy(env, k % len(evals), bl.BASE_BUDGET, act)
+        out["%s_eval_seconds_per_episode" % name] = (time.time() - t) / episodes
+    t = time.time()
+    n = br.evaluate_case(evals[worker % len(evals)], "dispatch")["episodes"]
+    out["oracle_seconds_per_case"] = time.time() - t
+    out["oracle_episodes_per_case"] = n
+    return out
+
+
 def pilot(args):
-    """Timing only. No saved fractions, returns or safety counts leave this function."""
+    """Timing only, with the workers running in parallel as in the full run.
+
+    No saved fractions, returns or safety counts leave the workers."""
     cfg = dict(min_noop_growth_cells=bl.MIN_GROWTH_CELLS, max_attempts=bl.MAX_ATTEMPTS)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
     timing = {}
     with ProcessPoolExecutor(args.workers, initializer=_lower_priority) as pool:
         t = time.time()
         train, tlog = build_sample(pool, bl.PILOT_SEEDS, "TASK051-pilot-train", bl.TRAIN_VARIANTS, cfg)
         evals, elog = build_sample(pool, bl.PILOT_SEEDS, "TASK051-pilot-eval", bl.EVAL_VARIANTS, cfg)
         timing["sample_seconds_per_seed"] = (time.time() - t) / (2 * len(bl.PILOT_SEEDS))
-    timing["pilot_train_cases"], timing["pilot_eval_cases"] = len(train), len(evals)
-    timing["pilot_fires_accepted"] = tlog["fires"]
-    _lower_priority()
-    env = bl.make_env(train, bl.BASE_BUDGET)
-    steps = args.pilot_steps
-    t = time.time()
-    model = bl.train(env, steps, seed=0)
-    timing["train_seconds_per_decision"] = (time.time() - t) / steps
-    eval_env = bl.make_env(evals, 2)
-    t = time.time()
-    n = 0
-    for i in range(len(evals)):
-        bl.run_policy(eval_env, i, 2, bl.model_actor(model))
-        n += 1
-    timing["agent_eval_seconds_per_episode"] = (time.time() - t) / n
-    t = time.time()
-    for i in range(len(evals)):
-        bl.run_policy(eval_env, i, 2, bl.rule_actor("downwind"))
-    timing["rule_eval_seconds_per_episode"] = (time.time() - t) / len(evals)
+        timing["pilot_seeds"] = list(bl.PILOT_SEEDS)
+        timing["pilot_fires_accepted"] = tlog["fires"]
+        timing["pilot_train_cases"], timing["pilot_eval_cases"] = len(train), len(evals)
+        path = out / "pilot-sample.pkl"
+        with open(path, "wb") as fh:
+            pickle.dump(dict(train=train, eval=evals), fh)
+        t = time.time()
+        jobs = [(str(path), w, args.pilot_steps, args.pilot_episodes) for w in range(args.workers)]
+        workers = list(pool.map(_pilot_worker, jobs))
+        timing["parallel_wall_seconds"] = time.time() - t
+    timing["per_worker"] = workers
+    for key in workers[0]:
+        timing["mean_" + key] = float(np.mean([w[key] for w in workers]))
+    timing["settings"] = dict(pilot_steps=args.pilot_steps, pilot_episodes=args.pilot_episodes)
     timing["environment"] = dict(platform=platform.platform(), processor=platform.processor(),
-                                 python=platform.python_version(), workers=args.workers)
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
+                                 python=platform.python_version(), workers=args.workers,
+                                 logical_cpus=os.cpu_count())
     (out / "pilot-timing.json").write_text(json.dumps(timing, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(timing, indent=2))
 
@@ -352,7 +372,8 @@ def full(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--pilot", action="store_true")
-    parser.add_argument("--pilot-steps", type=int, default=400)
+    parser.add_argument("--pilot-steps", type=int, default=800)
+    parser.add_argument("--pilot-episodes", type=int, default=12)
     parser.add_argument("--config")
     parser.add_argument("--out", default=str(ROOT / ".local" / "task-051" / "pilot"))
     parser.add_argument("--report", default=str(REPORT))
