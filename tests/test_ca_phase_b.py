@@ -13,9 +13,21 @@ try:
 except ImportError as exc:
     raise unittest.SkipTest("optional NumPy/SciPy/Gym required: %s" % exc)
 
+import importlib.util
+from pathlib import Path
+
 from wildfire_rl import ca_phase_b as pb
 from wildfire_rl.synthetic_ca import Landscape, SpreadParams, Weather
 from wildfire_rl.synthetic_env import HAND_CREW, UNIT_TYPES
+
+DIAGNOSTIC = Path(__file__).resolve().parents[1] / "scripts" / "diagnose_timed_idle_carryover.py"
+
+
+def load_diagnostic():
+    spec = importlib.util.spec_from_file_location("diagnose_timed_idle_carryover", DIAGNOSTIC)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def flat_case(fuel_code=8, shape=(64, 64), hours=pb.TOTAL_HOURS, wind=1.0, seed=31):
@@ -110,6 +122,61 @@ class TimedBuildTests(unittest.TestCase):
             out = pb.run_episode(case, "timed", pb.make_policy("sector2"), budget=budget)
             self.assertLessEqual(out["lines_dispatched"], budget)
 
+    def test_every_shift_is_used_while_a_sector_stays_legal(self):
+        # Fuel 9 on 128x128 keeps the fire burning for 48 h; downwind falls back to the
+        # next legal sector, so each budget unit becomes exactly one dispatched shift.
+        case = flat_case(fuel_code=9, wind=0.5, shape=(128, 128))
+        for budget in (1, 2, 4):
+            out = pb.run_episode(case, "timed", pb.make_policy("downwind"), budget=budget)
+            self.assertEqual(out["lines_dispatched"], budget)
+
+    def test_work_per_shift_never_exceeds_twelve_crew_hours(self):
+        for case in (flat_case(fuel_code=9, wind=0.5, shape=(128, 128)),
+                     pb.make_synthetic_case(70001, shape=(64, 64)),
+                     pb.make_synthetic_case(70005, shape=(64, 64))):
+            for budget in (1, 4):
+                out = pb.run_episode(case, "timed", pb.make_policy("downwind"), budget,
+                                     keep_masks=True)
+                minutes = sum(pb.crew_minutes_per_cell(case.landscape, r, c)
+                              for r, c in zip(*np.nonzero(out["line_mask"])))
+                self.assertLessEqual(minutes, pb.SHIFT_HOURS * 60 * out["lines_dispatched"] + 1e-6)
+
+    def test_a_built_line_cell_never_burns(self):
+        # A cell is lined only while unburned, and a lined cell does not ignite.
+        for case in (flat_case(fuel_code=1, wind=3.0),
+                     pb.make_synthetic_case(70001, shape=(64, 64))):
+            out = pb.run_episode(case, "timed", pb.make_policy("downwind"), budget=4,
+                                 keep_masks=True)
+            self.assertGreater(out["line_cells"], 0)
+            self.assertFalse((out["line_mask"] & out["burned_mask"]).any())
+
+
+class TimedIdleTimeTests(unittest.TestCase):
+    """Review 2026-12-07: the frozen timed clock banks idle crew minutes (documented)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.diag = load_diagnostic()
+
+    def test_diagnostic_copy_reproduces_the_frozen_timed_runner(self):
+        for case in (flat_case(fuel_code=2, wind=0.0), pb.make_synthetic_case(70001, shape=(64, 64))):
+            noop = pb.noop_final(case)
+            for name, budget in (("downwind", 4), ("sector2", 2), ("sector5", 1)):
+                frozen = pb.run_episode(case, "timed", pb.make_policy(name), budget, noop=noop,
+                                        keep_masks=True)
+                copy = self.diag.episode(case, name, budget, noop, bank_idle=True)
+                np.testing.assert_array_equal(copy["line_mask"], frozen["line_mask"])
+                np.testing.assert_array_equal(copy["burned_mask"], frozen["burned_mask"])
+                self.assertEqual(copy["charged_saved_fraction"], frozen["charged_saved_fraction"])
+
+    def test_frozen_runner_banks_idle_minutes_until_the_reanchor(self):
+        case = pb.make_synthetic_case(70001, shape=(64, 64))
+        noop = pb.noop_final(case)
+        banked = self.diag.episode(case, "downwind", 4, noop, bank_idle=True)
+        lost = self.diag.episode(case, "downwind", 4, noop, bank_idle=False)
+        self.assertGreater(banked["idle_minutes"], 0)
+        self.assertGreaterEqual(banked["line_cells"], lost["line_cells"])
+
 
 class DispatchTests(unittest.TestCase):
     def test_dispatched_crew_travels_builds_and_ends_its_shift(self):
@@ -193,6 +260,64 @@ class AnalysisTests(unittest.TestCase):
     def test_alignment_rule_uses_median_relative_change(self):
         self.assertTrue(pb.alignment_required([100, 100, 100], [80, 120, 90]))
         self.assertFalse(pb.alignment_required([100, 100, 100], [99, 101, 100]))
+        self.assertFalse(pb.alignment_required([0, 0], [5, 5]))  # no growing base case
+
+    def test_bootstrap_of_no_values_is_undefined(self):
+        self.assertEqual(pb.bootstrap_mean_ci([]), (None, None))
+
+    def test_phase_b_choice_turned_on_dispatch_eligibility(self):
+        # ADR-065 metrics (report ca-phase-b-comparison-v1.json): dispatch missed
+        # eligibility by a lower bound of -0.04 pp. Had it been eligible, the same rule
+        # would have chosen it (headroom 63% of timed, cost 2.9x instant).
+        metrics = {
+            "instant": dict(eligible=True, headroom_b1=0.2348, seconds=0.524),
+            "timed": dict(eligible=True, headroom_b1=0.1281, seconds=0.522),
+            "dispatch": dict(eligible=False, headroom_b1=0.0808, seconds=1.502),
+        }
+        self.assertEqual(pb.choose_platform(metrics)["choice"], "timed")
+        metrics["dispatch"]["eligible"] = True
+        self.assertEqual(pb.choose_platform(metrics)["choice"], "dispatch")
+
+    def test_summarize_computes_the_registered_metrics(self):
+        cases = ("a", "b", "c")
+        # Case a: sector0 best; case b: sector1 best; case c: only downwind helps a little.
+        base = {"a": [0.30, 0.10], "b": [0.05, 0.20], "c": [0.0, 0.0]}
+        records = []
+        for c in cases:
+            for budget in (1, 2, 4):
+                for i, policy in enumerate(pb.POLICIES):
+                    if policy == "downwind":
+                        value = 0.10 * budget if c != "c" else 0.05 * budget
+                    else:
+                        value = base[c][i] if i < 2 else 0.0
+                    records.append(dict(mode="timed", budget=budget, policy=policy, case=c,
+                                        charged_saved_fraction=value, seconds=1.0 + i,
+                                        line_cells=6 if value else 0,
+                                        lines_dispatched=1 if value else 0,
+                                        units_lost=0, close_calls=0))
+        m = pb.summarize(records, cases, modes=("timed",))["timed"]
+        self.assertAlmostEqual(m["best_fixed_mean"]["1"], (0.30 + 0.05) / 3)
+        # Oracle per case (sectors and downwind): a 0.30, b 0.20, c 0.05 at B=1; downwind
+        # wins everywhere at B=4 (0.40, 0.40, 0.20).
+        self.assertAlmostEqual(m["oracle_mean"]["1"], 0.55 / 3)
+        self.assertAlmostEqual(m["oracle_mean"]["4"], 1.00 / 3)
+        self.assertAlmostEqual(m["downwind_b4_minus_b1"], 0.75 / 3)
+        self.assertGreater(m["downwind_b4_minus_b1_ci95"][0], 0)
+        self.assertAlmostEqual(m["headroom_b1"], 0.50 / 3 - 0.35 / 3)
+        self.assertAlmostEqual(m["line_cells_per_shift_b1"], 6.0)
+        self.assertEqual(m["seconds"], 4.5)  # median over the 8 fixed sectors
+        self.assertTrue(m["eligible"])
+
+    def test_summarize_requires_a_one_point_effect_for_eligibility(self):
+        cases = ("a", "b")
+        records = [dict(mode="timed", budget=b, policy=p, case=c,
+                        charged_saved_fraction=(0.001 * b if p == "downwind" else 0.0),
+                        seconds=1.0, line_cells=1, lines_dispatched=1, units_lost=0, close_calls=0)
+                   for c in cases for b in (1, 2, 4) for p in pb.POLICIES]
+        m = pb.summarize(records, cases, modes=("timed",))["timed"]
+        self.assertGreater(m["downwind_b4_minus_b1_ci95"][0], 0)
+        self.assertLess(m["oracle_mean"]["1"], 0.01)
+        self.assertFalse(m["eligible"])
 
 
 class SensitivityTests(unittest.TestCase):
