@@ -2019,3 +2019,43 @@ nijedan eval požar nije korišten. [Izvještaj](../../reports/synthetic/task-05
 **Posljedica (po ovoj dopuni):** run-1 se ne nastavlja i njegove osnove se ne koriste za
 TASK-051. Prije novog runa dolaze ADR-073 i config v2 s postavkama za učenje od nule, pa ponovna
 provjera. Eval požari i ishodi ostaju netaknuti.
+
+## ADR-073 — TASK-051: podešavanje učenika poslije neuspjele provjere učenja (2026-12-08)
+
+**Status:** prihvaćeno prije ijednog treninga kandidata, odluka korisnika 2026-12-08.
+
+**Kontekst.** Provjera učenja iz dopune ADR-072 nije prošla: 0 od 3 seeda,
+`approx_kl` ~5·10⁻⁷, `clip_fraction` 0. Uzorak, okruženje, nagrada, mreža 64×64, gamma 1,
+dužine (20.000 i 5.000 odluka), ciljevi, testovi i pragovi ostaju kao u ADR-072. Mijenjaju se samo
+postavke optimizera za učenje od nule.
+
+**Kandidati** (`budget_learning.TUNE_CANDIDATES`). Zajedničko: `n_epochs` 10, `clip_range` 0,2,
+`target_kl` bez granice, `vf_coef` 0,5, `max_grad_norm` 0,5, gamma i `gae_lambda` 1.
+
+| Kandidat | `learning_rate` | `n_steps` / `batch_size` | `ent_coef` |
+|---|---:|---:|---:|
+| K1 | 3e-4 | 128 / 32 | 0,01 |
+| K2 | 1e-3 | 128 / 32 | 0,01 |
+| K3 | 3e-4 | 256 / 64 | 0 |
+
+**Postupak:**
+- **Trening:** svaki kandidat jednom, seed učenika 100 (izvan seedova studije 0–9), 20.000
+  odluka na B=2, na zamrznutom train dijelu uzorka iz run-1 (`scripts/task051_tune.py`).
+- **Izbor:** samo na train slučajevima 60–119; provjera učenja koristi 0–59.
+  `task051_learncheck.py --select` mjeri isto kao provjera: normalizovanu entropiju na početnom
+  opažanju i saved determinističke politike, naspram uniformnog slučajnog izbora (5 seedova).
+- **Pravilo** (`choose_learner`): od kandidata sa srednjom normalizovanom entropijom ≤ 0,85
+  **i** saved iznad slučajnog izbora bira se najveći saved. Kod jednakih odlučuje manja
+  entropija, pa ime. Ako nijedan ne prolazi, ishod je NONE.
+
+**Posljedice:**
+- **NONE:** stati. PPO na ovoj platformi ni uz podešavanje ne uči u 20.000 odluka. Zapisuje se
+  negativan nalaz, a korisnik odlučuje dalje.
+- **Izabran Kx:**
+  - config v2 (`task-051-budget-learning-v2.json`) jednak je v1 osim `learner.settings` = Kx i
+    `adr` = ADR-073; runner prihvata samo te testirane postavke;
+  - ponovna provjera učenja ide u novi direktorij run-2 sa seedovima 0–2, uz nepromijenjen
+    kriterij (slučajevi 0–59), na istom uzorku;
+  - ako prođe, puni run se nastavlja u run-2; ako ne prođe, stati.
+
+Eval požari 73000–73099 se ni u jednom koraku ne koriste.

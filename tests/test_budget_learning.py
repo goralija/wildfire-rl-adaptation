@@ -116,6 +116,30 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(warm[0], cold)
 
 
+class LearnerTuningTests(unittest.TestCase):
+    """ADR-073: three candidates for learning from scratch and a selection rule fixed first."""
+
+    def test_candidates_differ_only_in_optimizer_settings(self):
+        fixed = dict(gamma=1.0, gae_lambda=1.0, vf_coef=0.5, max_grad_norm=0.5)
+        self.assertEqual(sorted(bl.TUNE_CANDIDATES), ["K1", "K2", "K3"])
+        for name, s in bl.TUNE_CANDIDATES.items():
+            for k, v in fixed.items():
+                self.assertEqual(s[k], v, (name, k))
+            self.assertEqual(s["n_steps"] % s["batch_size"], 0, name)
+        self.assertNotIn(bl.TUNE_SEED, range(10))
+        self.assertEqual(bl.TUNE_CASES, (60, 120))
+
+    def test_selection_needs_both_conditions_and_takes_the_best_saved(self):
+        rows = {"K1": dict(entropy=0.80, saved=0.040), "K2": dict(entropy=0.60, saved=0.045),
+                "K3": dict(entropy=0.90, saved=0.060)}
+        self.assertEqual(bl.choose_learner(rows, random_saved=0.030), "K2")
+        rows["K2"]["saved"] = 0.040
+        self.assertEqual(bl.choose_learner(rows, random_saved=0.030), "K2")  # tie: lower entropy
+        self.assertIsNone(bl.choose_learner(rows, random_saved=0.050))  # nobody beats random
+        rows = {k: dict(entropy=0.95, saved=0.09) for k in ("K1", "K2", "K3")}
+        self.assertIsNone(bl.choose_learner(rows, random_saved=0.01))  # nobody left uniform
+
+
 class PolicyTests(unittest.TestCase):
     def test_rule_in_the_env_matches_the_frozen_dispatch_runner(self):
         cases, _ = small_cases()

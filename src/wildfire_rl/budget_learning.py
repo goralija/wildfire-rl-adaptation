@@ -33,6 +33,29 @@ RULES = pb.POLICIES  # sector0..sector7 and downwind
 USED_SEED_RANGES = ((0, 255), (69990, 69992), (70000, 70059), (70990, 70995), (71000, 71059))
 USED_SEED_FLOOR = 1_000_000
 
+# ADR-073: the frozen PPO_SETTINGS did not learn (learnability check, ADR-072 addendum).
+# Three candidates for learning from scratch; network, reward, gamma, decisions unchanged.
+_TUNE_COMMON = dict(gamma=1.0, gae_lambda=1.0, vf_coef=0.5, max_grad_norm=0.5, target_kl=None,
+                    n_epochs=10, clip_range=0.2)
+TUNE_CANDIDATES = {
+    "K1": dict(_TUNE_COMMON, learning_rate=3e-4, n_steps=128, batch_size=32, ent_coef=0.01),
+    "K2": dict(_TUNE_COMMON, learning_rate=1e-3, n_steps=128, batch_size=32, ent_coef=0.01),
+    "K3": dict(_TUNE_COMMON, learning_rate=3e-4, n_steps=256, batch_size=64, ent_coef=0.0),
+}
+TUNE_SEED = 100  # learner seed for tuning, apart from the study seeds 0-9
+TUNE_CASES = (60, 120)  # train cases used to choose; the learnability check uses 0-59
+TUNE_ENTROPY_MAX = 0.85
+
+
+def choose_learner(rows: Dict[str, dict], random_saved: float) -> Optional[str]:
+    """ADR-073 rule: among candidates with mean normalized entropy <= 0.85 and saved above the
+    uniform random policy, the highest saved (ties: lower entropy, then name). None if none."""
+    ok = [k for k, r in rows.items()
+          if r["entropy"] <= TUNE_ENTROPY_MAX and r["saved"] > random_saved]
+    if not ok:
+        return None
+    return min(ok, key=lambda k: (-rows[k]["saved"], rows[k]["entropy"], k))
+
 
 def check_seeds(seeds: Sequence[int]) -> None:
     for s in seeds:
