@@ -1949,3 +1949,44 @@ Kad 3 radnika rade istovremeno: trening 0,73 s po odluci, ocjena 2,7 s po epizod
   nastavlja.
 
 **Zatvoreno.** FEDS slučajevi, VALIDATION, TEST 2024 i merge.
+
+### ADR-072 dopuna — review prije treninga i provjera učenja (2026-12-08)
+
+**Status:** prihvaćeno prije ijednog treninga runa i prije ijednog ishoda. Zamrznuti zapis
+(`ef29c0bf…`), uzorak, ciljevi, testovi i pragovi se ne mijenjaju.
+
+**Zašto.** Review prije runa od ~35 h je našao:
+- **Rizik da PPO ne uči.** `PPO_SETTINGS` (lr 1e-4, clip 0,1, ent 0,001, 2 epohe, batch 16, zajednički
+  grad-clip 0,5) su iste postavke s kojima arhivski piloti (ADR-052, ADR-054, ADR-056) nisu
+  pokazali učenje: entropija 99,98–99,99% uniformne, aktor dobija mali dio koraka zbog
+  zajedničkog clipa. Ovdje je 10× više koraka i druga skala nagrade, ali učenje nije izmjereno.
+- **Bug u reproducibilnosti.** Za učitani model `train()` je zvao `set_random_seed` prije
+  `set_env`; SB3 tada ne seeda novo okruženje, pa fine-tune i kontrola uzorkuju požare iz OS
+  entropije. Test sada traži isti `policy_digest` za dva ista fine-tunea.
+- **Bez dijagnostike.** Run nije bilježio entropiju, KL ni krivu povrata, pa se negativan C1/C2
+  ne bi mogao razlikovati od agenta koji nije učio.
+
+**Promjene koda (bez promjene numerike osnove i pravila):**
+- `train()`: prvo `set_env`, pa `set_random_seed` (mijenja samo fine-tune i kontrolu, koji još
+  nisu trenirani);
+- SB3 CSV logger po poslu u `<out>/logs/<posao>/progress.csv`;
+- runner opcija `--only`: pokreće imenovane poslove zamrznutog plana, bez analize; puni run ih
+  kasnije preskače.
+
+**Provjera učenja (prije punog runa).** Pokreću se pravi poslovi `base-0`, `base-1` i `base-2`
+zamrznutog plana u `.local/task-051/run-1`. Zatim se, **samo na TRAIN požarima** (prvih 60
+trening slučajeva iz `sample.pkl`, B=2), mjeri:
+- normalizovana entropija politike nad legalnim akcijama na početnom opažanju
+  (H / ln(broj legalnih akcija)), prosjek preko slučajeva;
+- saved fraction determinističke politike, naspram uniformnog slučajnog legalnog izbora (prosjek
+  5 seedova 0–4), `downwind` i najboljeg fiksnog sektora (in-sample, opisno).
+
+**Kriterij PROLAZI:** najmanje 2 od 3 seeda imaju srednju normalizovanu entropiju ≤ 0,85
+**i** prosječan saved veći od uniformnog slučajnog izbora. Opisno se prijavljuju i kriva povrata,
+KL, clip_fraction i explained_variance iz `progress.csv`.
+- **PROLAZI:** puni run se nastavlja istom komandom; `base-0..2` se ne ponavljaju.
+- **NE PROLAZI:** run-1 se ne koristi. Prije bilo čega novog dolaze ADR-073 i config v2 s
+  postavkama za učenje od nule, pa ponovna provjera.
+
+Eval požari 73000–73099 se grade u `sample.pkl` (dio zamrznutog uzorka), ali se na njima ne
+pokreće nijedna politika ni pravilo. Provjera ne vidi nijedan ishod za ocjenu.
