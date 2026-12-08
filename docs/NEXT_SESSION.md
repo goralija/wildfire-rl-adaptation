@@ -4,6 +4,17 @@ title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
 
+## 2026-12-08 (kasnije) — provjera učenja prije punog runa (dopuna ADR-072)
+
+1. Kad `base-0..2` završe (~4 h), pokrenuti
+   `scripts/task051_learncheck.py --run <R>/.local/task-051/run-1 --seeds 0,1,2`.
+2. Ishod:
+   - **PASS:** puni run istom komandom iz [plana](research/TASK_051_PLAN.md) u isti direktorij;
+     preostalo je ~31 h.
+   - **FAIL:** stati; ADR-073 i config v2 s postavkama za učenje od nule, pa ponovna provjera.
+3. Poslije runa: izvještaj, ADR s rezultatom i PR #31. U izvještaju navesti ogradu za C2 na B=4:
+   osnova na B=2 nikad nije vidjela B=4.
+
 ## 2026-12-08 — plan TASK-051 zamrznut; sljedeće je trening na korisnikov znak
 
 1. **Trening TASK-051** (~35 h na 3 radnika, niži prioritet), komandom iz

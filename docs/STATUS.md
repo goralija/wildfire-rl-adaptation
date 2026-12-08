@@ -15,6 +15,20 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-08 (kasnije) — review prije treninga; provjera učenja pokrenuta (dopuna ADR-072)
+
+- **Rizik:** s istim `PPO_SETTINGS` arhivski piloti nisu pokazali učenje (ADR-052, ADR-054,
+  ADR-056). Prije punog runa od ~35 h zato ide provjera učenja: pravi poslovi `base-0..2`
+  zamrznutog plana. Kriterij je upisan prije pokretanja i mjeri se samo na TRAIN požarima.
+- **Bug popravljen:** fine-tune i kontrola nisu bili seedani, jer je `set_random_seed` išao prije
+  `set_env`. Test sada traži isti `policy_digest` za dva ista fine-tunea.
+- **Dijagnostika:** svaki trening piše `progress.csv` (entropija, KL, clip_fraction,
+  explained_variance).
+- **Novo:** runner opcija `--only` i skripta `scripts/task051_learncheck.py`.
+- **RL testovi u `rl-venv` prolaze:** 24/24 `test_budget_learning` i 2/2
+  `test_common_control_rl`, bez preskakanja.
+- Zamrznuti config (`ef29c0bf…`) i uzorak nisu mijenjani.
+
 ## 2026-12-08 — plan TASK-051 zamrznut (ADR-072); trening nije pokrenut
 
 - **Kod i testovi:**

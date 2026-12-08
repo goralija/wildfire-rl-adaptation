@@ -188,9 +188,18 @@ granica 40 h.
   popunjavaju prazne radnike). Svaki zadatak se upisuje čim završi, pa se run nastavlja.
 - Seedovi učenika su 0–9, posebno od seedova požara.
 
-**Pokretanje** (tek kad korisnik kaže):
+**Pokretanje** (tek kad korisnik kaže). Komanda se pokreće iz worktreea grane
+`f/task-051-budget-learning`, s apsolutnim putanjama, jer worktree nema svoj `.local/` (`R` je
+glavni klon):
 
 ```
-PYTHONPATH=src .local/rl-venv/Scripts/python.exe scripts/run_task051_budget_learning.py \
-    --config configs/frozen/task-051-budget-learning-v1.json --out .local/task-051/run-1 --workers 3
+R=/c/Users/Korisnik/Desktop/wildfire-rl-adaptation
+PYTHONPATH=src $R/.local/rl-venv/Scripts/python.exe -u scripts/run_task051_budget_learning.py \
+    --config configs/frozen/task-051-budget-learning-v1.json --out $R/.local/task-051/run-1 --workers 3
 ```
+
+- Računar mora biti na struji (sleep na AC je isključen) i Windows Update pauziran.
+- Za vrijeme runa nema teških paralelnih poslova.
+- Prije punog runa ide provjera učenja: [dopuna ADR-072](../specs/DECISION_RECORDS.md). Ona
+  pokreće `--only base-0,base-1,base-2` u isti direktorij, a puni run te poslove poslije
+  preskače.
