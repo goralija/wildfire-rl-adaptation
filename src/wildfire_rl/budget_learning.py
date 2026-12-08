@@ -70,8 +70,26 @@ def build_cases(seeds: Sequence[int], salt: str, variants: Sequence[int], *,
                 log["excluded_variants"].append(dict(case=v.name, noop_new_cells=growth))
             else:
                 cases.append(v)
+        release_caches([case])  # variants share this landscape and its spread cache
     log["cases"] = [c.name for c in cases]
     return cases, log
+
+
+def release_caches(cases, keep=None) -> None:
+    """Empty the spread cache of every landscape in ``cases`` except ``keep``.
+
+    ``Landscape.log_q_cache`` memoizes up to 64 arrays of 8 x H x W float64 per landscape
+    (~250 MB at 256x256). It is a pure function of (wind, direction, scale), so emptying it
+    never changes a result; keeping it on every fire does not fit in memory.
+    """
+    seen = set()
+    for c in cases:
+        land = c.landscape
+        if land is keep or id(land) in seen:
+            continue
+        seen.add(id(land))
+        if land.log_q_cache:
+            land.log_q_cache.clear()
 
 
 def fire_of(case_name: str) -> str:
@@ -211,12 +229,26 @@ def make_env(cases: Sequence[pb.LineCase], budget: int, min_growth: int = MIN_GR
     env = DispatchLineEnv(cases, budgets=(int(budget),), min_noop_new_cells=0)
     key = tuple(c.name for c in env.cases)
     env._noop_cache = _NOOP_CACHES.setdefault(key, {})
-    if min_growth:
-        small = [c.name for i, c in enumerate(env.cases)
-                 if env._noop_reference(i)[0][-1] < int(min_growth)]
-        if small:
-            raise ValueError("no-op growth below %d cells: %s" % (int(min_growth), small))
+    small = []
+    for i, c in enumerate(env.cases):
+        if min_growth and env._noop_reference(i)[0][-1] < int(min_growth):
+            small.append(c.name)
+        release_caches([c])
+    if small:
+        raise ValueError("no-op growth below %d cells: %s" % (int(min_growth), small))
+    _keep_one_fire_cached(env)
     return env
+
+
+def _keep_one_fire_cached(env) -> None:
+    """After every reset only the current fire keeps its spread cache (bounded memory)."""
+    reset = env.reset
+
+    def bounded_reset(*, seed=None, options=None):
+        out = reset(seed=seed, options=options)
+        release_caches(env.cases, keep=env.case.landscape)
+        return out
+    env.reset = bounded_reset
 
 
 def train(env, steps: int, seed: int, model=None, settings: Optional[dict] = None,

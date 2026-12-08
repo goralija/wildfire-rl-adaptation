@@ -33,6 +33,10 @@ RANDOM_SEEDS = (0, 1, 2, 3, 4)
 
 
 def _train_cases(run):
+    split = Path(run) / "sample-train.pkl"
+    if split.exists():  # written by the runner; never loads the evaluation fires
+        with open(split, "rb") as fh:
+            return pickle.load(fh)[:N_CASES]
     with open(Path(run) / "sample.pkl", "rb") as fh:
         return pickle.load(fh)["train"][:N_CASES]
 

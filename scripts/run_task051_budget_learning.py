@@ -78,11 +78,31 @@ def build_sample(pool, seeds, salt, variants, cfg):
 _SAMPLE = {}
 
 
-def _load(path):
-    if path not in _SAMPLE:
-        with open(path, "rb") as fh:
-            _SAMPLE[path] = pickle.load(fh)
-    return _SAMPLE[path]
+def _split_path(path, which):
+    p = Path(path)
+    return p.with_name("%s-%s%s" % (p.stem, which, p.suffix))
+
+
+def write_splits(path, sample):
+    """One file per split, so a worker holds only the cases its job needs."""
+    for which in ("train", "eval"):
+        with open(_split_path(path, which), "wb") as fh:
+            pickle.dump(sample[which], fh)
+
+
+def _load(path, which):
+    """The ``which`` split, from its own file when written; one split in memory per worker."""
+    key = (str(path), which)
+    if key not in _SAMPLE:
+        _SAMPLE.clear()  # drop the other split before loading this one
+        split = _split_path(path, which)
+        if split.exists():
+            with open(split, "rb") as fh:
+                _SAMPLE[key] = pickle.load(fh)
+        else:
+            with open(path, "rb") as fh:
+                _SAMPLE[key] = pickle.load(fh)[which]
+    return _SAMPLE[key]
 
 
 # --------------------------------------------------------------- agents
@@ -101,7 +121,7 @@ def _log_dir(ckpt, name):
 
 
 def _base_job(path, cfg, ckpt, seed):
-    train, g = _load(path)["train"], cfg["min_noop_growth_cells"]
+    train, g = _load(path, "train"), cfg["min_noop_growth_cells"]
     model = bl.train(bl.make_env(train, cfg["base_budget"], g), cfg["learner"]["base_decisions"],
                      seed=seed, settings=cfg["learner"]["settings"],
                      log_dir=_log_dir(ckpt, "base-%d" % seed))
@@ -109,7 +129,7 @@ def _base_job(path, cfg, ckpt, seed):
 
 
 def _finetune_job(path, cfg, ckpt, seed, label, budget, base):
-    train, g = _load(path)["train"], cfg["min_noop_growth_cells"]
+    train, g = _load(path, "train"), cfg["min_noop_growth_cells"]
     model = bl.load_model(base["path"], base["sha256"])
     model = bl.train(bl.make_env(train, budget, g), cfg["learner"]["finetune_decisions"], seed=seed,
                      model=model, log_dir=_log_dir(ckpt, "%s-%d" % (label, seed)))
@@ -117,7 +137,7 @@ def _finetune_job(path, cfg, ckpt, seed, label, budget, base):
 
 
 def _eval_job(path, cfg, seed, label, budget, rec):
-    evals, g = _load(path)["eval"], cfg["min_noop_growth_cells"]
+    evals, g = _load(path, "eval"), cfg["min_noop_growth_cells"]
     model = bl.load_model(rec["path"], rec["sha256"])
     rows = bl.evaluate(bl.make_env(evals, budget, g), bl.model_actor(model), (budget,), label)
     for row in rows:
@@ -126,14 +146,14 @@ def _eval_job(path, cfg, seed, label, budget, rec):
 
 
 def _rules_job(path, cfg, which, name, budget):
-    cases = _load(path)[which]
+    cases = _load(path, which)
     env = bl.make_env(cases, budget, cfg["min_noop_growth_cells"])
     return dict(rows=bl.evaluate(env, bl.rule_actor(name), (budget,), name))
 
 
 def _oracle_job(path, cfg, index):
     """Per-case oracle of ADR-067 (upper bound only, biased upwards) and its cross-seed replay."""
-    res = br.evaluate_case(_load(path)["eval"][index], "dispatch")
+    res = br.evaluate_case(_load(path, "eval")[index], "dispatch")
     return dict(case=res["case"], oracle=res["oracle"], cross_seed=res["cross_seed"],
                 episodes=res["episodes"])
 
@@ -145,7 +165,11 @@ _JOBS = dict(base=_base_job, finetune=_finetune_job, eval=_eval_job, rules=_rule
 def _run_job(job):
     kind, path, cfg, args, kwargs = job
     started = time.time()
-    result = _JOBS[kind](path, cfg, *args, **kwargs)
+    try:
+        result = _JOBS[kind](path, cfg, *args, **kwargs)
+    finally:
+        for cases in _SAMPLE.values():
+            bl.release_caches(cases)
     result["seconds"] = time.time() - started
     return result
 
@@ -318,7 +342,8 @@ def analyse(cfg, agent_rows, rule_eval_rows, best_fixed, oracle_rows=()):
 def _pilot_worker(args):
     """One worker's timing; returns seconds only (outcomes are dropped here)."""
     path, worker, steps, episodes = args
-    sample = _load(path)
+    with open(path, "rb") as fh:
+        sample = pickle.load(fh)
     train, evals = sample["train"], sample["eval"]
     out = {}
     t = time.time()
@@ -422,20 +447,30 @@ def full(args):
     started = time.time()
     sample_path = out / "sample.pkl"
     with ProcessPoolExecutor(args.workers, initializer=_lower_priority) as pool:
-        if sample_path.exists():
-            with open(sample_path, "rb") as fh:
-                sample = pickle.load(fh)
-        else:
-            train, tlog = build_sample(pool, cfg["seeds"]["train"], cfg["salts"]["train"],
-                                       cfg["variants"]["train"], cfg)
-            evals, elog = build_sample(pool, cfg["seeds"]["eval"], cfg["salts"]["eval"],
-                                       cfg["variants"]["eval"], cfg)
-            sample = dict(train=train, eval=evals, train_log=tlog, eval_log=elog)
-            with open(sample_path, "wb") as fh:
-                pickle.dump(sample, fh)
-        print("sample: %d train / %d eval cases" % (len(sample["train"]), len(sample["eval"])), flush=True)
+        meta_path = out / "sample-meta.json"
+        if not meta_path.exists():
+            if sample_path.exists():
+                with open(sample_path, "rb") as fh:
+                    sample = pickle.load(fh)
+            else:
+                train, tlog = build_sample(pool, cfg["seeds"]["train"], cfg["salts"]["train"],
+                                           cfg["variants"]["train"], cfg)
+                evals, elog = build_sample(pool, cfg["seeds"]["eval"], cfg["salts"]["eval"],
+                                           cfg["variants"]["eval"], cfg)
+                sample = dict(train=train, eval=evals, train_log=tlog, eval_log=elog)
+                with open(sample_path, "wb") as fh:
+                    pickle.dump(sample, fh)
+            write_splits(sample_path, sample)
+            meta_path.write_text(json.dumps(dict(
+                n_train=len(sample["train"]), n_eval=len(sample["eval"]),
+                train_fires=sample["train_log"]["fires"], eval_fires=sample["eval_log"]["fires"],
+                train_log=sample["train_log"], eval_log=sample["eval_log"])) + "\n", encoding="utf-8")
+            del sample  # the coordinator keeps only counts and logs
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        print("sample: %d train / %d eval cases (%d / %d fires)" % (
+            meta["n_train"], meta["n_eval"], meta["train_fires"], meta["eval_fires"]), flush=True)
         path = str(sample_path)
-        plan = job_plan(cfg, len(sample["eval"]), str(out / "checkpoints"))
+        plan = job_plan(cfg, meta["n_eval"], str(out / "checkpoints"))
         if args.only:
             plan = select_jobs(plan, args.only, out / "jobs")
         done = run_jobs(pool, plan, path, cfg, out / "jobs", args.workers,
@@ -459,8 +494,7 @@ def full(args):
         code_commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                                    text=True).stdout.strip(),
         data="synthetic procedural fires only; no FEDS, VALIDATION or TEST 2024 data",
-        sample=dict(train_log={k: v for k, v in sample["train_log"].items()},
-                    eval_log={k: v for k, v in sample["eval_log"].items()}),
+        sample=dict(train_log=meta["train_log"], eval_log=meta["eval_log"]),
         best_fixed_on_train=best_fixed,
         analysis=analyse(cfg, agent_rows, rules["eval"], best_fixed, rules["oracle"]),
         seeds=seeds_info,
