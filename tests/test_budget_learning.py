@@ -93,6 +93,18 @@ class MemoryTests(unittest.TestCase):
             bl.run_policy(env, i, 2, act)
             self.assertLessEqual(len(_cached(cases)), 1)
 
+    def test_slimmed_cases_give_identical_episodes(self):
+        import pickle
+        cases, _ = small_cases()
+        slim = pickle.loads(pickle.dumps(cases))
+        bl.slim_cases(slim)
+        self.assertTrue(all(c.landscape.slope_into is None for c in slim))
+        act = bl.rule_actor("downwind")
+        for b in (1, 4):
+            full_env, slim_env = bl.make_env(cases, b, SMALL["min_growth"]), bl.make_env(slim, b, SMALL["min_growth"])
+            for i in range(len(cases)):
+                self.assertEqual(bl.run_policy(full_env, i, b, act), bl.run_policy(slim_env, i, b, act))
+
     def test_released_cache_gives_identical_episodes(self):
         cases, _ = small_cases()
         env = bl.make_env(cases, 4, SMALL["min_growth"])
@@ -361,17 +373,26 @@ class RunnerAnalysisTests(unittest.TestCase):
 
     def test_workers_load_one_split_at_a_time(self):
         import pickle
+        from types import SimpleNamespace
         runner = _runner()
+
+        def case(name):
+            return SimpleNamespace(name=name, landscape=SimpleNamespace(slope_into=1))
+
+        def names(cases):
+            return [c.name for c in cases]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "sample.pkl"
             with open(path, "wb") as fh:
-                pickle.dump(dict(train=["t"], eval=["e"]), fh)
+                pickle.dump(dict(train=[case("t")], eval=[case("e")]), fh)
             runner._SAMPLE.clear()
-            self.assertEqual(runner._load(str(path), "train"), ["t"])  # whole-file fallback
-            runner.write_splits(path, dict(train=["t2"], eval=["e2"]))
+            loaded = runner._load(str(path), "train")  # whole-file fallback
+            self.assertEqual(names(loaded), ["t"])
+            self.assertIsNone(loaded[0].landscape.slope_into)  # slimmed on load
+            runner.write_splits(path, dict(train=[case("t2")], eval=[case("e2")]))
             runner._SAMPLE.clear()
-            self.assertEqual(runner._load(str(path), "eval"), ["e2"])
-            self.assertEqual(runner._load(str(path), "train"), ["t2"])
+            self.assertEqual(names(runner._load(str(path), "eval")), ["e2"])
+            self.assertEqual(names(runner._load(str(path), "train")), ["t2"])
             self.assertEqual(len(runner._SAMPLE), 1)
             runner._SAMPLE.clear()
 

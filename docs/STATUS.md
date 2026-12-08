@@ -28,6 +28,18 @@ sources:
 - **RL testovi u `rl-venv` prolaze:** 24/24 `test_budget_learning` i 2/2
   `test_common_control_rl`, bez preskakanja.
 - Zamrznuti config (`ef29c0bf…`) i uzorak nisu mijenjani.
+- **Memorija** (nađeno pri pokretanju; nijedan broj se ne mijenja, testovi pokazuju identične
+  epizode):
+  - keš širenja (`log_q_cache`, ~250 MB po požaru) se oslobađa, pa u memoriji ostaje samo
+    trenutni požar;
+  - radnik učitava samo dio uzorka koji mu treba (train ili eval), a koordinator ne drži uzorak;
+  - `slope_into` se ne čuva poslije učitavanja: train dio pada s 1.428 na 952 MB po radniku.
+- **Uzorak:** 134 trening požara (376 slučajeva; 119 požara s barem jednom varijantom) i 65
+  požara za ocjenu (95 slučajeva).
+- **Izmjerena brzina:** ~0,57 s po odluci. Projekcija za puni run je ~30 h na 3 radnika.
+- **Prvi pokušaj provjere učenja je prekinut:** Claude Code je zaustavio proces zbog malo
+  slobodnog RAM-a nakon ~7.700 od 20.000 odluka po osnovi. Poslovi `base-0..2` kreću ponovo od
+  nule.
 
 ## 2026-12-08 — plan TASK-051 zamrznut (ADR-072); trening nije pokrenut
 

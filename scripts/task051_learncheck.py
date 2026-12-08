@@ -36,9 +36,12 @@ def _train_cases(run):
     split = Path(run) / "sample-train.pkl"
     if split.exists():  # written by the runner; never loads the evaluation fires
         with open(split, "rb") as fh:
-            return pickle.load(fh)[:N_CASES]
-    with open(Path(run) / "sample.pkl", "rb") as fh:
-        return pickle.load(fh)["train"][:N_CASES]
+            cases = pickle.load(fh)[:N_CASES]
+    else:
+        with open(Path(run) / "sample.pkl", "rb") as fh:
+            cases = pickle.load(fh)["train"][:N_CASES]
+    bl.slim_cases(cases)
+    return cases
 
 
 def random_actor(seed):

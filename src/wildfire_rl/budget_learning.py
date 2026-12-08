@@ -75,6 +75,16 @@ def build_cases(seeds: Sequence[int], salt: str, variants: Sequence[int], *,
     return cases, log
 
 
+def slim_cases(cases) -> None:
+    """Drop ``Landscape.slope_into`` (8 x H x W float64, a third of a fire's memory).
+
+    It is only an intermediate of ``Landscape.__post_init__`` (``slope_factor`` is derived
+    from it there) and is never read during simulation, so results do not change (tested).
+    """
+    for c in cases:
+        c.landscape.slope_into = None
+
+
 def release_caches(cases, keep=None) -> None:
     """Empty the spread cache of every landscape in ``cases`` except ``keep``.
 
