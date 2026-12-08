@@ -219,15 +219,29 @@ def make_env(cases: Sequence[pb.LineCase], budget: int, min_growth: int = MIN_GR
     return env
 
 
-def train(env, steps: int, seed: int, model=None, settings: Optional[dict] = None):
-    """Train a new MaskablePPO (64x64, common_control_rl settings) or continue ``model``."""
+def train(env, steps: int, seed: int, model=None, settings: Optional[dict] = None,
+          log_dir=None):
+    """Train a new MaskablePPO (64x64, common_control_rl settings) or continue ``model``.
+
+    A loaded model has no env, so the new env is attached before seeding (ADR-072 addendum);
+    otherwise SB3 leaves it unseeded and fine-tune case sampling is not reproducible.
+    ``log_dir`` writes SB3's per-update diagnostics to ``progress.csv`` (no effect on numbers).
+    """
     from .common_control_rl import create_model
     if model is None:
         model = create_model(env=env, seed=int(seed), settings=settings)
     else:
-        model.set_random_seed(int(seed))
         model.set_env(env)
-    model.learn(total_timesteps=int(steps), reset_num_timesteps=True)
+        model.set_random_seed(int(seed))
+    if log_dir is not None:
+        from stable_baselines3.common.logger import configure
+        Path(log_dir).mkdir(parents=True, exist_ok=True)
+        model.set_logger(configure(str(log_dir), ["csv"]))
+    try:
+        model.learn(total_timesteps=int(steps), reset_num_timesteps=True)
+    finally:
+        if log_dir is not None:
+            model.logger.close()  # flush and release progress.csv (Windows keeps it locked)
     return model
 
 

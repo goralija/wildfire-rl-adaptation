@@ -246,6 +246,8 @@ class TrainingTests(unittest.TestCase):
             with ThreadPoolExecutor(3) as pool:
                 done = runner.run_jobs(pool, plan, str(path), cfg, tmp / "jobs", 3, log=log.append)
             self.assertEqual(len(log), len(plan))
+            for job in ("base-0", "ft4-1", "control-0"):
+                self.assertTrue((tmp / "logs" / job / "progress.csv").exists(), job)
             agents = [r for n, d in done.items() if n.startswith("eval-") for r in d["rows"]]
             self.assertEqual(len(agents), 2 * 7 * len(cases))
             rules = [r for n, d in done.items() if n.startswith("rules-eval-") for r in d["rows"]]
@@ -323,6 +325,22 @@ class RunnerAnalysisTests(unittest.TestCase):
         out = _runner().analyse(self.cfg, self.agents, self.rules, {"2": "downwind"})
         self.assertFalse(out["safety"]["ft1_B1"]["non_inferior"])
         self.assertFalse(out["conclusions"]["finetuning_helps_B1"])
+
+    def test_only_selects_frozen_jobs_whose_dependencies_are_met(self):
+        runner = _runner()
+        cfg = dict(base_budget=2, target_budgets=[1, 4], eval_budgets=[1, 2, 4],
+                   learner=dict(training_seeds=list(range(10))))
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = runner.job_plan(cfg, 3, str(Path(tmp) / "ckpt"))
+            got = runner.select_jobs(plan, "base-0,base-1,base-2", Path(tmp) / "jobs")
+            self.assertEqual([p[0] for p in got], ["base-0", "base-1", "base-2"])
+            with self.assertRaises(SystemExit):
+                runner.select_jobs(plan, "base-0,nonsense", Path(tmp) / "jobs")
+            with self.assertRaises(SystemExit):
+                runner.select_jobs(plan, "ft1-0", Path(tmp) / "jobs")
+            (Path(tmp) / "jobs").mkdir()
+            (Path(tmp) / "jobs" / "base-0.json").write_text("{}")
+            self.assertEqual(len(runner.select_jobs(plan, "ft1-0", Path(tmp) / "jobs")), 1)
 
     def test_config_must_match_the_tested_constants(self):
         with self.assertRaises(SystemExit):

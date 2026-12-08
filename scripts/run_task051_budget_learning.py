@@ -95,17 +95,24 @@ def _fresh(path):
     return path
 
 
+def _log_dir(ckpt, name):
+    """SB3 per-update diagnostics (progress.csv) next to the checkpoints (ADR-072 addendum)."""
+    return Path(ckpt).parent / "logs" / name
+
+
 def _base_job(path, cfg, ckpt, seed):
     train, g = _load(path)["train"], cfg["min_noop_growth_cells"]
     model = bl.train(bl.make_env(train, cfg["base_budget"], g), cfg["learner"]["base_decisions"],
-                     seed=seed, settings=cfg["learner"]["settings"])
+                     seed=seed, settings=cfg["learner"]["settings"],
+                     log_dir=_log_dir(ckpt, "base-%d" % seed))
     return dict(checkpoint=bl.save_model(model, _fresh(Path(ckpt) / ("seed%d-base.zip" % seed))))
 
 
 def _finetune_job(path, cfg, ckpt, seed, label, budget, base):
     train, g = _load(path)["train"], cfg["min_noop_growth_cells"]
     model = bl.load_model(base["path"], base["sha256"])
-    model = bl.train(bl.make_env(train, budget, g), cfg["learner"]["finetune_decisions"], seed=seed, model=model)
+    model = bl.train(bl.make_env(train, budget, g), cfg["learner"]["finetune_decisions"], seed=seed,
+                     model=model, log_dir=_log_dir(ckpt, "%s-%d" % (label, seed)))
     return dict(checkpoint=bl.save_model(model, _fresh(Path(ckpt) / ("seed%d-%s.zip" % (seed, label)))))
 
 
@@ -384,6 +391,23 @@ def check_config(cfg):
         raise SystemExit("ADR-030 requires 10 training seeds")
 
 
+def select_jobs(plan, names, jobs_dir):
+    """A subset of the frozen job plan (e.g. the learnability check, ADR-072 addendum).
+
+    Jobs keep their names and outputs, so a later full invocation skips them. Every dependency
+    must be in the subset or already finished."""
+    wanted = [n.strip() for n in names.split(",") if n.strip()]
+    known = {p[0]: p for p in plan}
+    unknown = [n for n in wanted if n not in known]
+    if unknown:
+        raise SystemExit("unknown job(s): %s" % unknown)
+    for n in wanted:
+        for dep in known[n][2]:
+            if dep not in wanted and not (Path(jobs_dir) / (dep + ".json")).exists():
+                raise SystemExit("job %s needs %s first" % (n, dep))
+    return [known[n] for n in wanted]
+
+
 def full(args):
     cfg_path = Path(args.config)
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
@@ -412,8 +436,13 @@ def full(args):
         print("sample: %d train / %d eval cases" % (len(sample["train"]), len(sample["eval"])), flush=True)
         path = str(sample_path)
         plan = job_plan(cfg, len(sample["eval"]), str(out / "checkpoints"))
+        if args.only:
+            plan = select_jobs(plan, args.only, out / "jobs")
         done = run_jobs(pool, plan, path, cfg, out / "jobs", args.workers,
                         log=lambda m: print(m, flush=True))
+    if args.only:
+        print("--only: %d job(s) done; no analysis or report" % len(plan), flush=True)
+        return
     rules = dict(train=[r for n, d in done.items() if n.startswith("rules-train-") for r in d["rows"]],
                  eval=[r for n, d in done.items() if n.startswith("rules-eval-") for r in d["rows"]],
                  oracle=[d for n, d in done.items() if n.startswith("oracle-")])
@@ -456,6 +485,7 @@ def main(argv=None):
     parser.add_argument("--out", default=str(ROOT / ".local" / "task-051" / "pilot"))
     parser.add_argument("--report", default=str(REPORT))
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument("--only", help="comma-separated job names from the frozen plan; no analysis")
     args = parser.parse_args(argv)
     if args.workers > 3:
         raise SystemExit("at most 3 workers plus the coordinator")
