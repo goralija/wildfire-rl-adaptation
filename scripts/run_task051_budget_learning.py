@@ -453,11 +453,11 @@ def full(args):
                 with open(sample_path, "rb") as fh:
                     sample = pickle.load(fh)
             else:
-                train, tlog = build_sample(pool, cfg["seeds"]["train"], cfg["salts"]["train"],
-                                           cfg["variants"]["train"], cfg)
-                evals, elog = build_sample(pool, cfg["seeds"]["eval"], cfg["salts"]["eval"],
-                                           cfg["variants"]["eval"], cfg)
-                sample = dict(train=train, eval=evals, train_log=tlog, eval_log=elog)
+                # No local names for the case lists: ``del sample`` below must free them.
+                sample = {}
+                for which in ("train", "eval"):
+                    sample[which], sample[which + "_log"] = build_sample(
+                        pool, cfg["seeds"][which], cfg["salts"][which], cfg["variants"][which], cfg)
                 with open(sample_path, "wb") as fh:
                     pickle.dump(sample, fh)
             write_splits(sample_path, sample)
