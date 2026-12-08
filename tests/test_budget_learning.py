@@ -71,6 +71,39 @@ class SampleTests(unittest.TestCase):
         self.assertEqual(bl.fire_of("phaseb-72000-3@TASK051-eval:1"), "phaseb-72000-3")
 
 
+def _cached(cases):
+    lands = {id(c.landscape): c.landscape for c in cases}
+    return [land for land in lands.values() if land.log_q_cache]
+
+
+class MemoryTests(unittest.TestCase):
+    """The spread cache (~250 MB per 256x256 fire) must not pile up across fires."""
+
+    def test_built_cases_carry_no_spread_cache(self):
+        cases, _ = bl.build_cases((74000,), "TASK051-test", (0, 1), **SMALL)
+        self.assertTrue(cases)
+        self.assertEqual(_cached(cases), [])
+
+    def test_env_keeps_at_most_the_current_fire_cached(self):
+        cases, _ = small_cases()
+        env = bl.make_env(cases, 2, SMALL["min_growth"])
+        self.assertEqual(_cached(cases), [])
+        act = bl.rule_actor("downwind")
+        for i in range(len(cases)):
+            bl.run_policy(env, i, 2, act)
+            self.assertLessEqual(len(_cached(cases)), 1)
+
+    def test_released_cache_gives_identical_episodes(self):
+        cases, _ = small_cases()
+        env = bl.make_env(cases, 4, SMALL["min_growth"])
+        act = bl.rule_actor("downwind")
+        warm = [bl.run_policy(env, i, 4, act) for i in (0, 0)]
+        bl.release_caches(cases)
+        cold = bl.run_policy(env, 0, 4, act)
+        self.assertEqual(warm[0], warm[1])
+        self.assertEqual(warm[0], cold)
+
+
 class PolicyTests(unittest.TestCase):
     def test_rule_in_the_env_matches_the_frozen_dispatch_runner(self):
         cases, _ = small_cases()
@@ -325,6 +358,22 @@ class RunnerAnalysisTests(unittest.TestCase):
         out = _runner().analyse(self.cfg, self.agents, self.rules, {"2": "downwind"})
         self.assertFalse(out["safety"]["ft1_B1"]["non_inferior"])
         self.assertFalse(out["conclusions"]["finetuning_helps_B1"])
+
+    def test_workers_load_one_split_at_a_time(self):
+        import pickle
+        runner = _runner()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.pkl"
+            with open(path, "wb") as fh:
+                pickle.dump(dict(train=["t"], eval=["e"]), fh)
+            runner._SAMPLE.clear()
+            self.assertEqual(runner._load(str(path), "train"), ["t"])  # whole-file fallback
+            runner.write_splits(path, dict(train=["t2"], eval=["e2"]))
+            runner._SAMPLE.clear()
+            self.assertEqual(runner._load(str(path), "eval"), ["e2"])
+            self.assertEqual(runner._load(str(path), "train"), ["t2"])
+            self.assertEqual(len(runner._SAMPLE), 1)
+            runner._SAMPLE.clear()
 
     def test_only_selects_frozen_jobs_whose_dependencies_are_met(self):
         runner = _runner()
