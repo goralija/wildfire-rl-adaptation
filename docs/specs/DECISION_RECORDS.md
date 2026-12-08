@@ -1990,3 +1990,32 @@ KL, clip_fraction i explained_variance iz `progress.csv`.
 
 Eval požari 73000–73099 se grade u `sample.pkl` (dio zamrznutog uzorka), ali se na njima ne
 pokreće nijedna politika ni pravilo. Provjera ne vidi nijedan ishod za ocjenu.
+
+### ADR-072 dopuna — rezultat provjere učenja: FAIL; puni run se ne pokreće (2026-12-08)
+
+Pravi poslovi `base-0..2` zamrznutog plana (20.000 odluka na B=2, ~3,1 h svaki), ocijenjeni po
+kriteriju upisanom prije pokretanja. Mjereno je samo na prvih 60 TRAIN slučajeva, na B=2;
+nijedan eval požar nije korišten. [Izvještaj](../../reports/synthetic/task-051-learncheck-v1.json).
+
+| Politika | Saved (in-sample) | Normalizovana entropija |
+|---|---:|---:|
+| `base-0` | 2,25% | 0,975 |
+| `base-1` | 2,80% | 0,977 |
+| `base-2` | 2,32% | 0,926 |
+| uniformni slučajni (5 seedova) | 2,60% | 1 |
+| `downwind` | 3,33% | — |
+| najbolji fiksni in-sample (`sector4`) | 5,02% | — |
+
+- **Kriterij:** 0 od 3 seeda prolazi (traži entropiju ≤ 0,85 i saved iznad uniformnog). Ishod
+  je **FAIL**.
+- **Optimizer se jedva pomjera.** `approx_kl` je ~5·10⁻⁷ po ažuriranju, a `clip_fraction` je 0
+  tokom svih 1.250 ažuriranja. Korak politike je zato redovima veličine manji od onoga što clip
+  0,1 dozvoljava. Isti obrazac su imali ADR-052 i ADR-056.
+- **Kritičar ne prati povrat.** `explained_variance` je jako negativan, a povrati su mali
+  (~0,02).
+- **Signal postoji:** najbolji fiksni sektor in-sample je ~2,4 pp iznad slučajnog izbora i
+  ~1,7 pp iznad `downwind`.
+
+**Posljedica (po ovoj dopuni):** run-1 se ne nastavlja i njegove osnove se ne koriste za
+TASK-051. Prije novog runa dolaze ADR-073 i config v2 s postavkama za učenje od nule, pa ponovna
+provjera. Eval požari i ishodi ostaju netaknuti.
