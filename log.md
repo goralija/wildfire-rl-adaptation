@@ -1,5 +1,19 @@
 # Promjene baze znanja
 
+## 2026-12-07: review PR-ova #24–#29, obje alternative spremne za trening
+
+Commitovi s ispravkama i testovima na #24, #25, #29, #26 i #28 (#23 nije diran, ništa nije
+spojeno). U ovoj grani: opažanje v2, filter `min_noop_new_cells`, testovi spremnosti za
+trening, mjerenje brzine, [checklista TASK-051](docs/research/TASK_051_PREREG_CHECKLIST.md),
+dopune ADR-065/068 i v2 dopuna ADR-a okruženja. Osvježeni su STATUS, NEXT_SESSION, HANDOFF,
+AGENTS, CLAUDE, GEMINI, copilot, README, BACKLOG, indeksi i projektni kontekst. Bez treninga.
+
+## 2026-12-06: TASK-050, `timed` okruženje (alternativa A za TASK-050)
+
+Dodani su [specifikacija](docs/research/TIMED_CONTROL_ENV.md), ADR-066, modul `timed_control.py` i
+10 testova. Osvježeni su STATUS, NEXT_SESSION, BACKLOG, indeksi, mapa koda i projektni
+kontekst. Treninga nema.
+
 ## 2026-12-06: usklađena ulazna dokumentacija i plan merganja
 
 HANDOFF ima jasno stanje i tabelu šta se spaja, a šta zatvara, za izbor `timed` ILI `dispatch`

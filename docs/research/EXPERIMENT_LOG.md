@@ -4,6 +4,24 @@ title: Experiment log
 ---
 # Experiment log
 
+## Review 2026-12-07 — dijagnostika radnog vremena `timed` ekipe i brzina okruženja (opisno)
+
+- **Nije preregistrovan eksperiment** i ne ulazi ni u jedno pravilo odluke. Samo fiksne
+  politike na sintetičkim požarima; bez učenja, FEDS, VALIDATION-a i TEST-a 2024.
+- **Radno vrijeme (PR #25):** `scripts/diagnose_timed_idle_carryover.py` poredi zamrznuti
+  `timed` runner (ušteđene minute se troše kasnije) s varijantom u kojoj se gube, na seedovima
+  faze B (70000–70059) i TASK-053 (71000–71059), B ∈ {1, 2, 4}, 9 politika. Kopija runnera je
+  na svakoj epizodi provjerena bit za bit protiv zamrznutog.
+- **Rezultat:** 59 + 36 požara, 2.565 epizoda, ~33 min na 3 radnika; izvještaj
+  `reports/synthetic/timed-idle-carryover-diagnostic-v1.json` u PR #25 (commit `4189a18`).
+  Promijenjeno je 16–56 epizoda po budžetu, prosjeci najviše +0,31 pp, pojedine epizode do
+  35 pp. Faza B: `downwind` B4−B1 [+0,12; +3,8] → [−0,17; +3,7] pp; s izgubljenim minutama
+  pravilo ADR-064 bi zadržalo `instant`. TASK-053: +7,7 → +7,4 pp, oba intervala iznad nule.
+- **Brzina okruženja (#26 i #28):**
+  3 veća požara TASK-053, B ∈ {1, 2, 4}, nasumične legalne akcije, 27 epizoda po okruženju.
+  `timed` 0,57 s po epizodi (0,156 s po odluci), `dispatch` 1,49 s (0,385 s); 100.000 odluka
+  ~4,3 odnosno ~10,7 CPU-sati. Detalji su u specifikaciji okruženja svake grane.
+
 ## TASK-053 — provjera da li budžet djeluje, 2026-12-06 (ADR-067/068)
 
 - **Plan:** `configs/frozen/budget-response-check-v1.json` (`10e098bc…`), commit `72624c7`,

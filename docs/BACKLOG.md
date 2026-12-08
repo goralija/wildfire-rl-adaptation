@@ -4,12 +4,20 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-07 — review PR-ova #24–#29; obje platforme spremne
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-050 / TASK-054 | otvoreni PR #26 (`timed-line-v2`) i #28 (`dispatch-line-v2`), spremni za review i trening | tim bira jedno; plan merganja u [HANDOFF](../HANDOFF.md); za `dispatch` novi ADR |
+| TASK-051 | čeka izbor platforme; traži preregistraciju prije koda | [checklista](research/TASK_051_PREREG_CHECKLIST.md): okruženje, kontrola, učenik, novi seedovi i soli, prag rasta na svakom seedu, medijan, računanje |
+| faza 3 (ADR-030) | formalno čeka odluku | tim odlučuje da li je TASK-051 zamjenjuje |
+
 ## 2026-12-06 — TASK-048 zatvoren (ADR-065); put do završetka
 
 | ID | Stanje | Sljedeće / zavisi od |
 | --- | --- | --- |
 | TASK-048 faza B | završeno: sve tri opcije isprobane, izbor `timed`, usklađivanje P-10/12/13 obavezno ([rezultat](research/CA_PHASE_B_COMPARISON.md)) | — |
-| TASK-050 | čeka izbor tima | Gym okruženje platforme s budžetom; dvije alternative: PR #26 `TimedLineEnv` (ADR-066) ili PR #28 `DispatchLineEnv` (TASK-054, ADR-069); spaja se tačno jedna, po [HANDOFF](../HANDOFF.md) |
+| TASK-050 | otvoren PR #26 (alternativa A), čeka izbor tima | Gym okruženje platforme s budžetom; dvije alternative: PR #26 `TimedLineEnv` (ADR-066) ili PR #28 `DispatchLineEnv` (TASK-054, ADR-069); spaja se tačno jedna, po [HANDOFF](../HANDOFF.md) |
 | TASK-054 | otvoren PR #28, alternativa za TASK-050 | `DispatchLineEnv`: ista vrsta akcija, budžeta, opažanja i nagrade, ali ekipa putuje, gradi i povlači se; samostalan modul |
 | TASK-053 | završeno (ADR-067/068) | [provjera budžeta](research/BUDGET_RESPONSE_CHECK.md): R1 +12,4 pp [+5,8; +20,0] na 36 većih požara; `timed` ostaje; `dispatch` opisno +6,6 pp [+2,2; +12,2] |
 | TASK-051 | čeka izbor platforme, traži ADR prije koda | sintetički pilot učenja i fine-tuninga po budžetu; uslovi iz ADR-068: no-op rast ≥ 500 ćelija, ocjena na drugim seedovima širenja; zavisi od TASK-050 (izbor #26 ili #28) i TASK-053 |

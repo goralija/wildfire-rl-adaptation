@@ -13,7 +13,20 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-06, TASK-053 (ADR-067/068)
+## Najnovije — 2026-12-07, review PR-ova #24–#29
+
+Obje alternative za TASK-050 su u ugovoru v2 (74 vrijednosti opažanja, s historijom linija po
+sektoru), s filterom malih požara i testovima spremnosti za trening; tim spaja jednu. Ispravke
+činjenica su dopune ADR-065 (izbor na granici, headroom na istom seedu, radno vrijeme `timed`
+ekipe) i ADR-068 (medijan rasta 1.366, prag samo na originalnom seedu). Šta preregistracija
+TASK-051 mora fiksirati: [checklista](../docs/research/TASK_051_PREREG_CHECKLIST.md).
+
+## 2026-12-06, TASK-050 (ADR-066, alternativa A za TASK-050)
+
+[`TimedLineEnv`](../docs/research/TIMED_CONTROL_ENV.md): linija koju gradi jedna ekipa, bez putovanja; platforma koju je izabrao ADR-065. Reproducira zamrznuti runner
+bit-identično. Tim spaja ovaj PR (#26) ili PR #28, ne oba.
+
+## 2026-12-06, TASK-053 (ADR-067/068)
 
 [Provjera budžeta](../docs/research/BUDGET_RESPONSE_CHECK.md): na 36 većih sintetičkih požara
 najbolji plan s 4 smjene spasi više od plana s 1 i na drugom seedu širenja (+12,4 pp

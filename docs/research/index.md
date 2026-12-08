@@ -6,6 +6,8 @@
 
 ## Dokumenti
 
+- [`timed` okruženje](TIMED_CONTROL_ENV.md) - TASK-050/ADR-066: ugovor `timed-line-v2` (74 vrijednosti, historija linija); alternativa A za TASK-050 (PR #26).
+- [TASK-051 checklista za preregistraciju](TASK_051_PREREG_CHECKLIST.md) - šta plan mora fiksirati prije koda i ishoda, ista za `timed` i `dispatch`; ne donosi odluke.
 - [Da li budžet djeluje](BUDGET_RESPONSE_CHECK.md) - TASK-053/ADR-067: preregistrovana provjera prije TASK-051; najbolji plan s više smjena, ocijenjen na drugom seedu.
 - [Faza B: tri varijante kontrole linije](CA_PHASE_B_COMPARISON.md) - TASK-048/ADR-064–065: preregistrovano poređenje na 59 sintetičkih požara; izbor `timed`.
 - [Paritet native CA i bridgea](CA_CONTROL_PARITY.md) - TASK-048 faza A/ADR-063: matrica razlika P-01–P-17, uslovi i opcije za fazu B; bez promjene ponašanja.
