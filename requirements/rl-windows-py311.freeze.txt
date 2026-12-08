@@ -1,0 +1,19 @@
+# Windows 11, Python 3.11.9, CPU-only (TASK-051 learner, verified 2026-12-07).
+# Install: python -m venv .local/rl-venv; .local/rl-venv/Scripts/python -m pip install -r requirements/rl-windows-py311.freeze.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+cloudpickle==3.1.3
+Farama-Notifications==0.0.6
+filelock==4.2.4
+fsspec==2026.9.0
+gymnasium==1.4.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.4.6
+sb3_contrib==2.9.2
+scipy==1.17.1
+stable_baselines3==2.9.2
+sympy==1.14.0
+torch==2.15.0+cpu
+typing_extensions==4.16.0

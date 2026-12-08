@@ -4,14 +4,12 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**Aktuelno — 2026-12-07, review PR-ova #24–#29:** sintetički CA put. Faza B je izabrala model
-linije `timed` (ADR-065, izbor na granici), a [TASK-053](docs/research/BUDGET_RESPONSE_CHECK.md)
-je pokazao da na većim požarima budžet djeluje. Okruženje za učenje (TASK-050) postoji u dvije
-alternative, obje u ugovoru v2 i spremne za trening: PR #26 (`timed`) i PR #28 (`dispatch`).
-Tim bira jednu, a plan merganja je u [HANDOFF](HANDOFF.md). Zatim slijedi preregistracija
-TASK-051 po [checklisti](docs/research/TASK_051_PREREG_CHECKLIST.md). `main` = PR #22
-(ADR-058). Dugi poslovi: najviše 4 procesa (3 radnika i koordinator), niži prioritet procesa,
-uz najavu trajanja. Na Windowsu treba `core.autocrlf false` za hash testove.
+**Aktuelno — 2026-12-07, ADR-070:** sintetički CA put. Tim je izabrao `dispatch` platformu
+([izbor i sva mjerenja](docs/research/PLATFORM_CHOICE.md)); PR-ovi #23–#25, #29 i #28 su u
+`main`-u, a #26 (`timed`) je otvoren kao rezerva. Sljedeće je odobrenje
+[plana TASK-051](docs/research/TASK_051_PLAN.md) (ADR-071, predloženo), pa trening po planu.
+Dugi poslovi: najviše 4 procesa (3 radnika i koordinator), niži prioritet procesa, uz najavu
+trajanja. Na Windowsu treba `core.autocrlf false` za hash testove.
 
 Repo je OKF 0.2 knowledge bundle. Na početku sesije pročitaj [index.md](index.md),
 [projektni kontekst](knowledge/project-context.md), [STATUS](docs/STATUS.md),
