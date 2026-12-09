@@ -252,14 +252,17 @@ def helps(adjusted_p: float, mean: float, ci_low: float, min_effect: float = 0.0
 _NOOP_CACHES: Dict[Tuple[str, ...], dict] = {}
 
 
-def make_env(cases: Sequence[pb.LineCase], budget: int, min_growth: int = MIN_GROWTH_CELLS):
+def make_env(cases: Sequence[pb.LineCase], budget: int, min_growth: int = MIN_GROWTH_CELLS,
+             **env_options):
     """A one-budget ``DispatchLineEnv`` whose no-op references are shared in this process.
 
     The no-op run depends only on the case, so environments over the same case list (other
     budgets, fine-tuning, evaluation) reuse it instead of recomputing it. The growth floor is
-    checked exactly as ``DispatchLineEnv(min_noop_new_cells=...)`` does.
+    checked exactly as ``DispatchLineEnv(min_noop_new_cells=...)`` does. ``env_options``
+    (crew, standoff, trend_features) go to ``DispatchLineEnv``; the no-op run does not
+    depend on them, so the shared no-op cache stays valid.
     """
-    env = DispatchLineEnv(cases, budgets=(int(budget),), min_noop_new_cells=0)
+    env = DispatchLineEnv(cases, budgets=(int(budget),), min_noop_new_cells=0, **env_options)
     key = tuple(c.name for c in env.cases)
     env._noop_cache = _NOOP_CACHES.setdefault(key, {})
     small = []

@@ -46,7 +46,7 @@ import numpy as np
 from . import ca_phase_b as pb
 from .feds_simfire_env import SECTOR_DIRECTIONS
 from .line_damage import score_line_damage
-from .synthetic_env import MAX_UNITS
+from .synthetic_env import DOZER, HAND_CREW, MAX_UNITS, EpisodeSpec
 
 CONTRACT_VERSION = "dispatch-line-v2"
 STANDOFF = pb.STANDOFF["dispatch"]
@@ -59,6 +59,10 @@ OBS_BOUND = 3.0  # every feature is clipped or bounded inside [-3, 3]
 WINDOW_END_HOURS = (12, 24, 36, pb.TOTAL_HOURS)
 LINE_CELLS_SCALE = 200.0  # global line cells: log1p(n) / log1p(200)
 SECTOR_CELLS_SCALE = 50.0  # per-sector line cells: log1p(n) / log1p(50), clipped at 3
+TREND_CONTRACT_VERSION = "dispatch-line-v3"
+TREND_FEATURES = 8  # per sector: burned-area advance since the previous decision
+TREND_SCALE = 10.0  # cells of advance per unit
+CREWS = {"hand": HAND_CREW, "dozer": DOZER}
 
 
 def _option_int(options, key):
@@ -78,7 +82,19 @@ class DispatchLineEnv(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, cases: Sequence[pb.LineCase], budgets=(0, 1, 2, 4),
-                 min_noop_new_cells: int = 0):
+                 min_noop_new_cells: int = 0, *, crew: str = "hand",
+                 standoff: int = STANDOFF, trend_features: bool = False):
+        """``crew``, ``standoff`` and ``trend_features`` are TASK-051 follow-up options
+        (diagnosis 2026-12-09). The defaults are the frozen ``dispatch-line-v2`` contract:
+        hand crews, line 4 cells from the front, 74 observation values."""
+        if crew not in CREWS:
+            raise ValueError("crew must be one of %s" % sorted(CREWS))
+        if type(standoff) is not int or standoff < 1:
+            raise ValueError("standoff must be a positive integer")
+        if type(trend_features) is not bool:
+            raise ValueError("trend_features must be a bool")
+        self.crew, self.standoff, self.trend_features = crew, standoff, trend_features
+        self.contract = TREND_CONTRACT_VERSION if trend_features else CONTRACT_VERSION
         if not cases:
             raise ValueError("at least one case required")
         budgets = tuple(int(b) for b in budgets)
@@ -92,7 +108,8 @@ class DispatchLineEnv(gym.Env):
         self.budgets = budgets
         self.min_noop_new_cells = min_noop_new_cells
         self.action_space = gym.spaces.Discrete(9)
-        self.observation_space = gym.spaces.Box(-OBS_BOUND, OBS_BOUND, (FEATURE_DIM,), dtype=np.float32)
+        dim = FEATURE_DIM + (TREND_FEATURES if trend_features else 0)
+        self.observation_space = gym.spaces.Box(-OBS_BOUND, OBS_BOUND, (dim,), dtype=np.float32)
         self.native = None
         self.fire_out_early = False
         self._done = True
@@ -144,8 +161,8 @@ class DispatchLineEnv(gym.Env):
         self.case_index, self.case = index, self.cases[index]
         self.initial_budget = self.remaining_budget = budget
         self.decision_index, self.hour = 0, 0
-        self.native = pb._DispatchEnv(STANDOFF, map_shape=self.case.landscape.shape)
-        self.native.reset(options={"episode_spec": pb._native_spec(self.case, budget)})
+        self.native = pb._DispatchEnv(self.standoff, map_shape=self.case.landscape.shape)
+        self.native.reset(options={"episode_spec": self._spec(budget)})
         self.prior = self.case.scar | self.case.front
         self.noop_counts, self.noop_final = self._noop_reference(index)
         self.noop_total = self.noop_counts[-1]
@@ -157,16 +174,38 @@ class DispatchLineEnv(gym.Env):
         self.sector_shifts = [0] * 8
         self.sector_line_cells = [0] * 8
         self._done = False
+        self._extent_before = self._extents()
         return self._observation(), self._info()
+
+    def _spec(self, budget):
+        if self.crew == "hand":
+            return pb._native_spec(self.case, budget)  # the frozen spec, unchanged
+        case = self.case
+        return EpisodeSpec(landscape=case.landscape, weather=pb.WeatherSeries(list(case.weather)),
+                           scar=case.scar, front=case.front,
+                           units=[(CREWS[self.crew], math.inf)] * int(budget),
+                           horizon=pb.HORIZON_HOURS, seed=int(case.seed), params=case.params,
+                           name=case.name)
+
+    def _extents(self):
+        """Farthest burned cell along each sector direction (cells), for the trend features."""
+        burned = np.argwhere(self.fire.ever_burned)
+        if not len(burned):
+            return [0.0] * 8
+        out = []
+        for sector in range(8):
+            ux, uy = _unit(sector)
+            out.append(float((burned[:, 1] * ux + burned[:, 0] * uy).max()))
+        return out
 
     def policy_view(self) -> pb.PolicyView:
         """The phase-B policy interface (legal sectors and lagged wind) for scripted rules."""
         if self._done:
             raise RuntimeError("episode is done; call reset")
-        return pb._view(self.case, self.fire, self.hour, STANDOFF)
+        return pb._view(self.case, self.fire, self.hour, self.standoff)
 
     def legal_sectors(self):
-        return pb.legal_sectors(self.fire, self.case.landscape, STANDOFF)
+        return pb.legal_sectors(self.fire, self.case.landscape, self.standoff)
 
     def action_masks(self) -> np.ndarray:
         mask = np.zeros(9, dtype=bool)
@@ -205,7 +244,7 @@ class DispatchLineEnv(gym.Env):
                 slot = self.lines
                 unit = self.native.units[slot]
                 unit.arrival_minute = self.hour * 60.0
-                job = dict(sector=sector, cells=list(pb.sector_cells(self.fire, sector, STANDOFF)),
+                job = dict(sector=sector, cells=list(pb.sector_cells(self.fire, sector, self.standoff)),
                            end=self.hour + pb.SHIFT_HOURS, active=True, anchored=self.hour)
                 self.slots[slot] = job
                 self.native.jobs[id(unit)] = job
@@ -254,7 +293,7 @@ class DispatchLineEnv(gym.Env):
 
     def _info(self):
         units = self.native.units
-        return dict(contract=CONTRACT_VERSION, case=self.case.name, budget=self.initial_budget,
+        return dict(contract=self.contract, case=self.case.name, budget=self.initial_budget,
                     remaining_budget=self.remaining_budget, decision=self.decision_index,
                     hour=self.hour, lines=self.lines, sectors=list(self.sectors),
                     sector_shifts=list(self.sector_shifts),
@@ -295,7 +334,7 @@ class DispatchLineEnv(gym.Env):
         legal = self.legal_sectors() if not self._done else [False] * 8
         for sector in range(8):
             ux, uy = _unit(sector)
-            cells = pb.sector_cells(fire, sector, STANDOFF)
+            cells = pb.sector_cells(fire, sector, self.standoff)
             fuel_cells = [rc for rc in cells if land.burnable[rc]]
             minutes = [pb.crew_minutes_per_cell(land, *rc) for rc in fuel_cells]
             minutes = [m for m in minutes if m is not None]
@@ -323,7 +362,12 @@ class DispatchLineEnv(gym.Env):
                        self.sector_shifts[sector] / MAX_BUDGET,
                        min(math.log1p(self.sector_line_cells[sector]) / math.log1p(SECTOR_CELLS_SCALE),
                            OBS_BOUND)]
+        if self.trend_features:
+            now = self._extents()
+            values += [float(np.clip((a - b) / TREND_SCALE, -OBS_BOUND, OBS_BOUND))
+                       for a, b in zip(now, self._extent_before)]
+            self._extent_before = now  # the next decision sees the advance since this one
         result = np.asarray(values, dtype=np.float32)
-        if result.shape != (FEATURE_DIM,) or not np.isfinite(result).all():
+        if result.shape != self.observation_space.shape or not np.isfinite(result).all():
             raise AssertionError("invalid dispatch-line observation")
         return result
