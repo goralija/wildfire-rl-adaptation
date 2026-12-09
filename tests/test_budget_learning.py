@@ -420,6 +420,30 @@ class RunnerAnalysisTests(unittest.TestCase):
             self.assertEqual(len(runner._SAMPLE), 1)
             runner._SAMPLE.clear()
 
+    def test_environment_options_reach_the_jobs_and_drop_the_frozen_oracle(self):
+        import pickle
+        runner = _runner()
+        cfg = dict(base_budget=2, target_budgets=[1, 4], eval_budgets=[1, 2, 4],
+                   learner=dict(training_seeds=[0, 1]), min_noop_growth_cells=SMALL["min_growth"])
+        with tempfile.TemporaryDirectory() as tmp:
+            plan = runner.job_plan(cfg, 3, str(Path(tmp) / "ckpt"))
+            self.assertEqual(sum(p[1] == "oracle" for p in plan), 3)
+            cfg["environment"] = dict(crew="dozer", standoff=7, trend_features=True)
+            plan = runner.job_plan(cfg, 3, str(Path(tmp) / "ckpt"))
+            self.assertEqual(sum(p[1] == "oracle" for p in plan), 0)
+            cases, _ = small_cases()
+            path = Path(tmp) / "sample.pkl"
+            with open(path, "wb") as fh:
+                pickle.dump(dict(train=cases, eval=cases), fh)
+            runner._SAMPLE.clear()
+            rows = runner._rules_job(str(path), cfg, "eval", "downwind", 2)["rows"]
+            runner._SAMPLE.clear()
+            self.assertEqual(len(rows), len(cases))
+            env = bl.make_env(cases, 2, SMALL["min_growth"], **runner.env_options(cfg))
+            self.assertEqual((env.crew, env.standoff, env.trend_features), ("dozer", 7, True))
+        with self.assertRaises(SystemExit):
+            runner.env_options(dict(environment=dict(wind=2)))
+
     def test_only_selects_frozen_jobs_whose_dependencies_are_met(self):
         runner = _runner()
         cfg = dict(base_budget=2, target_budgets=[1, 4], eval_budgets=[1, 2, 4],

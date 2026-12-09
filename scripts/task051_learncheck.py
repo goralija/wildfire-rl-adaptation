@@ -71,14 +71,14 @@ def normalized_entropy(model, env, n):
 
 
 def _worker(args):
-    kind, run, label, extra, sample, lo, hi = args
+    kind, run, label, extra, sample, lo, hi, env_opts = args
     try:
         import torch
         torch.set_num_threads(1)
     except ImportError:
         pass
     cases = _train_cases(sample, lo, hi)
-    env = bl.make_env(cases, BUDGET)
+    env = bl.make_env(cases, BUDGET, **env_opts)
     if kind == "model":
         rec = json.loads((Path(run) / "jobs" / ("%s.json" % label)).read_text())["checkpoint"]
         model = bl.load_model(rec["path"], rec["sha256"])
@@ -86,7 +86,8 @@ def _worker(args):
         return dict(label=label, rows=rows, entropy=normalized_entropy(model, env, len(cases)))
     if kind == "random":
         return dict(label=label, rows=bl.evaluate(env, random_actor(extra), (BUDGET,), label))
-    return dict(label=label, rows=bl.evaluate(env, bl.rule_actor(label), (BUDGET,), label))
+    name = label.split(":", 1)[-1]  # "fixed:<rule>" runs the rule on the selection cases
+    return dict(label=label, rows=bl.evaluate(env, bl.rule_actor(name), (BUDGET,), label))
 
 
 def curve(run, label):
@@ -120,6 +121,11 @@ def main(argv=None):
     ap.add_argument("--labels", help="model labels in <run>/jobs (default base-<seed>)")
     ap.add_argument("--sample", help="sample-train.pkl or a run directory (default --run)")
     ap.add_argument("--cases", default="0:%d" % N_CASES, help="train case range lo:hi")
+    ap.add_argument("--env-options", default="{}",
+                    help="DispatchLineEnv options as JSON (ADR-074/075), e.g. crew and standoff")
+    ap.add_argument("--fixed-cases",
+                    help="ADR-075 criterion: choose the best fixed rule on these train cases lo:hi "
+                         "and require each passing seed to reach its value on --cases")
     ap.add_argument("--select", action="store_true",
                     help="ADR-073 tuning: apply budget_learning.choose_learner to the labels")
     args = ap.parse_args(argv)
@@ -132,7 +138,14 @@ def main(argv=None):
     jobs = [("model", args.run, label, None) for label in labels]
     jobs += [("random", args.run, "random-%d" % k, k) for k in RANDOM_SEEDS]
     jobs += [("rule", args.run, name, None) for name in bl.RULES]
-    jobs = [j + (sample, lo, hi) for j in jobs]
+    env_opts = json.loads(args.env_options)
+    jobs = [j + (sample, lo, hi, env_opts) for j in jobs]
+    if args.fixed_cases:
+        flo, fhi = (int(x) for x in args.fixed_cases.split(":"))
+        if flo < hi and lo < fhi:
+            raise SystemExit("--fixed-cases must not overlap --cases")
+        jobs += [("rule", args.run, "fixed:" + name, None, sample, flo, fhi, env_opts)
+                 for name in bl.RULES]
     with ProcessPoolExecutor(args.workers) as pool:
         res = {r["label"]: r for r in pool.map(_worker, jobs)}
 
@@ -141,11 +154,19 @@ def main(argv=None):
     random_mean = float(np.mean([mean_saved("random-%d" % k) for k in RANDOM_SEEDS]))
     rules = {name: mean_saved(name) for name in bl.RULES}
     best = max(bl.RULES, key=lambda n: (rules[n], -bl.RULES.index(n)))
+    fixed_choice = fixed_value = None
+    if args.fixed_cases:
+        sel = {n: mean_saved("fixed:" + n) for n in bl.RULES}
+        fixed_choice = max(bl.RULES, key=lambda n: (sel[n], -bl.RULES.index(n)))
+        fixed_value = rules[fixed_choice]  # its value on the evaluated cases
     per_seed, passes = {}, 0
     for label in labels:
         ent = res[label]["entropy"]
         saved = mean_saved(label)
-        ok = bool(np.mean(ent) <= ENTROPY_MAX and saved > random_mean)
+        if fixed_choice is None:
+            ok = bool(np.mean(ent) <= ENTROPY_MAX and saved > random_mean)
+        else:  # ADR-075: learned something beyond the best constant choice made elsewhere
+            ok = bool(np.mean(ent) <= ENTROPY_MAX and saved >= fixed_value)
         passes += ok
         per_seed[label] = dict(
             mean_normalized_entropy=float(np.mean(ent)), max_normalized_entropy=float(np.max(ent)),
@@ -160,7 +181,16 @@ def main(argv=None):
         uniform_random_saved=random_mean,
         uniform_random_per_seed={k: mean_saved("random-%d" % k) for k in RANDOM_SEEDS},
         rules_saved=rules, best_fixed_in_sample=best, seeds=per_seed,
-        seeds_passing=passes, verdict="PASS" if passes >= 2 else "FAIL")
+        seeds_passing=passes, verdict="PASS" if passes >= 2 else "FAIL",
+        environment=env_opts)
+    if fixed_choice is not None:
+        report.update(task="TASK-051 learnability check v2 (ADR-075)",
+                      criterion="at least 2 of %d seeds: mean normalized entropy <= %.2f and saved >= "
+                                "the best fixed rule chosen on train cases %s" % (
+                                    len(labels), ENTROPY_MAX, args.fixed_cases),
+                      fixed_rule_chosen_elsewhere=fixed_choice, fixed_rule_value=fixed_value)
+        for label in labels:
+            per_seed[label]["minus_fixed_chosen_elsewhere"] = per_seed[label]["saved"] - fixed_value
     if args.select:
         rows = {label: dict(entropy=per_seed[label]["mean_normalized_entropy"],
                             saved=per_seed[label]["saved"]) for label in labels}

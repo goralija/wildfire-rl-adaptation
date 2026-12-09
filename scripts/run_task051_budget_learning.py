@@ -123,7 +123,7 @@ def _log_dir(ckpt, name):
 
 def _base_job(path, cfg, ckpt, seed):
     train, g = _load(path, "train"), cfg["min_noop_growth_cells"]
-    model = bl.train(bl.make_env(train, cfg["base_budget"], g), cfg["learner"]["base_decisions"],
+    model = bl.train(bl.make_env(train, cfg["base_budget"], g, **env_options(cfg)), cfg["learner"]["base_decisions"],
                      seed=seed, settings=cfg["learner"]["settings"],
                      log_dir=_log_dir(ckpt, "base-%d" % seed))
     return dict(checkpoint=bl.save_model(model, _fresh(Path(ckpt) / ("seed%d-base.zip" % seed))))
@@ -132,7 +132,7 @@ def _base_job(path, cfg, ckpt, seed):
 def _finetune_job(path, cfg, ckpt, seed, label, budget, base):
     train, g = _load(path, "train"), cfg["min_noop_growth_cells"]
     model = bl.load_model(base["path"], base["sha256"])
-    model = bl.train(bl.make_env(train, budget, g), cfg["learner"]["finetune_decisions"], seed=seed,
+    model = bl.train(bl.make_env(train, budget, g, **env_options(cfg)), cfg["learner"]["finetune_decisions"], seed=seed,
                      model=model, log_dir=_log_dir(ckpt, "%s-%d" % (label, seed)))
     return dict(checkpoint=bl.save_model(model, _fresh(Path(ckpt) / ("seed%d-%s.zip" % (seed, label)))))
 
@@ -140,7 +140,7 @@ def _finetune_job(path, cfg, ckpt, seed, label, budget, base):
 def _eval_job(path, cfg, seed, label, budget, rec):
     evals, g = _load(path, "eval"), cfg["min_noop_growth_cells"]
     model = bl.load_model(rec["path"], rec["sha256"])
-    rows = bl.evaluate(bl.make_env(evals, budget, g), bl.model_actor(model), (budget,), label)
+    rows = bl.evaluate(bl.make_env(evals, budget, g, **env_options(cfg)), bl.model_actor(model), (budget,), label)
     for row in rows:
         row["seed"] = seed
     return dict(rows=rows)
@@ -148,7 +148,7 @@ def _eval_job(path, cfg, seed, label, budget, rec):
 
 def _rules_job(path, cfg, which, name, budget):
     cases = _load(path, which)
-    env = bl.make_env(cases, budget, cfg["min_noop_growth_cells"])
+    env = bl.make_env(cases, budget, cfg["min_noop_growth_cells"], **env_options(cfg))
     return dict(rows=bl.evaluate(env, bl.rule_actor(name), (budget,), name))
 
 
@@ -202,8 +202,9 @@ def job_plan(cfg, n_eval, ckpt):
             for name in bl.RULES:
                 plan.append(("rules-%s-%s-B%d" % (which, name, b), "rules", (),
                              lambda done, which=which, name=name, b=b: ((which, name, b), {})))
-    for i in range(n_eval):
-        plan.append(("oracle-%d" % i, "oracle", (), lambda done, i=i: ((i,), {})))
+    if not env_options(cfg):  # the ADR-067 oracle knows only the frozen dispatch setting
+        for i in range(n_eval):
+            plan.append(("oracle-%d" % i, "oracle", (), lambda done, i=i: ((i,), {})))
     return plan
 
 
@@ -397,6 +398,18 @@ def pilot(args):
     print(json.dumps(timing, indent=2))
 
 
+ENV_OPTION_KEYS = ("crew", "standoff", "trend_features")
+
+
+def env_options(cfg):
+    """DispatchLineEnv options of the config (ADR-074/075); empty for the frozen v1 setting."""
+    env = cfg.get("environment") or {}
+    unknown = set(env) - set(ENV_OPTION_KEYS)
+    if unknown:
+        raise SystemExit("unknown environment options: %s" % sorted(unknown))
+    return dict(env)
+
+
 def check_config(cfg):
     """The frozen plan must match the tested module constants and the learner defaults."""
     expected = dict(
@@ -410,11 +423,11 @@ def check_config(cfg):
     for key, value in expected.items():
         if cfg.get(key) != value:
             raise SystemExit("config %r differs from the tested module" % key)
-    if cfg.get("adr") == "ADR-073":
-        # config v2: exactly the candidate chosen by the ADR-073 rule
-        tuned = cfg["learner"].get("tuned_candidate")
+    if "tuned_candidate" in cfg["learner"]:
+        # ADR-073/075 configs: exactly one tested tuning candidate, unchanged
+        tuned = cfg["learner"]["tuned_candidate"]
         if tuned not in bl.TUNE_CANDIDATES or cfg["learner"]["settings"] != bl.TUNE_CANDIDATES[tuned]:
-            raise SystemExit("ADR-073 config must use one TUNE_CANDIDATES entry unchanged")
+            raise SystemExit("config must use one TUNE_CANDIDATES entry unchanged")
     else:
         from wildfire_rl.common_control_rl import PPO_SETTINGS  # needs torch (RL extra)
         if cfg["learner"]["settings"] != PPO_SETTINGS:
