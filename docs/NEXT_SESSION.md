@@ -4,6 +4,15 @@ title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
 
+## 2026-12-09 — provjera učenja v2 (ADR-075), iz korisnikovog terminala
+
+1. `run_task051_budget_learning.py --config configs/frozen/task-051-budget-learning-v2.json
+   --out <R>/.local/task-051/run-2 --only base-0,base-1,base-2`, ~3 h.
+2. `task051_learncheck.py --run <R>/.local/task-051/run-2 --cases 0:120 --fixed-cases 120:376
+   --env-options '{"crew":"dozer","standoff":7,"trend_features":true}'`, ~1 h.
+3. **PASS:** puni run u run-2 istom komandom bez `--only` (~25 h; oracle se ne pokreće).
+   **FAIL:** stati i zapisati.
+
 ## 2026-12-08 (kasnije) — provjera učenja prije punog runa (dopuna ADR-072)
 
 1. Kad `base-0..2` završe (~4 h), pokrenuti

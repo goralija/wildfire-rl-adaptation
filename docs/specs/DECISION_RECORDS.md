@@ -2139,3 +2139,53 @@ jednakih odlučuje bliža zamrznutoj (S0, pa S1, pa S2).
 - **NONE:** TASK-051 se zaključuje negativnim nalazom; novi trening se ne pokreće.
 
 Probane postavke i svi brojevi prijavljuju se bez obzira na ishod.
+
+### ADR-074 dopuna — rezultat provjere signala: S1 i S2 prolaze; izbor S2 (2026-12-09)
+
+[Izvještaj](../../reports/synthetic/task-051-signal-check-v1.json). Mjereno na 120 TRAIN
+slučajeva (39 požara); eval požari nisu korišteni.
+
+| | S0 ručna, 4 | S1 buldožer, 4 | S2 buldožer, 7 |
+|---|---:|---:|---:|
+| U1 medijan najboljeg pravila (B=2) | 4,2% | 29,2% | 26,8% |
+| U1 udio < 1% | 0,28 | 0,04 | 0,03 |
+| U2 prva odluka (kNN / ridge) | +0,6 / −0,2 pp | +1,6 / +0,4 pp | +0,7 / +0,3 pp |
+| U2 druga odluka, kNN [95% CI] | +0,6 pp | +3,0 [+0,2; +6,1] | +3,0 [+1,2; +5,1] |
+| U2 druga odluka, ridge [95% CI] | −0,5 pp | +2,9 [+0,4; +5,9] | +2,0 [+0,9; +3,2] |
+| U3 (B=4 pravilo − B=2 pravilo na B=4) | −0,5 pp | 0 | 0 |
+| prolazi | ne | da | da |
+
+- **Izbor po pravilu:** S2, jer je najveća donja granica U2 +1,2 pp (S1 +0,2 pp).
+- **Ono što se može naučiti** je druga odluka u 12 h: kuda poslati drugu jedinicu kad se vidi
+  kuda je vatra krenula. Prva odluka u 0 h nema naučiv kontekst.
+- **U3 je 0:** isto fiksno pravilo (`downwind`) je najbolje na B=2 i B=4. Iz fiksnih pravila nema
+  dokaza da budžet mijenja najbolji izbor, pa je očekivanje za C2 (fine-tune po B) slabo. Pitanje
+  ostaje u planu jer je to pitanje profesora; negativan C2 je validan ishod.
+
+## ADR-075 — TASK-051 v2: postavka S2, učenik K1, provjera učenja v2 prije punog runa (2026-12-09)
+
+**Status:** prihvaćeno prije ijednog v2 treninga. Zapis:
+[`configs/frozen/task-051-budget-learning-v2.json`](../../configs/frozen/task-051-budget-learning-v2.json).
+
+**Šta se mijenja u odnosu na ADR-072:**
+- **Okruženje:** `crew="dozer"`, `standoff=7`, `trend_features=True` (`dispatch-line-v3`, 82
+  vrijednosti).
+- **Učenik:** K1 iz ADR-073 (lr 3e-4, n_steps 128, batch 32, 10 epoha, clip 0,2, ent 0,01). K1 je
+  izabran prije provjere signala: stabilno se pomjerao i konvergirao. K2 je bio najnemirniji, a
+  K3 je bez entropije.
+- **Oracle se ne pokreće:** ADR-067 oracle simulira samo zamrznutu ručnu postavku. Ostaje samo
+  sekundarna gornja granica preko svih fiksnih pravila.
+
+Ciljevi C1–C3, testovi, pragovi, uzorak, seedovi, dužine (20.000 i 5.000 odluka) i statistika
+ostaju kao u ADR-072. Uzorak je isti; fajlovi uzorka iz run-1 se kopiraju jer ne zavise od
+postavke.
+
+**Provjera učenja v2** (prije punog runa, u novom direktoriju run-2):
+- **Poslovi:** `base-0`, `base-1`, `base-2` zamrznutog v2 plana.
+- **Ocjena:** na TRAIN slučajevima 0–119, na B=2.
+- **Kriterij:** najmanje 2 od 3 seeda imaju srednju normalizovanu entropiju prve odluke ≤ 0,85 **i**
+  deterministički saved ≥ vrijednost najboljeg fiksnog pravila izabranog na TRAIN slučajevima
+  120–375. To je pravilo izabrano van ocjenjivanih slučajeva, pa poređenje nije šum jednog
+  podskupa.
+- **PASS:** puni run se nastavlja u run-2 istom komandom.
+- **FAIL:** stati i zapisati.

@@ -15,6 +15,19 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-09 — dijagnoza, provjera signala (ADR-074) i v2 plan (ADR-075); čeka provjeru učenja v2
+
+- **Provjera učenja v1 i podešavanje:** FAIL / NONE (ADR-072 dopuna, ADR-073 dopuna).
+- **[Dijagnoza](research/TASK_051_DIAGNOSIS.md):** na zamrznutoj postavci ručne ekipe grade ~4
+  ćelije linije po epizodi, a dobar izbor zavisi od neopaženog seeda širenja. Agent je naučio
+  najbolji fiksni sektor i više od toga nema.
+- **Provjera signala (ADR-074):** buldožer (S1, S2) daje uticaj (medijan najboljeg izbora ~27–29%
+  naspram 4%). Druga odluka u 12 h je naučiva iz opažanja s trendom vatre (+2 do +3 pp iznad
+  najboljeg fiksnog, donja granica > 0). Po pravilu je izabrana S2. U3 = 0, pa je očekivanje za
+  C2 slabo.
+- **v2 plan (ADR-075):** config `task-051-budget-learning-v2.json`, učenik K1; provjera učenja v2
+  ide u run-2.
+
 ## 2026-12-08 (kasnije) — review prije treninga; provjera učenja pokrenuta (dopuna ADR-072)
 
 - **Rizik:** s istim `PPO_SETTINGS` arhivski piloti nisu pokazali učenje (ADR-052, ADR-054,
