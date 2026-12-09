@@ -410,9 +410,15 @@ def check_config(cfg):
     for key, value in expected.items():
         if cfg.get(key) != value:
             raise SystemExit("config %r differs from the tested module" % key)
-    from wildfire_rl.common_control_rl import PPO_SETTINGS  # needs torch (RL extra)
-    if cfg["learner"]["settings"] != PPO_SETTINGS:
-        raise SystemExit("learner settings differ from common_control_rl.PPO_SETTINGS")
+    if cfg.get("adr") == "ADR-073":
+        # config v2: exactly the candidate chosen by the ADR-073 rule
+        tuned = cfg["learner"].get("tuned_candidate")
+        if tuned not in bl.TUNE_CANDIDATES or cfg["learner"]["settings"] != bl.TUNE_CANDIDATES[tuned]:
+            raise SystemExit("ADR-073 config must use one TUNE_CANDIDATES entry unchanged")
+    else:
+        from wildfire_rl.common_control_rl import PPO_SETTINGS  # needs torch (RL extra)
+        if cfg["learner"]["settings"] != PPO_SETTINGS:
+            raise SystemExit("learner settings differ from common_control_rl.PPO_SETTINGS")
     if len(cfg["learner"]["training_seeds"]) != 10:
         raise SystemExit("ADR-030 requires 10 training seeds")
 

@@ -440,6 +440,24 @@ class RunnerAnalysisTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             _runner().check_config(dict(task="TASK-051", seeds=dict(train=[1], eval=[2])))
 
+    def test_v2_config_accepts_only_an_unchanged_tuning_candidate(self):
+        import json
+        runner = _runner()
+        root = Path(__file__).resolve().parents[1]
+        cfg = json.loads((root / "configs" / "frozen" / "task-051-budget-learning-v1.json")
+                         .read_text(encoding="utf-8"))
+        cfg["adr"] = "ADR-073"
+        cfg["learner"]["tuned_candidate"] = "K2"
+        cfg["learner"]["settings"] = dict(bl.TUNE_CANDIDATES["K2"])
+        runner.check_config(cfg)  # accepted
+        cfg["learner"]["settings"]["learning_rate"] = 5e-4
+        with self.assertRaises(SystemExit):
+            runner.check_config(cfg)
+        cfg["learner"]["settings"] = dict(bl.TUNE_CANDIDATES["K2"])
+        cfg["learner"]["tuned_candidate"] = "K9"
+        with self.assertRaises(SystemExit):
+            runner.check_config(cfg)
+
     def test_unpaired_agent_rows_are_refused(self):
         self.agents = [r for r in self.agents if not (r["seed"] == 2 and r["case"] == "f0@e:1")]
         with self.assertRaises(ValueError):

@@ -2059,3 +2059,32 @@ postavke optimizera za učenje od nule.
   - ako prođe, puni run se nastavlja u run-2; ako ne prođe, stati.
 
 Eval požari 73000–73099 se ni u jednom koraku ne koriste.
+
+### ADR-073 dopuna — rezultat podešavanja: NONE; TASK-051 staje do odluke korisnika (2026-12-09)
+
+Sva tri kandidata su trenirana po ADR-073 (seed 100, 20.000 odluka na B=2, ~3,4 h svaki,
+checkpointi `7930d103…`, `ed491f24…`, `a83d75bd…`). Izbor je rađen na TRAIN slučajevima
+60–119, na B=2. [Izvještaj](../../reports/synthetic/task-051-tuning-v1.json).
+
+| Politika | Saved | Normalizovana entropija | Povrat u treningu (prvih → zadnjih 10%) |
+|---|---:|---:|---:|
+| K1 | 2,43% | 0,22 | 2,14% → 3,43% |
+| K2 | 2,63% | 0,60 | 2,37% → 2,96% |
+| K3 | 2,37% | 0,29 | 1,97% → 3,90% |
+| uniformni slučajni (5 seedova) | 3,07% (raspon 1,46–5,65%) | 1 | — |
+| `downwind` | 3,01% | — | — |
+| najbolji fiksni na 60–119 (`sector3`) | 3,86% | — | — |
+
+- **Pravilo:** sva tri kandidata imaju entropiju ≤ 0,85, ali nijedan deterministički ne spašava
+  više od slučajnog izbora. Ishod je **NONE**. Config v2 i run-2 se ne prave, i nema punog runa.
+- **Optimizer sada radi:** KL je 0,003–0,018, clip_fraction 0,02–0,15, entropija pada s ~1 na
+  0,22–0,60, a stohastički povrat u treningu raste za 0,6–1,9 pp. Politika se mijenja, ali to ne
+  prelazi u bolju determinističku odluku.
+- **Signal na B=2 je slab i ne prenosi se.** Najbolji fiksni sektor na slučajevima 0–59 je
+  `sector4` (5,0%), a na 60–119 je `sector3` (3,9%), dok `sector4` tamo daje 2,4%. Uniformni
+  izbor varira 1,5–5,7% između 5 seedova na istih 60 slučajeva. Razlike između politika su reda
+  šuma. Isto je opaženo u TASK-053 (najbolji B=1 sektor 28,2% → 2,8% na drugom seedu).
+
+**Status TASK-051:** pitanje „da li fine-tuning pomaže“ ne može se dobro postaviti dok osnovni
+agent nije bolji od slučajnog izbora. Sljedeći korak bira korisnik. Eval požari 73000–73099 nisu
+korišteni ni u jednom koraku.
