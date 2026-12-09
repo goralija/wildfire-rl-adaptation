@@ -62,7 +62,7 @@ def main(argv=None):
         raise SystemExit("tuning reads only the train split (sample-train.pkl)")
     out = Path(args.out)
     (out / "jobs").mkdir(parents=True, exist_ok=True)
-    todo = [n for n in sorted(bl.TUNE_CANDIDATES) if not (out / "jobs" / ("base-%s.json" % n)).exists()]
+    todo = [n for n in bl.ADR073_CANDIDATES if not (out / "jobs" / ("base-%s.json" % n)).exists()]
     jobs = [(n, args.sample, str(out), args.decisions) for n in todo]
     with ProcessPoolExecutor(args.workers) as pool:
         for label, seconds in pool.map(_job, jobs):

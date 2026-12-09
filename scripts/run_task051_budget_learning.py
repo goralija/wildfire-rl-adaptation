@@ -123,9 +123,16 @@ def _log_dir(ckpt, name):
 
 def _base_job(path, cfg, ckpt, seed):
     train, g = _load(path, "train"), cfg["min_noop_growth_cells"]
-    model = bl.train(bl.make_env(train, cfg["base_budget"], g, **env_options(cfg)), cfg["learner"]["base_decisions"],
-                     seed=seed, settings=cfg["learner"]["settings"],
-                     log_dir=_log_dir(ckpt, "base-%d" % seed))
+    env = bl.make_env(train, cfg["base_budget"], g, **env_options(cfg))
+    every = cfg["learner"].get("checkpoint_every")
+    if every:  # ADR-076: periodic checkpoints, a stopped job resumes from the last one
+        model = bl.train_chunked(env, cfg["learner"]["base_decisions"], seed=seed,
+                                 settings=cfg["learner"]["settings"], chunk=int(every),
+                                 partial=Path(ckpt) / ("seed%d-base.partial.zip" % seed),
+                                 log_dir=_log_dir(ckpt, "base-%d" % seed))
+    else:
+        model = bl.train(env, cfg["learner"]["base_decisions"], seed=seed,
+                         settings=cfg["learner"]["settings"], log_dir=_log_dir(ckpt, "base-%d" % seed))
     return dict(checkpoint=bl.save_model(model, _fresh(Path(ckpt) / ("seed%d-base.zip" % seed))))
 
 

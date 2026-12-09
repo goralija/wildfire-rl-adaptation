@@ -1,4 +1,5 @@
 """TASK-051 (ADR-071): sample, policy evaluation and pre-registered statistics, before the runner."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -121,7 +122,10 @@ class LearnerTuningTests(unittest.TestCase):
 
     def test_candidates_differ_only_in_optimizer_settings(self):
         fixed = dict(gamma=1.0, gae_lambda=1.0, vf_coef=0.5, max_grad_norm=0.5)
-        self.assertEqual(sorted(bl.TUNE_CANDIDATES), ["K1", "K2", "K3"])
+        self.assertEqual(bl.ADR073_CANDIDATES, ("K1", "K2", "K3"))
+        self.assertEqual(sorted(bl.TUNE_CANDIDATES), ["K1", "K1e", "K2", "K3"])
+        self.assertEqual({k: v for k, v in bl.TUNE_CANDIDATES["K1e"].items() if k != "ent_coef"},
+                         {k: v for k, v in bl.TUNE_CANDIDATES["K1"].items() if k != "ent_coef"})
         for name, s in bl.TUNE_CANDIDATES.items():
             for k, v in fixed.items():
                 self.assertEqual(s[k], v, (name, k))
@@ -272,6 +276,35 @@ class TrainingTests(unittest.TestCase):
                 model = bl.train(bl.make_env(cases, 4, SMALL["min_growth"]), 32, seed=3, model=model)
                 digests.append(policy_digest(model))
         self.assertEqual(digests[0], digests[1])
+
+    def test_chunked_training_equals_one_long_run_and_resumes(self):
+        # ADR-076: periodic checkpoints. Uninterrupted chunks are the same as one learn() call;
+        # after a lost process the run continues from the last checkpoint to the same length.
+        try:
+            import sb3_contrib  # noqa: F401
+        except ImportError as exc:
+            self.skipTest("sb3_contrib/torch (RL extra) not installed: %s" % exc)
+        from wildfire_rl.common_control_rl import policy_digest
+        cases, _ = small_cases()
+        settings = dict(bl.TUNE_CANDIDATES["K1"], n_steps=16, batch_size=16, n_epochs=2)
+        one = bl.train(bl.make_env(cases, 2, SMALL["min_growth"]), 96, seed=5, settings=settings)
+        with tempfile.TemporaryDirectory() as tmp:
+            part = Path(tmp) / "m.partial.zip"
+            chunked = bl.train_chunked(bl.make_env(cases, 2, SMALL["min_growth"]), 96, seed=5,
+                                       settings=settings, partial=part, chunk=32)
+            self.assertEqual(policy_digest(chunked), policy_digest(one))
+            self.assertFalse(part.exists())  # partial files are removed at the end
+            # a run that stopped after 64 of 96 decisions leaves a partial checkpoint ...
+            stopped = bl.train_chunked(bl.make_env(cases, 2, SMALL["min_growth"]), 96, seed=5,
+                                       settings=settings, partial=part, chunk=32, stop_after=64)
+            self.assertIsNone(stopped)
+            state = json.loads(part.with_suffix(".json").read_text())
+            self.assertEqual(state["decisions"], 64)
+            # ... and the next call continues from it to the full length
+            resumed = bl.train_chunked(bl.make_env(cases, 2, SMALL["min_growth"]), 96, seed=5,
+                                       settings=settings, partial=part, chunk=32)
+            self.assertGreaterEqual(resumed.num_timesteps, 96)
+            self.assertFalse(part.exists())
 
     def test_training_writes_learning_diagnostics(self):
         try:

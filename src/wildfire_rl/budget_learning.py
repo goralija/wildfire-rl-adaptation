@@ -7,6 +7,8 @@ the module runs without torch (CI).
 from __future__ import annotations
 
 import hashlib
+import json
+import os
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -41,7 +43,11 @@ TUNE_CANDIDATES = {
     "K1": dict(_TUNE_COMMON, learning_rate=3e-4, n_steps=128, batch_size=32, ent_coef=0.01),
     "K2": dict(_TUNE_COMMON, learning_rate=1e-3, n_steps=128, batch_size=32, ent_coef=0.01),
     "K3": dict(_TUNE_COMMON, learning_rate=3e-4, n_steps=256, batch_size=64, ent_coef=0.0),
+    # ADR-076: K1 with a three times larger entropy bonus, so the second decision keeps
+    # being explored (K1 collapsed to `downwind`-like play, entropy 0.07-0.22)
+    "K1e": dict(_TUNE_COMMON, learning_rate=3e-4, n_steps=128, batch_size=32, ent_coef=0.03),
 }
+ADR073_CANDIDATES = ("K1", "K2", "K3")  # the ADR-073 tuning set; K1e came later (ADR-076)
 TUNE_SEED = 100  # learner seed for tuning, apart from the study seeds 0-9
 TUNE_CASES = (60, 120)  # train cases used to choose; the learnability check uses 0-59
 TUNE_ENTROPY_MAX = 0.85
@@ -310,6 +316,56 @@ def train(env, steps: int, seed: int, model=None, settings: Optional[dict] = Non
     finally:
         if log_dir is not None:
             model.logger.close()  # flush and release progress.csv (Windows keeps it locked)
+    return model
+
+
+def train_chunked(env, steps: int, seed: int, settings: Optional[dict] = None, *,
+                  partial, chunk: int = 10_240, log_dir=None, stop_after: Optional[int] = None):
+    """Train from scratch with a checkpoint every ``chunk`` decisions (ADR-076).
+
+    Chunks continue the same ``learn`` (``reset_num_timesteps=False``), so an uninterrupted
+    run is identical to one ``learn(steps)`` call (tested). After each chunk the model is
+    saved to ``partial`` with its decision count; a later call resumes from it, reseeded
+    with ``seed + decisions``, so a resumed run is complete but not bit-identical to an
+    uninterrupted one. Partial files are removed when the run is complete.
+    ``stop_after`` (tests only) stops after that many decisions and returns None.
+    """
+    from .common_control_rl import create_model
+    partial = Path(partial)
+    state_path = partial.with_suffix(".json")
+    done, resumed = 0, False
+    if partial.exists() and state_path.exists():
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        model = load_model(partial, state["sha256"])
+        model.set_env(env)
+        model.set_random_seed(int(seed) + int(state["decisions"]))
+        done, resumed = int(state["decisions"]), True
+    else:
+        model = create_model(env=env, seed=int(seed), settings=settings)
+    if log_dir is not None:
+        from stable_baselines3.common.logger import configure
+        Path(log_dir).mkdir(parents=True, exist_ok=True)
+        name = "progress-resumed-at-%d" % done if resumed else "progress"
+        model.set_logger(configure(str(Path(log_dir) / name) if resumed else str(log_dir), ["csv"]))
+    try:
+        while model.num_timesteps < int(steps):
+            step = min(int(chunk), int(steps) - model.num_timesteps)
+            model.learn(total_timesteps=step, reset_num_timesteps=False)
+            if model.num_timesteps < int(steps):
+                tmp = partial.with_name(partial.stem + ".tmp.zip")
+                model.save(str(tmp))
+                digest = hashlib.sha256(tmp.read_bytes()).hexdigest()
+                os.replace(tmp, partial)  # atomic: a crash never leaves a half-written partial
+                state_path.write_text(json.dumps(dict(decisions=int(model.num_timesteps),
+                                                      sha256=digest)) + "\n", encoding="utf-8")
+                if stop_after is not None and model.num_timesteps >= stop_after:
+                    return None
+    finally:
+        if log_dir is not None:
+            model.logger.close()
+    for p in (partial, state_path):
+        if p.exists():
+            p.unlink()
     return model
 
 
