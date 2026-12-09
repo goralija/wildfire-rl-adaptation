@@ -2088,3 +2088,54 @@ checkpointi `7930d103…`, `ed491f24…`, `a83d75bd…`). Izbor je rađen na TRA
 **Status TASK-051:** pitanje „da li fine-tuning pomaže“ ne može se dobro postaviti dok osnovni
 agent nije bolji od slučajnog izbora. Sljedeći korak bira korisnik. Eval požari 73000–73099 nisu
 korišteni ni u jednom koraku.
+
+## ADR-074 — Provjera signala prije novog treninga: da li u postavci ima šta da se nauči (2026-12-09)
+
+**Status:** prihvaćeno prije ijednog mjerenja na postavkama S1 i S2 (odluka korisnika 2026-12-09).
+S0 je trenutna postavka; njena dijagnoza je
+[TASK_051_DIAGNOSIS](../research/TASK_051_DIAGNOSIS.md).
+
+**Kontekst.** Na zamrznutoj postavci ekipe grade ~4 ćelije linije po epizodi, a najbolji izbor
+zavisi od neopaženog seeda širenja. Prije bilo kakvog novog treninga mjeri se, bez učenja, da li
+postavka ima naučiv signal.
+
+**Postavke** (`scripts/task051_signal_check.py`, `DispatchLineEnv` opcije):
+- **S0:** ručna ekipa, standoff 4 (zamrznuta; referenca);
+- **S1:** buldožer, standoff 4;
+- **S2:** buldožer, standoff 7.
+
+Ostalo ostaje isto: CA, vrijeme, gorivo, pravila sigurnosti, nagrada i odluke u 0/12/24/36 h.
+U svim postavkama opažanje dobija trend vatre (`trend_features`, `dispatch-line-v3`). Buldožer je
+nativni tip jedinice s NWCG brzinama.
+
+**Mjerenje:**
+- **Uzorak:** zamrznuti train dio uzorka (run-1), slučajevi 0–119 (39 požara). Eval požari se ne
+  koriste.
+- **Pravila:** svih 9, na B ∈ {1, 2, 4}.
+- **Tablica druge odluke na B=2:** prva ekipa po `downwind` u 0 h, zatim svaka od 9 akcija u
+  12 h, uz opažanje u 12 h.
+
+**Kriteriji** (`signal_check.py`, testirano na sintetičkim tablicama):
+- **U1 (uticaj):** medijan najboljeg pravila po slučaju na B=2 ≥ 5% **i** udio slučajeva gdje ni
+  najbolje pravilo ne spasi 1% ≤ 25%.
+- **U2 (naučivost):** izbor iz opažanja (kNN k=10 ili ridge α=10, oba bez požara slučaja) minus
+  najbolja fiksna opcija izabrana na drugim požarima ≥ 1 pp, uz donju granicu 95% intervala po
+  požarima > 0. Mjeri se za prvu odluku (opažanje u 0 h) ili drugu (opažanje u 12 h s trendom);
+  dovoljna je jedna.
+- **U3 (budžet):** samo se prijavljuje, bez praga: na B=4 pravilo izabrano za B=4 minus pravilo
+  izabrano za B=2.
+- **Postavka prolazi** ako prođu U1 i U2.
+
+**Izbor:** od postavki koje prolaze bira se ona s najvećom donjom granicom intervala U2. Kod
+jednakih odlučuje bliža zamrznutoj (S0, pa S1, pa S2).
+
+**Posljedice:**
+- **CHOSEN:**
+  - prije provjere učenja dolazi ADR-075: config v2 s izabranom postavkom, učenik K1 iz ADR-073
+    (lr 3e-4, n_steps 128, batch 32, 10 epoha; jedini kandidat koji se stabilno pomjerao i
+    konvergirao), i kriterij provjere učenja na 120 trening slučajeva naspram najboljeg fiksnog
+    pravila izabranog na ostalim trening slučajevima;
+  - provjeru učenja pokreće korisnik iz svog terminala.
+- **NONE:** TASK-051 se zaključuje negativnim nalazom; novi trening se ne pokreće.
+
+Probane postavke i svi brojevi prijavljuju se bez obzira na ishod.
