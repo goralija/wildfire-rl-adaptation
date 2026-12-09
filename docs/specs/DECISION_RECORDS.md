@@ -2189,3 +2189,26 @@ postavke.
   podskupa.
 - **PASS:** puni run se nastavlja u run-2 istom komandom.
 - **FAIL:** stati i zapisati.
+
+### ADR-075 dopuna — provjera učenja v2: FAIL (1 od 3); agent uči, ali je na nivou `downwind` (2026-12-09)
+
+[Izvještaj](../../reports/synthetic/task-051-learncheck-v2.json). Postavka S2, učenik K1, 20.000
+odluka; ocjena na TRAIN slučajevima 0–119 na B=2. Fiksno pravilo je izabrano na TRAIN
+slučajevima 120–375: `downwind`, čija je vrijednost na 0–119 13,97%.
+
+| Politika | Saved | Entropija | − `downwind` | − slučajni |
+|---|---:|---:|---:|---:|
+| base-0 | 14,04% | 0,08 | +0,06 pp | +6,6 pp |
+| base-1 | 13,64% | 0,22 | −0,34 pp | +6,2 pp |
+| base-2 | 13,17% | 0,07 | −0,81 pp | +5,7 pp |
+| slučajni (5 seedova) | 7,44% | 1 | — | — |
+
+- **Kriterij** (entropija ≤ 0,85 i saved ≥ pravilo izabrano drugdje): prolazi samo base-0, pa je
+  ishod **FAIL**.
+- **Za razliku od v1, agent uči:** ~6 pp iznad slučajnog izbora, povrat u treningu raste s 6–8% na
+  12–13%, a politika je izoštrena (entropija 0,07–0,22).
+- **Ostaje na nivou najboljeg fiksnog pravila:** dodatak od +2–3 pp iz provjere signala (druga
+  odluka u 12 h prema trendu vatre) PPO u 20.000 odluka nije uhvatio. Provjera signala je mjerila
+  sa potpunim tablicama svih akcija po slučaju; PPO vidi samo ishod akcije koju je probao.
+
+**Posljedica po ADR-075:** puni run se ne pokreće bez nove odluke korisnika.
