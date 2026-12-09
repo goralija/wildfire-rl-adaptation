@@ -2212,3 +2212,43 @@ slučajevima 120–375: `downwind`, čija je vrijednost na 0–119 13,97%.
   sa potpunim tablicama svih akcija po slučaju; PPO vidi samo ishod akcije koju je probao.
 
 **Posljedica po ADR-075:** puni run se ne pokreće bez nove odluke korisnika.
+
+## ADR-076 — TASK-051 v3: duže istraživanje i trening, da agent nadmaši `downwind` (2026-12-09)
+
+**Status:** prihvaćeno prije ijednog v3 treninga, odluka korisnika 2026-12-09 („moramo nadmašiti
+`downwind`“). Zapis:
+[`configs/frozen/task-051-budget-learning-v3.json`](../../configs/frozen/task-051-budget-learning-v3.json).
+Tačka povratka na v2: [TASK_051_RESTORE_V2](../research/TASK_051_RESTORE_V2.md), tag
+`task051-v2-downwind-level`.
+
+**Kontekst.** U v2 agent uči (+6 pp iznad slučajnog izbora), ali stane na nivou `downwind`. Provjera
+signala pokazuje +2–3 pp u drugoj odluci (12 h). Agent je prerano prestao istraživati
+(entropija 0,07–0,22), a 20.000 odluka je malo za signal koji se vidi samo u jednoj od četiri
+odluke.
+
+**Promjene prema v2:**
+- **Učenik K1e** = K1 s `ent_coef` 0,03 umjesto 0,01; ostale postavke su iste.
+- **Osnova:** 60.000 odluka umjesto 20.000. Fine-tune i kontrola ostaju 5.000.
+- **Checkpoint svakih 10.240 odluka** (`train_chunked`). Bez prekida trening je bit-identičan
+  jednom pozivu `learn`; prekinut posao se nastavlja od zadnjeg checkpointa. Nastavak nije
+  bit-identičan, pa se svaki nastavak bilježi u logu (`progress-resumed-at-N`).
+
+Okruženje, uzorak, ciljevi, testovi i pragovi ostaju kao u ADR-075.
+
+**Provjera učenja v3:** isti kriterij kao ADR-075 (`base-0..2`, TRAIN 0–119, B=2; najmanje 2 od 3
+seeda imaju entropiju ≤ 0,85 i saved ≥ pravilo izabrano na TRAIN 120–375), u novom direktoriju
+run-3. Opisno se prijavljuje i razlika prema v2 agentima.
+
+**Ako provjera ne uspije** (zapisano prije runa):
+1. v3 se ne koristi; zapisuje se rezultat i razlika prema v2.
+2. Vraćamo se na v2 po [tački povratka](../research/TASK_051_RESTORE_V2.md).
+3. Korisnik bira dalje, a svaka opcija ide u novi ADR:
+   - (a) puni run v2 za pitanje profesora o fine-tuningu (C2) s kompetentnim osnovnim agentom;
+     C1 se očekuje „nije pokazano“;
+   - (b) učenik koji koristi tablice svih akcija (action-value iz ADR-059, na provjeri signala
+     +2 pp iznad najboljeg fiksnog), kao pokušaj da naučena politika nadmaši pravilo;
+   - (c) zaključak TASK-051 s nalazom: RL dostiže najbolje jednostavno pravilo, ali ga u
+     razumnom računanju ne nadmašuje.
+
+**Računanje:** provjera ~10 h. Ako prođe, puni run poslije nje ~33–35 h. Sve ide u korisnikovom
+terminalu, s najviše 3 radnika.
