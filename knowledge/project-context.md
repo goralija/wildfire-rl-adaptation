@@ -13,7 +13,18 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-08, ADR-072: plan TASK-051 zamrznut
+## Najnovije — 2026-12-10, ADR-073–076: dijagnoza, buldožeri, agent nadmašuje `downwind`
+
+- **Zamrznute postavke ne uče:** provjera v1 FAIL, a podešavanje NONE.
+- **[Dijagnoza](../docs/research/TASK_051_DIAGNOSIS.md):** ručne ekipe grade ~4 ćelije linije, a
+  ishod određuje neopaženi seed širenja.
+- **Provjera signala (ADR-074):** buldožeri daju uticaj, a druga odluka u 12 h je naučiva.
+- **v2 (ADR-075):** agent na nivou `downwind`.
+- **v3 (ADR-076, K1e, 60.000 odluka):** PASS 3 od 3, +1,6 do +1,8 pp iznad `downwind` na trening
+  požarima.
+- **Sljedeće:** puni run v3 (C1/C2 na eval požarima); u toku.
+
+## 2026-12-08, ADR-072: plan TASK-051 zamrznut
 
 [Plan TASK-051](../docs/research/TASK_051_PLAN.md) je zamrznut poslije timing pilota
 (`configs/frozen/task-051-budget-learning-v1.json`): 10 MaskablePPO agenata na `dispatch`,

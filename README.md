@@ -8,7 +8,9 @@ Istražujemo može li prilagodba unaprijed treniranog RL agenta **različitim bu
 intervencija** smanjiti opožarenu površinu u odnosu na početni agent i heuristike,
 uz posebno ispitivanje zaštite prioritetnih područja.
 
-**Stanje (2026-12-08):** aktivni pravac je sintetički CA. Tim je izabrao `dispatch` platformu,
+**Stanje (2026-12-10):** TASK-051 v3 (buldožeri, ADR-076) je prošao provjeru učenja: agenti na
+trening požarima nadmašuju `downwind` za +1,6 do +1,8 pp; puni run je u toku
+([STATUS](docs/STATUS.md)). Ranije stanje (2026-12-08): aktivni pravac je sintetički CA. Tim je izabrao `dispatch` platformu,
 realnu ekipu koja putuje, kopa i povlači se ([izbor](docs/research/PLATFORM_CHOICE.md), ADR-070).
 [Provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md) pokazuje da na većim požarima budžet
 djeluje (ADR-068). Sljedeći je preregistrovan pilot učenja i fine-tuninga po budžetu

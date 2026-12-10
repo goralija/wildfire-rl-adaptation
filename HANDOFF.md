@@ -4,7 +4,11 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-Stanje **2026-12-08** (plan TASK-051 zamrznut). Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
+Stanje **2026-12-10**: TASK-051 v3 (ADR-076) je prošao provjeru učenja. Agenti nadmašuju
+`downwind` na trening požarima, a puni run v3 je u toku u `.local/task-051/run-3` (korisnikov
+terminal; nastavak istom komandom iz [NEXT_SESSION](docs/NEXT_SESSION.md)). Tačke povratka su
+tagovi `task051-v3-beats-downwind` i `task051-v2-downwind-level`. Tekst ispod opisuje stanje
+2026-12-08 i važi za historiju. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
 
 ## Gdje je projekat (jedan pasus)
 
