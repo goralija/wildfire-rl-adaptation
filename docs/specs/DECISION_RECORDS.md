@@ -2252,3 +2252,27 @@ run-3. Opisno se prijavljuje i razlika prema v2 agentima.
 
 **Računanje:** provjera ~10 h. Ako prođe, puni run poslije nje ~33–35 h. Sve ide u korisnikovom
 terminalu, s najviše 3 radnika.
+
+### ADR-076 dopuna — provjera učenja v3: PASS (3 od 3); agent nadmašuje `downwind` (2026-12-10)
+
+[Izvještaj](../../reports/synthetic/task-051-learncheck-v3.json). Postavka S2, učenik K1e, 60.000
+odluka, bez nastavka od checkpointa (~9 h po osnovi); ocjena na TRAIN slučajevima 0–119 na B=2.
+Fiksno pravilo je izabrano na TRAIN slučajevima 120–375: `downwind`, s vrijednošću 13,97%.
+
+| Politika | Saved | − `downwind` | − slučajni | Entropija | v2 isti seed |
+|---|---:|---:|---:|---:|---:|
+| base-0 | 15,74% | **+1,77 pp** | +8,3 pp | 0,28 | 14,04% |
+| base-1 | 15,62% | **+1,65 pp** | +8,2 pp | 0,36 | 13,64% |
+| base-2 | 15,61% | **+1,64 pp** | +8,2 pp | 0,29 | 13,17% |
+| slučajni | 7,44% | — | — | 1 | — |
+
+- **Ishod:** sva tri seeda prolaze kriterij ADR-075/076, pa je **PASS**. Razlika prema `downwind` je
+  ujednačena između seedova (+1,6 do +1,8 pp) i blizu dobitka koji je provjera signala našla za
+  drugu odluku (+2–3 pp).
+- **Ograda:** slučajevi 0–119 su trening požari, pa ih je agent vidio u treningu; pravilo je
+  izabrano van njih. Pošteni test generalizacije je C1 na eval požarima 73000–73099 u punom runu.
+
+**Posljedica po ADR-076:** puni run v3 se nastavlja u run-3 istom komandom bez `--only`;
+`base-0..2` se ne ponavljaju. Tačka povratka:
+[TASK_051_RESTORE_V2](../research/TASK_051_RESTORE_V2.md) (v2) i tag `task051-v3-beats-downwind`
+(v3, kopija u `.local/backups/task-051-v3-beats-downwind/`).
