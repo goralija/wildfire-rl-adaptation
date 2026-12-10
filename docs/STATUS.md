@@ -15,6 +15,21 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-10 — v3 (ADR-076): agent nadmašuje `downwind` na provjeri učenja; puni run spreman
+
+- **Provjera učenja v2 (ADR-075):** FAIL, 1 od 3. Agent uči (+6 pp iznad slučajnog izbora), ali
+  ostaje na nivou `downwind`. Tačka povratka:
+  [TASK_051_RESTORE_V2](research/TASK_051_RESTORE_V2.md), tag `task051-v2-downwind-level`.
+- **v3 (ADR-076):** učenik K1e (`ent_coef` 0,03), 60.000 odluka, checkpoint svakih 10.240 odluka.
+- **Provjera učenja v3:** **PASS, 3 od 3.** Na TRAIN slučajevima 0–119 agenti spašavaju
+  15,6–15,7%, a `downwind` 13,97% (+1,6 do +1,8 pp).
+  [Izvještaj](../reports/synthetic/task-051-learncheck-v3.json). Tag
+  `task051-v3-beats-downwind`, kopija u `.local/backups/task-051-v3-beats-downwind/`.
+- **Sljedeće:** puni run v3 u run-3 (~33–35 h, korisnikov terminal). Tek tu se C1 i C2 mjere na
+  eval požarima 73000–73099.
+- **Ograda:** rezultat važi za buldožere (postavka S2); s ručnim ekipama nema naučivog signala
+  ([dijagnoza](research/TASK_051_DIAGNOSIS.md)). Svi pokušaji su u ADR-072–076.
+
 ## 2026-12-09 — dijagnoza, provjera signala (ADR-074) i v2 plan (ADR-075); čeka provjeru učenja v2
 
 - **Provjera učenja v1 i podešavanje:** FAIL / NONE (ADR-072 dopuna, ADR-073 dopuna).

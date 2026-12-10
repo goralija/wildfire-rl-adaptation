@@ -10,6 +10,7 @@ test_budget_learning.TrainingTests.test_train_finetune_save_and_load
 test_budget_learning.TrainingTests.test_runner_jobs_end_to_end_and_resume
 test_budget_learning.TrainingTests.test_finetune_from_a_checkpoint_is_reproducible
 test_budget_learning.TrainingTests.test_training_writes_learning_diagnostics
+test_budget_learning.TrainingTests.test_chunked_training_equals_one_long_run_and_resumes
 
 # Needs the pinned SimFire runtime (Python 3.9 venv); runs locally, not in CI.
 unittest.loader.ModuleSkipped.test_feds_simfire_spread

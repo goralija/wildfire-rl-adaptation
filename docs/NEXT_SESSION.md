@@ -4,6 +4,19 @@ title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
 
+## 2026-12-10 — puni run v3 (ADR-076)
+
+1. **Komanda:** `run_task051_budget_learning.py --config
+   configs/frozen/task-051-budget-learning-v3.json --out <R>/.local/task-051/run-3 --workers 3`, iz
+   worktreea `f/task-051-budget-learning`, u korisnikovom terminalu. `base-0..2` se preskaču;
+   prekid se nastavlja istom komandom.
+2. **Poslije runa:**
+   - izvještaj `reports/synthetic/task-051-budget-learning-v1.json` (runner ga piše);
+   - ADR s rezultatom C1, C2, C2k i C3 po pravilu iz ADR-072;
+   - u izvještaju navesti sve pokušaje (v1, podešavanje, v2, v3) i da rezultat važi za buldožere.
+3. **Ako treba povratak:** tagovi `task051-v3-beats-downwind` (v3) i `task051-v2-downwind-level`
+   (v2).
+
 ## 2026-12-09 — provjera učenja v2 (ADR-075), iz korisnikovog terminala
 
 1. `run_task051_budget_learning.py --config configs/frozen/task-051-budget-learning-v2.json
