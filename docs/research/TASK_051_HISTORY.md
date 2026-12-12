@@ -49,6 +49,7 @@ korišteni.
 | 9 | Puni run v3 i test | 10–11.12 | **nijedan primarni test ne prolazi**; sigurnost OK | **da (konačni rezultat)** | ADR-077, budget-learning-v1 |
 | 10 | Analiza gubitaka | 12.12 | gubitak nose rijetki požari; prva odluka | da (opisno) | TASK_051_LOSS_ANALYSIS |
 | 11 | Plan dalje | 12.12 | faze A → B → sinteza → stvarni podaci | — | ADR-078, ROADMAP_AFTER_TASK051 |
+| 12 | TASK-057 faza 1: preregistracija A i B, T2 | 12.12 | plan zamrznut prije T2; T2 = 187 požara | da (okvir) | ADR-079, task-057-hybrid-v1, T2 manifest |
 
 ## 1. Plan i freeze (ADR-071, ADR-072)
 
@@ -177,6 +178,24 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
   jednako dobar“.
 - **Korištenje budžeta:** B4 − B1 je +5,4 pp za agenta naspram +3,9 pp za `downwind`.
 - Najgori požari nisu posebni po vidljivim osobinama (vjetar, front, gorivo).
+
+## 12. TASK-057 faza 1 — preregistracija A i B i test skup T2 (ADR-079)
+
+- **Plan prije podataka:**
+  - hibrid A: `downwind` u 0 h, pa v3 osnovni agent;
+  - B: isti hibrid, v3 modeli dodatno trenirani samo na odlukama od 12 h, uz wrapper
+    `FirstDecisionByRule`, 10.000 odluka i K1e.
+- **Testovi i mjera:** primarno je A i B − `downwind` na B=2 i B=4, Holm preko 4.
+  - Mjera je prosjek. Medijan, pobjede i sign test se uvijek prijavljuju (odluka korisnika).
+  - Na B=1 je hibrid isto što i `downwind`, pa B=1 služi samo kao provjera ispravnosti.
+- **T2:** 187 požara i 328 slučajeva (seedovi 76000–76325, 46 požara s jednom varijantom).
+  - Kod odbija sve ranije opsege seedova; hashovi su u manifestu.
+- **Prekid:** prvu gradnju T2 je Claude Code ugasio zbog malo RAM-a (koordinator drži ~2,3 GB
+  slučajeva). Ponovljena je iz korisnikovog terminala (~38 min, duže od procjene od ~15 min).
+- **Promjena prema prijedlogu iz plana, prije podataka:** checkpoint za B svakih 2.560 umjesto
+  10.240 odluka, jer bi 10.240 > 10.000 dalo nula checkpointa.
+- **Novi kod:** `hybrid.py`, `run_task057_hybrid.py` i `train_chunked(model=...)` za nastavak
+  učitanog modela.
 
 ## Bugovi, prekidi i infrastruktura
 

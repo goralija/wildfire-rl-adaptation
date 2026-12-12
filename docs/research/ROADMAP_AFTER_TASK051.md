@@ -51,6 +51,12 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 
 ## Faza 1 — preregistracija A i B i novi test skup T2 (~2–3 h rada, bez dugog računanja)
 
+**Stanje (2026-12-12): završeno.** ADR-079 i config `task-057-hybrid-v1.json` (`c178fe9e…`) su
+commitani prije gradnje T2. T2 ima 187 požara i 328 slučajeva (seedovi 76000–76325,
+[manifest](../../reports/synthetic/task-057-t2-manifest.json)). Primarni testovi su A i B −
+`downwind` na B=2 i B=4 (Holm preko 4), a primarna mjera je prosjek; medijan, broj pobjeda i sign
+test se uvijek prijavljuju. Checkpoint za B je svakih 2.560 odluka, jer 10.240 > 10.000.
+
 **Cilj:** prije ijednog mjerenja zapisati plan za opciju A i opciju B zajedno, i napraviti T2.
 
 **Šta se radi:**

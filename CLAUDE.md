@@ -12,7 +12,9 @@ ADR-077: TASK-051 finished, no primary benefit on the 65 held-out fires; ADR-078
 plan is phases 1 (pre-register hybrid A and fine-tune B, build test set T2 with 187 fires) ->
 2a -> 2b -> 3 synthesis -> 4 real TRAIN -> 5 VALIDATION once -> 6 TEST 2024 last, each phase
 gated; see docs/research/ROADMAP_AFTER_TASK051.md and docs/research/TASK_051_HISTORY.md.
-Next: phase 1. No run is active. PRs #30 -> #31 -> #32 -> #33 stay open (stacked).
+Phase 1 done (ADR-079: hybrid A and fine-tune B pre-registered; T2 built, 187 fires / 328 cases,
+reports/synthetic/task-057-t2-manifest.json). Next: phase 2a from the user's terminal (docs/NEXT_SESSION.md).
+PRs #30 -> #31 -> #32 -> #33 -> #34 stay open (stacked).
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the
 repository, following [maintenance](knowledge/maintenance.md). This file is a routing

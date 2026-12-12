@@ -15,6 +15,21 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-12 (veče) — faza 1 završena (ADR-079); sljedeća je faza 2a
+
+- **ADR-079** preregistruje hibrid A (`downwind` u 0 h, zatim v3 agent, bez treninga) i dotrening
+  B (isti hibrid, v3 modeli dodatno trenirani samo za odluke od 12 h, na TRAIN požarima)
+  zajedno, prije gradnje T2. Config: `configs/frozen/task-057-hybrid-v1.json`.
+- **Primarno** (odluka korisnika prije podataka): A i B − `downwind` na B=2 i B=4, Holm preko 4,
+  prosjek kao mjera. Medijan, broj pobjeda, udio pobjeda i sign test se uvijek prijavljuju, ali
+  ne odlučuju.
+- **T2:** 187 požara, 328 slučajeva, seedovi 76000–76325, sol `TASK057-test2`; hashovi su u
+  [manifestu](../reports/synthetic/task-057-t2-manifest.json). Nijedna politika nije pokrenuta
+  na T2.
+- **Kod:** `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`, `tests/test_hybrid.py`.
+- **Git:** grana `f/task-057-hybrid`, draft PR #34 složen na #33.
+- **Sljedeće:** faza 2a (hibrid A i 9 pravila na T2, ~3,5–4,7 h) iz korisnikovog terminala.
+
 ## 2026-12-12 (kasnije) — dogovoren plan dalje (ADR-078); sljedeća je faza 1
 
 - **Historija:** cijeli TASK-051 je zapisan u
