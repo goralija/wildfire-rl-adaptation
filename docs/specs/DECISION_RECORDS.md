@@ -2352,3 +2352,12 @@ validacija ni dokaz o stvarnom gašenju. TEST 2024 i VALIDATION ostaju zatvoreni
    na nju. Nikad squash; merge radi Harun.
 
 **Nije promijenjeno:** ADR-077 i svi raniji rezultati. VALIDATION i TEST 2024 ostaju zatvoreni.
+
+### ADR-078 dopuna — seedovi za T2/T3 (2026-12-12)
+
+- **Opseg:** seedovi 74000–74001 su već korišteni u jediničnim testovima (`small_cases`, mapa 64×64,
+  sol `TASK051-test`). Da test skup bude nedvosmisleno nov, **T2 počinje od seeda 76000**, a T3 od
+  77000. Opseg 74000–75999 se ne koristi za test skupove.
+- **Kod:** prije gradnje T2 u listu iskorištenih seedova se upisuju 72000–72199, 72990–72992,
+  73000–73099 i 74000–74001.
+- Ostatak ADR-078 se ne mijenja.

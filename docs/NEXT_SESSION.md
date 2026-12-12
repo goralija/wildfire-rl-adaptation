@@ -15,8 +15,10 @@ Pročitati, redom:
 **Faza 1** (bez dugog računanja):
 1. Nova grana iz `f/task-057-roadmap` (npr. `f/task-057-hybrid-prereg`), PR složen na #33.
 2. ADR-079: preregistracija hibrida A i dotreninga B zajedno, test skup T2 (prvih 187
-   prihvaćenih od seeda 74000, sol `TASK057-test2`), mjera, statistika i pragovi. Sve se zapisuje
-   **prije** ocjene.
+   prihvaćenih od seeda **76000**, sol `TASK057-test2`; opseg 74000–75999 se ne koristi),
+   mjera, statistika i pragovi. Sve se zapisuje **prije** ocjene. Na B=1 je hibrid isto što i
+   `downwind` (samo provjera ispravnosti); primarno su B=2 i B=4. Detalji su u
+   [planu](research/ROADMAP_AFTER_TASK051.md), faza 1 i praktične napomene.
 3. Testovi prije koda, pa kod:
    - akter hibrida (`downwind` u 0 h, zatim v3 model);
    - trening B samo za odluke od 12 h;

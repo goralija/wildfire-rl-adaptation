@@ -25,9 +25,14 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 3. **Novi sintetički test skup ima 187 požara** (odluka tima). To je prvih 187 požara koji prođu
    isti filter kao do sada (no-op rast ≥ 500 ćelija), iz novog, nikad korištenog opsega seedova,
    sa 2 varijante širenja po požaru i novom solju.
-   - **T2** (za fazu 1 i 2): seedovi od 74000 naviše, sol `TASK057-test2`.
-   - **T3** (rezerva, ako se plan faze 2 promijeni poslije rezultata faze 1): seedovi od 75000
+   - **T2** (za faze 2a i 2b): seedovi od **76000** naviše, sol `TASK057-test2`.
+   - **T3** (rezerva, ako se plan faze 2b promijeni poslije rezultata 2a): seedovi od **77000**
      naviše, sol `TASK057-test3`.
+   - Prije gradnje T2 u `budget_learning.USED_SEED_RANGES` (ili u novom modulu) treba upisati sve
+     opsege fire seedova koje je TASK-051 već koristio, da ih kod odbije:
+     - 72000–72199 (trening), 72990–72992 (pilot), 73000–73099 (stari test);
+     - 74000–74001 (jedinični testovi, mapa 64×64, sol `TASK051-test`).
+   - Opseg 74000–75999 se ne koristi za test skupove.
    - Stari test (73000–73099, 65 požara) je iskorišten i ostaje samo za historiju.
 4. **Svaki test skup se gleda jednom po unaprijed zapisanom planu.** Rezultat se prijavljuje
    kakav god bude, uz sve ranije rezultate.
@@ -54,10 +59,20 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
      osnovni agent (`run-3/checkpoints/seed*-base.zip`, 10 seedova); budžet koji ostane troši
      agent. Bez treninga. Obrazloženje: ADR-074 (prva odluka nema naučivu prednost) i analiza
      gubitaka (agent u 75% slučajeva mijenja prvu odluku i tu gubi).
+     - Na **B=1** hibrid je identičan `downwind`: jedina jedinica ide u 0 h. Zato je B=1 samo
+       kontrola ispravnosti (razlika mora biti 0), a ne test. Primarno su B=2 i B=4.
+     - Agent u 12 h vidi stvarno stanje poslije `downwind` prve jedinice, a ne stanje na koje je
+       treniran. To je razlog za opciju B.
    - **B:** isti hibrid, ali se postojeći v3 osnovni modeli dodatno treniraju samo na trening
      požarima (72000–72199). Prvu odluku uvijek donosi `downwind`, a gradijent ide samo kroz
      odluke od 12 h. Dužina i postavke se zapisuju unaprijed; prijedlog je 10.000 odluka po
      seedu, K1e, checkpoint svakih 10.240 odluka.
+     - Prijedlog izvedbe: wrapper oko `DispatchLineEnv` čiji `reset()` interno odigra `downwind`
+       u 0 h i vrati opažanje u 12 h. PPO tada vidi samo odluke 1–3, uz isto opažanje (82
+       vrijednosti) i iste maske.
+     - Nastavak treninga s učitanog modela ide preko `budget_learning.train(..., model=...)`, koji
+       seeda okruženje poslije `set_env`, ili `train_chunked` uz checkpointe.
+     - Trening B se radi na B=2. Kao i kod osnove, budžet je u opažanju.
    - **Primarna poređenja:** A − `downwind` i B − `downwind` na B=2. Sekundarno: B=1 i B=4, te
      B − A.
    - **Mjera, odlučiti unaprijed:** prijedlog je prosjek kao primarna mjera, kao do sada; medijan
@@ -98,6 +113,13 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 ## Faza 3 — sinteza: izvještaj, grafikoni, poster (TASK-009, ~4–6 h)
 
 - **Šta:** cijela priča (TASK-051 i faza 2), svi pokušaji i ograde.
+- **Izvještaj sadrži:**
+  - pitanje i simulator;
+  - metodu: preregistracija, podjela trening / validacija / test, statistika;
+  - put v1 → v3, dijagnozu i provjeru signala;
+  - test ADR-077 i analizu gubitaka;
+  - rezultate A i B na T2;
+  - šta to znači, ograde (simulator, buldožeri) i sljedeći koraci.
 - **Grafikoni:** put v1 → v3, C1 po budžetu, fine-tuning, provjera signala, analiza gubitaka i
   rezultati A/B.
 - **Ishod:** `docs/research/FINAL_REPORT_SYNTHETIC.md`, slike u `reports/figures/`, poster.
@@ -127,6 +149,27 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 ## Faza 6 — TEST 2024 (stvarni), na kraju projekta, jednom
 
 - **Šta:** konačna tvrdnja. Zaključan do tada.
+
+## Praktične napomene za izvođenje
+
+- **Okruženja:**
+  - `.local/rl-venv` (Python 3.11, torch, sb3_contrib) za trening, ocjenu i RL testove;
+  - `.venv` za `scripts/validate_knowledge.py --strict` (treba `yaml`).
+- **Testovi:**
+  - `PYTHONPATH=src .local/rl-venv/Scripts/python.exe -m unittest discover -s tests -p "test_X.py"`;
+  - svaki novi test koji traži torch mora ići u `tests/ci_expected_skips.txt`, inače CI `numeric`
+    pada.
+- **Memorija** (16 GB RAM): uzorci se učitavaju po dijelovima uz `bl.slim_cases`, keš širenja se
+  oslobađa (`release_caches` / `make_env`). Za 187 požara × 2 varijante računati ~2–2,5 GB po
+  radniku.
+- **Dugi runovi:** iz korisnikovog terminala, s apsolutnim putanjama (worktree nema svoj
+  `.local/`). Ispis ide u log, a nadzor se radi rijetko (npr. svakih 1,5 h).
+- **Postojeći v3 modeli:** `.local/task-051/run-3/checkpoints/`, sa sha256 u
+  `.local/task-051/run-3/jobs/*.json`. Kopija je u
+  `.local/backups/task-051-v3-full-run-models/`. Učitavanje: `budget_learning.load_model(path,
+  sha256)`.
+- **Uzorci trening požara** su već izgrađeni: `.local/task-051/run-3/sample-train.pkl`. Ne grade se
+  ponovo.
 
 ## Gdje su detalji
 
