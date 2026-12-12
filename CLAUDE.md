@@ -8,10 +8,11 @@ Follow [AGENTS.md](AGENTS.md). Read [index.md](index.md) and
 [knowledge/project-context.md](knowledge/project-context.md), then the current
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) and task-specific links.
 Current state lives in docs/STATUS.md and docs/NEXT_SESSION.md (latest: 2026-12-12,
-ADR-077: the TASK-051 v3 full run is finished; on the 65 held-out fires no primary test shows a
-benefit (base agent -1.65 pp vs `downwind` at B=2, fine-tuning not shown), safety non-inferior.
-TASK-051 waits for the team's decision on closing it and on the next task; no run is active.
-Restore points: tags task051-v3-beats-downwind and task051-v2-downwind-level).
+ADR-077: TASK-051 finished, no primary benefit on the 65 held-out fires; ADR-078: the team's
+plan is phases 1 (pre-register hybrid A and fine-tune B, build test set T2 with 187 fires) ->
+2a -> 2b -> 3 synthesis -> 4 real TRAIN -> 5 VALIDATION once -> 6 TEST 2024 last, each phase
+gated; see docs/research/ROADMAP_AFTER_TASK051.md and docs/research/TASK_051_HISTORY.md.
+Next: phase 1. No run is active. PRs #30 -> #31 -> #32 -> #33 stay open (stacked).
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the
 repository, following [maintenance](knowledge/maintenance.md). This file is a routing

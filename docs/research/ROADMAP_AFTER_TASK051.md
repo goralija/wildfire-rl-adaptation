@@ -1,0 +1,144 @@
+---
+type: Playbook
+title: "Plan rada poslije TASK-051: faze s uslovima prelaska (dogovor tima 2026-12-12, ADR-078)"
+description: "Dogovoreni redoslijed: hibrid A (bez treninga), dotrening B, sinteza, stvarni TRAIN požari, VALIDATION jednom, TEST 2024 na kraju. Svaka faza ima uslov koji mora biti ispunjen prije sljedeće; novi sintetički test skupovi imaju 187 požara."
+status: current
+sources:
+  - resource: /docs/specs/DECISION_RECORDS.md
+  - resource: /docs/research/TASK_051_HISTORY.md
+  - resource: /docs/research/TASK_051_LOSS_ANALYSIS.md
+  - resource: /docs/research/TASK_051_DIAGNOSIS.md
+  - resource: /reports/synthetic/task-051-budget-learning-v1.json
+---
+# Plan rada poslije TASK-051
+
+Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polazište je
+[historija TASK-051](TASK_051_HISTORY.md).
+
+## Pravila koja važe za sve faze
+
+1. **Uslov prelaska (gate).** Faza se ne preskače i ne počinje dok prethodna ne ispuni svoj uslov.
+   Ako uslov ne prođe, zapisuje se rezultat i odlučuje se po tački „Ako ne prođe“, umjesto da se
+   ide dalje s nečim što ne valja.
+2. **Plan prije mjerenja.** Svaka faza s mjerenjem ima ADR i zamrznuti config prije pokretanja:
+   šta se mjeri, na kojim podacima, kojom mjerom i s kojim pragom.
+3. **Novi sintetički test skup ima 187 požara** (odluka tima). To je prvih 187 požara koji prođu
+   isti filter kao do sada (no-op rast ≥ 500 ćelija), iz novog, nikad korištenog opsega seedova,
+   sa 2 varijante širenja po požaru i novom solju.
+   - **T2** (za fazu 1 i 2): seedovi od 74000 naviše, sol `TASK057-test2`.
+   - **T3** (rezerva, ako se plan faze 2 promijeni poslije rezultata faze 1): seedovi od 75000
+     naviše, sol `TASK057-test3`.
+   - Stari test (73000–73099, 65 požara) je iskorišten i ostaje samo za historiju.
+4. **Svaki test skup se gleda jednom po unaprijed zapisanom planu.** Rezultat se prijavljuje
+   kakav god bude, uz sve ranije rezultate.
+5. **Stvarni podaci:** TRAIN (FEDS 2018–2019) se smije koristiti slobodno; VALIDATION samo
+   jednom, po planu; TEST 2024 tek na samom kraju.
+6. **Dugi runovi** idu iz korisnikovog terminala (Claude Code gasi pozadinske procese pri malo
+   RAM-a), s najviše 3 radnika i s checkpointima.
+7. **Git:** novi rad ide u grane složene na postojeće: #30 → #31 → #32 → #33 → …. Nikad squash;
+   merge radi Harun.
+
+## Faza 0 — dokumentacija i plan (završeno 2026-12-12)
+
+- **Urađeno:** [historija](TASK_051_HISTORY.md), [analiza gubitaka](TASK_051_LOSS_ANALYSIS.md),
+  ovaj plan, ADR-078, ažurirani STATUS, NEXT_SESSION i BACKLOG.
+- **Uslov prelaska:** ispunjen.
+
+## Faza 1 — preregistracija A i B i novi test skup T2 (~2–3 h rada, bez dugog računanja)
+
+**Cilj:** prije ijednog mjerenja zapisati plan za opciju A i opciju B zajedno, i napraviti T2.
+
+**Šta se radi:**
+1. ADR-079 (preregistracija) sadrži:
+   - **Hibrid A:** u 0 h prvu jedinicu šalje `downwind`. Od 12 h nadalje odlučuje postojeći v3
+     osnovni agent (`run-3/checkpoints/seed*-base.zip`, 10 seedova); budžet koji ostane troši
+     agent. Bez treninga. Obrazloženje: ADR-074 (prva odluka nema naučivu prednost) i analiza
+     gubitaka (agent u 75% slučajeva mijenja prvu odluku i tu gubi).
+   - **B:** isti hibrid, ali se postojeći v3 osnovni modeli dodatno treniraju samo na trening
+     požarima (72000–72199). Prvu odluku uvijek donosi `downwind`, a gradijent ide samo kroz
+     odluke od 12 h. Dužina i postavke se zapisuju unaprijed; prijedlog je 10.000 odluka po
+     seedu, K1e, checkpoint svakih 10.240 odluka.
+   - **Primarna poređenja:** A − `downwind` i B − `downwind` na B=2. Sekundarno: B=1 i B=4, te
+     B − A.
+   - **Mjera, odlučiti unaprijed:** prijedlog je prosjek kao primarna mjera, kao do sada; medijan
+     i broj pobjeda po požarima kao druga primarna mjera s Holm korekcijom, ili samo opisno. Ovo se
+     odlučuje u ADR-079 prije podataka, ne poslije.
+   - **Statistika:** upareni sign-flip po požarima, Holm preko svih primarnih testova,
+     dvonivojski bootstrap; prag p < 0,05 (Holm), prosjek ≥ 1 pp i donja granica > 0. Sigurnost
+     se gleda kao C3 (neinferiornost).
+2. **Kod (testovi prije koda):**
+   - akter hibrida (prva odluka `downwind`, ostale model);
+   - za B: trening u kojem prvu odluku donosi pravilo (wrapper okruženja ili maska);
+   - generator T2 („prvih 187 prihvaćenih od seeda X“, deterministički, s provjerom da su seedovi
+     neiskorišteni);
+   - runner za ocjenu na T2.
+3. Zamrznuti config `configs/frozen/task-057-hybrid-v1.json`.
+
+- **Uslov prelaska:** ADR-079 i config su commitani prije bilo kakve ocjene; testovi prolaze; T2
+  je izgrađen i ima tačno 187 požara (broj i hashovi zapisani); nijedna politika još nije
+  pokrenuta na T2.
+
+## Faza 2a — opcija A na T2 (~2–3 h računanja, bez treninga)
+
+- **Šta:** hibrid A (10 seedova) i 9 pravila na T2, na B=1, 2 i 4.
+- **Ishod:** izvještaj `reports/synthetic/task-057-hybrid-A-v1.json` i dopuna ADR-079 s rezultatom.
+- **Uslov prelaska na 2b:** A je izvedena i zapisana točno po planu, bez obzira na rezultat. B se
+  radi u svakom slučaju, jer je unaprijed planirana.
+- **Ako je A jasno lošija od `downwind`:** B se i dalje izvodi po planu, ali se u izvještaju
+  navodi da hibrid bez treninga ne pomaže.
+- **Ako poslije A želimo promijeniti B:** novi ADR i test na T3, ne na T2.
+
+## Faza 2b — opcija B: dotrening i ocjena na T2 (~7–8 h)
+
+- **Šta:** dotrening 10 v3 modela na trening požarima (samo odluke od 12 h), pa ocjena na T2.
+- **Ishod:** izvještaj `reports/synthetic/task-057-hybrid-B-v1.json` i ADR s rezultatom (ADR-080).
+- **Uslov prelaska na fazu 3:** A i B su zapisani. Faza 3 ide uvijek, jer se rezultati pišu
+  kakvi god jesu.
+
+## Faza 3 — sinteza: izvještaj, grafikoni, poster (TASK-009, ~4–6 h)
+
+- **Šta:** cijela priča (TASK-051 i faza 2), svi pokušaji i ograde.
+- **Grafikoni:** put v1 → v3, C1 po budžetu, fine-tuning, provjera signala, analiza gubitaka i
+  rezultati A/B.
+- **Ishod:** `docs/research/FINAL_REPORT_SYNTHETIC.md`, slike u `reports/figures/`, poster.
+- **Uslov prelaska na fazu 4:** izvještaj je napisan, **i** postoji razlog za stvarne podatke:
+  - ili A/B pokazuje prednost nad `downwind` na T2 (prolazi prag iz ADR-079);
+  - ili tim izričito odluči da stvarne TRAIN požare treba probati iz drugog razloga (npr. rad,
+    profesor), uz zapis tog razloga.
+
+  Ako nijedno ne važi, projekat se zaključuje sintetičkim nalazom.
+
+## Faza 4 — stvarni TRAIN požari (TASK-052, razvoj, ~1–2 dana)
+
+- **Šta:**
+  - adapter FEDS → `LineCase` (ulazi za TRAIN 2018–2019 su već preuzeti, TASK-056 preflight);
+  - pokretanje izabrane politike (hibrid ili agent) i pravila na stvarnim TRAIN požarima. To je
+    dozvoljeno više puta.
+- **Ishod:** razvojni izvještaj i ADR.
+- **Uslov prelaska na fazu 5:** na stvarnim TRAIN požarima politika radi tehnički ispravno i
+  pokazuje rezultat koji opravdava trošenje VALIDATION skupa. Ako ga ne pokazuje, ne ide se
+  dalje; nalaz se zapisuje.
+
+## Faza 5 — VALIDATION (stvarni), jednom
+
+- **Šta:** preregistracija pa jedno pokretanje na stvarnom VALIDATION skupu.
+- **Uslov prelaska na fazu 6:** rezultat je zapisan; tim odlučuje da li ide na konačni test.
+
+## Faza 6 — TEST 2024 (stvarni), na kraju projekta, jednom
+
+- **Šta:** konačna tvrdnja. Zaključan do tada.
+
+## Gdje su detalji
+
+- **Odluke:** [DECISION_RECORDS](../specs/DECISION_RECORDS.md) (ADR-072 do ADR-078, kasnije
+  ADR-079 i dalje).
+- **Historija:** [TASK_051_HISTORY](TASK_051_HISTORY.md).
+- **Zašto hibrid:** [TASK_051_LOSS_ANALYSIS](TASK_051_LOSS_ANALYSIS.md) i
+  [TASK_051_DIAGNOSIS](TASK_051_DIAGNOSIS.md).
+- **Postojeći modeli i komande:** [TASK_051_PLAN](TASK_051_PLAN.md) i
+  [TASK_051_RESTORE_V2](TASK_051_RESTORE_V2.md).
+- **Kod:**
+  - `src/wildfire_rl/budget_learning.py`, `src/wildfire_rl/dispatch_control.py`,
+    `src/wildfire_rl/signal_check.py`;
+  - `scripts/run_task051_budget_learning.py`, `scripts/task051_learncheck.py`,
+    `scripts/task051_eval_actions.py`.

@@ -13,6 +13,13 @@ sources:
 ---
 # Projektni kontekst
 
+## Najnovije — 2026-12-12, ADR-078: plan dalje po fazama
+
+- Faze 1 → 2a (hibrid A) → 2b (dotrening B) → 3 sinteza → 4 stvarni TRAIN → 5 VALIDATION → 6
+  TEST 2024, svaka s uslovom prelaska ([plan](../docs/research/ROADMAP_AFTER_TASK051.md)).
+- Novi sintetički test skupovi imaju 187 požara.
+- Historija: [TASK_051_HISTORY](../docs/research/TASK_051_HISTORY.md).
+
 ## Najnovije — 2026-12-12, ADR-077: TASK-051 završen
 
 Na 65 eval požara (postavka S2 s buldožerima, učenik K1e, 60.000 odluka) nijedan primarni test
