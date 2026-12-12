@@ -1,0 +1,224 @@
+{
+  "schema_version": "task-057-hybrid-plan/1.0",
+  "task": "TASK-057",
+  "adr": "ADR-079",
+  "status": "frozen 2026-12-12 before T2 was built and before any policy ran on T2; phases 2a (A) and 2b (B) follow this plan unchanged",
+  "question": "On the synthetic dispatch platform (S2: dozers, standoff 7, trend features), does a hybrid that sends the first unit by `downwind` at 0 h and lets the v3 agent decide from 12 h on save more than `downwind` alone (A, no training), and does fine-tuning the v3 agents only on the 12 h+ decisions (B) do so?",
+  "data": "synthetic procedural fires only; T2 for evaluation, the frozen TASK-051 TRAIN sample (72000-72199) for fine-tuning B; no FEDS, VALIDATION or TEST 2024 data",
+  "test_set": {
+    "name": "T2",
+    "start": 76000,
+    "stop": 77000,
+    "salt": "TASK057-test2",
+    "fires": 187,
+    "variants": [
+      0,
+      1
+    ]
+  },
+  "test_set_rule": "the first 187 accepted fires from seed 76000 upwards, in seed order. Accepted: make_large_case finds a fire with >= 500 no-op cells within 32 attempts (256x256, wind adjustment 0.1) and at least one of its 2 spread variants (salt TASK057-test2) also has >= 500 no-op cells; a failing variant is dropped and logged (the TASK-051 filter). Nothing is replaced or removed after the build. Seeds 77000+ are T3 and are never touched by T2",
+  "used_fire_seeds": "refused for T2/T3 by hybrid.check_test_seeds: 72000-72199 (TASK-051 train), 72990-72992 (pilot), 73000-73099 (ADR-077 test), 74000-74099 (unit tests), 74100-75999 (kept free, ADR-078 addendum), plus budget_learning.USED_SEED_RANGES and >= 1,000,000",
+  "shape": [
+    256,
+    256
+  ],
+  "min_noop_growth_cells": 500,
+  "max_attempts": 32,
+  "environment": {
+    "crew": "dozer",
+    "standoff": 7,
+    "trend_features": true
+  },
+  "platform": "wildfire_rl.dispatch_control.DispatchLineEnv dispatch-line-v3 (82 values), decisions at 0/12/24/36 h, Discrete(9), unchanged",
+  "rules": [
+    "sector0",
+    "sector1",
+    "sector2",
+    "sector3",
+    "sector4",
+    "sector5",
+    "sector6",
+    "sector7",
+    "downwind"
+  ],
+  "first_rule": "downwind",
+  "eval_budgets": [
+    1,
+    2,
+    4
+  ],
+  "primary_budgets": [
+    2,
+    4
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "hybrid_A": {
+    "policy": "decision 0 (0 h): rule `downwind`; decisions 1-3 (12, 24, 36 h): the v3 base model of the seed, deterministic with action masks (hybrid.hybrid_actor)",
+    "training": "none",
+    "models": {
+      "0": {
+        "path": ".local/task-051/run-3/checkpoints/seed0-base.zip",
+        "sha256": "ee078908521c33255d371118ce8ec64f380c6823c66c508355907dbbfa0d6f3b"
+      },
+      "1": {
+        "path": ".local/task-051/run-3/checkpoints/seed1-base.zip",
+        "sha256": "d188f1618427496b10e6b74c330954c3fc177c9452239c37c3da483a6a1ef7fc"
+      },
+      "2": {
+        "path": ".local/task-051/run-3/checkpoints/seed2-base.zip",
+        "sha256": "796d7e5e1d7c59009fdcdf266e03ff1b05749d39536a8a8aa25c639b477d9e2e"
+      },
+      "3": {
+        "path": ".local/task-051/run-3/checkpoints/seed3-base.zip",
+        "sha256": "85888405fb10eb0b8909d230d965f7d0e2ef03a5e00261d46336c9e2c1829d56"
+      },
+      "4": {
+        "path": ".local/task-051/run-3/checkpoints/seed4-base.zip",
+        "sha256": "e1ce3b54cf9daac7cb1442397c30c3cc9b002786e9b1f50a1f8f6621a6b2cd6b"
+      },
+      "5": {
+        "path": ".local/task-051/run-3/checkpoints/seed5-base.zip",
+        "sha256": "062487816adcf2096bb2a8549db46c0c5873d04744cc04e75f4a9cd4c84660da"
+      },
+      "6": {
+        "path": ".local/task-051/run-3/checkpoints/seed6-base.zip",
+        "sha256": "86d8edfb5fdb9c5f442c05ea6b8bb46b6f3fe3918a1d9d05857465694997d4e6"
+      },
+      "7": {
+        "path": ".local/task-051/run-3/checkpoints/seed7-base.zip",
+        "sha256": "adb7883da4b901ae21e352c3e730dabd4b719c0d7a2f52e78ebe5a8db421e032"
+      },
+      "8": {
+        "path": ".local/task-051/run-3/checkpoints/seed8-base.zip",
+        "sha256": "c67308868d9f0740e0f89a265c3b0494eb03807e0011495002d8e316827bd298"
+      },
+      "9": {
+        "path": ".local/task-051/run-3/checkpoints/seed9-base.zip",
+        "sha256": "ebab30e046e19d0a87f0e5b84beb0df6b78738359727e76390b80c1989dbd03a"
+      }
+    },
+    "models_note": "TASK-051 run-3 base models (ADR-076/077), paths relative to the main clone; copy with MANIFEST.sha256 in .local/backups/task-051-v3-full-run-models/"
+  },
+  "finetune_B": {
+    "policy": "same hybrid as A, with the fine-tuned model of the seed",
+    "start": "the v3 base model of the same seed (hybrid_A.models), loaded after the hash check; optimizer settings as saved in the model (K1e)",
+    "settings_candidate": "K1e",
+    "settings": {
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "target_kl": null,
+      "n_epochs": 10,
+      "clip_range": 0.2,
+      "learning_rate": 0.0003,
+      "n_steps": 128,
+      "batch_size": 32,
+      "ent_coef": 0.03
+    },
+    "budget": 2,
+    "decisions": 10000,
+    "decisions_note": "PPO decisions after the wrapper (decisions 1-3 only, about 3,370 episodes); SB3 completes the last rollout, so 79 x 128 = 10,112 are taken",
+    "checkpoint_every": 2560,
+    "checkpoint_note": "the roadmap proposed 10,240, which is longer than the run and would give no checkpoint; 2,560 (20 rollouts) gives 3 resume points. Uninterrupted, chunks equal one learn call (tested); a resumed run is logged (progress-resumed-at-N)",
+    "wrapper": "hybrid.FirstDecisionByRule: reset() plays `downwind` at 0 h and returns the 12 h observation; the 0 h reward is not given to PPO (a constant of the episode with gamma 1)",
+    "training_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "rng_seed": "learner seed s for model s (as the TASK-051 fine-tunes)",
+    "train_sample": {
+      "path": ".local/task-051/run-3/sample-train.pkl",
+      "sha256": "4d5c347c5fc179f8a10103b0ccf551ff601a03a7ce3c6e49857500f88ca6342a",
+      "cases": 376,
+      "fires": 134
+    },
+    "case_sampling": "case and variant drawn uniformly per episode at B=2 (as the base training)"
+  },
+  "outcome": "charged saved fraction at the end of the episode (info saved_fraction), same-seed no-op reference; unit is the T2 fire: mean over its variants, then over the 10 seeds",
+  "primary_tests": {
+    "A_minus_downwind_B2": "hybrid A(B2) - downwind(B2)",
+    "A_minus_downwind_B4": "hybrid A(B4) - downwind(B4)",
+    "B_minus_downwind_B2": "hybrid B(B2) - downwind(B2)",
+    "B_minus_downwind_B4": "hybrid B(B4) - downwind(B4)"
+  },
+  "primary_measure": "mean per-fire difference (decided by the user 2026-12-12 before any data)",
+  "always_reported": [
+    "median",
+    "fires better / worse / equal",
+    "win share",
+    "exact two-sided sign test p on the win count (descriptive, not a decision)",
+    "mean without the largest fire",
+    "min and max over the 10 seeds",
+    "absolute means of every policy"
+  ],
+  "statistics": {
+    "test": "two-sided paired sign-flip on per-fire mean differences",
+    "sign_flip_resamples": 10000,
+    "multiple_testing": "Holm over the 4 primary tests, computed after phase 2b",
+    "interim_phase_A": "Holm needs B; in phase 2a every A test also gets min(1, 4p), an upper bound of its final Holm p. A passes already in 2a only if 4p < 0.05 with the other two conditions; the final decision is the Holm result in ADR-080",
+    "interval": "two-level bootstrap (training seed x fire) of the grand mean, 95%",
+    "bootstrap_resamples": 10000,
+    "seed": 0,
+    "min_effect": 0.01,
+    "n_primary": 4
+  },
+  "decision": {
+    "helps": "Holm-adjusted p < 0.05 and mean >= 1 percentage point and bootstrap lower bound > 0",
+    "beats_downwind": "a hybrid beats downwind at B only if its primary test helps and it passes the safety rule at that B",
+    "negative": "a negative or 'not shown' outcome is reported with the same weight"
+  },
+  "safety": {
+    "close_call_margin": 0.25,
+    "rule": "non-inferior to downwind at the same B (2 and 4): upper 95% bound of (hybrid - downwind) close calls per episode <= 0.25, and lost units per seed not above downwind"
+  },
+  "sanity_check_B1": "at B=1 the hybrid must equal downwind on every case where downwind dispatches at 0 h (same first action, saved, close calls and lost units), for A and B; cases without a 0 h dispatch are counted. A failure stops the phase (bug) before anything is interpreted",
+  "secondary": [
+    "A - downwind and B - downwind at B=1 (should be about 0; the check above)",
+    "B - A at B=1, 2, 4 (sign-flip p, no Holm)",
+    "every rule and hybrid at B=1, 2, 4; B4 - B1 per policy",
+    "share of episodes whose 12 h action equals downwind's, mean lines dispatched"
+  ],
+  "phases": {
+    "2a": "hybrid A and the 9 rules on T2 at B=1, 2, 4; report reports/synthetic/task-057-hybrid-A-v1.json; addendum to ADR-079; B runs in any case",
+    "2b": "fine-tune B (10 seeds), then B on T2 at B=1, 2, 4; report reports/synthetic/task-057-hybrid-B-v1.json with the final Holm over A and B; ADR-080",
+    "change_of_B_after_A": "any change to B after seeing A goes to a new ADR and is evaluated on T3 (seeds 77000+, salt TASK057-test3), not on T2"
+  },
+  "compute_estimate": "phase 2a about 21,300 episodes at about 2-2.7 s on 3 workers: 4-5.5 h; phase 2b 10 x 10,112 decisions at about 0.7 s (2 h per seed) plus 11,220 evaluation episodes: about 8-10 h. Both from the user's terminal, at most 3 workers, below-normal priority",
+  "resources": {
+    "workers": 3,
+    "priority": "Windows BELOW_NORMAL",
+    "threads": 1,
+    "paid_compute": false
+  },
+  "closed": [
+    "FEDS real cases",
+    "VALIDATION",
+    "TEST 2024",
+    "merge"
+  ],
+  "limitations": [
+    "synthetic CA fires and a scripted dozer model; not evidence about real suppression",
+    "A evaluates the v3 agent on 12 h states it was not trained on (after a downwind first unit); B is the planned remedy",
+    "one learner family; B continues the v3 agents rather than training from scratch"
+  ]
+}

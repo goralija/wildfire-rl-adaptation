@@ -320,8 +320,13 @@ def train(env, steps: int, seed: int, model=None, settings: Optional[dict] = Non
 
 
 def train_chunked(env, steps: int, seed: int, settings: Optional[dict] = None, *,
-                  partial, chunk: int = 10_240, log_dir=None, stop_after: Optional[int] = None):
+                  partial, chunk: int = 10_240, log_dir=None, stop_after: Optional[int] = None,
+                  model=None):
     """Train from scratch with a checkpoint every ``chunk`` decisions (ADR-076).
+
+    ``model`` (TASK-057, ADR-079): continue a loaded model instead of starting from scratch,
+    for ``steps`` more decisions. Uninterrupted, this equals ``train(env, steps, seed,
+    model=model)`` (tested); a stopped run resumes from ``partial`` as below.
 
     Chunks continue the same ``learn`` (``reset_num_timesteps=False``), so an uninterrupted
     run is identical to one ``learn(steps)`` call (tested). After each chunk the model is
@@ -333,13 +338,17 @@ def train_chunked(env, steps: int, seed: int, settings: Optional[dict] = None, *
     from .common_control_rl import create_model
     partial = Path(partial)
     state_path = partial.with_suffix(".json")
-    done, resumed = 0, False
+    done, resumed, restart = 0, False, False
     if partial.exists() and state_path.exists():
         state = json.loads(state_path.read_text(encoding="utf-8"))
         model = load_model(partial, state["sha256"])
         model.set_env(env)
         model.set_random_seed(int(seed) + int(state["decisions"]))
         done, resumed = int(state["decisions"]), True
+    elif model is not None:  # continue a loaded model, as train(..., model=model) does
+        model.set_env(env)
+        model.set_random_seed(int(seed))
+        restart = True  # the first chunk restarts the decision count at 0
     else:
         model = create_model(env=env, seed=int(seed), settings=settings)
     if log_dir is not None:
@@ -348,9 +357,10 @@ def train_chunked(env, steps: int, seed: int, settings: Optional[dict] = None, *
         name = "progress-resumed-at-%d" % done if resumed else "progress"
         model.set_logger(configure(str(Path(log_dir) / name) if resumed else str(log_dir), ["csv"]))
     try:
-        while model.num_timesteps < int(steps):
-            step = min(int(chunk), int(steps) - model.num_timesteps)
-            model.learn(total_timesteps=step, reset_num_timesteps=False)
+        while restart or model.num_timesteps < int(steps):
+            step = min(int(chunk), int(steps) - (0 if restart else model.num_timesteps))
+            model.learn(total_timesteps=step, reset_num_timesteps=restart)
+            restart = False
             if model.num_timesteps < int(steps):
                 tmp = partial.with_name(partial.stem + ".tmp.zip")
                 model.save(str(tmp))
