@@ -4,6 +4,23 @@ title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
 
+## 2026-12-12 — TASK-051 završen (ADR-077); sljedeće odlučuje tim
+
+1. **Tim:**
+   - pregled rezultata i zatvaranje TASK-051;
+   - merge lanca #30 → #31 radi Harun; prije brisanja grane #30 bazu PR-a #31 prebaciti na
+     `main`.
+2. **Opcionalno, samo opisno:** zašto agent gubi na dijelu eval požara. To je analiza za
+   izvještaj, ne novi test; podaci su u `.local/task-051/run-3/rows.json`.
+3. **TASK-009:** sinteza, grafikoni i poster. Navesti sve pokušaje (ADR-072–077) i da rezultat
+   važi za simulator s buldožerima.
+4. **TASK-052 / TASK-056** (stvarni FEDS početci, CA naspram SimFire-a): nova odluka tima. Na
+   sintetičkim požarima korist RL-a nije pokazana, pa je smisao TASK-052 upitan bez novog
+   pitanja.
+5. **Čišćenje:**
+   - lokalni worktreeji i `.local/task-051/` (run-1, run-2 i tune-1 su veliki, ~13 GB uzoraka);
+   - backupi u `.local/backups/` ostaju.
+
 ## 2026-12-10 — puni run v3 (ADR-076)
 
 1. **Komanda:** `run_task051_budget_learning.py --config

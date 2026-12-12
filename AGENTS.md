@@ -4,10 +4,10 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**Aktuelno — 2026-12-10, ADR-076:** TASK-051 v3 na `dispatch` platformi s buldožerima
-(standoff 7, trend vatre, učenik K1e, 60.000 odluka) je prošao provjeru učenja 3 od 3, i agenti
-nadmašuju `downwind` na trening požarima. Puni run v3 radi u korisnikovom terminalu
-(`.local/task-051/run-3`); prekid se nastavlja istom komandom. Stanje i koraci:
+**Aktuelno — 2026-12-12, ADR-077:** puni run TASK-051 v3 je završen. Na 65 eval požara
+nijedan primarni test ne pokazuje korist: osnova je −1,65 pp prema `downwind` na B=2, a
+fine-tuning nije pokazan. Sigurnost je neinferiorna. Nijedan run nije aktivan; TASK-051 čeka
+odluku tima. Stanje i koraci:
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md); povratak:
 [TASK_051_RESTORE_V2](docs/research/TASK_051_RESTORE_V2.md) i tag `task051-v3-beats-downwind`.
 Dugi poslovi: najviše 4 procesa (3 radnika i koordinator), niži prioritet procesa, uz najavu

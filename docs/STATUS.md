@@ -15,6 +15,26 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-12 — TASK-051 završen: rezultat na novim požarima (ADR-077)
+
+Puni run v3 je završen (164/164 poslova, ~33 h). Ocjena je na 65 eval požara 73000–73099, koje
+nijedan raniji korak nije koristio ([izvještaj](../reports/synthetic/task-051-budget-learning-v1.json)):
+
+| | Agent | `downwind` | Razlika |
+|---|---:|---:|---:|
+| B=1 | 8,60% | 9,95% | −1,35 pp |
+| **B=2 (C1)** | **11,57%** | **13,22%** | **−1,65 pp** [−4,8; +1,2] |
+| B=4 | 14,01% | 13,82% | +0,19 pp |
+
+- **C1 nije pokazan.** Agent je bolji na 31 požaru, a lošiji na 25 (medijan +0,37 pp), ali na
+  dijelu požara gubi mnogo.
+- **C2 nije pokazan.** Fine-tuning za B=1 i B=4 daje +0,1 do +0,95 pp, sve ispod praga.
+- **C3 prolazi:** 0 izgubljenih jedinica, bliski susreti +0,03 do +0,05 po epizodi.
+- **Prednost iz provjere učenja se nije prenijela:** +1,7 pp na trening požarima nije ostalo na
+  novim požarima.
+
+Nema aktivnog runa. TASK-051 čeka odluku tima o zatvaranju i sljedećem koraku.
+
 ## 2026-12-10 — v3 (ADR-076): agent nadmašuje `downwind` na provjeri učenja; puni run spreman
 
 - **Provjera učenja v2 (ADR-075):** FAIL, 1 od 3. Agent uči (+6 pp iznad slučajnog izbora), ali

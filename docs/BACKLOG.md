@@ -4,6 +4,15 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-12 — TASK-051 završen (ADR-077)
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-051 | završeno: C1, C2 i C2k nisu pokazani, C3 prolazi ([ADR-077](specs/DECISION_RECORDS.md), [dijagnoza](research/TASK_051_DIAGNOSIS.md)) | zatvaranje i merge (tim) |
+| TASK-009 | sljedeće | sinteza, grafikoni i poster sa svim pokušajima ADR-072–077 |
+| TASK-052 | upitno | stvarni FEDS početci; traži novo pitanje i odluku tima |
+| TASK-056 | predloženo | CA naspram SimFire-a; nezavisno od TASK-051 |
+
 ## 2026-12-07 — `dispatch` izabran (ADR-070); plan TASK-051 predložen
 
 | ID | Stanje | Sljedeće / zavisi od |
