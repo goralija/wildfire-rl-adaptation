@@ -4,6 +4,25 @@ title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
 
+## 2026-12-12 (veče) — faza 2a: hibrid A na T2 (ADR-079)
+
+Faza 1 je završena (ADR-079 i dopuna, T2 izgrađen). Iz korisnikovog terminala, iz worktreea
+`.worktrees/task-051-budget-learning` (grana `f/task-057-hybrid`), ~3,5–4,7 h:
+
+```powershell
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task057_hybrid.py run --phase A --config configs\frozen\task-057-hybrid-v1.json --out <R>\.local\task-057\run-1 --local-root <R> --workers 3
+```
+
+`<R>` je glavni klon. Prekinut run se nastavlja istom komandom (svaki posao se odmah upisuje).
+
+**Poslije runa:**
+1. Pročitati `reports/synthetic/task-057-hybrid-A-v1.json`. Prvo provjera B=1
+   (`budget_one_check.A.ok` mora biti `true`); ako nije, stati, jer je to bug.
+2. Zapisati rezultat kao dopunu ADR-079: prosjek, medijan, pobjede, sign test, 4p kao gornja
+   granica Holma i sigurnost. Konačni Holm dolazi tek u ADR-080.
+3. Faza 2b (dotrening B, ~8–10 h) ide u svakom slučaju, istom komandom s `--phase B`. Ako se B
+   mijenja poslije rezultata A: novi ADR i T3.
+
 ## 2026-12-12 (kasnije) — sljedeće: faza 1 iz ADR-078
 
 Pročitati, redom:

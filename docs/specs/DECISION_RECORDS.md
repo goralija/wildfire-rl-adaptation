@@ -2461,3 +2461,26 @@ broj poslanih jedinica.
 **Zatvoreno:** FEDS, VALIDATION, TEST 2024, merge. **Ograde:** sintetički CA i skriptovani
 buldožeri, nije dokaz o stvarnom gašenju; A ocjenjuje agenta na stanjima u 12 h na kojima nije
 treniran; B nastavlja v3 agente, ne trenira od nule.
+
+### ADR-079 dopuna — T2 izgrađen; faza 1 završena (2026-12-12)
+
+T2 je izgrađen po zamrznutom pravilu, komandom `run_task057_hybrid.py build-t2` iz korisnikovog
+terminala (prvi pokušaj u Claude Code-u je ugašen zbog malo RAM-a prije ikakvog zapisa).
+[Manifest](../../reports/synthetic/task-057-t2-manifest.json):
+
+| | Vrijednost |
+|---|---:|
+| prihvaćenih požara | **187** |
+| slučajeva (varijanti) | 328 (141 požar s obje varijante, 46 s jednom) |
+| korišteni seedovi | 76000–76325 (326 seedova; poslije 76325 ništa) |
+| seedovi bez požara ≥ 500 ćelija | 107 |
+| požari bez ijedne varijante ≥ 500 ćelija | 32 |
+| izbačene varijante ukupno | 110 |
+| hash skupa (`set_fingerprint`) | `7ea87756…4081553` |
+| sha256 `t2.pkl` | `e96a2e50…f8cc9333` |
+| config / kod | `c178fe9e…` / `f9cbb442` |
+
+- Na T2 nije pokrenuta nijedna politika; gradnja pokreće samo generator i no-op prag.
+- Procjena za 2a s 328 slučajeva: ~18.700 epizoda, ~3,5–4,7 h na 3 radnika.
+- **Uslov prelaska faze 1 je ispunjen:** ADR-079 i config su commitani prije gradnje T2 i prije
+  ocjene, testovi prolaze, T2 ima tačno 187 požara, a broj i hashovi su zapisani.
