@@ -4,9 +4,11 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-Stanje **2026-12-12**: TASK-051 je završen (ADR-077). Na 65 eval požara nijedan primarni test
-ne pokazuje korist; sigurnost je neinferiorna. Nijedan run nije aktivan. Sljedeći koraci su u
-[NEXT_SESSION](docs/NEXT_SESSION.md). Tačke povratka su
+Stanje **2026-12-12**: TASK-051 je završen (ADR-077), a plan dalje je ADR-078 i
+[ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md). Sljedeće je faza 1:
+preregistracija hibrida A i dotreninga B i novi test skup T2 od 187 požara. Historija je u
+[TASK_051_HISTORY](docs/research/TASK_051_HISTORY.md). Nijedan run nije aktivan. PR-ovi
+#30 → #31 → #32 → #33 su složeni i otvoreni. Tačke povratka su
 tagovi `task051-v3-beats-downwind` i `task051-v2-downwind-level`. Tekst ispod opisuje stanje
 2026-12-08 i važi za historiju. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
 

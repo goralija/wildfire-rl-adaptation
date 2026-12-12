@@ -2312,3 +2312,52 @@ požara). Pouzdano ga ne nadmašuje, a fine-tuning po budžetu ne pokazuje koris
 jednaka pravilu. Svi pokušaji (v1, podešavanje, v2, v3) su u ADR-072–076; s ručnim ekipama
 naučivog signala nema ([dijagnoza](../research/TASK_051_DIAGNOSIS.md)). Rezultat nije fizička
 validacija ni dokaz o stvarnom gašenju. TEST 2024 i VALIDATION ostaju zatvoreni.
+
+## ADR-078 — Plan poslije TASK-051: hibrid A, dotrening B, sinteza, pa stvarni podaci; novi test skupovi od 187 požara (2026-12-12)
+
+**Status:** prihvaćeno, odluka korisnika i tima 2026-12-12. Detalji:
+[ROADMAP_AFTER_TASK051](../research/ROADMAP_AFTER_TASK051.md); historija:
+[TASK_051_HISTORY](../research/TASK_051_HISTORY.md).
+
+**Kontekst.**
+- ADR-077: na 65 eval požara nijedan primarni test ne prolazi.
+- Analiza gubitaka ([TASK_051_LOSS_ANALYSIS](../research/TASK_051_LOSS_ANALYSIS.md)): agent u 75%
+  slučajeva mijenja prvu odluku, za koju ADR-074 pokazuje da nema naučivu prednost; gubitak nose
+  rijetki požari na kojima `downwind` pogađa tačno.
+- Na B=4 agent je opisno barem jednako dobar (+0,19 pp, p 0,88).
+- PR-ovi #30, #31 i #32 ostaju otvoreni.
+
+**Odluka:**
+1. **Redoslijed faza:**
+   - 1: preregistracija A i B i test skup T2;
+   - 2a: hibrid A bez treninga;
+   - 2b: dotrening B postojećih v3 modela;
+   - 3: sinteza (TASK-009);
+   - 4: stvarni TRAIN požari (TASK-052);
+   - 5: VALIDATION jednom;
+   - 6: TEST 2024 na kraju.
+   Svaka faza ima uslov prelaska; faza koja ne ispuni uslov zaustavlja tok dok tim ne odluči.
+2. **Novi sintetički test skupovi imaju 187 požara:** prvih 187 prihvaćenih po istom filteru,
+   iz neiskorištenog opsega (T2 od seeda 74000, sol `TASK057-test2`; T3 od seeda 75000, sol
+   `TASK057-test3`), sa 2 varijante širenja. Stari test (73000–73099) je iskorišten.
+3. **Sintetički test je vjerodostojan za tvrdnje o simulatoru**, jer je isti generator i ista
+   populacija, uz nove seedove, plan unaprijed i jedno gledanje po skupu. Za stvarni svijet važe
+   samo FEDS VALIDATION i TEST 2024.
+4. **A i B se preregistruju zajedno** (ADR-079) prije ijedne ocjene na T2. Ako se B mijenja
+   poslije rezultata A, ide na T3.
+5. **Mjera i pragovi** se biraju u ADR-079 prije podataka. Robusnije mjere (medijan, broj pobjeda)
+   smiju biti primarne samo ako su tamo zapisane. Poslije rezultata se mjera ne mijenja i požari
+   se ne izbacuju (ADR-077 ostaje kakav jeste).
+6. **Git:** novi rad je u grani `f/task-057-roadmap` (PR složen na #32), dalje u granama složenim
+   na nju. Nikad squash; merge radi Harun.
+
+**Nije promijenjeno:** ADR-077 i svi raniji rezultati. VALIDATION i TEST 2024 ostaju zatvoreni.
+
+### ADR-078 dopuna — seedovi za T2/T3 (2026-12-12)
+
+- **Opseg:** seedovi 74000–74001 su već korišteni u jediničnim testovima (`small_cases`, mapa 64×64,
+  sol `TASK051-test`). Da test skup bude nedvosmisleno nov, **T2 počinje od seeda 76000**, a T3 od
+  77000. Opseg 74000–75999 se ne koristi za test skupove.
+- **Kod:** prije gradnje T2 u listu iskorištenih seedova se upisuju 72000–72199, 72990–72992,
+  73000–73099 i 74000–74001.
+- Ostatak ADR-078 se ne mijenja.
