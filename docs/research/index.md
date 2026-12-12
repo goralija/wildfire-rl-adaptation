@@ -9,6 +9,7 @@
 - [TASK-051 plan](TASK_051_PLAN.md) - ADR-071/072 (zamrznuto 2026-12-08): ciljevi C1–C3, uzorak, učenik, statistika, timing pilot i računanje na `dispatch` platformi.
 - [TASK-051 dijagnoza](TASK_051_DIAGNOSIS.md) - 2026-12-09: zašto PPO ne nadmašuje slučajni izbor (ekipe grade ~4 ćelije linije, ishod određuje neopaženi seed širenja).
 - [TASK-051 tačka povratka v2](TASK_051_RESTORE_V2.md) - 2026-12-09: kako se vratiti na stanje u kojem agent dostiže `downwind` (tag `task051-v2-downwind-level`, checkpointi, komande).
+- [TASK-051 analiza gubitaka](TASK_051_LOSS_ANALYSIS.md) - 2026-12-12, opisno: agent gubi na rijetkim požarima gdje `downwind` pogađa tačno; prvu jedinicu u 75% slučajeva šalje u drugi, najčešće susjedni sektor.
 - [Izbor platforme](PLATFORM_CHOICE.md) - TASK-055/ADR-070: sva mjerenja `timed` naspram `dispatch` i razlog za `dispatch`.
 - [CA naspram SimFire-a](CA_VS_SIMFIRE_EVIDENCE.md) - TASK-056: postojeći dokazi, ograde i plan poštenog TRAIN mjerenja.
 - [`dispatch` okruženje](DISPATCH_CONTROL_ENV.md) - TASK-054/ADR-069/070: ugovor `dispatch-line-v2` (74 vrijednosti, historija linija); izabrana platforma.
