@@ -13,12 +13,42 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-07, ADR-070: `dispatch` je platforma
+## Najnovije — 2026-12-12, ADR-077: TASK-051 završen
+
+Na 65 eval požara (postavka S2 s buldožerima, učenik K1e, 60.000 odluka) nijedan primarni test
+ne prolazi:
+- C1: osnova −1,65 pp prema `downwind` na B=2, CI [−4,8; +1,2]; bolja na 31 od 56 požara s
+  razlikom;
+- C2: fine-tuning po B nije pokazan (najbliže B=4 prema kontroli, +0,95 pp, Holm 0,37);
+- C3: sigurnost neinferiorna.
+
+Prednost iz provjere učenja (trening požari) se nije prenijela na nove požare. Nalaz važi za
+simulator.
+
+## Najnovije — 2026-12-10, ADR-073–076: dijagnoza, buldožeri, agent nadmašuje `downwind`
+
+- **Zamrznute postavke ne uče:** provjera v1 FAIL, a podešavanje NONE.
+- **[Dijagnoza](../docs/research/TASK_051_DIAGNOSIS.md):** ručne ekipe grade ~4 ćelije linije, a
+  ishod određuje neopaženi seed širenja.
+- **Provjera signala (ADR-074):** buldožeri daju uticaj, a druga odluka u 12 h je naučiva.
+- **v2 (ADR-075):** agent na nivou `downwind`.
+- **v3 (ADR-076, K1e, 60.000 odluka):** PASS 3 od 3, +1,6 do +1,8 pp iznad `downwind` na trening
+  požarima.
+- **Sljedeće:** puni run v3 (C1/C2 na eval požarima); u toku.
+
+## 2026-12-08, ADR-072: plan TASK-051 zamrznut
+
+[Plan TASK-051](../docs/research/TASK_051_PLAN.md) je zamrznut poslije timing pilota
+(`configs/frozen/task-051-budget-learning-v1.json`): 10 MaskablePPO agenata na `dispatch`,
+osnova na B=2, fine-tune na B=1 i B=4, kontrola, 6 primarnih testova uz Holm, sigurnost kao
+uslov. Procjena je ~35 h na 3 radnika. Trening nije pokrenut.
+
+## 2026-12-07, ADR-070: `dispatch` je platforma
 
 Tim je izabrao `DispatchLineEnv`; `timed` je mjerno jači, ali `dispatch` reaguje na budžet i
 realniji je ([sva mjerenja](../docs/research/PLATFORM_CHOICE.md)). PR-ovi #23–#25, #29 i #28 su
 u `main`-u, a #26 je otvoren kao rezerva. [Plan TASK-051](../docs/research/TASK_051_PLAN.md)
-(ADR-071) je predložen i čeka odobrenje tima. Postojeći dokazi CA naspram SimFire-a i plan
+(ADR-071) je tada bio predložen. Postojeći dokazi CA naspram SimFire-a i plan
 poštenog mjerenja: [TASK-056](../docs/research/CA_VS_SIMFIRE_EVIDENCE.md).
 
 ## 2026-12-07, review PR-ova #24–#29

@@ -1,0 +1,304 @@
+{
+  "cases": 120,
+  "fires": 39,
+  "choice_matters": {
+    "mean_saved_per_rule": {
+      "sector0": 0.022058314234507118,
+      "sector1": 0.01783880596929448,
+      "sector2": 0.024291459884822186,
+      "sector3": 0.026940499763617846,
+      "sector4": 0.036940866350678545,
+      "sector5": 0.01771073193539879,
+      "sector6": 0.027368197917107474,
+      "sector7": 0.027276998693212276,
+      "downwind": 0.03168460167369928
+    },
+    "median_saved_all_rule_case_pairs": 0.0,
+    "share_pairs_below_0_5pct": 0.7305555555555555,
+    "share_pairs_negative": 0.08148148148148149,
+    "share_cases_best_rule_below_1pct": 0.275,
+    "mean_best_rule_per_case": 0.12450531178440016,
+    "median_best_rule_per_case": 0.04226347075685129,
+    "mean_spread_best_minus_worst": 0.1502071980605416,
+    "median_spread_best_minus_worst": 0.07808625148528692,
+    "top10pct_cases_share_of_total_best": 0.4774971095382636
+  },
+  "crews": {
+    "sector0": {
+      "mean_retreats": 92.875,
+      "mean_lines": 2.0,
+      "close_calls": 0.3
+    },
+    "sector1": {
+      "mean_retreats": 54.233333333333334,
+      "mean_lines": 2.0,
+      "close_calls": 0.125
+    },
+    "sector2": {
+      "mean_retreats": 96.9,
+      "mean_lines": 2.0,
+      "close_calls": 0.225
+    },
+    "sector3": {
+      "mean_retreats": 59.18333333333333,
+      "mean_lines": 2.0,
+      "close_calls": 0.2
+    },
+    "sector4": {
+      "mean_retreats": 100.975,
+      "mean_lines": 2.0,
+      "close_calls": 0.23333333333333334
+    },
+    "sector5": {
+      "mean_retreats": 59.49166666666667,
+      "mean_lines": 1.9916666666666667,
+      "close_calls": 0.3
+    },
+    "sector6": {
+      "mean_retreats": 98.96666666666667,
+      "mean_lines": 2.0,
+      "close_calls": 0.325
+    },
+    "sector7": {
+      "mean_retreats": 55.1,
+      "mean_lines": 2.0,
+      "close_calls": 0.24166666666666667
+    },
+    "downwind": {
+      "mean_retreats": 84.875,
+      "mean_lines": 2.0,
+      "close_calls": 0.26666666666666666
+    }
+  },
+  "downwind_timing": {
+    "d01": 0.03168460167369928,
+    "d02": 0.030530955865130237,
+    "d12": 0.020817299821278182,
+    "d23": 0.013260690860609731,
+    "d0": 0.01881397093843351,
+    "d1": 0.011048570423926155
+  },
+  "spread_variants": {
+    "fires_with_2plus_variants": 30,
+    "share_identical_first_observation": 1.0,
+    "share_variants_agreeing_on_best_rule": 0.47777777777777775,
+    "mean_rank_correlation_between_variants": 0.028039987137960132,
+    "oracle_knowing_the_variant": 0.12119538921694703,
+    "best_fixed_per_fire_over_its_variants_in_sample": 0.09016589758866732,
+    "best_single_rule_for_all": 0.036940866350678545
+  },
+  "rule_transfer_between_fire_halves": {
+    "best_on_half1": "sector4",
+    "its_value_on_half2": 0.026034896329081063,
+    "best_on_half2": "downwind",
+    "best_value_on_half2": 0.03801409909665945,
+    "downwind_half2": 0.03801409909665945
+  },
+  "random": {
+    "mean": 0.021088477897156274,
+    "per_seed": [
+      0.016814291406986745,
+      0.02508122467191846,
+      0.021369917612563596
+    ]
+  },
+  "agents": {
+    "K1": {
+      "det_saved": 0.03779392245860034,
+      "sto_saved": 0.0373467217596863,
+      "det_minus_random": 0.01670544456144407,
+      "det_minus_random_ci95_fire": [
+        -0.008319160674105557,
+        0.04499154651864309
+      ],
+      "sto_minus_random": 0.01625824386253003,
+      "sto_minus_random_ci95_fire": [
+        -0.0074266550005582755,
+        0.04364226124508831
+      ],
+      "det_minus_downwind": 0.006109320784901067,
+      "det_minus_downwind_ci95_fire": [
+        -0.023405435453200948,
+        0.03608439046264432
+      ],
+      "distinct_first_actions": 2,
+      "first_action_noop_prob": 0.006651850979930411,
+      "max_first_prob": 0.8741828630367915,
+      "dispatched_sectors": {
+        "sector4": 213,
+        "sector5": 27
+      },
+      "dispatch_decision_hist": {
+        "0": 120,
+        "1": 120
+      },
+      "share_cases_det_equals_some_rule": 0.9833333333333333
+    },
+    "K2": {
+      "det_saved": 0.026073430668927474,
+      "sto_saved": 0.021212352758694042,
+      "det_minus_random": 0.0049849527717712025,
+      "det_minus_random_ci95_fire": [
+        -0.0021515180926261323,
+        0.012325069755486915
+      ],
+      "sto_minus_random": 0.00012387486153776818,
+      "sto_minus_random_ci95_fire": [
+        -0.008530303907397764,
+        0.009500021902951747
+      ],
+      "det_minus_downwind": -0.005611171004771802,
+      "det_minus_downwind_ci95_fire": [
+        -0.022636865306898728,
+        0.007531346942233487
+      ],
+      "distinct_first_actions": 4,
+      "first_action_noop_prob": 0.002878201786370482,
+      "max_first_prob": 0.487098241597414,
+      "dispatched_sectors": {
+        "sector5": 60,
+        "sector0": 45,
+        "sector1": 82,
+        "sector7": 53
+      },
+      "dispatch_decision_hist": {
+        "0": 120,
+        "1": 120
+      },
+      "share_cases_det_equals_some_rule": 0.7833333333333333
+    },
+    "K3": {
+      "det_saved": 0.036940866350678545,
+      "sto_saved": 0.03654163229124614,
+      "det_minus_random": 0.01585238845352228,
+      "det_minus_random_ci95_fire": [
+        -0.009176016135714987,
+        0.043934199461709775
+      ],
+      "sto_minus_random": 0.015453154394089872,
+      "sto_minus_random_ci95_fire": [
+        -0.008832604821045403,
+        0.04386744967271045
+      ],
+      "det_minus_downwind": 0.005256264676979274,
+      "det_minus_downwind_ci95_fire": [
+        -0.024363241317461697,
+        0.03536103006792319
+      ],
+      "distinct_first_actions": 1,
+      "first_action_noop_prob": 0.001472808663675096,
+      "max_first_prob": 0.8368526453773181,
+      "dispatched_sectors": {
+        "sector4": 240
+      },
+      "dispatch_decision_hist": {
+        "0": 120,
+        "1": 120
+      },
+      "share_cases_det_equals_some_rule": 1.0
+    },
+    "frozen0": {
+      "det_saved": 0.017775132789255615,
+      "sto_saved": 0.026646952026813362,
+      "det_minus_random": -0.0033133451079006573,
+      "det_minus_random_ci95_fire": [
+        -0.019952551589888057,
+        0.014343440047031473
+      ],
+      "sto_minus_random": 0.005558474129657087,
+      "sto_minus_random_ci95_fire": [
+        -0.007273472420724296,
+        0.019012378343790732
+      ],
+      "det_minus_downwind": -0.013909468884443662,
+      "det_minus_downwind_ci95_fire": [
+        -0.03322045901019815,
+        0.0024493626362448117
+      ],
+      "distinct_first_actions": 1,
+      "first_action_noop_prob": 0.08714816595117252,
+      "max_first_prob": 0.19868906512856482,
+      "dispatched_sectors": {
+        "sector5": 238,
+        "sector4": 2
+      },
+      "dispatch_decision_hist": {
+        "0": 120,
+        "1": 120
+      },
+      "share_cases_det_equals_some_rule": 0.9916666666666667
+    },
+    "frozen1": {
+      "det_saved": 0.030772908636892925,
+      "sto_saved": 0.028801145052130335,
+      "det_minus_random": 0.00968443073973666,
+      "det_minus_random_ci95_fire": [
+        -0.006451102454139769,
+        0.028924693443796768
+      ],
+      "sto_minus_random": 0.007712667154974063,
+      "sto_minus_random_ci95_fire": [
+        -0.004204430712285513,
+        0.02036268881316746
+      ],
+      "det_minus_downwind": -0.0009116930368063437,
+      "det_minus_downwind_ci95_fire": [
+        -0.01817773887433995,
+        0.015651655369526306
+      ],
+      "distinct_first_actions": 2,
+      "first_action_noop_prob": 0.05845836605876684,
+      "max_first_prob": 0.17424769413967928,
+      "dispatched_sectors": {
+        "sector7": 193,
+        "sector5": 47
+      },
+      "dispatch_decision_hist": {
+        "0": 120,
+        "1": 120
+      },
+      "share_cases_det_equals_some_rule": 0.9833333333333333
+    },
+    "frozen2": {
+      "det_saved": 0.027445926603083582,
+      "sto_saved": 0.03760992889801928,
+      "det_minus_random": 0.006357448705927314,
+      "det_minus_random_ci95_fire": [
+        -0.0031519512063310487,
+        0.01731892980260848
+      ],
+      "sto_minus_random": 0.016521451000863007,
+      "sto_minus_random_ci95_fire": [
+        0.0024387285538907135,
+        0.0332427133873447
+      ],
+      "det_minus_downwind": -0.00423867507061569,
+      "det_minus_downwind_ci95_fire": [
+        -0.02018191901054557,
+        0.008927051971558882
+      ],
+      "distinct_first_actions": 1,
+      "first_action_noop_prob": 0.0731644531711936,
+      "max_first_prob": 0.2804159505913655,
+      "dispatched_sectors": {
+        "sector6": 239,
+        "sector4": 1
+      },
+      "dispatch_decision_hist": {
+        "0": 120,
+        "1": 120
+      },
+      "share_cases_det_equals_some_rule": 0.9916666666666667
+    }
+  },
+  "observation": {
+    "constant_features": 29,
+    "features": 74,
+    "knn_leave_fire_out_saved": 0.023086361124727707,
+    "knn_minus_downwind_ci95_fire": [
+      -0.035581799436903774,
+      0.01852414039821688
+    ],
+    "knn_minus_random": 0.001997883227571433
+  }
+}

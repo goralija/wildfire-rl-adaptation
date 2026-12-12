@@ -4,7 +4,11 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-Stanje **2026-12-07** (poslije mergea). Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
+Stanje **2026-12-12**: TASK-051 je završen (ADR-077). Na 65 eval požara nijedan primarni test
+ne pokazuje korist; sigurnost je neinferiorna. Nijedan run nije aktivan. Sljedeći koraci su u
+[NEXT_SESSION](docs/NEXT_SESSION.md). Tačke povratka su
+tagovi `task051-v3-beats-downwind` i `task051-v2-downwind-level`. Tekst ispod opisuje stanje
+2026-12-08 i važi za historiju. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
 
 ## Gdje je projekat (jedan pasus)
 
@@ -22,18 +26,23 @@ jednostavnih pravila, i pomaže li fine-tuning za zadani B.
 - **Platforma (ADR-070, 2026-12-07):** tim je izabrao `dispatch` ([`DispatchLineEnv`](docs/research/DISPATCH_CONTROL_ENV.md),
   prava ekipa koja putuje, kopa i povlači se). `timed` je mjerno jači, ali je izbor `dispatch`
   jer reaguje na budžet i mnogo je realniji ([sva mjerenja](docs/research/PLATFORM_CHOICE.md)).
-- **Sljedeće:** tim odobrava [plan TASK-051](docs/research/TASK_051_PLAN.md) (ADR-071,
-  predloženo), pa testovi, runner, timing pilot, freeze i trening.
+- **TASK-051 (ADR-072, 2026-12-08):** [plan](docs/research/TASK_051_PLAN.md) je zamrznut;
+  testovi, runner i timing pilot su urađeni. Trening (~35 h na 3 radnika) kreće tek na
+  korisnikov znak.
 
 Nema dokaza o RL prednosti, fizičkoj validnosti simulatora ni koristi u stvarnom gašenju.
 TEST 2024 i VALIDATION ostaju zatvoreni.
 
-## Stanje PR-ova (2026-12-07)
+## Stanje PR-ova (2026-12-08)
 
 `main` sadrži PR-ove #22, #23, #24, #25, #29 i #28 (merge commitovi, redom; posljednji je
 `13df34a`). Spajanje je izvršeno po ranijem planu, uz Harunovu dozvolu.
 - **#26 (`TimedLineEnv`, ADR-066) je otvoren kao rezerva.** Ne spaja se bez nove odluke tima.
   ADR-066 zato nije na `main`-u (rupa u numeraciji).
+- **#30** (`f/task-055-dispatch-platform` → `main`): izbor `dispatch` (ADR-070), plan
+  TASK-051 (ADR-071), TASK-056. **#31** (draft, `f/task-051-budget-learning` → #30): kod,
+  testovi i freeze TASK-051 (ADR-072 i dopuna). PR-ovi su složeni: kad se #30 spoji, prvo
+  prebaciti bazu #31 na `main`, pa tek onda brisati granu.
 - #27 je ranije automatski označen kao „merged“ u granu `f/task-050-timed-env`; ignoriše se.
 - Arhivske grane `archive/task-053-first-run`, `archive/task-050-timed-env-v1` i
   `archive/task-054-dispatch-env-v1` se ne spajaju.
@@ -69,7 +78,7 @@ Ranija istraživačka historija (ADR-033–057) je na arhivskoj grani `codex/sep
 - Ne mijenjati gate, kandidate, metrike, statistiku ni pravilo izbora nakon rezultata;
   nova pravila idu u novi ADR prije pokretanja.
 - Bez plaćenog ili cloud computea. Dugi poslovi na Harunovom računaru: najviše 4 procesa,
-  `nice -n 19`, i unaprijed reći koliko traje (trening ~95 min po seedu; pravilo je u AGENTS.md).
+  `nice -n 19`, i unaprijed reći koliko traje (TASK-051: ~4 h osnova + ~3 h fine-tune i kontrola po seedu; pravilo je u AGENTS.md).
 - Ne commitovati `.local/`, težine modela, sirove podatke, venv. Nikad `git clean -fdx`.
 - `spread_aggregation` ostaje `"last_write"`; bez starih checkpointa i bez
   `--allow-legacy-checkpoints`.
@@ -190,7 +199,7 @@ $P scripts/diagnose_synthetic_calibration_gap.py --all --policy-locked --out .lo
 $P scripts/synthetic_case_viewer.py --port 8766
 ```
 
-**Otvorena timska odluka.** policy-v1 je izjednačen s `direct_flank` (prihvatanje FAIL),
+**Odluka iz tog vremena (historija, zamijenjena ADR-070/072).** policy-v1 je izjednačen s `direct_flank` (prihvatanje FAIL),
 a jasno je bolji od no-op. Treba odlučiti da li se ide dalje (DAgger, duži fine-tune,
 oracle osnova za plafon) ili se rad zaključuje sa sadašnjim rezultatom. Za novi pokušaj
 predlažemo novu preregistraciju i prihvatanje na novim sjemenima, jer su sjemena 0–255

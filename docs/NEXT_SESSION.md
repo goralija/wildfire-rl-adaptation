@@ -1,8 +1,73 @@
 ---
 type: Handoff
-title: Naredni korak — plan TASK-051 na `dispatch` platformi (2026-12-07)
+title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
+
+## 2026-12-12 — TASK-051 završen (ADR-077); sljedeće odlučuje tim
+
+1. **Tim:**
+   - pregled rezultata i zatvaranje TASK-051;
+   - merge lanca #30 → #31 radi Harun; prije brisanja grane #30 bazu PR-a #31 prebaciti na
+     `main`.
+2. **Opcionalno, samo opisno:** zašto agent gubi na dijelu eval požara. To je analiza za
+   izvještaj, ne novi test; podaci su u `.local/task-051/run-3/rows.json`.
+3. **TASK-009:** sinteza, grafikoni i poster. Navesti sve pokušaje (ADR-072–077) i da rezultat
+   važi za simulator s buldožerima.
+4. **TASK-052 / TASK-056** (stvarni FEDS početci, CA naspram SimFire-a): nova odluka tima. Na
+   sintetičkim požarima korist RL-a nije pokazana, pa je smisao TASK-052 upitan bez novog
+   pitanja.
+5. **Čišćenje:**
+   - lokalni worktreeji i `.local/task-051/` (run-1, run-2 i tune-1 su veliki, ~13 GB uzoraka);
+   - backupi u `.local/backups/` ostaju.
+
+## 2026-12-10 — puni run v3 (ADR-076)
+
+1. **Komanda:** `run_task051_budget_learning.py --config
+   configs/frozen/task-051-budget-learning-v3.json --out <R>/.local/task-051/run-3 --workers 3`, iz
+   worktreea `f/task-051-budget-learning`, u korisnikovom terminalu. `base-0..2` se preskaču;
+   prekid se nastavlja istom komandom.
+2. **Poslije runa:**
+   - izvještaj `reports/synthetic/task-051-budget-learning-v1.json` (runner ga piše);
+   - ADR s rezultatom C1, C2, C2k i C3 po pravilu iz ADR-072;
+   - u izvještaju navesti sve pokušaje (v1, podešavanje, v2, v3) i da rezultat važi za buldožere.
+3. **Ako treba povratak:** tagovi `task051-v3-beats-downwind` (v3) i `task051-v2-downwind-level`
+   (v2).
+
+## 2026-12-09 — provjera učenja v2 (ADR-075), iz korisnikovog terminala
+
+1. `run_task051_budget_learning.py --config configs/frozen/task-051-budget-learning-v2.json
+   --out <R>/.local/task-051/run-2 --only base-0,base-1,base-2`, ~3 h.
+2. `task051_learncheck.py --run <R>/.local/task-051/run-2 --cases 0:120 --fixed-cases 120:376
+   --env-options '{"crew":"dozer","standoff":7,"trend_features":true}'`, ~1 h.
+3. **PASS:** puni run u run-2 istom komandom bez `--only` (~25 h; oracle se ne pokreće).
+   **FAIL:** stati i zapisati.
+
+## 2026-12-08 (kasnije) — provjera učenja prije punog runa (dopuna ADR-072)
+
+1. Kad `base-0..2` završe (~4 h), pokrenuti
+   `scripts/task051_learncheck.py --run <R>/.local/task-051/run-1 --seeds 0,1,2`.
+2. Ishod:
+   - **PASS:** puni run istom komandom iz [plana](research/TASK_051_PLAN.md) u isti direktorij;
+     preostalo je ~31 h.
+   - **FAIL:** stati; ADR-073 i config v2 s postavkama za učenje od nule, pa ponovna provjera.
+3. Poslije runa: izvještaj, ADR s rezultatom i PR #31. U izvještaju navesti ogradu za C2 na B=4:
+   osnova na B=2 nikad nije vidjela B=4.
+
+## 2026-12-08 — plan TASK-051 zamrznut; sljedeće je trening na korisnikov znak
+
+1. **Trening TASK-051** (~35 h na 3 radnika, niži prioritet), komandom iz
+   [plana](research/TASK_051_PLAN.md#zamrznuto-2026-12-08-adr-072). Prekinut run se nastavlja
+   istom komandom.
+2. **Poslije runa:**
+   - izvještaj `reports/synthetic/task-051-budget-learning-v1.json`;
+   - ADR s rezultatom, mehanički po pravilu iz ADR-072;
+   - dokumentacija;
+   - PR na `f/task-055-dispatch-platform` (#30).
+3. **TASK-056:** ulazi su preuzeti. Sljedeće:
+   - preregistracija poređenja;
+   - kopiranje audit modula iz arhive `c4062a84`;
+   - SimFire runtime (Python 3.9 i C++ Build Tools), uz odobrenje.
 
 ## 2026-12-07 — `dispatch` izabran i spojen; sljedeće je odobrenje plana TASK-051
 

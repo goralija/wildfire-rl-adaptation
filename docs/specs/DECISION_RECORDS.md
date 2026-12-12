@@ -1909,3 +1909,406 @@ smoke test na `DispatchLineEnv` prolazi), pa trening ne zavisi od macOS računar
 
 **Otvoreno za tim:** dužine treninga i gornja granica računanja, prag neinferiornosti za
 bliske susrete.
+
+## ADR-072 — TASK-051: plan zamrznut prije treninga (2026-12-08)
+
+**Status:** prihvaćeno kao plan, prije ijednog treninga i ishoda. Korisnik je 2026-12-07
+odobrio vrijednosti iz ADR-071: 20.000 i 5.000 odluka, prag od 0,25 bliskih susreta po epizodi.
+Poslije timing pilota 2026-12-08 je izabrao da se ide po planu sa svim dijelovima (~35 h).
+Granica računanja je zato podignuta s 30 na 40 h. ADR-071 je ovim prihvaćen.
+
+**Zamrznuto** ([zapis](../../configs/frozen/task-051-budget-learning-v1.json), sha256
+`ef29c0bf…`; [plan](../research/TASK_051_PLAN.md)):
+- **Ciljevi i testovi:** C1, C2, C2k i C3 kao u ADR-071; 6 primarnih testova, upareni sign-flip
+  po požarima, Holm, dvonivojski bootstrap. „Pomaže“ znači: p < 0,05 poslije Holma, prosjek
+  ≥ 1 pp i donja granica > 0. Fine-tuning pomaže na B samo ako prođu oba poređenja (s osnovom
+  i s kontrolom) i sigurnosni uslov.
+- **Uzorak:** požari 72000–72199 (trening) i 73000–73099 (ocjena), soli `TASK051-train` i
+  `TASK051-eval`, prag 500 ćelija na svakoj varijanti, bez zamjene isključenih.
+- **Učenik:** MaskablePPO 64×64 s postavkama `common_control_rl.PPO_SETTINGS`, seedovi učenika
+  0–9, osnova na B=2, fine-tune na B=1 i B=4, kontrola na B=2.
+- **Oracle** na požarima za ocjenu je samo gornja granica.
+
+**Pilot (samo vrijeme).** Seedovi 72990–72992, posebne soli; ishodi su odbačeni u radnicima.
+Kad 3 radnika rade istovremeno: trening 0,73 s po odluci, ocjena 2,7 s po epizodi, oracle
+442 s po požaru. Prvi pilot se preklopio s drugim lokalnim poslovima i odbačen je. Procjena:
+~106 radnih sati, ~35 h na 3 radnika.
+
+**Promjene prema ADR-071, prije ishoda:**
+- **Checkpointi:** MaskablePPO `.zip` sa sha256 umjesto `save_policy_arrays` (`.npz`). Zip čuva
+  stanje optimizatora potrebno za nastavak treninga. `load_policy_arrays` pravi model s
+  opažanjem od 536 vrijednosti, a `dispatch` ih ima 74.
+- **Rano gašenje požara:** kad se požar ugasi prije 36 h, `DispatchLineEnv.policy_view()` nema
+  sat odluke. Skriptovana pravila tada vraćaju no-op, kao zamrznuti runner
+  (`ca_phase_b._run_dispatch` prestaje pitati). Paritet je testiran na B ∈ {1, 2, 4}.
+  Okruženje na `main`-u nije mijenjano.
+- **No-op referenca:** dijeli se po listi slučajeva unutar procesa. Rezultat je isti kao sa
+  svježim okruženjem (test), a prag se provjerava jednako.
+- **Raspored poslova:** posao je podijeljen na osnovu, fine-tune/kontrolu, ocjenu, pravila i
+  oracle; svaki posao kreće kad mu je checkpoint gotov i odmah se upisuje, pa se prekinut run
+  nastavlja.
+
+**Zatvoreno.** FEDS slučajevi, VALIDATION, TEST 2024 i merge.
+
+### ADR-072 dopuna — review prije treninga i provjera učenja (2026-12-08)
+
+**Status:** prihvaćeno prije ijednog treninga runa i prije ijednog ishoda. Zamrznuti zapis
+(`ef29c0bf…`), uzorak, ciljevi, testovi i pragovi se ne mijenjaju.
+
+**Zašto.** Review prije runa od ~35 h je našao:
+- **Rizik da PPO ne uči.** `PPO_SETTINGS` (lr 1e-4, clip 0,1, ent 0,001, 2 epohe, batch 16, zajednički
+  grad-clip 0,5) su iste postavke s kojima arhivski piloti (ADR-052, ADR-054, ADR-056) nisu
+  pokazali učenje: entropija 99,98–99,99% uniformne, aktor dobija mali dio koraka zbog
+  zajedničkog clipa. Ovdje je 10× više koraka i druga skala nagrade, ali učenje nije izmjereno.
+- **Bug u reproducibilnosti.** Za učitani model `train()` je zvao `set_random_seed` prije
+  `set_env`; SB3 tada ne seeda novo okruženje, pa fine-tune i kontrola uzorkuju požare iz OS
+  entropije. Test sada traži isti `policy_digest` za dva ista fine-tunea.
+- **Bez dijagnostike.** Run nije bilježio entropiju, KL ni krivu povrata, pa se negativan C1/C2
+  ne bi mogao razlikovati od agenta koji nije učio.
+
+**Promjene koda (bez promjene numerike osnove i pravila):**
+- `train()`: prvo `set_env`, pa `set_random_seed` (mijenja samo fine-tune i kontrolu, koji još
+  nisu trenirani);
+- SB3 CSV logger po poslu u `<out>/logs/<posao>/progress.csv`;
+- runner opcija `--only`: pokreće imenovane poslove zamrznutog plana, bez analize; puni run ih
+  kasnije preskače.
+
+**Provjera učenja (prije punog runa).** Pokreću se pravi poslovi `base-0`, `base-1` i `base-2`
+zamrznutog plana u `.local/task-051/run-1`. Zatim se, **samo na TRAIN požarima** (prvih 60
+trening slučajeva iz `sample.pkl`, B=2), mjeri:
+- normalizovana entropija politike nad legalnim akcijama na početnom opažanju
+  (H / ln(broj legalnih akcija)), prosjek preko slučajeva;
+- saved fraction determinističke politike, naspram uniformnog slučajnog legalnog izbora (prosjek
+  5 seedova 0–4), `downwind` i najboljeg fiksnog sektora (in-sample, opisno).
+
+**Kriterij PROLAZI:** najmanje 2 od 3 seeda imaju srednju normalizovanu entropiju ≤ 0,85
+**i** prosječan saved veći od uniformnog slučajnog izbora. Opisno se prijavljuju i kriva povrata,
+KL, clip_fraction i explained_variance iz `progress.csv`.
+- **PROLAZI:** puni run se nastavlja istom komandom; `base-0..2` se ne ponavljaju.
+- **NE PROLAZI:** run-1 se ne koristi. Prije bilo čega novog dolaze ADR-073 i config v2 s
+  postavkama za učenje od nule, pa ponovna provjera.
+
+Eval požari 73000–73099 se grade u `sample.pkl` (dio zamrznutog uzorka), ali se na njima ne
+pokreće nijedna politika ni pravilo. Provjera ne vidi nijedan ishod za ocjenu.
+
+### ADR-072 dopuna — rezultat provjere učenja: FAIL; puni run se ne pokreće (2026-12-08)
+
+Pravi poslovi `base-0..2` zamrznutog plana (20.000 odluka na B=2, ~3,1 h svaki), ocijenjeni po
+kriteriju upisanom prije pokretanja. Mjereno je samo na prvih 60 TRAIN slučajeva, na B=2;
+nijedan eval požar nije korišten. [Izvještaj](../../reports/synthetic/task-051-learncheck-v1.json).
+
+| Politika | Saved (in-sample) | Normalizovana entropija |
+|---|---:|---:|
+| `base-0` | 2,25% | 0,975 |
+| `base-1` | 2,80% | 0,977 |
+| `base-2` | 2,32% | 0,926 |
+| uniformni slučajni (5 seedova) | 2,60% | 1 |
+| `downwind` | 3,33% | — |
+| najbolji fiksni in-sample (`sector4`) | 5,02% | — |
+
+- **Kriterij:** 0 od 3 seeda prolazi (traži entropiju ≤ 0,85 i saved iznad uniformnog). Ishod
+  je **FAIL**.
+- **Optimizer se jedva pomjera.** `approx_kl` je ~5·10⁻⁷ po ažuriranju, a `clip_fraction` je 0
+  tokom svih 1.250 ažuriranja. Korak politike je zato redovima veličine manji od onoga što clip
+  0,1 dozvoljava. Isti obrazac su imali ADR-052 i ADR-056.
+- **Kritičar ne prati povrat.** `explained_variance` je jako negativan, a povrati su mali
+  (~0,02).
+- **Signal postoji:** najbolji fiksni sektor in-sample je ~2,4 pp iznad slučajnog izbora i
+  ~1,7 pp iznad `downwind`.
+
+**Posljedica (po ovoj dopuni):** run-1 se ne nastavlja i njegove osnove se ne koriste za
+TASK-051. Prije novog runa dolaze ADR-073 i config v2 s postavkama za učenje od nule, pa ponovna
+provjera. Eval požari i ishodi ostaju netaknuti.
+
+## ADR-073 — TASK-051: podešavanje učenika poslije neuspjele provjere učenja (2026-12-08)
+
+**Status:** prihvaćeno prije ijednog treninga kandidata, odluka korisnika 2026-12-08.
+
+**Kontekst.** Provjera učenja iz dopune ADR-072 nije prošla: 0 od 3 seeda,
+`approx_kl` ~5·10⁻⁷, `clip_fraction` 0. Uzorak, okruženje, nagrada, mreža 64×64, gamma 1,
+dužine (20.000 i 5.000 odluka), ciljevi, testovi i pragovi ostaju kao u ADR-072. Mijenjaju se samo
+postavke optimizera za učenje od nule.
+
+**Kandidati** (`budget_learning.TUNE_CANDIDATES`). Zajedničko: `n_epochs` 10, `clip_range` 0,2,
+`target_kl` bez granice, `vf_coef` 0,5, `max_grad_norm` 0,5, gamma i `gae_lambda` 1.
+
+| Kandidat | `learning_rate` | `n_steps` / `batch_size` | `ent_coef` |
+|---|---:|---:|---:|
+| K1 | 3e-4 | 128 / 32 | 0,01 |
+| K2 | 1e-3 | 128 / 32 | 0,01 |
+| K3 | 3e-4 | 256 / 64 | 0 |
+
+**Postupak:**
+- **Trening:** svaki kandidat jednom, seed učenika 100 (izvan seedova studije 0–9), 20.000
+  odluka na B=2, na zamrznutom train dijelu uzorka iz run-1 (`scripts/task051_tune.py`).
+- **Izbor:** samo na train slučajevima 60–119; provjera učenja koristi 0–59.
+  `task051_learncheck.py --select` mjeri isto kao provjera: normalizovanu entropiju na početnom
+  opažanju i saved determinističke politike, naspram uniformnog slučajnog izbora (5 seedova).
+- **Pravilo** (`choose_learner`): od kandidata sa srednjom normalizovanom entropijom ≤ 0,85
+  **i** saved iznad slučajnog izbora bira se najveći saved. Kod jednakih odlučuje manja
+  entropija, pa ime. Ako nijedan ne prolazi, ishod je NONE.
+
+**Posljedice:**
+- **NONE:** stati. PPO na ovoj platformi ni uz podešavanje ne uči u 20.000 odluka. Zapisuje se
+  negativan nalaz, a korisnik odlučuje dalje.
+- **Izabran Kx:**
+  - config v2 (`task-051-budget-learning-v2.json`) jednak je v1 osim `learner.settings` = Kx i
+    `adr` = ADR-073; runner prihvata samo te testirane postavke;
+  - ponovna provjera učenja ide u novi direktorij run-2 sa seedovima 0–2, uz nepromijenjen
+    kriterij (slučajevi 0–59), na istom uzorku;
+  - ako prođe, puni run se nastavlja u run-2; ako ne prođe, stati.
+
+Eval požari 73000–73099 se ni u jednom koraku ne koriste.
+
+### ADR-073 dopuna — rezultat podešavanja: NONE; TASK-051 staje do odluke korisnika (2026-12-09)
+
+Sva tri kandidata su trenirana po ADR-073 (seed 100, 20.000 odluka na B=2, ~3,4 h svaki,
+checkpointi `7930d103…`, `ed491f24…`, `a83d75bd…`). Izbor je rađen na TRAIN slučajevima
+60–119, na B=2. [Izvještaj](../../reports/synthetic/task-051-tuning-v1.json).
+
+| Politika | Saved | Normalizovana entropija | Povrat u treningu (prvih → zadnjih 10%) |
+|---|---:|---:|---:|
+| K1 | 2,43% | 0,22 | 2,14% → 3,43% |
+| K2 | 2,63% | 0,60 | 2,37% → 2,96% |
+| K3 | 2,37% | 0,29 | 1,97% → 3,90% |
+| uniformni slučajni (5 seedova) | 3,07% (raspon 1,46–5,65%) | 1 | — |
+| `downwind` | 3,01% | — | — |
+| najbolji fiksni na 60–119 (`sector3`) | 3,86% | — | — |
+
+- **Pravilo:** sva tri kandidata imaju entropiju ≤ 0,85, ali nijedan deterministički ne spašava
+  više od slučajnog izbora. Ishod je **NONE**. Config v2 i run-2 se ne prave, i nema punog runa.
+- **Optimizer sada radi:** KL je 0,003–0,018, clip_fraction 0,02–0,15, entropija pada s ~1 na
+  0,22–0,60, a stohastički povrat u treningu raste za 0,6–1,9 pp. Politika se mijenja, ali to ne
+  prelazi u bolju determinističku odluku.
+- **Signal na B=2 je slab i ne prenosi se.** Najbolji fiksni sektor na slučajevima 0–59 je
+  `sector4` (5,0%), a na 60–119 je `sector3` (3,9%), dok `sector4` tamo daje 2,4%. Uniformni
+  izbor varira 1,5–5,7% između 5 seedova na istih 60 slučajeva. Razlike između politika su reda
+  šuma. Isto je opaženo u TASK-053 (najbolji B=1 sektor 28,2% → 2,8% na drugom seedu).
+
+**Status TASK-051:** pitanje „da li fine-tuning pomaže“ ne može se dobro postaviti dok osnovni
+agent nije bolji od slučajnog izbora. Sljedeći korak bira korisnik. Eval požari 73000–73099 nisu
+korišteni ni u jednom koraku.
+
+## ADR-074 — Provjera signala prije novog treninga: da li u postavci ima šta da se nauči (2026-12-09)
+
+**Status:** prihvaćeno prije ijednog mjerenja na postavkama S1 i S2 (odluka korisnika 2026-12-09).
+S0 je trenutna postavka; njena dijagnoza je
+[TASK_051_DIAGNOSIS](../research/TASK_051_DIAGNOSIS.md).
+
+**Kontekst.** Na zamrznutoj postavci ekipe grade ~4 ćelije linije po epizodi, a najbolji izbor
+zavisi od neopaženog seeda širenja. Prije bilo kakvog novog treninga mjeri se, bez učenja, da li
+postavka ima naučiv signal.
+
+**Postavke** (`scripts/task051_signal_check.py`, `DispatchLineEnv` opcije):
+- **S0:** ručna ekipa, standoff 4 (zamrznuta; referenca);
+- **S1:** buldožer, standoff 4;
+- **S2:** buldožer, standoff 7.
+
+Ostalo ostaje isto: CA, vrijeme, gorivo, pravila sigurnosti, nagrada i odluke u 0/12/24/36 h.
+U svim postavkama opažanje dobija trend vatre (`trend_features`, `dispatch-line-v3`). Buldožer je
+nativni tip jedinice s NWCG brzinama.
+
+**Mjerenje:**
+- **Uzorak:** zamrznuti train dio uzorka (run-1), slučajevi 0–119 (39 požara). Eval požari se ne
+  koriste.
+- **Pravila:** svih 9, na B ∈ {1, 2, 4}.
+- **Tablica druge odluke na B=2:** prva ekipa po `downwind` u 0 h, zatim svaka od 9 akcija u
+  12 h, uz opažanje u 12 h.
+
+**Kriteriji** (`signal_check.py`, testirano na sintetičkim tablicama):
+- **U1 (uticaj):** medijan najboljeg pravila po slučaju na B=2 ≥ 5% **i** udio slučajeva gdje ni
+  najbolje pravilo ne spasi 1% ≤ 25%.
+- **U2 (naučivost):** izbor iz opažanja (kNN k=10 ili ridge α=10, oba bez požara slučaja) minus
+  najbolja fiksna opcija izabrana na drugim požarima ≥ 1 pp, uz donju granicu 95% intervala po
+  požarima > 0. Mjeri se za prvu odluku (opažanje u 0 h) ili drugu (opažanje u 12 h s trendom);
+  dovoljna je jedna.
+- **U3 (budžet):** samo se prijavljuje, bez praga: na B=4 pravilo izabrano za B=4 minus pravilo
+  izabrano za B=2.
+- **Postavka prolazi** ako prođu U1 i U2.
+
+**Izbor:** od postavki koje prolaze bira se ona s najvećom donjom granicom intervala U2. Kod
+jednakih odlučuje bliža zamrznutoj (S0, pa S1, pa S2).
+
+**Posljedice:**
+- **CHOSEN:**
+  - prije provjere učenja dolazi ADR-075: config v2 s izabranom postavkom, učenik K1 iz ADR-073
+    (lr 3e-4, n_steps 128, batch 32, 10 epoha; jedini kandidat koji se stabilno pomjerao i
+    konvergirao), i kriterij provjere učenja na 120 trening slučajeva naspram najboljeg fiksnog
+    pravila izabranog na ostalim trening slučajevima;
+  - provjeru učenja pokreće korisnik iz svog terminala.
+- **NONE:** TASK-051 se zaključuje negativnim nalazom; novi trening se ne pokreće.
+
+Probane postavke i svi brojevi prijavljuju se bez obzira na ishod.
+
+### ADR-074 dopuna — rezultat provjere signala: S1 i S2 prolaze; izbor S2 (2026-12-09)
+
+[Izvještaj](../../reports/synthetic/task-051-signal-check-v1.json). Mjereno na 120 TRAIN
+slučajeva (39 požara); eval požari nisu korišteni.
+
+| | S0 ručna, 4 | S1 buldožer, 4 | S2 buldožer, 7 |
+|---|---:|---:|---:|
+| U1 medijan najboljeg pravila (B=2) | 4,2% | 29,2% | 26,8% |
+| U1 udio < 1% | 0,28 | 0,04 | 0,03 |
+| U2 prva odluka (kNN / ridge) | +0,6 / −0,2 pp | +1,6 / +0,4 pp | +0,7 / +0,3 pp |
+| U2 druga odluka, kNN [95% CI] | +0,6 pp | +3,0 [+0,2; +6,1] | +3,0 [+1,2; +5,1] |
+| U2 druga odluka, ridge [95% CI] | −0,5 pp | +2,9 [+0,4; +5,9] | +2,0 [+0,9; +3,2] |
+| U3 (B=4 pravilo − B=2 pravilo na B=4) | −0,5 pp | 0 | 0 |
+| prolazi | ne | da | da |
+
+- **Izbor po pravilu:** S2, jer je najveća donja granica U2 +1,2 pp (S1 +0,2 pp).
+- **Ono što se može naučiti** je druga odluka u 12 h: kuda poslati drugu jedinicu kad se vidi
+  kuda je vatra krenula. Prva odluka u 0 h nema naučiv kontekst.
+- **U3 je 0:** isto fiksno pravilo (`downwind`) je najbolje na B=2 i B=4. Iz fiksnih pravila nema
+  dokaza da budžet mijenja najbolji izbor, pa je očekivanje za C2 (fine-tune po B) slabo. Pitanje
+  ostaje u planu jer je to pitanje profesora; negativan C2 je validan ishod.
+
+## ADR-075 — TASK-051 v2: postavka S2, učenik K1, provjera učenja v2 prije punog runa (2026-12-09)
+
+**Status:** prihvaćeno prije ijednog v2 treninga. Zapis:
+[`configs/frozen/task-051-budget-learning-v2.json`](../../configs/frozen/task-051-budget-learning-v2.json).
+
+**Šta se mijenja u odnosu na ADR-072:**
+- **Okruženje:** `crew="dozer"`, `standoff=7`, `trend_features=True` (`dispatch-line-v3`, 82
+  vrijednosti).
+- **Učenik:** K1 iz ADR-073 (lr 3e-4, n_steps 128, batch 32, 10 epoha, clip 0,2, ent 0,01). K1 je
+  izabran prije provjere signala: stabilno se pomjerao i konvergirao. K2 je bio najnemirniji, a
+  K3 je bez entropije.
+- **Oracle se ne pokreće:** ADR-067 oracle simulira samo zamrznutu ručnu postavku. Ostaje samo
+  sekundarna gornja granica preko svih fiksnih pravila.
+
+Ciljevi C1–C3, testovi, pragovi, uzorak, seedovi, dužine (20.000 i 5.000 odluka) i statistika
+ostaju kao u ADR-072. Uzorak je isti; fajlovi uzorka iz run-1 se kopiraju jer ne zavise od
+postavke.
+
+**Provjera učenja v2** (prije punog runa, u novom direktoriju run-2):
+- **Poslovi:** `base-0`, `base-1`, `base-2` zamrznutog v2 plana.
+- **Ocjena:** na TRAIN slučajevima 0–119, na B=2.
+- **Kriterij:** najmanje 2 od 3 seeda imaju srednju normalizovanu entropiju prve odluke ≤ 0,85 **i**
+  deterministički saved ≥ vrijednost najboljeg fiksnog pravila izabranog na TRAIN slučajevima
+  120–375. To je pravilo izabrano van ocjenjivanih slučajeva, pa poređenje nije šum jednog
+  podskupa.
+- **PASS:** puni run se nastavlja u run-2 istom komandom.
+- **FAIL:** stati i zapisati.
+
+### ADR-075 dopuna — provjera učenja v2: FAIL (1 od 3); agent uči, ali je na nivou `downwind` (2026-12-09)
+
+[Izvještaj](../../reports/synthetic/task-051-learncheck-v2.json). Postavka S2, učenik K1, 20.000
+odluka; ocjena na TRAIN slučajevima 0–119 na B=2. Fiksno pravilo je izabrano na TRAIN
+slučajevima 120–375: `downwind`, čija je vrijednost na 0–119 13,97%.
+
+| Politika | Saved | Entropija | − `downwind` | − slučajni |
+|---|---:|---:|---:|---:|
+| base-0 | 14,04% | 0,08 | +0,06 pp | +6,6 pp |
+| base-1 | 13,64% | 0,22 | −0,34 pp | +6,2 pp |
+| base-2 | 13,17% | 0,07 | −0,81 pp | +5,7 pp |
+| slučajni (5 seedova) | 7,44% | 1 | — | — |
+
+- **Kriterij** (entropija ≤ 0,85 i saved ≥ pravilo izabrano drugdje): prolazi samo base-0, pa je
+  ishod **FAIL**.
+- **Za razliku od v1, agent uči:** ~6 pp iznad slučajnog izbora, povrat u treningu raste s 6–8% na
+  12–13%, a politika je izoštrena (entropija 0,07–0,22).
+- **Ostaje na nivou najboljeg fiksnog pravila:** dodatak od +2–3 pp iz provjere signala (druga
+  odluka u 12 h prema trendu vatre) PPO u 20.000 odluka nije uhvatio. Provjera signala je mjerila
+  sa potpunim tablicama svih akcija po slučaju; PPO vidi samo ishod akcije koju je probao.
+
+**Posljedica po ADR-075:** puni run se ne pokreće bez nove odluke korisnika.
+
+## ADR-076 — TASK-051 v3: duže istraživanje i trening, da agent nadmaši `downwind` (2026-12-09)
+
+**Status:** prihvaćeno prije ijednog v3 treninga, odluka korisnika 2026-12-09 („moramo nadmašiti
+`downwind`“). Zapis:
+[`configs/frozen/task-051-budget-learning-v3.json`](../../configs/frozen/task-051-budget-learning-v3.json).
+Tačka povratka na v2: [TASK_051_RESTORE_V2](../research/TASK_051_RESTORE_V2.md), tag
+`task051-v2-downwind-level`.
+
+**Kontekst.** U v2 agent uči (+6 pp iznad slučajnog izbora), ali stane na nivou `downwind`. Provjera
+signala pokazuje +2–3 pp u drugoj odluci (12 h). Agent je prerano prestao istraživati
+(entropija 0,07–0,22), a 20.000 odluka je malo za signal koji se vidi samo u jednoj od četiri
+odluke.
+
+**Promjene prema v2:**
+- **Učenik K1e** = K1 s `ent_coef` 0,03 umjesto 0,01; ostale postavke su iste.
+- **Osnova:** 60.000 odluka umjesto 20.000. Fine-tune i kontrola ostaju 5.000.
+- **Checkpoint svakih 10.240 odluka** (`train_chunked`). Bez prekida trening je bit-identičan
+  jednom pozivu `learn`; prekinut posao se nastavlja od zadnjeg checkpointa. Nastavak nije
+  bit-identičan, pa se svaki nastavak bilježi u logu (`progress-resumed-at-N`).
+
+Okruženje, uzorak, ciljevi, testovi i pragovi ostaju kao u ADR-075.
+
+**Provjera učenja v3:** isti kriterij kao ADR-075 (`base-0..2`, TRAIN 0–119, B=2; najmanje 2 od 3
+seeda imaju entropiju ≤ 0,85 i saved ≥ pravilo izabrano na TRAIN 120–375), u novom direktoriju
+run-3. Opisno se prijavljuje i razlika prema v2 agentima.
+
+**Ako provjera ne uspije** (zapisano prije runa):
+1. v3 se ne koristi; zapisuje se rezultat i razlika prema v2.
+2. Vraćamo se na v2 po [tački povratka](../research/TASK_051_RESTORE_V2.md).
+3. Korisnik bira dalje, a svaka opcija ide u novi ADR:
+   - (a) puni run v2 za pitanje profesora o fine-tuningu (C2) s kompetentnim osnovnim agentom;
+     C1 se očekuje „nije pokazano“;
+   - (b) učenik koji koristi tablice svih akcija (action-value iz ADR-059, na provjeri signala
+     +2 pp iznad najboljeg fiksnog), kao pokušaj da naučena politika nadmaši pravilo;
+   - (c) zaključak TASK-051 s nalazom: RL dostiže najbolje jednostavno pravilo, ali ga u
+     razumnom računanju ne nadmašuje.
+
+**Računanje:** provjera ~10 h. Ako prođe, puni run poslije nje ~33–35 h. Sve ide u korisnikovom
+terminalu, s najviše 3 radnika.
+
+### ADR-076 dopuna — provjera učenja v3: PASS (3 od 3); agent nadmašuje `downwind` (2026-12-10)
+
+[Izvještaj](../../reports/synthetic/task-051-learncheck-v3.json). Postavka S2, učenik K1e, 60.000
+odluka, bez nastavka od checkpointa (~9 h po osnovi); ocjena na TRAIN slučajevima 0–119 na B=2.
+Fiksno pravilo je izabrano na TRAIN slučajevima 120–375: `downwind`, s vrijednošću 13,97%.
+
+| Politika | Saved | − `downwind` | − slučajni | Entropija | v2 isti seed |
+|---|---:|---:|---:|---:|---:|
+| base-0 | 15,74% | **+1,77 pp** | +8,3 pp | 0,28 | 14,04% |
+| base-1 | 15,62% | **+1,65 pp** | +8,2 pp | 0,36 | 13,64% |
+| base-2 | 15,61% | **+1,64 pp** | +8,2 pp | 0,29 | 13,17% |
+| slučajni | 7,44% | — | — | 1 | — |
+
+- **Ishod:** sva tri seeda prolaze kriterij ADR-075/076, pa je **PASS**. Razlika prema `downwind` je
+  ujednačena između seedova (+1,6 do +1,8 pp) i blizu dobitka koji je provjera signala našla za
+  drugu odluku (+2–3 pp).
+- **Ograda:** slučajevi 0–119 su trening požari, pa ih je agent vidio u treningu; pravilo je
+  izabrano van njih. Pošteni test generalizacije je C1 na eval požarima 73000–73099 u punom runu.
+
+**Posljedica po ADR-076:** puni run v3 se nastavlja u run-3 istom komandom bez `--only`;
+`base-0..2` se ne ponavljaju. Tačka povratka:
+[TASK_051_RESTORE_V2](../research/TASK_051_RESTORE_V2.md) (v2) i tag `task051-v3-beats-downwind`
+(v3, kopija u `.local/backups/task-051-v3-beats-downwind/`).
+
+## ADR-077 — TASK-051 v3 rezultat: nijedan primarni test ne pokazuje korist; sigurnost je neinferiorna (2026-12-12)
+
+**Status:** rezultat, mehanički po pravilu iz ADR-072 (pragovi), za plan v3 (ADR-076). Puni run
+je završen 2026-12-11: 164/164 poslova, config `555d11c8…`, kod `298b6c87`.
+[Izvještaj](../../reports/synthetic/task-051-budget-learning-v1.json). Ocjena je rađena na **eval
+požarima 73000–73099** (65 požara, 95 slučajeva), koje nijedan raniji korak nije koristio.
+Najbolje fiksno pravilo, izabrano na trening požarima, je `downwind` na svim B.
+
+| Test | Prosjek | Medijan | 95% CI | Holm p | +/−/0 požara | Pomaže |
+|---|---:|---:|---|---:|---|:---:|
+| C1 osnova − `downwind`, B=2 | −1,65 pp | +0,37 pp | [−4,80; +1,16] | 1,00 | 31/25/0 | ne |
+| C1 osnova − najbolji fiksni, B=2 | −1,65 pp | +0,37 pp | [−4,80; +1,16] | 1,00 | 31/25/0 | ne |
+| C2 ft1 − osnova, B=1 | +0,10 pp | −0,03 pp | [−1,38; +1,55] | 1,00 | 18/29/9 | ne |
+| C2 ft4 − osnova, B=4 | +0,38 pp | −0,07 pp | [−0,84; +1,77] | 1,00 | 25/30/1 | ne |
+| C2k ft1 − kontrola, B=1 | +0,58 pp | 0,00 pp | [−0,71; +1,82] | 1,00 | 26/26/4 | ne |
+| C2k ft4 − kontrola, B=4 | +0,95 pp | +0,35 pp | [−0,58; +2,56] | 0,37 | 31/25/0 | ne |
+
+- **C1:** osnova ne nadmašuje `downwind` na novim požarima: 11,57% naspram 13,22% na B=2. Na više
+  požara je bolja (31 naspram 25, medijan +0,37 pp), ali na dijelu požara gubi mnogo, pa je
+  prosjek negativan i kod svih 10 seedova. Na B=4 je osnova 14,01% naspram 13,82% za `downwind`
+  (sekundarno), a na B=1 8,60% naspram 9,95%.
+- **C2 / C2k:** fine-tuning za B=1 i B=4 nije pokazan. Najbliži je ft4 − kontrola na B=4,
+  +0,95 pp (sirovi p 0,06, Holm 0,37), ispod praga.
+- **C3:** sigurnost je neinferiorna za osnovu, ft1 i ft4; nijedna jedinica nije izgubljena, a
+  bliskih susreta je ~0,03–0,05 više po epizodi (gornja granica ≤ 0,15 < 0,25).
+- **Generalizacija:** prednost +1,6 do +1,8 pp iz provjere učenja (trening požari 0–119, ADR-076
+  dopuna) se **nije prenijela** na nove požare. Pošteni test je ovaj; provjera učenja je bila
+  in-sample, što je bilo zapisano kao ograda.
+
+**Zaključak TASK-051 (simulator, buldožeri, postavka S2):** na novim požarima PPO agent dostiže
+nivo najboljeg jednostavnog pravila (gubi ~1,6 pp u prosjeku, ali je bolji na više od pola
+požara). Pouzdano ga ne nadmašuje, a fine-tuning po budžetu ne pokazuje korist. Sigurnost je
+jednaka pravilu. Svi pokušaji (v1, podešavanje, v2, v3) su u ADR-072–076; s ručnim ekipama
+naučivog signala nema ([dijagnoza](../research/TASK_051_DIAGNOSIS.md)). Rezultat nije fizička
+validacija ni dokaz o stvarnom gašenju. TEST 2024 i VALIDATION ostaju zatvoreni.

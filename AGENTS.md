@@ -4,10 +4,12 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**Aktuelno — 2026-12-07, ADR-070:** sintetički CA put. Tim je izabrao `dispatch` platformu
-([izbor i sva mjerenja](docs/research/PLATFORM_CHOICE.md)); PR-ovi #23–#25, #29 i #28 su u
-`main`-u, a #26 (`timed`) je otvoren kao rezerva. Sljedeće je odobrenje
-[plana TASK-051](docs/research/TASK_051_PLAN.md) (ADR-071, predloženo), pa trening po planu.
+**Aktuelno — 2026-12-12, ADR-077:** puni run TASK-051 v3 je završen. Na 65 eval požara
+nijedan primarni test ne pokazuje korist: osnova je −1,65 pp prema `downwind` na B=2, a
+fine-tuning nije pokazan. Sigurnost je neinferiorna. Nijedan run nije aktivan; TASK-051 čeka
+odluku tima. Stanje i koraci:
+[STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md); povratak:
+[TASK_051_RESTORE_V2](docs/research/TASK_051_RESTORE_V2.md) i tag `task051-v3-beats-downwind`.
 Dugi poslovi: najviše 4 procesa (3 radnika i koordinator), niži prioritet procesa, uz najavu
 trajanja. Na Windowsu treba `core.autocrlf false` za hash testove.
 

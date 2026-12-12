@@ -8,11 +8,15 @@ Istražujemo može li prilagodba unaprijed treniranog RL agenta **različitim bu
 intervencija** smanjiti opožarenu površinu u odnosu na početni agent i heuristike,
 uz posebno ispitivanje zaštite prioritetnih područja.
 
-**Stanje (2026-12-07):** aktivni pravac je sintetički CA. Tim je izabrao `dispatch` platformu,
+**Stanje (2026-12-12):** TASK-051 je završen (ADR-077). Na novim požarima PPO agent s
+buldožerima dostiže nivo `downwind`, ali ga pouzdano ne nadmašuje (−1,65 pp prosjek, bolji na 31
+od 56 požara s razlikom). Fine-tuning po budžetu nije pokazan, a sigurnost je jednaka pravilu
+([STATUS](docs/STATUS.md)). Ranije stanje (2026-12-08): aktivni pravac je sintetički CA. Tim je izabrao `dispatch` platformu,
 realnu ekipu koja putuje, kopa i povlači se ([izbor](docs/research/PLATFORM_CHOICE.md), ADR-070).
 [Provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md) pokazuje da na većim požarima budžet
 djeluje (ADR-068). Sljedeći je preregistrovan pilot učenja i fine-tuninga po budžetu
-([plan TASK-051](docs/research/TASK_051_PLAN.md), predložen). SimFire put (ADR-031/032) nije dao
+([plan TASK-051](docs/research/TASK_051_PLAN.md), zamrznut prije treninga, ADR-072; trening još
+nije pokrenut). SimFire put (ADR-031/032) nije dao
 pouzdanu RL prednost. Simulatori nisu fizički validirani; TEST 2024 i novi VALIDATION ostaju
 zatvoreni. Stanje PR-ova: [HANDOFF](HANDOFF.md).
 
