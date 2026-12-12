@@ -2276,3 +2276,39 @@ Fiksno pravilo je izabrano na TRAIN slučajevima 120–375: `downwind`, s vrijed
 `base-0..2` se ne ponavljaju. Tačka povratka:
 [TASK_051_RESTORE_V2](../research/TASK_051_RESTORE_V2.md) (v2) i tag `task051-v3-beats-downwind`
 (v3, kopija u `.local/backups/task-051-v3-beats-downwind/`).
+
+## ADR-077 — TASK-051 v3 rezultat: nijedan primarni test ne pokazuje korist; sigurnost je neinferiorna (2026-12-12)
+
+**Status:** rezultat, mehanički po pravilu iz ADR-072 (pragovi), za plan v3 (ADR-076). Puni run
+je završen 2026-12-11: 164/164 poslova, config `555d11c8…`, kod `298b6c87`.
+[Izvještaj](../../reports/synthetic/task-051-budget-learning-v1.json). Ocjena je rađena na **eval
+požarima 73000–73099** (65 požara, 95 slučajeva), koje nijedan raniji korak nije koristio.
+Najbolje fiksno pravilo, izabrano na trening požarima, je `downwind` na svim B.
+
+| Test | Prosjek | Medijan | 95% CI | Holm p | +/−/0 požara | Pomaže |
+|---|---:|---:|---|---:|---|:---:|
+| C1 osnova − `downwind`, B=2 | −1,65 pp | +0,37 pp | [−4,80; +1,16] | 1,00 | 31/25/0 | ne |
+| C1 osnova − najbolji fiksni, B=2 | −1,65 pp | +0,37 pp | [−4,80; +1,16] | 1,00 | 31/25/0 | ne |
+| C2 ft1 − osnova, B=1 | +0,10 pp | −0,03 pp | [−1,38; +1,55] | 1,00 | 18/29/9 | ne |
+| C2 ft4 − osnova, B=4 | +0,38 pp | −0,07 pp | [−0,84; +1,77] | 1,00 | 25/30/1 | ne |
+| C2k ft1 − kontrola, B=1 | +0,58 pp | 0,00 pp | [−0,71; +1,82] | 1,00 | 26/26/4 | ne |
+| C2k ft4 − kontrola, B=4 | +0,95 pp | +0,35 pp | [−0,58; +2,56] | 0,37 | 31/25/0 | ne |
+
+- **C1:** osnova ne nadmašuje `downwind` na novim požarima: 11,57% naspram 13,22% na B=2. Na više
+  požara je bolja (31 naspram 25, medijan +0,37 pp), ali na dijelu požara gubi mnogo, pa je
+  prosjek negativan i kod svih 10 seedova. Na B=4 je osnova 14,01% naspram 13,82% za `downwind`
+  (sekundarno), a na B=1 8,60% naspram 9,95%.
+- **C2 / C2k:** fine-tuning za B=1 i B=4 nije pokazan. Najbliži je ft4 − kontrola na B=4,
+  +0,95 pp (sirovi p 0,06, Holm 0,37), ispod praga.
+- **C3:** sigurnost je neinferiorna za osnovu, ft1 i ft4; nijedna jedinica nije izgubljena, a
+  bliskih susreta je ~0,03–0,05 više po epizodi (gornja granica ≤ 0,15 < 0,25).
+- **Generalizacija:** prednost +1,6 do +1,8 pp iz provjere učenja (trening požari 0–119, ADR-076
+  dopuna) se **nije prenijela** na nove požare. Pošteni test je ovaj; provjera učenja je bila
+  in-sample, što je bilo zapisano kao ograda.
+
+**Zaključak TASK-051 (simulator, buldožeri, postavka S2):** na novim požarima PPO agent dostiže
+nivo najboljeg jednostavnog pravila (gubi ~1,6 pp u prosjeku, ali je bolji na više od pola
+požara). Pouzdano ga ne nadmašuje, a fine-tuning po budžetu ne pokazuje korist. Sigurnost je
+jednaka pravilu. Svi pokušaji (v1, podešavanje, v2, v3) su u ADR-072–076; s ručnim ekipama
+naučivog signala nema ([dijagnoza](../research/TASK_051_DIAGNOSIS.md)). Rezultat nije fizička
+validacija ni dokaz o stvarnom gašenju. TEST 2024 i VALIDATION ostaju zatvoreni.

@@ -1,0 +1,1931 @@
+{
+  "adr": "ADR-076",
+  "analysis": {
+    "conclusions": {
+      "C1_base_beats_rules": false,
+      "finetuning_helps_B1": false,
+      "finetuning_helps_B4": false
+    },
+    "primary_tests": {
+      "C1_base_minus_best_fixed_B2": {
+        "ci95": [
+          -0.04797969215846733,
+          0.011553698675467527
+        ],
+        "fires": 56,
+        "helps": false,
+        "mean": -0.016548465476915783,
+        "mean_without_largest": -0.009149496243605925,
+        "median": 0.003740439072832614,
+        "negative": 25,
+        "p": 0.2645735426457354,
+        "p_holm": 1.0,
+        "positive": 31,
+        "seed_max": -0.0025241838528534846,
+        "seed_min": -0.03363512138368983,
+        "zero": 0
+      },
+      "C1_base_minus_downwind_B2": {
+        "ci95": [
+          -0.04797969215846733,
+          0.011553698675467527
+        ],
+        "fires": 56,
+        "helps": false,
+        "mean": -0.016548465476915783,
+        "mean_without_largest": -0.009149496243605925,
+        "median": 0.003740439072832614,
+        "negative": 25,
+        "p": 0.2645735426457354,
+        "p_holm": 1.0,
+        "positive": 31,
+        "seed_max": -0.0025241838528534846,
+        "seed_min": -0.03363512138368983,
+        "zero": 0
+      },
+      "C2_ft_minus_base_B1": {
+        "ci95": [
+          -0.013779165854515432,
+          0.015455948583573888
+        ],
+        "fires": 56,
+        "helps": false,
+        "mean": 0.0009906159437434456,
+        "mean_without_largest": -0.0014290283875383102,
+        "median": -0.0002679975334940067,
+        "negative": 29,
+        "p": 0.8172182781721827,
+        "p_holm": 1.0,
+        "positive": 18,
+        "seed_max": 0.0248197493489948,
+        "seed_min": -0.027394375871874006,
+        "zero": 9
+      },
+      "C2_ft_minus_base_B4": {
+        "ci95": [
+          -0.008431248602093584,
+          0.017655513396453937
+        ],
+        "fires": 56,
+        "helps": false,
+        "mean": 0.00381425725550619,
+        "mean_without_largest": 0.001728478113029155,
+        "median": -0.0007474511789989148,
+        "negative": 30,
+        "p": 0.34436556344365565,
+        "p_holm": 1.0,
+        "positive": 25,
+        "seed_max": 0.034774026932299716,
+        "seed_min": -0.01316824963574788,
+        "zero": 1
+      },
+      "C2k_ft_minus_control_B1": {
+        "ci95": [
+          -0.007104267150274704,
+          0.018176433604395376
+        ],
+        "fires": 56,
+        "helps": false,
+        "mean": 0.005769285613622497,
+        "mean_without_largest": 0.008363794479524159,
+        "median": 0.0,
+        "negative": 26,
+        "p": 0.22557744225577442,
+        "p_holm": 1.0,
+        "positive": 26,
+        "seed_max": 0.015521008608277662,
+        "seed_min": -0.0024860208875767597,
+        "zero": 4
+      },
+      "C2k_ft_minus_control_B4": {
+        "ci95": [
+          -0.005781868982371086,
+          0.025566495975340782
+        ],
+        "fires": 56,
+        "helps": false,
+        "mean": 0.009498339141792397,
+        "mean_without_largest": 0.005257358152043504,
+        "median": 0.003546418194496711,
+        "negative": 25,
+        "p": 0.06179382061793821,
+        "p_holm": 0.37076292370762925,
+        "positive": 31,
+        "seed_max": 0.035805379079588244,
+        "seed_min": -0.0090157693177435,
+        "zero": 0
+      }
+    },
+    "safety": {
+      "base_B2": {
+        "close_call_diff_ci95": [
+          -0.017857142857142856,
+          0.13125
+        ],
+        "close_call_diff_mean": 0.054464285714285715,
+        "non_inferior": true,
+        "units_lost_agent_per_seed": 0.0,
+        "units_lost_downwind": 0
+      },
+      "ft1_B1": {
+        "close_call_diff_ci95": [
+          -0.011607142857142858,
+          0.08839285714285715
+        ],
+        "close_call_diff_mean": 0.033928571428571426,
+        "non_inferior": true,
+        "units_lost_agent_per_seed": 0.0,
+        "units_lost_downwind": 0
+      },
+      "ft4_B4": {
+        "close_call_diff_ci95": [
+          -0.07857142857142857,
+          0.14464285714285716
+        ],
+        "close_call_diff_mean": 0.03660714285714286,
+        "non_inferior": true,
+        "units_lost_agent_per_seed": 0.0,
+        "units_lost_downwind": 0
+      }
+    },
+    "secondary_means": {
+      "base_B1": 0.08595826315601196,
+      "base_B2": 0.11568197241457798,
+      "base_B4": 0.14008816826281115,
+      "base_B4_minus_B1": 0.05412990510679919,
+      "control_B1": 0.0811795934861329,
+      "control_B4": 0.13440408637652496,
+      "downwind_B1": 0.09948128426906032,
+      "downwind_B2": 0.13223043789149377,
+      "downwind_B4": 0.13823457881847157,
+      "downwind_B4_minus_B1": 0.038753294549411246,
+      "ft1_B1": 0.08694887909975542,
+      "ft4_B4": 0.14390242551831736,
+      "sector0_B1": 0.05233740239672739,
+      "sector0_B2": 0.07166200973496399,
+      "sector0_B4": 0.08178475819272878,
+      "sector0_B4_minus_B1": 0.029447355796001384,
+      "sector1_B1": 0.023891440186804593,
+      "sector1_B2": 0.03490317942958716,
+      "sector1_B4": 0.037792091632720834,
+      "sector1_B4_minus_B1": 0.013900651445916241,
+      "sector2_B1": 0.02883932766580969,
+      "sector2_B2": 0.043989715934886146,
+      "sector2_B4": 0.050854309013768924,
+      "sector2_B4_minus_B1": 0.022014981347959234,
+      "sector3_B1": 0.02055514780095307,
+      "sector3_B2": 0.03098379849734656,
+      "sector3_B4": 0.034693048937259434,
+      "sector3_B4_minus_B1": 0.014137901136306363,
+      "sector4_B1": 0.07042673416591466,
+      "sector4_B2": 0.08646673613008662,
+      "sector4_B4": 0.09542591592769378,
+      "sector4_B4_minus_B1": 0.02499918176177912,
+      "sector5_B1": 0.05375248205243387,
+      "sector5_B2": 0.05882203330820856,
+      "sector5_B4": 0.06376035305452794,
+      "sector5_B4_minus_B1": 0.010007871002094076,
+      "sector6_B1": 0.06010528932592961,
+      "sector6_B2": 0.07346533792657335,
+      "sector6_B4": 0.08031438707502316,
+      "sector6_B4_minus_B1": 0.020209097749093546,
+      "sector7_B1": 0.0557305648781017,
+      "sector7_B2": 0.06331000821104335,
+      "sector7_B4": 0.06780326567534885,
+      "sector7_B4_minus_B1": 0.012072700797247149
+    }
+  },
+  "best_fixed_on_train": {
+    "1": "downwind",
+    "2": "downwind",
+    "4": "downwind"
+  },
+  "code_commit": "298b6c87a03ebd439e90c9b4e024c940b3dc62ac",
+  "config": "configs/frozen/task-051-budget-learning-v3.json",
+  "config_sha256": "555d11c8ec8849aa63eeec68b1e16f85ce017662f2208840c6d905964c0d9fa4",
+  "cpu_seconds_all_jobs": 450474.2,
+  "data": "synthetic procedural fires only; no FEDS, VALIDATION or TEST 2024 data",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.11.9",
+    "workers": 3
+  },
+  "sample": {
+    "eval_log": {
+      "cases": [
+        "phaseb-73000-1@TASK051-eval:0",
+        "phaseb-73000-1@TASK051-eval:1",
+        "phaseb-73001-21@TASK051-eval:1",
+        "phaseb-73002-3@TASK051-eval:1",
+        "phaseb-73003-1@TASK051-eval:1",
+        "phaseb-73006-12@TASK051-eval:0",
+        "phaseb-73006-12@TASK051-eval:1",
+        "phaseb-73007-19@TASK051-eval:0",
+        "phaseb-73010-1@TASK051-eval:0",
+        "phaseb-73010-1@TASK051-eval:1",
+        "phaseb-73013-9@TASK051-eval:1",
+        "phaseb-73014-6@TASK051-eval:0",
+        "phaseb-73014-6@TASK051-eval:1",
+        "phaseb-73015-23@TASK051-eval:1",
+        "phaseb-73017-10@TASK051-eval:0",
+        "phaseb-73017-10@TASK051-eval:1",
+        "phaseb-73018-22@TASK051-eval:0",
+        "phaseb-73019-6@TASK051-eval:0",
+        "phaseb-73019-6@TASK051-eval:1",
+        "phaseb-73020-7@TASK051-eval:0",
+        "phaseb-73020-7@TASK051-eval:1",
+        "phaseb-73022-23@TASK051-eval:0",
+        "phaseb-73022-23@TASK051-eval:1",
+        "phaseb-73025-19@TASK051-eval:0",
+        "phaseb-73025-19@TASK051-eval:1",
+        "phaseb-73027-18@TASK051-eval:0",
+        "phaseb-73027-18@TASK051-eval:1",
+        "phaseb-73029-31@TASK051-eval:1",
+        "phaseb-73031-17@TASK051-eval:0",
+        "phaseb-73031-17@TASK051-eval:1",
+        "phaseb-73032-16@TASK051-eval:1",
+        "phaseb-73034-2@TASK051-eval:0",
+        "phaseb-73034-2@TASK051-eval:1",
+        "phaseb-73036-27@TASK051-eval:0",
+        "phaseb-73036-27@TASK051-eval:1",
+        "phaseb-73037-30@TASK051-eval:0",
+        "phaseb-73037-30@TASK051-eval:1",
+        "phaseb-73039-2@TASK051-eval:0",
+        "phaseb-73039-2@TASK051-eval:1",
+        "phaseb-73042-31@TASK051-eval:0",
+        "phaseb-73042-31@TASK051-eval:1",
+        "phaseb-73045-18@TASK051-eval:0",
+        "phaseb-73045-18@TASK051-eval:1",
+        "phaseb-73051-30@TASK051-eval:0",
+        "phaseb-73051-30@TASK051-eval:1",
+        "phaseb-73052-17@TASK051-eval:0",
+        "phaseb-73052-17@TASK051-eval:1",
+        "phaseb-73053-0@TASK051-eval:0",
+        "phaseb-73053-0@TASK051-eval:1",
+        "phaseb-73054-19@TASK051-eval:0",
+        "phaseb-73054-19@TASK051-eval:1",
+        "phaseb-73056-9@TASK051-eval:1",
+        "phaseb-73057-3@TASK051-eval:0",
+        "phaseb-73057-3@TASK051-eval:1",
+        "phaseb-73058-17@TASK051-eval:0",
+        "phaseb-73059-19@TASK051-eval:0",
+        "phaseb-73059-19@TASK051-eval:1",
+        "phaseb-73061-16@TASK051-eval:0",
+        "phaseb-73061-16@TASK051-eval:1",
+        "phaseb-73063-3@TASK051-eval:0",
+        "phaseb-73063-3@TASK051-eval:1",
+        "phaseb-73066-13@TASK051-eval:0",
+        "phaseb-73066-13@TASK051-eval:1",
+        "phaseb-73068-4@TASK051-eval:0",
+        "phaseb-73070-20@TASK051-eval:0",
+        "phaseb-73070-20@TASK051-eval:1",
+        "phaseb-73073-19@TASK051-eval:1",
+        "phaseb-73074-27@TASK051-eval:0",
+        "phaseb-73074-27@TASK051-eval:1",
+        "phaseb-73075-3@TASK051-eval:1",
+        "phaseb-73078-13@TASK051-eval:0",
+        "phaseb-73078-13@TASK051-eval:1",
+        "phaseb-73079-19@TASK051-eval:0",
+        "phaseb-73079-19@TASK051-eval:1",
+        "phaseb-73082-6@TASK051-eval:0",
+        "phaseb-73082-6@TASK051-eval:1",
+        "phaseb-73083-17@TASK051-eval:0",
+        "phaseb-73083-17@TASK051-eval:1",
+        "phaseb-73084-24@TASK051-eval:0",
+        "phaseb-73084-24@TASK051-eval:1",
+        "phaseb-73087-24@TASK051-eval:1",
+        "phaseb-73088-2@TASK051-eval:0",
+        "phaseb-73088-2@TASK051-eval:1",
+        "phaseb-73090-3@TASK051-eval:0",
+        "phaseb-73091-9@TASK051-eval:0",
+        "phaseb-73091-9@TASK051-eval:1",
+        "phaseb-73092-3@TASK051-eval:0",
+        "phaseb-73092-3@TASK051-eval:1",
+        "phaseb-73093-11@TASK051-eval:0",
+        "phaseb-73093-11@TASK051-eval:1",
+        "phaseb-73094-28@TASK051-eval:0",
+        "phaseb-73094-28@TASK051-eval:1",
+        "phaseb-73095-5@TASK051-eval:1",
+        "phaseb-73098-5@TASK051-eval:0",
+        "phaseb-73098-5@TASK051-eval:1"
+      ],
+      "excluded_seeds": [
+        73004,
+        73005,
+        73008,
+        73009,
+        73011,
+        73012,
+        73023,
+        73026,
+        73030,
+        73033,
+        73035,
+        73038,
+        73040,
+        73041,
+        73043,
+        73044,
+        73046,
+        73048,
+        73060,
+        73062,
+        73064,
+        73065,
+        73067,
+        73069,
+        73071,
+        73072,
+        73076,
+        73077,
+        73080,
+        73081,
+        73085,
+        73086,
+        73089,
+        73096,
+        73097
+      ],
+      "excluded_variants": [
+        {
+          "case": "phaseb-73001-21@TASK051-eval:0",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-73002-3@TASK051-eval:0",
+          "noop_new_cells": 302
+        },
+        {
+          "case": "phaseb-73003-1@TASK051-eval:0",
+          "noop_new_cells": 183
+        },
+        {
+          "case": "phaseb-73007-19@TASK051-eval:1",
+          "noop_new_cells": 330
+        },
+        {
+          "case": "phaseb-73013-9@TASK051-eval:0",
+          "noop_new_cells": 375
+        },
+        {
+          "case": "phaseb-73015-23@TASK051-eval:0",
+          "noop_new_cells": 333
+        },
+        {
+          "case": "phaseb-73016-12@TASK051-eval:0",
+          "noop_new_cells": 497
+        },
+        {
+          "case": "phaseb-73016-12@TASK051-eval:1",
+          "noop_new_cells": 351
+        },
+        {
+          "case": "phaseb-73018-22@TASK051-eval:1",
+          "noop_new_cells": 233
+        },
+        {
+          "case": "phaseb-73021-12@TASK051-eval:0",
+          "noop_new_cells": 471
+        },
+        {
+          "case": "phaseb-73021-12@TASK051-eval:1",
+          "noop_new_cells": 333
+        },
+        {
+          "case": "phaseb-73024-27@TASK051-eval:0",
+          "noop_new_cells": 426
+        },
+        {
+          "case": "phaseb-73024-27@TASK051-eval:1",
+          "noop_new_cells": 4
+        },
+        {
+          "case": "phaseb-73028-6@TASK051-eval:0",
+          "noop_new_cells": 289
+        },
+        {
+          "case": "phaseb-73028-6@TASK051-eval:1",
+          "noop_new_cells": 7
+        },
+        {
+          "case": "phaseb-73029-31@TASK051-eval:0",
+          "noop_new_cells": 12
+        },
+        {
+          "case": "phaseb-73032-16@TASK051-eval:0",
+          "noop_new_cells": 394
+        },
+        {
+          "case": "phaseb-73047-16@TASK051-eval:0",
+          "noop_new_cells": 83
+        },
+        {
+          "case": "phaseb-73047-16@TASK051-eval:1",
+          "noop_new_cells": 55
+        },
+        {
+          "case": "phaseb-73049-3@TASK051-eval:0",
+          "noop_new_cells": 407
+        },
+        {
+          "case": "phaseb-73049-3@TASK051-eval:1",
+          "noop_new_cells": 481
+        },
+        {
+          "case": "phaseb-73050-13@TASK051-eval:0",
+          "noop_new_cells": 91
+        },
+        {
+          "case": "phaseb-73050-13@TASK051-eval:1",
+          "noop_new_cells": 165
+        },
+        {
+          "case": "phaseb-73055-0@TASK051-eval:0",
+          "noop_new_cells": 120
+        },
+        {
+          "case": "phaseb-73055-0@TASK051-eval:1",
+          "noop_new_cells": 315
+        },
+        {
+          "case": "phaseb-73056-9@TASK051-eval:0",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-73058-17@TASK051-eval:1",
+          "noop_new_cells": 397
+        },
+        {
+          "case": "phaseb-73068-4@TASK051-eval:1",
+          "noop_new_cells": 8
+        },
+        {
+          "case": "phaseb-73073-19@TASK051-eval:0",
+          "noop_new_cells": 420
+        },
+        {
+          "case": "phaseb-73075-3@TASK051-eval:0",
+          "noop_new_cells": 332
+        },
+        {
+          "case": "phaseb-73087-24@TASK051-eval:0",
+          "noop_new_cells": 145
+        },
+        {
+          "case": "phaseb-73090-3@TASK051-eval:1",
+          "noop_new_cells": 314
+        },
+        {
+          "case": "phaseb-73095-5@TASK051-eval:0",
+          "noop_new_cells": 442
+        },
+        {
+          "case": "phaseb-73099-6@TASK051-eval:0",
+          "noop_new_cells": 374
+        },
+        {
+          "case": "phaseb-73099-6@TASK051-eval:1",
+          "noop_new_cells": 97
+        }
+      ],
+      "fires": 65
+    },
+    "train_log": {
+      "cases": [
+        "phaseb-72001-9@TASK051-train:0",
+        "phaseb-72001-9@TASK051-train:1",
+        "phaseb-72001-9@TASK051-train:2",
+        "phaseb-72001-9@TASK051-train:3",
+        "phaseb-72002-5@TASK051-train:0",
+        "phaseb-72002-5@TASK051-train:1",
+        "phaseb-72002-5@TASK051-train:2",
+        "phaseb-72002-5@TASK051-train:3",
+        "phaseb-72003-14@TASK051-train:0",
+        "phaseb-72004-3@TASK051-train:1",
+        "phaseb-72004-3@TASK051-train:2",
+        "phaseb-72004-3@TASK051-train:3",
+        "phaseb-72005-2@TASK051-train:0",
+        "phaseb-72005-2@TASK051-train:1",
+        "phaseb-72006-16@TASK051-train:0",
+        "phaseb-72006-16@TASK051-train:2",
+        "phaseb-72006-16@TASK051-train:3",
+        "phaseb-72007-21@TASK051-train:0",
+        "phaseb-72007-21@TASK051-train:1",
+        "phaseb-72007-21@TASK051-train:2",
+        "phaseb-72007-21@TASK051-train:3",
+        "phaseb-72008-21@TASK051-train:0",
+        "phaseb-72008-21@TASK051-train:1",
+        "phaseb-72008-21@TASK051-train:2",
+        "phaseb-72008-21@TASK051-train:3",
+        "phaseb-72009-6@TASK051-train:0",
+        "phaseb-72009-6@TASK051-train:1",
+        "phaseb-72009-6@TASK051-train:2",
+        "phaseb-72009-6@TASK051-train:3",
+        "phaseb-72010-7@TASK051-train:1",
+        "phaseb-72011-2@TASK051-train:0",
+        "phaseb-72011-2@TASK051-train:1",
+        "phaseb-72011-2@TASK051-train:2",
+        "phaseb-72011-2@TASK051-train:3",
+        "phaseb-72013-8@TASK051-train:0",
+        "phaseb-72014-3@TASK051-train:0",
+        "phaseb-72014-3@TASK051-train:1",
+        "phaseb-72014-3@TASK051-train:2",
+        "phaseb-72014-3@TASK051-train:3",
+        "phaseb-72015-0@TASK051-train:0",
+        "phaseb-72015-0@TASK051-train:1",
+        "phaseb-72015-0@TASK051-train:2",
+        "phaseb-72015-0@TASK051-train:3",
+        "phaseb-72020-1@TASK051-train:0",
+        "phaseb-72020-1@TASK051-train:1",
+        "phaseb-72020-1@TASK051-train:2",
+        "phaseb-72020-1@TASK051-train:3",
+        "phaseb-72021-21@TASK051-train:0",
+        "phaseb-72022-1@TASK051-train:0",
+        "phaseb-72022-1@TASK051-train:1",
+        "phaseb-72022-1@TASK051-train:2",
+        "phaseb-72022-1@TASK051-train:3",
+        "phaseb-72024-31@TASK051-train:0",
+        "phaseb-72024-31@TASK051-train:1",
+        "phaseb-72024-31@TASK051-train:2",
+        "phaseb-72024-31@TASK051-train:3",
+        "phaseb-72025-31@TASK051-train:0",
+        "phaseb-72025-31@TASK051-train:1",
+        "phaseb-72025-31@TASK051-train:2",
+        "phaseb-72025-31@TASK051-train:3",
+        "phaseb-72028-1@TASK051-train:0",
+        "phaseb-72028-1@TASK051-train:1",
+        "phaseb-72028-1@TASK051-train:2",
+        "phaseb-72028-1@TASK051-train:3",
+        "phaseb-72030-4@TASK051-train:0",
+        "phaseb-72030-4@TASK051-train:1",
+        "phaseb-72030-4@TASK051-train:2",
+        "phaseb-72030-4@TASK051-train:3",
+        "phaseb-72031-14@TASK051-train:0",
+        "phaseb-72032-22@TASK051-train:0",
+        "phaseb-72032-22@TASK051-train:1",
+        "phaseb-72032-22@TASK051-train:2",
+        "phaseb-72032-22@TASK051-train:3",
+        "phaseb-72033-6@TASK051-train:1",
+        "phaseb-72033-6@TASK051-train:2",
+        "phaseb-72033-6@TASK051-train:3",
+        "phaseb-72034-17@TASK051-train:0",
+        "phaseb-72040-4@TASK051-train:0",
+        "phaseb-72040-4@TASK051-train:1",
+        "phaseb-72040-4@TASK051-train:2",
+        "phaseb-72040-4@TASK051-train:3",
+        "phaseb-72044-21@TASK051-train:2",
+        "phaseb-72045-9@TASK051-train:0",
+        "phaseb-72045-9@TASK051-train:1",
+        "phaseb-72045-9@TASK051-train:2",
+        "phaseb-72045-9@TASK051-train:3",
+        "phaseb-72047-18@TASK051-train:0",
+        "phaseb-72047-18@TASK051-train:1",
+        "phaseb-72047-18@TASK051-train:2",
+        "phaseb-72048-14@TASK051-train:0",
+        "phaseb-72048-14@TASK051-train:1",
+        "phaseb-72048-14@TASK051-train:2",
+        "phaseb-72048-14@TASK051-train:3",
+        "phaseb-72051-16@TASK051-train:0",
+        "phaseb-72051-16@TASK051-train:2",
+        "phaseb-72051-16@TASK051-train:3",
+        "phaseb-72052-0@TASK051-train:3",
+        "phaseb-72054-7@TASK051-train:2",
+        "phaseb-72057-18@TASK051-train:0",
+        "phaseb-72057-18@TASK051-train:1",
+        "phaseb-72057-18@TASK051-train:2",
+        "phaseb-72057-18@TASK051-train:3",
+        "phaseb-72061-3@TASK051-train:0",
+        "phaseb-72061-3@TASK051-train:1",
+        "phaseb-72061-3@TASK051-train:2",
+        "phaseb-72061-3@TASK051-train:3",
+        "phaseb-72064-2@TASK051-train:0",
+        "phaseb-72064-2@TASK051-train:1",
+        "phaseb-72064-2@TASK051-train:2",
+        "phaseb-72064-2@TASK051-train:3",
+        "phaseb-72065-14@TASK051-train:0",
+        "phaseb-72065-14@TASK051-train:1",
+        "phaseb-72065-14@TASK051-train:2",
+        "phaseb-72065-14@TASK051-train:3",
+        "phaseb-72069-15@TASK051-train:1",
+        "phaseb-72069-15@TASK051-train:2",
+        "phaseb-72069-15@TASK051-train:3",
+        "phaseb-72070-0@TASK051-train:0",
+        "phaseb-72070-0@TASK051-train:1",
+        "phaseb-72070-0@TASK051-train:2",
+        "phaseb-72070-0@TASK051-train:3",
+        "phaseb-72071-11@TASK051-train:0",
+        "phaseb-72071-11@TASK051-train:1",
+        "phaseb-72071-11@TASK051-train:3",
+        "phaseb-72072-1@TASK051-train:3",
+        "phaseb-72073-3@TASK051-train:0",
+        "phaseb-72073-3@TASK051-train:1",
+        "phaseb-72073-3@TASK051-train:2",
+        "phaseb-72073-3@TASK051-train:3",
+        "phaseb-72074-10@TASK051-train:3",
+        "phaseb-72076-13@TASK051-train:0",
+        "phaseb-72076-13@TASK051-train:2",
+        "phaseb-72082-29@TASK051-train:1",
+        "phaseb-72084-2@TASK051-train:0",
+        "phaseb-72084-2@TASK051-train:1",
+        "phaseb-72084-2@TASK051-train:2",
+        "phaseb-72084-2@TASK051-train:3",
+        "phaseb-72085-5@TASK051-train:0",
+        "phaseb-72085-5@TASK051-train:1",
+        "phaseb-72085-5@TASK051-train:2",
+        "phaseb-72085-5@TASK051-train:3",
+        "phaseb-72086-16@TASK051-train:0",
+        "phaseb-72086-16@TASK051-train:1",
+        "phaseb-72086-16@TASK051-train:2",
+        "phaseb-72086-16@TASK051-train:3",
+        "phaseb-72087-12@TASK051-train:1",
+        "phaseb-72087-12@TASK051-train:2",
+        "phaseb-72087-12@TASK051-train:3",
+        "phaseb-72088-1@TASK051-train:0",
+        "phaseb-72088-1@TASK051-train:1",
+        "phaseb-72088-1@TASK051-train:2",
+        "phaseb-72088-1@TASK051-train:3",
+        "phaseb-72092-25@TASK051-train:0",
+        "phaseb-72092-25@TASK051-train:1",
+        "phaseb-72092-25@TASK051-train:2",
+        "phaseb-72092-25@TASK051-train:3",
+        "phaseb-72093-3@TASK051-train:0",
+        "phaseb-72093-3@TASK051-train:1",
+        "phaseb-72093-3@TASK051-train:2",
+        "phaseb-72093-3@TASK051-train:3",
+        "phaseb-72094-13@TASK051-train:2",
+        "phaseb-72095-5@TASK051-train:0",
+        "phaseb-72095-5@TASK051-train:1",
+        "phaseb-72095-5@TASK051-train:2",
+        "phaseb-72095-5@TASK051-train:3",
+        "phaseb-72096-6@TASK051-train:0",
+        "phaseb-72096-6@TASK051-train:1",
+        "phaseb-72096-6@TASK051-train:2",
+        "phaseb-72096-6@TASK051-train:3",
+        "phaseb-72097-4@TASK051-train:0",
+        "phaseb-72097-4@TASK051-train:1",
+        "phaseb-72097-4@TASK051-train:3",
+        "phaseb-72098-7@TASK051-train:0",
+        "phaseb-72098-7@TASK051-train:1",
+        "phaseb-72098-7@TASK051-train:2",
+        "phaseb-72098-7@TASK051-train:3",
+        "phaseb-72099-10@TASK051-train:0",
+        "phaseb-72099-10@TASK051-train:1",
+        "phaseb-72099-10@TASK051-train:2",
+        "phaseb-72099-10@TASK051-train:3",
+        "phaseb-72100-30@TASK051-train:0",
+        "phaseb-72100-30@TASK051-train:2",
+        "phaseb-72100-30@TASK051-train:3",
+        "phaseb-72101-8@TASK051-train:0",
+        "phaseb-72101-8@TASK051-train:1",
+        "phaseb-72101-8@TASK051-train:3",
+        "phaseb-72102-16@TASK051-train:0",
+        "phaseb-72102-16@TASK051-train:2",
+        "phaseb-72102-16@TASK051-train:3",
+        "phaseb-72105-16@TASK051-train:0",
+        "phaseb-72105-16@TASK051-train:1",
+        "phaseb-72105-16@TASK051-train:2",
+        "phaseb-72105-16@TASK051-train:3",
+        "phaseb-72106-0@TASK051-train:1",
+        "phaseb-72106-0@TASK051-train:2",
+        "phaseb-72106-0@TASK051-train:3",
+        "phaseb-72107-11@TASK051-train:0",
+        "phaseb-72107-11@TASK051-train:1",
+        "phaseb-72107-11@TASK051-train:2",
+        "phaseb-72107-11@TASK051-train:3",
+        "phaseb-72110-3@TASK051-train:0",
+        "phaseb-72110-3@TASK051-train:1",
+        "phaseb-72110-3@TASK051-train:2",
+        "phaseb-72110-3@TASK051-train:3",
+        "phaseb-72111-5@TASK051-train:0",
+        "phaseb-72111-5@TASK051-train:1",
+        "phaseb-72111-5@TASK051-train:2",
+        "phaseb-72111-5@TASK051-train:3",
+        "phaseb-72112-20@TASK051-train:0",
+        "phaseb-72112-20@TASK051-train:2",
+        "phaseb-72112-20@TASK051-train:3",
+        "phaseb-72113-12@TASK051-train:3",
+        "phaseb-72116-22@TASK051-train:0",
+        "phaseb-72116-22@TASK051-train:1",
+        "phaseb-72116-22@TASK051-train:2",
+        "phaseb-72116-22@TASK051-train:3",
+        "phaseb-72117-27@TASK051-train:0",
+        "phaseb-72117-27@TASK051-train:1",
+        "phaseb-72117-27@TASK051-train:2",
+        "phaseb-72117-27@TASK051-train:3",
+        "phaseb-72118-1@TASK051-train:0",
+        "phaseb-72118-1@TASK051-train:1",
+        "phaseb-72118-1@TASK051-train:2",
+        "phaseb-72118-1@TASK051-train:3",
+        "phaseb-72120-25@TASK051-train:0",
+        "phaseb-72120-25@TASK051-train:1",
+        "phaseb-72120-25@TASK051-train:2",
+        "phaseb-72120-25@TASK051-train:3",
+        "phaseb-72121-4@TASK051-train:0",
+        "phaseb-72121-4@TASK051-train:1",
+        "phaseb-72121-4@TASK051-train:2",
+        "phaseb-72121-4@TASK051-train:3",
+        "phaseb-72122-14@TASK051-train:0",
+        "phaseb-72122-14@TASK051-train:1",
+        "phaseb-72122-14@TASK051-train:2",
+        "phaseb-72122-14@TASK051-train:3",
+        "phaseb-72123-1@TASK051-train:0",
+        "phaseb-72123-1@TASK051-train:1",
+        "phaseb-72123-1@TASK051-train:2",
+        "phaseb-72124-25@TASK051-train:0",
+        "phaseb-72124-25@TASK051-train:1",
+        "phaseb-72124-25@TASK051-train:2",
+        "phaseb-72124-25@TASK051-train:3",
+        "phaseb-72125-15@TASK051-train:3",
+        "phaseb-72127-4@TASK051-train:0",
+        "phaseb-72127-4@TASK051-train:1",
+        "phaseb-72127-4@TASK051-train:2",
+        "phaseb-72127-4@TASK051-train:3",
+        "phaseb-72129-16@TASK051-train:0",
+        "phaseb-72129-16@TASK051-train:1",
+        "phaseb-72129-16@TASK051-train:2",
+        "phaseb-72129-16@TASK051-train:3",
+        "phaseb-72131-3@TASK051-train:0",
+        "phaseb-72131-3@TASK051-train:1",
+        "phaseb-72131-3@TASK051-train:2",
+        "phaseb-72131-3@TASK051-train:3",
+        "phaseb-72132-1@TASK051-train:0",
+        "phaseb-72132-1@TASK051-train:1",
+        "phaseb-72133-28@TASK051-train:0",
+        "phaseb-72133-28@TASK051-train:1",
+        "phaseb-72133-28@TASK051-train:2",
+        "phaseb-72133-28@TASK051-train:3",
+        "phaseb-72136-22@TASK051-train:0",
+        "phaseb-72136-22@TASK051-train:1",
+        "phaseb-72136-22@TASK051-train:2",
+        "phaseb-72136-22@TASK051-train:3",
+        "phaseb-72137-26@TASK051-train:0",
+        "phaseb-72137-26@TASK051-train:1",
+        "phaseb-72137-26@TASK051-train:2",
+        "phaseb-72137-26@TASK051-train:3",
+        "phaseb-72138-5@TASK051-train:0",
+        "phaseb-72138-5@TASK051-train:1",
+        "phaseb-72138-5@TASK051-train:2",
+        "phaseb-72138-5@TASK051-train:3",
+        "phaseb-72140-5@TASK051-train:0",
+        "phaseb-72140-5@TASK051-train:1",
+        "phaseb-72140-5@TASK051-train:2",
+        "phaseb-72140-5@TASK051-train:3",
+        "phaseb-72141-14@TASK051-train:0",
+        "phaseb-72141-14@TASK051-train:2",
+        "phaseb-72141-14@TASK051-train:3",
+        "phaseb-72143-2@TASK051-train:0",
+        "phaseb-72143-2@TASK051-train:1",
+        "phaseb-72143-2@TASK051-train:2",
+        "phaseb-72143-2@TASK051-train:3",
+        "phaseb-72144-5@TASK051-train:2",
+        "phaseb-72145-3@TASK051-train:0",
+        "phaseb-72145-3@TASK051-train:1",
+        "phaseb-72145-3@TASK051-train:2",
+        "phaseb-72145-3@TASK051-train:3",
+        "phaseb-72147-21@TASK051-train:0",
+        "phaseb-72147-21@TASK051-train:1",
+        "phaseb-72147-21@TASK051-train:2",
+        "phaseb-72147-21@TASK051-train:3",
+        "phaseb-72148-4@TASK051-train:0",
+        "phaseb-72148-4@TASK051-train:1",
+        "phaseb-72148-4@TASK051-train:2",
+        "phaseb-72148-4@TASK051-train:3",
+        "phaseb-72149-20@TASK051-train:1",
+        "phaseb-72149-20@TASK051-train:3",
+        "phaseb-72152-9@TASK051-train:0",
+        "phaseb-72152-9@TASK051-train:1",
+        "phaseb-72152-9@TASK051-train:2",
+        "phaseb-72152-9@TASK051-train:3",
+        "phaseb-72154-2@TASK051-train:0",
+        "phaseb-72154-2@TASK051-train:1",
+        "phaseb-72154-2@TASK051-train:2",
+        "phaseb-72154-2@TASK051-train:3",
+        "phaseb-72155-0@TASK051-train:0",
+        "phaseb-72155-0@TASK051-train:1",
+        "phaseb-72155-0@TASK051-train:2",
+        "phaseb-72155-0@TASK051-train:3",
+        "phaseb-72156-8@TASK051-train:0",
+        "phaseb-72156-8@TASK051-train:1",
+        "phaseb-72156-8@TASK051-train:2",
+        "phaseb-72156-8@TASK051-train:3",
+        "phaseb-72161-9@TASK051-train:0",
+        "phaseb-72161-9@TASK051-train:1",
+        "phaseb-72161-9@TASK051-train:2",
+        "phaseb-72161-9@TASK051-train:3",
+        "phaseb-72162-11@TASK051-train:0",
+        "phaseb-72162-11@TASK051-train:1",
+        "phaseb-72162-11@TASK051-train:2",
+        "phaseb-72162-11@TASK051-train:3",
+        "phaseb-72163-17@TASK051-train:0",
+        "phaseb-72163-17@TASK051-train:1",
+        "phaseb-72163-17@TASK051-train:2",
+        "phaseb-72163-17@TASK051-train:3",
+        "phaseb-72164-30@TASK051-train:0",
+        "phaseb-72164-30@TASK051-train:1",
+        "phaseb-72164-30@TASK051-train:2",
+        "phaseb-72164-30@TASK051-train:3",
+        "phaseb-72165-12@TASK051-train:0",
+        "phaseb-72165-12@TASK051-train:1",
+        "phaseb-72165-12@TASK051-train:2",
+        "phaseb-72165-12@TASK051-train:3",
+        "phaseb-72166-4@TASK051-train:0",
+        "phaseb-72167-16@TASK051-train:0",
+        "phaseb-72167-16@TASK051-train:2",
+        "phaseb-72167-16@TASK051-train:3",
+        "phaseb-72168-0@TASK051-train:1",
+        "phaseb-72168-0@TASK051-train:2",
+        "phaseb-72168-0@TASK051-train:3",
+        "phaseb-72169-24@TASK051-train:0",
+        "phaseb-72169-24@TASK051-train:1",
+        "phaseb-72169-24@TASK051-train:2",
+        "phaseb-72169-24@TASK051-train:3",
+        "phaseb-72173-20@TASK051-train:0",
+        "phaseb-72173-20@TASK051-train:2",
+        "phaseb-72173-20@TASK051-train:3",
+        "phaseb-72174-13@TASK051-train:0",
+        "phaseb-72174-13@TASK051-train:1",
+        "phaseb-72174-13@TASK051-train:2",
+        "phaseb-72174-13@TASK051-train:3",
+        "phaseb-72176-1@TASK051-train:1",
+        "phaseb-72179-1@TASK051-train:0",
+        "phaseb-72180-5@TASK051-train:1",
+        "phaseb-72183-12@TASK051-train:0",
+        "phaseb-72183-12@TASK051-train:1",
+        "phaseb-72183-12@TASK051-train:2",
+        "phaseb-72183-12@TASK051-train:3",
+        "phaseb-72185-23@TASK051-train:0",
+        "phaseb-72185-23@TASK051-train:1",
+        "phaseb-72185-23@TASK051-train:2",
+        "phaseb-72186-5@TASK051-train:1",
+        "phaseb-72188-8@TASK051-train:3",
+        "phaseb-72192-1@TASK051-train:1",
+        "phaseb-72195-0@TASK051-train:0",
+        "phaseb-72195-0@TASK051-train:1",
+        "phaseb-72195-0@TASK051-train:2",
+        "phaseb-72195-0@TASK051-train:3",
+        "phaseb-72198-9@TASK051-train:0",
+        "phaseb-72199-8@TASK051-train:0",
+        "phaseb-72199-8@TASK051-train:1",
+        "phaseb-72199-8@TASK051-train:2",
+        "phaseb-72199-8@TASK051-train:3"
+      ],
+      "excluded_seeds": [
+        72000,
+        72012,
+        72016,
+        72017,
+        72018,
+        72019,
+        72026,
+        72027,
+        72029,
+        72035,
+        72036,
+        72037,
+        72041,
+        72042,
+        72043,
+        72049,
+        72050,
+        72055,
+        72058,
+        72059,
+        72063,
+        72066,
+        72068,
+        72075,
+        72077,
+        72078,
+        72079,
+        72081,
+        72083,
+        72090,
+        72091,
+        72103,
+        72108,
+        72109,
+        72114,
+        72115,
+        72119,
+        72126,
+        72128,
+        72130,
+        72134,
+        72135,
+        72139,
+        72142,
+        72150,
+        72151,
+        72153,
+        72157,
+        72158,
+        72159,
+        72160,
+        72170,
+        72171,
+        72172,
+        72175,
+        72177,
+        72178,
+        72181,
+        72182,
+        72187,
+        72189,
+        72190,
+        72191,
+        72193,
+        72194,
+        72197
+      ],
+      "excluded_variants": [
+        {
+          "case": "phaseb-72003-14@TASK051-train:1",
+          "noop_new_cells": 183
+        },
+        {
+          "case": "phaseb-72003-14@TASK051-train:2",
+          "noop_new_cells": 217
+        },
+        {
+          "case": "phaseb-72003-14@TASK051-train:3",
+          "noop_new_cells": 85
+        },
+        {
+          "case": "phaseb-72004-3@TASK051-train:0",
+          "noop_new_cells": 2
+        },
+        {
+          "case": "phaseb-72005-2@TASK051-train:2",
+          "noop_new_cells": 452
+        },
+        {
+          "case": "phaseb-72005-2@TASK051-train:3",
+          "noop_new_cells": 116
+        },
+        {
+          "case": "phaseb-72006-16@TASK051-train:1",
+          "noop_new_cells": 434
+        },
+        {
+          "case": "phaseb-72010-7@TASK051-train:0",
+          "noop_new_cells": 473
+        },
+        {
+          "case": "phaseb-72010-7@TASK051-train:2",
+          "noop_new_cells": 9
+        },
+        {
+          "case": "phaseb-72010-7@TASK051-train:3",
+          "noop_new_cells": 129
+        },
+        {
+          "case": "phaseb-72013-8@TASK051-train:1",
+          "noop_new_cells": 359
+        },
+        {
+          "case": "phaseb-72013-8@TASK051-train:2",
+          "noop_new_cells": 394
+        },
+        {
+          "case": "phaseb-72013-8@TASK051-train:3",
+          "noop_new_cells": 470
+        },
+        {
+          "case": "phaseb-72021-21@TASK051-train:1",
+          "noop_new_cells": 390
+        },
+        {
+          "case": "phaseb-72021-21@TASK051-train:2",
+          "noop_new_cells": 395
+        },
+        {
+          "case": "phaseb-72021-21@TASK051-train:3",
+          "noop_new_cells": 246
+        },
+        {
+          "case": "phaseb-72023-2@TASK051-train:0",
+          "noop_new_cells": 87
+        },
+        {
+          "case": "phaseb-72023-2@TASK051-train:1",
+          "noop_new_cells": 64
+        },
+        {
+          "case": "phaseb-72023-2@TASK051-train:2",
+          "noop_new_cells": 220
+        },
+        {
+          "case": "phaseb-72023-2@TASK051-train:3",
+          "noop_new_cells": 157
+        },
+        {
+          "case": "phaseb-72031-14@TASK051-train:1",
+          "noop_new_cells": 138
+        },
+        {
+          "case": "phaseb-72031-14@TASK051-train:2",
+          "noop_new_cells": 283
+        },
+        {
+          "case": "phaseb-72031-14@TASK051-train:3",
+          "noop_new_cells": 496
+        },
+        {
+          "case": "phaseb-72033-6@TASK051-train:0",
+          "noop_new_cells": 1
+        },
+        {
+          "case": "phaseb-72034-17@TASK051-train:1",
+          "noop_new_cells": 260
+        },
+        {
+          "case": "phaseb-72034-17@TASK051-train:2",
+          "noop_new_cells": 82
+        },
+        {
+          "case": "phaseb-72034-17@TASK051-train:3",
+          "noop_new_cells": 370
+        },
+        {
+          "case": "phaseb-72038-5@TASK051-train:0",
+          "noop_new_cells": 213
+        },
+        {
+          "case": "phaseb-72038-5@TASK051-train:1",
+          "noop_new_cells": 65
+        },
+        {
+          "case": "phaseb-72038-5@TASK051-train:2",
+          "noop_new_cells": 253
+        },
+        {
+          "case": "phaseb-72038-5@TASK051-train:3",
+          "noop_new_cells": 106
+        },
+        {
+          "case": "phaseb-72039-7@TASK051-train:0",
+          "noop_new_cells": 30
+        },
+        {
+          "case": "phaseb-72039-7@TASK051-train:1",
+          "noop_new_cells": 58
+        },
+        {
+          "case": "phaseb-72039-7@TASK051-train:2",
+          "noop_new_cells": 57
+        },
+        {
+          "case": "phaseb-72039-7@TASK051-train:3",
+          "noop_new_cells": 57
+        },
+        {
+          "case": "phaseb-72044-21@TASK051-train:0",
+          "noop_new_cells": 358
+        },
+        {
+          "case": "phaseb-72044-21@TASK051-train:1",
+          "noop_new_cells": 347
+        },
+        {
+          "case": "phaseb-72044-21@TASK051-train:3",
+          "noop_new_cells": 304
+        },
+        {
+          "case": "phaseb-72046-16@TASK051-train:0",
+          "noop_new_cells": 211
+        },
+        {
+          "case": "phaseb-72046-16@TASK051-train:1",
+          "noop_new_cells": 394
+        },
+        {
+          "case": "phaseb-72046-16@TASK051-train:2",
+          "noop_new_cells": 312
+        },
+        {
+          "case": "phaseb-72046-16@TASK051-train:3",
+          "noop_new_cells": 450
+        },
+        {
+          "case": "phaseb-72047-18@TASK051-train:3",
+          "noop_new_cells": 307
+        },
+        {
+          "case": "phaseb-72051-16@TASK051-train:1",
+          "noop_new_cells": 3
+        },
+        {
+          "case": "phaseb-72052-0@TASK051-train:0",
+          "noop_new_cells": 149
+        },
+        {
+          "case": "phaseb-72052-0@TASK051-train:1",
+          "noop_new_cells": 197
+        },
+        {
+          "case": "phaseb-72052-0@TASK051-train:2",
+          "noop_new_cells": 372
+        },
+        {
+          "case": "phaseb-72053-2@TASK051-train:0",
+          "noop_new_cells": 319
+        },
+        {
+          "case": "phaseb-72053-2@TASK051-train:1",
+          "noop_new_cells": 52
+        },
+        {
+          "case": "phaseb-72053-2@TASK051-train:2",
+          "noop_new_cells": 224
+        },
+        {
+          "case": "phaseb-72053-2@TASK051-train:3",
+          "noop_new_cells": 98
+        },
+        {
+          "case": "phaseb-72054-7@TASK051-train:0",
+          "noop_new_cells": 240
+        },
+        {
+          "case": "phaseb-72054-7@TASK051-train:1",
+          "noop_new_cells": 265
+        },
+        {
+          "case": "phaseb-72054-7@TASK051-train:3",
+          "noop_new_cells": 485
+        },
+        {
+          "case": "phaseb-72056-2@TASK051-train:0",
+          "noop_new_cells": 316
+        },
+        {
+          "case": "phaseb-72056-2@TASK051-train:1",
+          "noop_new_cells": 468
+        },
+        {
+          "case": "phaseb-72056-2@TASK051-train:2",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72056-2@TASK051-train:3",
+          "noop_new_cells": 279
+        },
+        {
+          "case": "phaseb-72060-10@TASK051-train:0",
+          "noop_new_cells": 20
+        },
+        {
+          "case": "phaseb-72060-10@TASK051-train:1",
+          "noop_new_cells": 318
+        },
+        {
+          "case": "phaseb-72060-10@TASK051-train:2",
+          "noop_new_cells": 443
+        },
+        {
+          "case": "phaseb-72060-10@TASK051-train:3",
+          "noop_new_cells": 45
+        },
+        {
+          "case": "phaseb-72062-24@TASK051-train:0",
+          "noop_new_cells": 71
+        },
+        {
+          "case": "phaseb-72062-24@TASK051-train:1",
+          "noop_new_cells": 12
+        },
+        {
+          "case": "phaseb-72062-24@TASK051-train:2",
+          "noop_new_cells": 8
+        },
+        {
+          "case": "phaseb-72062-24@TASK051-train:3",
+          "noop_new_cells": 13
+        },
+        {
+          "case": "phaseb-72067-16@TASK051-train:0",
+          "noop_new_cells": 301
+        },
+        {
+          "case": "phaseb-72067-16@TASK051-train:1",
+          "noop_new_cells": 481
+        },
+        {
+          "case": "phaseb-72067-16@TASK051-train:2",
+          "noop_new_cells": 15
+        },
+        {
+          "case": "phaseb-72067-16@TASK051-train:3",
+          "noop_new_cells": 57
+        },
+        {
+          "case": "phaseb-72069-15@TASK051-train:0",
+          "noop_new_cells": 143
+        },
+        {
+          "case": "phaseb-72071-11@TASK051-train:2",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72072-1@TASK051-train:0",
+          "noop_new_cells": 414
+        },
+        {
+          "case": "phaseb-72072-1@TASK051-train:1",
+          "noop_new_cells": 353
+        },
+        {
+          "case": "phaseb-72072-1@TASK051-train:2",
+          "noop_new_cells": 371
+        },
+        {
+          "case": "phaseb-72074-10@TASK051-train:0",
+          "noop_new_cells": 311
+        },
+        {
+          "case": "phaseb-72074-10@TASK051-train:1",
+          "noop_new_cells": 243
+        },
+        {
+          "case": "phaseb-72074-10@TASK051-train:2",
+          "noop_new_cells": 215
+        },
+        {
+          "case": "phaseb-72076-13@TASK051-train:1",
+          "noop_new_cells": 173
+        },
+        {
+          "case": "phaseb-72076-13@TASK051-train:3",
+          "noop_new_cells": 328
+        },
+        {
+          "case": "phaseb-72080-1@TASK051-train:0",
+          "noop_new_cells": 401
+        },
+        {
+          "case": "phaseb-72080-1@TASK051-train:1",
+          "noop_new_cells": 73
+        },
+        {
+          "case": "phaseb-72080-1@TASK051-train:2",
+          "noop_new_cells": 412
+        },
+        {
+          "case": "phaseb-72080-1@TASK051-train:3",
+          "noop_new_cells": 354
+        },
+        {
+          "case": "phaseb-72082-29@TASK051-train:0",
+          "noop_new_cells": 1
+        },
+        {
+          "case": "phaseb-72082-29@TASK051-train:2",
+          "noop_new_cells": 1
+        },
+        {
+          "case": "phaseb-72082-29@TASK051-train:3",
+          "noop_new_cells": 136
+        },
+        {
+          "case": "phaseb-72087-12@TASK051-train:0",
+          "noop_new_cells": 482
+        },
+        {
+          "case": "phaseb-72089-9@TASK051-train:0",
+          "noop_new_cells": 390
+        },
+        {
+          "case": "phaseb-72089-9@TASK051-train:1",
+          "noop_new_cells": 352
+        },
+        {
+          "case": "phaseb-72089-9@TASK051-train:2",
+          "noop_new_cells": 386
+        },
+        {
+          "case": "phaseb-72089-9@TASK051-train:3",
+          "noop_new_cells": 421
+        },
+        {
+          "case": "phaseb-72094-13@TASK051-train:0",
+          "noop_new_cells": 119
+        },
+        {
+          "case": "phaseb-72094-13@TASK051-train:1",
+          "noop_new_cells": 47
+        },
+        {
+          "case": "phaseb-72094-13@TASK051-train:3",
+          "noop_new_cells": 118
+        },
+        {
+          "case": "phaseb-72097-4@TASK051-train:2",
+          "noop_new_cells": 137
+        },
+        {
+          "case": "phaseb-72100-30@TASK051-train:1",
+          "noop_new_cells": 1
+        },
+        {
+          "case": "phaseb-72101-8@TASK051-train:2",
+          "noop_new_cells": 179
+        },
+        {
+          "case": "phaseb-72102-16@TASK051-train:1",
+          "noop_new_cells": 461
+        },
+        {
+          "case": "phaseb-72104-0@TASK051-train:0",
+          "noop_new_cells": 242
+        },
+        {
+          "case": "phaseb-72104-0@TASK051-train:1",
+          "noop_new_cells": 68
+        },
+        {
+          "case": "phaseb-72104-0@TASK051-train:2",
+          "noop_new_cells": 294
+        },
+        {
+          "case": "phaseb-72104-0@TASK051-train:3",
+          "noop_new_cells": 130
+        },
+        {
+          "case": "phaseb-72106-0@TASK051-train:0",
+          "noop_new_cells": 472
+        },
+        {
+          "case": "phaseb-72112-20@TASK051-train:1",
+          "noop_new_cells": 372
+        },
+        {
+          "case": "phaseb-72113-12@TASK051-train:0",
+          "noop_new_cells": 102
+        },
+        {
+          "case": "phaseb-72113-12@TASK051-train:1",
+          "noop_new_cells": 290
+        },
+        {
+          "case": "phaseb-72113-12@TASK051-train:2",
+          "noop_new_cells": 117
+        },
+        {
+          "case": "phaseb-72123-1@TASK051-train:3",
+          "noop_new_cells": 119
+        },
+        {
+          "case": "phaseb-72125-15@TASK051-train:0",
+          "noop_new_cells": 30
+        },
+        {
+          "case": "phaseb-72125-15@TASK051-train:1",
+          "noop_new_cells": 441
+        },
+        {
+          "case": "phaseb-72125-15@TASK051-train:2",
+          "noop_new_cells": 349
+        },
+        {
+          "case": "phaseb-72132-1@TASK051-train:2",
+          "noop_new_cells": 263
+        },
+        {
+          "case": "phaseb-72132-1@TASK051-train:3",
+          "noop_new_cells": 496
+        },
+        {
+          "case": "phaseb-72141-14@TASK051-train:1",
+          "noop_new_cells": 385
+        },
+        {
+          "case": "phaseb-72144-5@TASK051-train:0",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72144-5@TASK051-train:1",
+          "noop_new_cells": 78
+        },
+        {
+          "case": "phaseb-72144-5@TASK051-train:3",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72146-4@TASK051-train:0",
+          "noop_new_cells": 348
+        },
+        {
+          "case": "phaseb-72146-4@TASK051-train:1",
+          "noop_new_cells": 278
+        },
+        {
+          "case": "phaseb-72146-4@TASK051-train:2",
+          "noop_new_cells": 367
+        },
+        {
+          "case": "phaseb-72146-4@TASK051-train:3",
+          "noop_new_cells": 279
+        },
+        {
+          "case": "phaseb-72149-20@TASK051-train:0",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72149-20@TASK051-train:2",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72166-4@TASK051-train:1",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72166-4@TASK051-train:2",
+          "noop_new_cells": 372
+        },
+        {
+          "case": "phaseb-72166-4@TASK051-train:3",
+          "noop_new_cells": 10
+        },
+        {
+          "case": "phaseb-72167-16@TASK051-train:1",
+          "noop_new_cells": 183
+        },
+        {
+          "case": "phaseb-72168-0@TASK051-train:0",
+          "noop_new_cells": 227
+        },
+        {
+          "case": "phaseb-72173-20@TASK051-train:1",
+          "noop_new_cells": 33
+        },
+        {
+          "case": "phaseb-72176-1@TASK051-train:0",
+          "noop_new_cells": 365
+        },
+        {
+          "case": "phaseb-72176-1@TASK051-train:2",
+          "noop_new_cells": 413
+        },
+        {
+          "case": "phaseb-72176-1@TASK051-train:3",
+          "noop_new_cells": 347
+        },
+        {
+          "case": "phaseb-72179-1@TASK051-train:1",
+          "noop_new_cells": 194
+        },
+        {
+          "case": "phaseb-72179-1@TASK051-train:2",
+          "noop_new_cells": 199
+        },
+        {
+          "case": "phaseb-72179-1@TASK051-train:3",
+          "noop_new_cells": 441
+        },
+        {
+          "case": "phaseb-72180-5@TASK051-train:0",
+          "noop_new_cells": 114
+        },
+        {
+          "case": "phaseb-72180-5@TASK051-train:2",
+          "noop_new_cells": 100
+        },
+        {
+          "case": "phaseb-72180-5@TASK051-train:3",
+          "noop_new_cells": 239
+        },
+        {
+          "case": "phaseb-72184-26@TASK051-train:0",
+          "noop_new_cells": 0
+        },
+        {
+          "case": "phaseb-72184-26@TASK051-train:1",
+          "noop_new_cells": 439
+        },
+        {
+          "case": "phaseb-72184-26@TASK051-train:2",
+          "noop_new_cells": 390
+        },
+        {
+          "case": "phaseb-72184-26@TASK051-train:3",
+          "noop_new_cells": 444
+        },
+        {
+          "case": "phaseb-72185-23@TASK051-train:3",
+          "noop_new_cells": 439
+        },
+        {
+          "case": "phaseb-72186-5@TASK051-train:0",
+          "noop_new_cells": 317
+        },
+        {
+          "case": "phaseb-72186-5@TASK051-train:2",
+          "noop_new_cells": 6
+        },
+        {
+          "case": "phaseb-72186-5@TASK051-train:3",
+          "noop_new_cells": 444
+        },
+        {
+          "case": "phaseb-72188-8@TASK051-train:0",
+          "noop_new_cells": 88
+        },
+        {
+          "case": "phaseb-72188-8@TASK051-train:1",
+          "noop_new_cells": 331
+        },
+        {
+          "case": "phaseb-72188-8@TASK051-train:2",
+          "noop_new_cells": 109
+        },
+        {
+          "case": "phaseb-72192-1@TASK051-train:0",
+          "noop_new_cells": 102
+        },
+        {
+          "case": "phaseb-72192-1@TASK051-train:2",
+          "noop_new_cells": 293
+        },
+        {
+          "case": "phaseb-72192-1@TASK051-train:3",
+          "noop_new_cells": 73
+        },
+        {
+          "case": "phaseb-72196-3@TASK051-train:0",
+          "noop_new_cells": 351
+        },
+        {
+          "case": "phaseb-72196-3@TASK051-train:1",
+          "noop_new_cells": 267
+        },
+        {
+          "case": "phaseb-72196-3@TASK051-train:2",
+          "noop_new_cells": 232
+        },
+        {
+          "case": "phaseb-72196-3@TASK051-train:3",
+          "noop_new_cells": 478
+        },
+        {
+          "case": "phaseb-72198-9@TASK051-train:1",
+          "noop_new_cells": 264
+        },
+        {
+          "case": "phaseb-72198-9@TASK051-train:2",
+          "noop_new_cells": 474
+        },
+        {
+          "case": "phaseb-72198-9@TASK051-train:3",
+          "noop_new_cells": 140
+        }
+      ],
+      "fires": 134
+    }
+  },
+  "schema_version": "task-051-budget-learning/1.0",
+  "seeds": {
+    "0": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed0-base.zip",
+          "sha256": "ee078908521c33255d371118ce8ec64f380c6823c66c508355907dbbfa0d6f3b"
+        },
+        "seconds": 32423.94579720497
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed0-control.zip",
+          "sha256": "519f222a10bf7e5cb2ac8b8d4f3217732728a8a31f345b37e1bb227a68634945"
+        },
+        "seconds": 2661.513840675354
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed0-ft1.zip",
+          "sha256": "6533f5217e6b5f48d89af905099298698f09bd324d8d061d2ed81ee853c235e3"
+        },
+        "seconds": 2573.234671831131
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed0-ft4.zip",
+          "sha256": "b548ac9c041a370209f5270d758bfa41eee2392894bf680989b5af8c68132a20"
+        },
+        "seconds": 2851.7960076332092
+      }
+    },
+    "1": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed1-base.zip",
+          "sha256": "d188f1618427496b10e6b74c330954c3fc177c9452239c37c3da483a6a1ef7fc"
+        },
+        "seconds": 32429.047559022903
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed1-control.zip",
+          "sha256": "613dd3707844de1ec6fcd361ddfa29791ce6f534fe95ed8e0aa2308db2470ee8"
+        },
+        "seconds": 2627.5203471183777
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed1-ft1.zip",
+          "sha256": "85aeff4270a86a484868ed0c97d28162942d14d3100a73951cc74c712cc41d77"
+        },
+        "seconds": 2542.344305753708
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed1-ft4.zip",
+          "sha256": "ea1e450c946bbb94cf25d9e0a4da013bded7980dbd8a1cebcac90b21ac55a4f9"
+        },
+        "seconds": 2805.8870191574097
+      }
+    },
+    "2": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed2-base.zip",
+          "sha256": "796d7e5e1d7c59009fdcdf266e03ff1b05749d39536a8a8aa25c639b477d9e2e"
+        },
+        "seconds": 32437.9721596241
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed2-control.zip",
+          "sha256": "bdf5a34bf8d05d09eb552b6e36bda7b1649aa73515bf6f4d480c73eb89b4769d"
+        },
+        "seconds": 2661.510707139969
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed2-ft1.zip",
+          "sha256": "513a3fecab42d0038c5464849dea21b58bb5a0697ce373b4c2d98dbbd561a19a"
+        },
+        "seconds": 2570.555782556534
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed2-ft4.zip",
+          "sha256": "715ea80c5a7b4abd39f508fbc9ab6d7e3cfd842e37ae144f6a4a4e95a0f73ab6"
+        },
+        "seconds": 2856.4298660755157
+      }
+    },
+    "3": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed3-base.zip",
+          "sha256": "85888405fb10eb0b8909d230d965f7d0e2ef03a5e00261d46336c9e2c1829d56"
+        },
+        "seconds": 33876.85818004608
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed3-control.zip",
+          "sha256": "b028f66550df977fe6889d8569988b5e24547178221c3549e8f70ccb3db2e7de"
+        },
+        "seconds": 2640.3958678245544
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed3-ft1.zip",
+          "sha256": "5631f1fe686f526caeda805f4f470b337665bb8519133c8211956920cbbe1c9b"
+        },
+        "seconds": 2545.634199857712
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed3-ft4.zip",
+          "sha256": "916bf96794f31651967de7ecbdc16ce7cbdb4603539b6cbae532bc5c486024c5"
+        },
+        "seconds": 2820.3413395881653
+      }
+    },
+    "4": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed4-base.zip",
+          "sha256": "e1ce3b54cf9daac7cb1442397c30c3cc9b002786e9b1f50a1f8f6621a6b2cd6b"
+        },
+        "seconds": 34007.52027130127
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed4-control.zip",
+          "sha256": "df451d3359b317b9c83a6984639a0a6d806016f3107695dc201e9cce4cc339ed"
+        },
+        "seconds": 2659.2362201213837
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed4-ft1.zip",
+          "sha256": "560126e5ef6ec8b2277e1997cb70efc17d650380397e6f28ab176f572c6eee3d"
+        },
+        "seconds": 2560.4775574207306
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed4-ft4.zip",
+          "sha256": "bea16fc8be12a7e45311754449606f445a0cc196675b0752fe8ee490c6d76343"
+        },
+        "seconds": 2838.6140983104706
+      }
+    },
+    "5": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed5-base.zip",
+          "sha256": "062487816adcf2096bb2a8549db46c0c5873d04744cc04e75f4a9cd4c84660da"
+        },
+        "seconds": 34000.643136024475
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed5-control.zip",
+          "sha256": "f41a086e38a85c26c7c4c47f8c5c08b560538b941cfa71829ab53460d22734be"
+        },
+        "seconds": 2863.863115787506
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed5-ft1.zip",
+          "sha256": "a410b8c19cd3bf1b67ac43da38c59e77fe7b477cf0e06a770bdd729388961a98"
+        },
+        "seconds": 2562.6448612213135
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed5-ft4.zip",
+          "sha256": "c92837ce45641fb6c6f155cf1243da38b4499f1b7915ca173ac63dc4253e5846"
+        },
+        "seconds": 3051.8608496189117
+      }
+    },
+    "6": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed6-base.zip",
+          "sha256": "86d8edfb5fdb9c5f442c05ea6b8bb46b6f3fe3918a1d9d05857465694997d4e6"
+        },
+        "seconds": 31434.937364816666
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed6-control.zip",
+          "sha256": "ebb07ac02c64b20b24209300fc19afa397c57300c14bd9d11b9afc42fd479baf"
+        },
+        "seconds": 2629.705990791321
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed6-ft1.zip",
+          "sha256": "fd64c7dd4460c6958daf6e21dcd36712799342572edbfd68f9af781b948ca957"
+        },
+        "seconds": 2536.333434343338
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed6-ft4.zip",
+          "sha256": "53759fbc0b8450b387f9c6731600608ac0c21663354ccf50468d4822c734a0e4"
+        },
+        "seconds": 2808.0431032180786
+      }
+    },
+    "7": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed7-base.zip",
+          "sha256": "adb7883da4b901ae21e352c3e730dabd4b719c0d7a2f52e78ebe5a8db421e032"
+        },
+        "seconds": 31497.84984087944
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed7-control.zip",
+          "sha256": "a97f13d3a45d0deb950f6e10ddc6a1d3f5a27abb75134a745706cb9c92d1d12d"
+        },
+        "seconds": 2633.7125504016876
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed7-ft1.zip",
+          "sha256": "116c32e74ab6881527da0da35d3193c325bb94333c344c964ab6546c993c4e95"
+        },
+        "seconds": 2552.4288997650146
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed7-ft4.zip",
+          "sha256": "a777310a4d0f70d39d401fa96ada0ceffe16a9700f9bf12449023abe60b97cb7"
+        },
+        "seconds": 2804.212105989456
+      }
+    },
+    "8": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed8-base.zip",
+          "sha256": "c67308868d9f0740e0f89a265c3b0494eb03807e0011495002d8e316827bd298"
+        },
+        "seconds": 31475.624676942825
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed8-control.zip",
+          "sha256": "dd8460912113097e241cd36e4373ba72fd8f81e2a5b4119dd3a1d21df6001e87"
+        },
+        "seconds": 2621.552009820938
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed8-ft1.zip",
+          "sha256": "64b0904b533c05f81d800e3ad92791c4a9c41bf2fee7de47dc2988cb413fc171"
+        },
+        "seconds": 2534.1954877376556
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed8-ft4.zip",
+          "sha256": "22526c605e4f676563e853e30c3596be1288501e3349834dd585ce81d3f94da2"
+        },
+        "seconds": 2809.817446708679
+      }
+    },
+    "9": {
+      "base": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed9-base.zip",
+          "sha256": "ebab30e046e19d0a87f0e5b84beb0df6b78738359727e76390b80c1989dbd03a"
+        },
+        "seconds": 31477.718289136887
+      },
+      "control": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed9-control.zip",
+          "sha256": "2e88562dcc26c9ff670fc0d9823f34985ab80fd8fe872b73c3ecd8d2f0e063a2"
+        },
+        "seconds": 2661.580020427704
+      },
+      "ft1": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed9-ft1.zip",
+          "sha256": "e83d230e44c6c171b6f91878a46bb2f4dd46929331be470ebb56b996d1477a49"
+        },
+        "seconds": 2562.198653459549
+      },
+      "ft4": {
+        "checkpoint": {
+          "contract": "dispatch-line-v2",
+          "path": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/task-051/run-3/checkpoints/seed9-ft4.zip",
+          "sha256": "f41ed329be62fcda9152bdf70a5e1660420ef9981206cc392cdf69e3b243836c"
+        },
+        "seconds": 2846.122908592224
+      }
+    }
+  },
+  "task": "TASK-051",
+  "wall_seconds_this_invocation": 117786.1
+}
