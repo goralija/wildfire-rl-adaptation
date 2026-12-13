@@ -13,7 +13,17 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-12, ADR-078: plan dalje po fazama
+## Najnovije — 2026-12-13, ADR-079/080: hibrid A i dotrening B na T2 (TASK-057)
+
+- **Plan prije podataka (ADR-079):** test skup T2 od 187 požara (seedovi 76000–76325, 328
+  slučajeva); primarno A i B − `downwind` na B=2 i B=4, Holm preko 4, prosjek kao mjera.
+- **Rezultat (ADR-080):** nijedan test ne prolazi. A +0,89 / +0,60 pp, B +0,64 / +0,19 pp.
+  - Opisno su A i B bolji na 57–63% požara; sigurnost je jednaka.
+  - B − A je negativno: dotrening ne pomaže.
+- **Tumačenje:** prepuštanje prve odluke pravilu pretvara −1,65 pp (ADR-077) u mali plus; više
+  treninga ne pomaže. Rezultat važi za simulator s buldožerima.
+
+## Ranije — 2026-12-12, ADR-078: plan dalje po fazama
 
 - Faze 1 → 2a (hibrid A) → 2b (dotrening B) → 3 sinteza → 4 stvarni TRAIN → 5 VALIDATION → 6
   TEST 2024, svaka s uslovom prelaska ([plan](../docs/research/ROADMAP_AFTER_TASK051.md)).

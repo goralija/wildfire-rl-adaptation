@@ -4,6 +4,13 @@ title: Work log
 ---
 # Work log
 
+2026-12-12/13 — TASK-057 faze 1, 2a i 2b po ADR-078 (korisnik: „faze 1, 2a, 2b i 3, redom, uz
+uslove prelaska“). Korisnik je prije podataka izabrao primarne testove na B=2 i B=4 i prosjek kao
+mjeru, uz obavezno prijavljivanje broja pobjeda i medijana. Prva gradnja T2 iz Claude Code-a je
+ugašena zbog malo RAM-a, a ponovljena je iz korisnikovog terminala, kao i 2a (3,6 h) i 2b (8,5 h).
+Puni suite: 484 testa, jedini pad je poznati Windows test (`test_feds_crosswalk`). Rezultat je u
+ADR-080: prag nije prođen, a opisno su A i B bolji od `downwind` na većini požara.
+
 2026-12-08 — TASK-051 do freeza (korisnik: „kreni sa TASK-051“, pa „idemo prema planiranom,
 35 sati… ne pokreći trening još“). Redoslijed: testovi, modul, runner, timing pilot, freeze i
 ADR-072. Prvi pilot je odbačen jer se preklopio s testovima i obradom podataka; ponovljen je

@@ -4,7 +4,15 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**Aktuelno — 2026-12-12, ADR-077/078:**
+**Aktuelno — 2026-12-13, ADR-079/080 (TASK-057):**
+- Faze 1, 2a i 2b su završene. Hibrid A (`downwind` u 0 h, zatim v3 agent) i dotrening B su
+  ocijenjeni na novom test skupu T2 (187 požara). **Nijedan od 4 primarna testa ne prolazi prag**:
+  A +0,89 / +0,60 pp, B +0,64 / +0,19 pp na B=2 / B=4.
+- Opisno su A i B bolji od `downwind` na 57–63% požara (svih 10 seedova A iznad), a B ne dodaje
+  ništa preko A. Sljedeća je faza 3 (sinteza); faza 4 traži izričitu odluku tima.
+- Kod: `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`; PR #34 složen na #33.
+
+**Ranije — 2026-12-12, ADR-077/078:**
 - TASK-051 je završen; na 65 eval požara nijedan primarni test ne prolazi.
 - Plan tima je u [ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md): faza 1
   (preregistracija hibrida A i dotreninga B i novi test skup T2 od 187 požara) → 2a → 2b → 3

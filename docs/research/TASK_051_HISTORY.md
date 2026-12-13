@@ -1,7 +1,7 @@
 ---
 type: Research Note
 title: "TASK-051 — potpuna historija razvoja (2026-12-07 do 2026-12-12)"
-description: "Hronološki zapis cijelog TASK-051: plan, review, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, puni run, analiza gubitaka; pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi, prekidi i lekcije."
+description: "Hronološki zapis cijelog TASK-051 i nastavka TASK-057 (hibrid A, dotrening B, ADR-079/080): plan, review, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, puni run, analiza gubitaka; pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi, prekidi i lekcije."
 status: current
 sources:
   - resource: /docs/specs/DECISION_RECORDS.md
@@ -250,6 +250,10 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 
 - **Koristi se kao zaključak:** ADR-077 (test na 65 požara), dijagnoza, provjera signala, analiza
   gubitaka (opisno).
+- **Koristi se kao zaključak (TASK-057):** ADR-080 (A i B na T2, 187 požara), uz opisne mjere
+  (broj pobjeda, medijan). T2 je iskorišten; T3 (77000+) je netaknut.
+- **Ne koristi se dalje:** B modeli (`.local/task-057/run-1/checkpoints/seed*-B.zip`), jer B nije
+  bolji od A; ostaju za historiju.
 - **Koristi se kao osnova za dalje:** v3 modeli (`run-3`), opcije okruženja (`crew`, `standoff`,
   `trend_features`), alati (`signal_check`, `task051_learncheck`, `task051_diagnose`,
   `task051_eval_actions`).
@@ -273,3 +277,9 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
    memorije.
 5. **Mjeru i pragove odrediti unaprijed.** Robusnije mjere (medijan, broj pobjeda) mogu biti
    primarne, ali samo ako su zapisane prije testa (ADR-078).
+
+6. **Struktura prije treninga (TASK-057):** kad je prva, nenaučiva odluka vraćena pravilu, isti
+   modeli su s −1,65 pp prešli na +0,89 pp. Dodatni trening (B) nije dodao ništa.
+7. **Mali, dosljedan efekat nije isto što i prolaz praga:** 58–63% pobjeda i svih 10 seedova iznad
+   `downwind`, ali prosjek je ispod 1 pp. Oboje se prijavljuje, a odluka ide po unaprijed zapisanoj
+   mjeri.
