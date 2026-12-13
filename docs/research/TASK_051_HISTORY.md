@@ -53,6 +53,36 @@ korišteni.
 | 13 | TASK-057 faza 2a: hibrid A na T2 | 12–13.12 | +0,89 pp (B=2), +0,60 pp (B=4); prag nije prođen; opisno bolji na većini požara | **da (rezultat)** | ADR-079 dopuna, task-057-hybrid-A-v1 |
 | 14 | TASK-057 faza 2b: dotrening B na T2 | 13.12 | B +0,64 / +0,19 pp; nijedan od 4 testa ne prolazi (Holm); B − A negativno | **da (rezultat)** | ADR-080, task-057-hybrid-B-v1 |
 
+## Tok ideja i odluka (presjek poslije svakog koraka)
+
+Svaki red je jedan korak. **Ko je odlučio** je prepisano iz statusa ADR-a; „po pravilu“ znači da je
+ishod mehanički slijedio kriterij zapisan prije mjerenja.
+
+| # | Ideja / pitanje | Zašto | Ko je odlučio | Rezultat (na čemu) | Šta je slijedilo |
+|---|---|---|---|---|---|
+| 1 | PPO uči raspored B jedinica, fine-tune po B (C1–C3) | pitanje profesora; budžet djeluje na većim požarima (ADR-068) | plan predložen (ADR-071), korisnik odobrio 2026-12-07 (ADR-072) | — | review prije runa |
+| 2 | review prije 35 h runa | izbjeći skup uzaludan run | korisnik (ADR-072 dopuna) | 3 buga popravljena prije treninga | provjera učenja v1 |
+| 3 | provjera učenja v1 (ručne ekipe) | da li agent uopšte uči | po pravilu (ADR-072 dopuna) | **FAIL** na TRAIN: 2,3–2,8% naspram slučajnog 2,6% | podešavanje |
+| 4 | podešavanje učenika K1–K3 | optimizer se nije pomjerao | korisnik 2026-12-08 (ADR-073) | **NONE** na TRAIN: uči, ali nije bolji od slučajnog | dijagnoza |
+| 5 | dijagnoza: zašto nema učenja | treba uzrok, ne nova podešavanja | korisnik | ekipe grade ~4 ćelije linije; izbor zavisi od neopaženog seeda | provjera signala |
+| 6 | **buldožeri** i veći standoff (S1/S2), provjera signala bez učenja | s ručnim ekipama nema šta da se nauči | korisnik 2026-12-09 (ADR-074); S2 izabran po pravilu | S1, S2 prolaze; naučiva je samo **druga odluka** (+2–3 pp) | v2 |
+| 7 | v2: S2, K1, 20k odluka | prva postavka s naučivim signalom | po pravilu ADR-074 (ADR-075) | **FAIL** na TRAIN: agent = `downwind` | odluka korisnika |
+| 8 | v3: više istraživanja (K1e), 60k odluka | „moramo nadmašiti `downwind`“ | korisnik 2026-12-09 (ADR-076) | **PASS** na TRAIN: +1,6 do +1,8 pp | puni run |
+| 9 | puni run v3, test na 65 novih požara | pošteni test generalizacije | po planu (ADR-077) | **nijedan primarni test**: −1,65 pp (B=2); sigurnost OK | analiza gubitaka |
+| 10 | analiza gubitaka (opisno) | zašto se prednost nije prenijela | korisnik | agent mijenja prvu odluku u 75% slučajeva i tu gubi | plan tima |
+| 11 | **hibrid A** (prva odluka pravilu) i **dotrening B** (samo odluke od 12 h); novi test skup od 187 požara | prva odluka je nenaučiva (ADR-074), a tu agent gubi | korisnik i tim 2026-12-12 (ADR-078) | — | preregistracija |
+| 12 | preregistracija A i B, T2 | plan prije podataka | po ADR-078; mjera i B=2/B=4 korisnik 2026-12-12 (ADR-079) | T2: 187 požara | 2a |
+| 13 | hibrid A na T2 | bez treninga | po planu (ADR-079 dopuna) | +0,89 / +0,60 pp; prag nije prođen; bolji na 108/117 od 187 | 2b po planu |
+| 14 | dotrening B na T2 | agent u A vidi stanja na koja nije treniran | po planu (ADR-080) | +0,64 / +0,19 pp; prag nije prođen; B − A negativno | sinteza, pa odluka tima o fazi 4 |
+
+**Gdje su rezultati mjereni:**
+- **TRAIN (in-sample):** koraci 3, 4, 7, 8. Ovo je uloga „validacije“: biranje i provjera prije
+  testa.
+- **Sintetički test:** korak 9 (65 požara, 73000–73099) i koraci 13–14 (T2, 187 požara,
+  76000–76325).
+- **Stvarni FEDS VALIDATION i TEST 2024 nisu korišteni ni u jednom koraku** (zatvoreni po planu,
+  faze 5 i 6).
+
 ## 1. Plan i freeze (ADR-071, ADR-072)
 
 - **Ciljevi:**
