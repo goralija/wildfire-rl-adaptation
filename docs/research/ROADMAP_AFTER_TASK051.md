@@ -115,6 +115,10 @@ požara. Provjera B=1 prolazi, a sigurnost je neinferiorna. B se radi po planu, 
 
 ## Faza 2b — opcija B: dotrening i ocjena na T2 (~7–8 h)
 
+**Stanje (2026-12-13): završeno** (ADR-080, 8,5 h). B − `downwind`: +0,64 pp (B=2) i +0,19 pp (B=4).
+Konačni Holm preko 4: nijedan test ne prolazi. B − A je negativno. Opisno su A i B bolji od
+`downwind` na 57–63% požara. Uslov za fazu 4 (prolaz praga) nije ispunjen; potrebna je odluka tima.
+
 - **Šta:** dotrening 10 v3 modela na trening požarima (samo odluke od 12 h), pa ocjena na T2.
 - **Ishod:** izvještaj `reports/synthetic/task-057-hybrid-B-v1.json` i ADR s rezultatom (ADR-080).
 - **Uslov prelaska na fazu 3:** A i B su zapisani. Faza 3 ide uvijek, jer se rezultati pišu

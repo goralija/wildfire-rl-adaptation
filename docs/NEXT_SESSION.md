@@ -4,6 +4,15 @@ title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
 
+## 2026-12-13 — faza 3: sinteza (TASK-009), zatim odluka tima o fazi 4
+
+Faze 2a i 2b su završene (ADR-079 dopuna, ADR-080): A i B nisu prošli prag, a opisno su iznad
+`downwind` na većini požara.
+1. `docs/research/FINAL_REPORT_SYNTHETIC.md`, grafikoni u `reports/figures/` i poster: svi pokušaji
+   (ADR-072–080), rezultati i ograde.
+2. Zatim stati i pitati tim: postoji li razlog za fazu 4 (stvarni TRAIN požari)? Po ADR-078 to
+   traži izričitu odluku s razlogom, jer A/B nisu prošli prag.
+
 ## 2026-12-13 — faza 2b: dotrening B i ocjena na T2 (ADR-079)
 
 Faza 2a je završena: A je +0,89 pp na B=2 i +0,60 pp na B=4, prag nije prođen, a opisno je A

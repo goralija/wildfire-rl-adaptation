@@ -11,8 +11,8 @@ title: Naredni zadaci
 | 0 | dokumentacija | završeno ([historija](research/TASK_051_HISTORY.md), [plan](research/ROADMAP_AFTER_TASK051.md)) | — |
 | 1 | TASK-057 prereg | završeno: ADR-079, kod, T2 (187 požara, 328 slučajeva) | ispunjen |
 | 2a | TASK-057 A | završeno: +0,89 pp (B=2), +0,60 pp (B=4), prag nije prođen; opisno bolji na 108/117 od 187 požara | ispunjen (rezultat zapisan) |
-| 2b | TASK-057 B | **sljedeće** (korisnikov terminal, ~8–10 h) | rezultat B zapisan |
-| 3 | TASK-009 | čeka 2b | izvještaj napisan i razlog za stvarne podatke |
+| 2b | TASK-057 B | završeno (ADR-080): B +0,64 / +0,19 pp, prag nije prođen; B − A negativno | ispunjen (rezultat zapisan) |
+| 3 | TASK-009 | **sljedeće** | izvještaj napisan i razlog za stvarne podatke (prag nije prođen → treba odluka tima) |
 | 4 | TASK-052 | čeka fazu 3 | politika opravdava trošenje VALIDATION skupa |
 | 5 | VALIDATION | čeka fazu 4 | jednom, po planu |
 | 6 | TEST 2024 | na kraju projekta | jednom |

@@ -51,6 +51,7 @@ korišteni.
 | 11 | Plan dalje | 12.12 | faze A → B → sinteza → stvarni podaci | — | ADR-078, ROADMAP_AFTER_TASK051 |
 | 12 | TASK-057 faza 1: preregistracija A i B, T2 | 12.12 | plan zamrznut prije T2; T2 = 187 požara | da (okvir) | ADR-079, task-057-hybrid-v1, T2 manifest |
 | 13 | TASK-057 faza 2a: hibrid A na T2 | 12–13.12 | +0,89 pp (B=2), +0,60 pp (B=4); prag nije prođen; opisno bolji na većini požara | **da (rezultat)** | ADR-079 dopuna, task-057-hybrid-A-v1 |
+| 14 | TASK-057 faza 2b: dotrening B na T2 | 13.12 | B +0,64 / +0,19 pp; nijedan od 4 testa ne prolazi (Holm); B − A negativno | **da (rezultat)** | ADR-080, task-057-hybrid-B-v1 |
 
 ## 1. Plan i freeze (ADR-071, ADR-072)
 
@@ -214,6 +215,24 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - **Šta to znači:** uklanjanje prve odluke iz ruku agenta je pretvorilo −1,65 pp (ADR-077, drugi
   test skup) u mali, dosljedan plus. To potvrđuje analizu gubitaka, ali efekat je ispod
   preregistrovanog praga.
+
+## 14. TASK-057 faza 2b — dotrening B i konačni rezultat (ADR-080)
+
+- **Run:** 10 dotreninga (10.112 odluka svaki) i 30 ocjena za 8,5 h, bez prekida i bez nastavka od
+  checkpointa. Provjera B=1 prolazi i za B.
+- **Trening:** optimizer se pomjerao (KL ~0,012), a povrat od 12 h na TRAIN požarima je porastao
+  kod 8 od 10 seedova (~13,1% → ~14,4%).
+- **Negativno (primarno):**
+  - B − `downwind` je +0,64 pp (B=2) i +0,19 pp (B=4);
+  - konačni Holm preko 4: nijedan test (A ni B) ne prolazi;
+  - B − A je −0,25 i −0,41 pp, pa dotrening ne pomaže; dobitak na trening požarima se opet ne
+    prenosi na nove (kao ADR-077).
+- **Pozitivno (opisno):**
+  - sve četiri varijante su bolje od `downwind` na 57–63% od 187 požara, s pozitivnim medijanom;
+  - sigurnost je jednaka;
+  - prepuštanje prve odluke pravilu je pretvorilo −1,65 pp u +0,89 pp.
+- **Lekcija:** jedini korisni zahvat je bio strukturni (ko donosi prvu odluku), a ne više treninga.
+  Efekat od ~0,5–0,9 pp je stvaran po broju pobjeda, ali ispod praga od 1 pp koji je tim zadao.
 
 ## Bugovi, prekidi i infrastruktura
 

@@ -2529,3 +2529,58 @@ T2 ima 187 požara i 328 slučajeva. Run je išao iz korisnikovog terminala: 57/
 
 **Posljedica po planu:** faza 2b (dotrening B) ide bez ikakve promjene plana, na T2. Konačni Holm
 preko 4 testa i odluka za B su u ADR-080.
+
+## ADR-080 — TASK-057 rezultat: ni hibrid A ni dotrening B ne prolaze prag; oba su opisno iznad `downwind` na većini požara (2026-12-13)
+
+**Status:** rezultat, mehanički po planu ADR-079 (config `c178fe9e…`, bez ikakve promjene).
+Faza 2b je išla iz korisnikovog terminala: 40/40 poslova, 8,5 h, bez nastavka od checkpointa; kod
+`12e1e2cd`. [Izvještaj](../../reports/synthetic/task-057-hybrid-B-v1.json) (sadrži i A);
+[izvještaj A](../../reports/synthetic/task-057-hybrid-A-v1.json).
+
+**Provjera B=1: prolazi** za A i za B (identično `downwind` na svih 328 slučajeva, svih 10 seedova).
+
+**Primarni testovi, konačni Holm preko 4:**
+
+| Test | Politika | `downwind` | Prosjek | 95% CI | p | Holm p | Prolazi |
+|---|---:|---:|---:|---|---:|---:|:---:|
+| A − `downwind`, B=2 | 13,43% | 12,53% | +0,89 pp | [−0,09; +1,83] | 0,047 | 0,19 | ne |
+| A − `downwind`, B=4 | 14,98% | 14,38% | +0,60 pp | [−0,36; +1,49] | 0,18 | 0,38 | ne |
+| B − `downwind`, B=2 | 13,17% | 12,53% | +0,64 pp | [−0,27; +1,46] | 0,13 | 0,38 | ne |
+| B − `downwind`, B=4 | 14,57% | 14,38% | +0,19 pp | [−0,73; +1,03] | 0,65 | 0,65 | ne |
+
+**Uvijek prijavljene mjere (opisno, ne odlučuju):**
+
+| | A, B=2 | A, B=4 | B, B=2 | B, B=4 |
+|---|---:|---:|---:|---:|
+| medijan | +0,40 pp | +0,71 pp | +0,70 pp | +0,62 pp |
+| bolji / lošiji / isti požari | 108 / 66 / 13 | 117 / 66 / 4 | 116 / 63 / 8 | 106 / 78 / 3 |
+| udio pobjeda | 58% | 63% | 62% | 57% |
+| sign test (bez korekcije) | 0,002 | 0,0002 | 0,0001 | 0,046 |
+| prosjek bez najvećeg požara | +1,17 pp | +0,80 pp | +0,89 pp | +0,37 pp |
+| raspon po seedovima | +0,38 do +1,62 | +0,07 do +1,25 | +0,14 do +1,19 | −0,52 do +1,23 pp |
+
+**Sigurnost:** neinferiorna za A i B na B=2 i B=4. Bliski susreti su +0,014 do +0,048 po
+epizodi (gornje granice ≤ 0,10 < 0,25); nijedna jedinica nije izgubljena.
+
+**Sekundarno (bez Holma):**
+- **B − A:** −0,25 pp na B=2 (p 0,09; 89 / 88 požara) i −0,41 pp na B=4 (p 0,008; 94 / 90). Dotrening
+  nije pomogao hibridu; u prosjeku je malo lošiji, a po broju požara izjednačen.
+- **Trening B (TRAIN požari):** optimizer se pomjerao (KL ~0,012, clip ~0,08), a povrat od 12 h
+  je porastao kod 8 od 10 seedova (~13,1% → ~14,4%). Kao u ADR-077, dobitak na trening požarima
+  se ne prenosi na nove.
+- **Ponašanje:** A i B u 12 h biraju isti sektor kao `downwind` u ~23% epizoda.
+- **B4 − B1:** A +5,1 pp, B +4,7 pp, `downwind` +4,5 pp.
+
+**Zaključak TASK-057 (simulator, buldožeri, S2):**
+1. Nijedna od 4 preregistrovane tvrdnje ne prolazi prag (prosjek ≥ 1 pp, Holm p < 0,05, donja
+   granica > 0). Hibrid **nije pokazan** kao bolji od `downwind` u smislu plana.
+2. Opisno su sve četiri varijante iznad `downwind`: bolje na 57–63% požara, s pozitivnim medijanom.
+   A je iznad `downwind` na svih 10 seedova. Efekat je mali (~0,2–0,9 pp) i ispod praga.
+3. Prepuštanje prve odluke pravilu je glavni pomak: isti v3 modeli su sami bili −1,65 pp
+   (ADR-077, drugi test skup), a kao hibrid su +0,89 pp.
+4. Dodatni trening samo za odluke od 12 h (B) ne dodaje ništa preko A.
+
+**Uslov prelaska na fazu 3 je ispunjen** (A i B su zapisani). Za fazu 4 (stvarni TRAIN) uslov iz
+ADR-078 traži prednost koja prolazi prag ADR-079. To **nije ispunjeno**, pa faza 4 traži izričitu
+odluku tima s razlogom. T2 je iskorišten; T3 (77000+) ostaje netaknut. VALIDATION i TEST 2024 ostaju
+zatvoreni.

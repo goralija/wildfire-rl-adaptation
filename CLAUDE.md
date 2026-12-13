@@ -14,8 +14,9 @@ plan is phases 1 (pre-register hybrid A and fine-tune B, build test set T2 with 
 gated; see docs/research/ROADMAP_AFTER_TASK051.md and docs/research/TASK_051_HISTORY.md.
 Phase 1 done (ADR-079: hybrid A and fine-tune B pre-registered; T2 built, 187 fires / 328 cases,
 reports/synthetic/task-057-t2-manifest.json). Phase 2a done (ADR-079 addendum: A +0.89 pp at B=2,
-+0.60 pp at B=4, threshold not met; better on 108/117 of 187 fires, descriptive). Next: phase 2b
-from the user's terminal (docs/NEXT_SESSION.md).
++0.60 pp at B=4, threshold not met; better on 108/117 of 187 fires, descriptive). Phase 2b done (ADR-080: none of the 4
+primary tests passes after Holm; B does not add to A; A and B better than downwind on 57-63% of fires,
+descriptive). Next: phase 3 synthesis (TASK-009), then the team decides on phase 4.
 PRs #30 -> #31 -> #32 -> #33 -> #34 stay open (stacked).
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the

@@ -15,6 +15,25 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-13 — faza 2b završena (ADR-080); sljedeća je faza 3 (sinteza)
+
+- **Primarno:** nijedan od 4 testa ne prolazi prag (Holm preko 4):
+
+  | | Prosjek | 95% CI | Holm p |
+  |---|---:|---|---:|
+  | A, B=2 | +0,89 pp | [−0,09; +1,83] | 0,19 |
+  | A, B=4 | +0,60 pp | [−0,36; +1,49] | 0,38 |
+  | B, B=2 | +0,64 pp | [−0,27; +1,46] | 0,38 |
+  | B, B=4 | +0,19 pp | [−0,73; +1,03] | 0,65 |
+
+- **Opisno:** sve četiri varijante su bolje od `downwind` na 57–63% od 187 požara, s pozitivnim
+  medijanom (+0,4 do +0,7 pp). Sigurnost je neinferiorna, a provjera B=1 prolazi za A i B.
+- **Dotrening B ne pomaže:** B − A je −0,25 pp (B=2) i −0,41 pp (B=4). Dobitak na trening
+  požarima se ne prenosi.
+- **Glavni pomak:** prva odluka prepuštena pravilu: −1,65 pp (ADR-077) → +0,89 pp (A).
+- **Sljedeće:** faza 3 (sinteza, TASK-009). Faza 4 (stvarni TRAIN) traži izričitu odluku tima, jer
+  prag nije prođen.
+
 ## 2026-12-13 — faza 2a završena (dopuna ADR-079); sljedeća je faza 2b
 
 - **Rezultat A (B=2):** hibrid 13,43% naspram `downwind` 12,53%, **+0,89 pp** [−0,09; +1,83],
