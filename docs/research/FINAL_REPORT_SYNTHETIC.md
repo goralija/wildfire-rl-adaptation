@@ -128,12 +128,28 @@ opažanja može izabrati bolje od najboljeg fiksnog pravila:
 
 ## 6. Hibrid A i dotrening B na T2 (ADR-079, ADR-080)
 
-- **Hibrid A:** prvu jedinicu u 0 h šalje `downwind`; od 12 h odlučuje isti v3 agent. Bez
-  treninga.
-- **Dotrening B:** isti hibrid, ali su v3 modeli dodatno trenirani (10.112 odluka) samo na
-  odlukama od 12 h, samo na trening požarima.
-- **Provjera ispravnosti:** na B=1 su oba identična `downwind` na svih 328 slučajeva, kako i
-  moraju biti.
+**Čime smo se vodili.** Dva nalaza su ukazala na isto mjesto:
+- provjera signala (odjeljak 3): prva odluka (0 h) nema šta da se nauči preko pravila, a druga
+  (12 h) ima +2–3 pp;
+- analiza gubitaka (odjeljak 5): agent gubi upravo zato što u 75% slučajeva mijenja prvu odluku.
+
+Zaključak je bio: neka prvu odluku donosi pravilo, a agent samo one gdje ima informaciju. Tim je
+to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne ocjene (ADR-079).
+
+| | Hibrid A | Dotrening B |
+|---|---|---|
+| **0 h** (prva jedinica) | `downwind` | `downwind` |
+| **12, 24, 36 h** | postojeći v3 agent (10 modela iz TASK-051) | isti v3 agent, dodatno treniran |
+| **Novi trening** | ne | 10.112 odluka po modelu, samo na trening požarima, samo odluke od 12 h |
+| **Ideja** | ukloniti gubitak na prvoj odluci, bez ikakvog treninga | agent u A u 12 h zatiče stanje koje je napravio `downwind`, a ne on; B ga uči baš za tu ulogu |
+| **Očekivanje** | bolji od v3 samog | bolji od A |
+| **Rezultat (B=2 / B=4)** | **+0,89 / +0,60 pp** iznad `downwind` | **+0,64 / +0,19 pp** iznad `downwind` |
+| **Ishod** | najbolji rezultat projekta na novim požarima, ali ispod praga | nije bolji od A (B − A = −0,25 / −0,41 pp); trening se ne prenosi na nove požare |
+
+- **Provjera ispravnosti:** na B=1 jedina jedinica ide u 0 h i šalje je pravilo, pa su A i B tada
+  isto što i `downwind`. Mjerenje to potvrđuje na svih 328 slučajeva, za svih 10 modela, pa B=1
+  nije test nego dokaz da kod radi kako je zamišljeno. Zato su primarni testovi na B=2 i B=4.
+- **Ukratko:** pomogla je podjela posla između pravila i agenta (A), a ne više treninga (B).
 
 | Primarni test (Holm preko 4) | Politika | `downwind` | Razlika | 95% interval | Holm p | Prolazi |
 |---|---:|---:|---:|---|---:|:---:|
