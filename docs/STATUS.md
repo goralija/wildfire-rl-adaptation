@@ -15,6 +15,21 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-13 — faza 2a završena (dopuna ADR-079); sljedeća je faza 2b
+
+- **Rezultat A (B=2):** hibrid 13,43% naspram `downwind` 12,53%, **+0,89 pp** [−0,09; +1,83],
+  p 0,047 (4p 0,19). **Prag nije prođen**, jer je prosjek < 1 pp i donja granica < 0.
+- **Rezultat A (B=4):** +0,60 pp [−0,36; +1,49]. Prag nije prođen.
+- **Opisno, u korist hibrida:**
+  - medijan +0,40 / +0,71 pp;
+  - bolji na 108 / 117 požara, a lošiji na 66 (sign test p 0,002 / 0,0002, bez korekcije);
+  - svih 10 seedova je iznad `downwind`.
+- **Sigurnost:** neinferiorna. Provjera B=1 prolazi (identično `downwind` na svih 328 slučajeva).
+- **Poređenje s ADR-077:** sam v3 agent je bio −1,65 pp, a hibrid s istim modelima je +0,89 pp.
+- **Sljedeće:** faza 2b (dotrening B, ~8–10 h) iz korisnikovog terminala, plan nepromijenjen.
+  Konačni Holm i ADR-080 dolaze poslije nje. Izvještaj:
+  [task-057-hybrid-A-v1](../reports/synthetic/task-057-hybrid-A-v1.json).
+
 ## 2026-12-12 (veče) — faza 1 završena (ADR-079); sljedeća je faza 2a
 
 - **ADR-079** preregistruje hibrid A (`downwind` u 0 h, zatim v3 agent, bez treninga) i dotrening

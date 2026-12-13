@@ -50,6 +50,7 @@ korišteni.
 | 10 | Analiza gubitaka | 12.12 | gubitak nose rijetki požari; prva odluka | da (opisno) | TASK_051_LOSS_ANALYSIS |
 | 11 | Plan dalje | 12.12 | faze A → B → sinteza → stvarni podaci | — | ADR-078, ROADMAP_AFTER_TASK051 |
 | 12 | TASK-057 faza 1: preregistracija A i B, T2 | 12.12 | plan zamrznut prije T2; T2 = 187 požara | da (okvir) | ADR-079, task-057-hybrid-v1, T2 manifest |
+| 13 | TASK-057 faza 2a: hibrid A na T2 | 12–13.12 | +0,89 pp (B=2), +0,60 pp (B=4); prag nije prođen; opisno bolji na većini požara | **da (rezultat)** | ADR-079 dopuna, task-057-hybrid-A-v1 |
 
 ## 1. Plan i freeze (ADR-071, ADR-072)
 
@@ -196,6 +197,23 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
   10.240 odluka, jer bi 10.240 > 10.000 dalo nula checkpointa.
 - **Novi kod:** `hybrid.py`, `run_task057_hybrid.py` i `train_chunked(model=...)` za nastavak
   učitanog modela.
+
+## 13. TASK-057 faza 2a — hibrid A na T2 (dopuna ADR-079)
+
+- **Run:** 57 poslova za 3,6 h iz korisnikovog terminala. Radnici su držali ~1,9 GB svaki, a
+  slobodno je ostalo ~2,7 GB; bez prekida.
+- **Provjera B=1:** hibrid je identičan `downwind` na svih 328 slučajeva, pa kod radi kako je
+  zamišljeno.
+- **Negativno (primarno):** A ne prolazi prag ni na B=2 (+0,89 pp, CI [−0,09; +1,83], p 0,047, 4p
+  0,19) ni na B=4 (+0,60 pp). Prosjek je ispod 1 pp, a donja granica ispod 0.
+- **Pozitivno (opisno, nije test):**
+  - prvi put je na novom test skupu politika s agentom iznad `downwind` na svih 10 seedova;
+  - hibrid je bolji na 108 (B=2) i 117 (B=4) od 187 požara, a lošiji na 66;
+  - medijan je +0,40 i +0,71 pp;
+  - sigurnost je jednaka pravilu.
+- **Šta to znači:** uklanjanje prve odluke iz ruku agenta je pretvorilo −1,65 pp (ADR-077, drugi
+  test skup) u mali, dosljedan plus. To potvrđuje analizu gubitaka, ali efekat je ispod
+  preregistrovanog praga.
 
 ## Bugovi, prekidi i infrastruktura
 

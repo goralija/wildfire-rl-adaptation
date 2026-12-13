@@ -2484,3 +2484,48 @@ terminala (prvi pokušaj u Claude Code-u je ugašen zbog malo RAM-a prije ikakvo
 - Procjena za 2a s 328 slučajeva: ~18.700 epizoda, ~3,5–4,7 h na 3 radnika.
 - **Uslov prelaska faze 1 je ispunjen:** ADR-079 i config su commitani prije gradnje T2 i prije
   ocjene, testovi prolaze, T2 ima tačno 187 požara, a broj i hashovi su zapisani.
+
+### ADR-079 dopuna — faza 2a: rezultat hibrida A na T2 (2026-12-13)
+
+**Status:** rezultat po zamrznutom planu, bez ikakve promjene. Config `c178fe9e…`, kod `6431a388`;
+T2 ima 187 požara i 328 slučajeva. Run je išao iz korisnikovog terminala: 57/57 poslova, 3,6 h.
+[Izvještaj](../../reports/synthetic/task-057-hybrid-A-v1.json).
+
+**Provjera ispravnosti B=1: prolazi.** Na svih 328 slučajeva i za svih 10 seedova hibrid daje isto
+što i `downwind` (`downwind` je svuda poslao jedinicu u 0 h). A − `downwind` na B=1 je tačno 0.
+
+**Primarni testovi A** (konačni Holm preko 4 dolazi s B u ADR-080; 4p je njegova gornja granica):
+
+| Test | A | `downwind` | Prosjek | 95% CI | p (sirovi) | 4p | Prolazi |
+|---|---:|---:|---:|---|---:|---:|:---:|
+| A − `downwind`, B=2 | 13,43% | 12,53% | **+0,89 pp** | [−0,09; +1,83] | 0,047 | 0,19 | ne |
+| A − `downwind`, B=4 | 14,98% | 14,38% | **+0,60 pp** | [−0,36; +1,49] | 0,18 | 0,73 | ne |
+
+- **A ne prolazi preregistrovani prag ni na B=2 ni na B=4.** Taj ishod ne zavisi od B: prosjek
+  je ispod 1 pp, a donja granica intervala je ispod 0. Bootstrap ne zavisi od Holma, pa A ne može
+  proći ni u ADR-080.
+- **Uvijek prijavljene mjere (opisno, ne odlučuju):**
+
+  | | B=2 | B=4 |
+  |---|---:|---:|
+  | medijan | +0,40 pp | +0,71 pp |
+  | bolji / lošiji / isti požari | 108 / 66 / 13 | 117 / 66 / 4 |
+  | udio pobjeda | 58% | 63% |
+  | sign test (egzaktni, bez korekcije) | p 0,002 | p 0,0002 |
+  | prosjek bez najvećeg požara | +1,17 pp | +0,80 pp |
+  | raspon po seedovima | +0,38 do +1,62 pp | +0,07 do +1,25 pp |
+
+  Svih 10 seedova je iznad `downwind` na oba budžeta. Hibrid je bolji na znatno više požara nego
+  što je lošiji. Broj pobjeda nije bio primarna mjera, pa se ovo ne prikazuje kao prolaz testa.
+- **Sigurnost: neinferiorna.** Bliski susreti su +0,014 (B=2) i +0,048 (B=4) po epizodi; gornje
+  granice 0,04 i 0,10 su ispod 0,25. Nijedna jedinica nije izgubljena.
+- **Ponašanje:** u 12 h agent u ~24% epizoda bira isti sektor kao `downwind`, a u ostalima drugi.
+- **Poređenje s ADR-077 (opisno, drugi test skup):** v3 agent sam je na B=2 bio −1,65 pp ispod
+  `downwind`, a hibrid s istim modelima je +0,89 pp. Prepuštanje prve odluke pravilu je uklonilo
+  gubitak i dalo mali, dosljedan dobitak, ali ispod praga od 1 pp. To odgovara analizi gubitaka;
+  B i dalje ima smisla, jer agent u 12 h vidi stanja na koja nije treniran.
+- **Ostala pravila (B=2):** sektori 5,1–8,5%, `downwind` 12,5% (najbolje pravilo). B4 − B1 je
+  +5,1 pp za A i +4,5 pp za `downwind`.
+
+**Posljedica po planu:** faza 2b (dotrening B) ide bez ikakve promjene plana, na T2. Konačni Holm
+preko 4 testa i odluka za B su u ADR-080.

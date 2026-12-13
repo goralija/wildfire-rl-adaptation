@@ -101,6 +101,10 @@ test se uvijek prijavljuju. Checkpoint za B je svakih 2.560 odluka, jer 10.240 >
 
 ## Faza 2a — opcija A na T2 (~2–3 h računanja, bez treninga)
 
+**Stanje (2026-12-13): završeno** (dopuna ADR-079, 3,6 h). A − `downwind`: +0,89 pp na B=2
+[−0,09; +1,83] i +0,60 pp na B=4. Prag nije prođen, ali je A opisno bolji na 108 i 117 od 187
+požara. Provjera B=1 prolazi, a sigurnost je neinferiorna. B se radi po planu, bez promjene.
+
 - **Šta:** hibrid A (10 seedova) i 9 pravila na T2, na B=1, 2 i 4.
 - **Ishod:** izvještaj `reports/synthetic/task-057-hybrid-A-v1.json` i dopuna ADR-079 s rezultatom.
 - **Uslov prelaska na 2b:** A je izvedena i zapisana točno po planu, bez obzira na rezultat. B se
