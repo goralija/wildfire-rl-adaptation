@@ -1,5 +1,11 @@
 # Promjene baze znanja
 
+## 2026-12-13: faza 3, sinteza (TASK-009)
+
+Dodani su [završni izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), `scripts/plot_task057_synthesis.py`,
+6 SVG grafikona, tabela brojeva i poster (HTML, PDF) u `reports/figures/`. Osvježeni su STATUS,
+NEXT_SESSION, BACKLOG, ROADMAP, historija, indeksi i ulazni fajlovi.
+
 ## 2026-12-13: TASK-057 faze 1, 2a i 2b (ADR-079, ADR-080)
 
 Dodani su `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`, `tests/test_hybrid.py`,

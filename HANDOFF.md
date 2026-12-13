@@ -7,7 +7,8 @@ title: Handoff za nastavak projekta
 Stanje **2026-12-13**: faze 1, 2a i 2b iz ADR-078 su završene (ADR-079, ADR-080; TASK-057, PR #34
 složen na #33). Na test skupu T2 (187 požara) ni hibrid A ni dotrening B ne prolaze preregistrovani
 prag (A +0,89 / +0,60 pp, B +0,64 / +0,19 pp na B=2 / B=4), a opisno su bolji od `downwind` na
-57–63% požara. Sljedeće je faza 3 (sinteza), pa odluka tima o fazi 4. Nijedan run nije aktivan;
+57–63% požara. Faza 3 je gotova ([izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), grafikoni i poster u
+`reports/figures/`); sljedeća je odluka tima o fazi 4. Nijedan run nije aktivan;
 lokalni podaci su u `.local/task-057/run-1/` (T2, checkpointi B, logovi). T3 (77000+) je netaknut.
 
 Ranije stanje **2026-12-12**: TASK-051 je završen (ADR-077), a plan dalje je ADR-078 i

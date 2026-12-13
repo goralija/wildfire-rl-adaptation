@@ -16,7 +16,8 @@ Phase 1 done (ADR-079: hybrid A and fine-tune B pre-registered; T2 built, 187 fi
 reports/synthetic/task-057-t2-manifest.json). Phase 2a done (ADR-079 addendum: A +0.89 pp at B=2,
 +0.60 pp at B=4, threshold not met; better on 108/117 of 187 fires, descriptive). Phase 2b done (ADR-080: none of the 4
 primary tests passes after Holm; B does not add to A; A and B better than downwind on 57-63% of fires,
-descriptive). Next: phase 3 synthesis (TASK-009), then the team decides on phase 4.
+descriptive). Phase 3 done (docs/research/FINAL_REPORT_SYNTHETIC.md, figures and poster in reports/figures/).
+Next: the team decides on phase 4 (real TRAIN; the threshold was not met, so it needs an explicit reason).
 PRs #30 -> #31 -> #32 -> #33 -> #34 stay open (stacked).
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the

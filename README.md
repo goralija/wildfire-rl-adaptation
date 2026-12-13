@@ -12,7 +12,8 @@ uz posebno ispitivanje zaštite prioritetnih područja.
 skupu T2 (187 sintetičkih požara) hibrid u kojem prvu jedinicu šalje `downwind`, a dalje odlučuje
 v3 agent, je +0,89 pp (B=2) i +0,60 pp (B=4) iznad `downwind`. Dotrening B daje +0,64 / +0,19 pp.
 Nijedan od 4 preregistrovana testa ne prolazi prag od 1 pp; opisno su oba bolja na 57–63% požara.
-Sljedeća je sinteza (faza 3). Ranije:
+Sinteza je gotova: [završni izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), grafikoni i poster
+u `reports/figures/`. Sljedeća je odluka tima o stvarnim podacima (faza 4). Ranije:
 
 **Stanje (2026-12-12):** plan dalje je u [ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md)
 (ADR-078), a sljedeće je faza 1. TASK-051 je završen (ADR-077). Na novim požarima PPO agent s

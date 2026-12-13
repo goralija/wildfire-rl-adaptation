@@ -4,6 +4,17 @@ title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
 ---
 # Naredni korak
 
+## 2026-12-13 (kasnije) — odluka tima o fazi 4
+
+Faza 3 je gotova ([izvještaj](research/FINAL_REPORT_SYNTHETIC.md), grafikoni i poster u
+`reports/figures/`). Prije bilo čega dalje tim odlučuje:
+1. **Faza 4 (stvarni FEDS TRAIN, TASK-052) da ili ne.** Ako da: zapisati razlog u novi ADR, jer
+   prag ADR-079 nije prođen. Zatim preregistracija adaptera FEDS → `LineCase` i politike (hibrid A
+   ili `downwind`).
+2. **Ako ne:** projekat se zaključuje sintetičkim nalazom; merge lanca #30 → #34 radi Harun.
+3. Ostale ideje (učenik s tablicama akcija za drugu odluku, bogatije opažanje) traže novi plan i
+   T3.
+
 ## 2026-12-13 — faza 3: sinteza (TASK-009), zatim odluka tima o fazi 4
 
 Faze 2a i 2b su završene (ADR-079 dopuna, ADR-080): A i B nisu prošli prag, a opisno su iznad

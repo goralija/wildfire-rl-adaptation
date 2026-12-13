@@ -11,6 +11,7 @@
 - [TASK-051 tačka povratka v2](TASK_051_RESTORE_V2.md) - 2026-12-09: kako se vratiti na stanje u kojem agent dostiže `downwind` (tag `task051-v2-downwind-level`, checkpointi, komande).
 - [TASK-051 analiza gubitaka](TASK_051_LOSS_ANALYSIS.md) - 2026-12-12, opisno: agent gubi na rijetkim požarima gdje `downwind` pogađa tačno; prvu jedinicu u 75% slučajeva šalje u drugi, najčešće susjedni sektor.
 - [TASK-051 historija](TASK_051_HISTORY.md) - 2026-12-12: hronološki zapis cijelog TASK-051, pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi i lekcije.
+- [Završni izvještaj, sintetički dio](FINAL_REPORT_SYNTHETIC.md) - TASK-009, 2026-12-13: cijela priča ADR-071–080 (v1 → v3, provjera signala, test 1, analiza gubitaka, hibrid A i dotrening B na T2), grafikoni u `reports/figures/`, poster i ograde.
 - [Plan poslije TASK-051](ROADMAP_AFTER_TASK051.md) - ADR-078, stanje faza ažurirano 2026-12-13 (faze 1, 2a, 2b završene; ADR-079/080: hibrid A i dotrening B na T2 ne prolaze prag, opisno bolji na 57–63% požara): faze A → B → sinteza → stvarni TRAIN → VALIDATION → TEST 2024, s uslovima prelaska; test skupovi od 187 požara.
 - [Izbor platforme](PLATFORM_CHOICE.md) - TASK-055/ADR-070: sva mjerenja `timed` naspram `dispatch` i razlog za `dispatch`.
 - [CA naspram SimFire-a](CA_VS_SIMFIRE_EVIDENCE.md) - TASK-056: postojeći dokazi, ograde i plan poštenog TRAIN mjerenja.

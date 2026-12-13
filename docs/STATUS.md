@@ -15,6 +15,17 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-13 (kasnije) — faza 3 završena (TASK-009); čeka se odluka tima o fazi 4
+
+- **[Završni izvještaj](research/FINAL_REPORT_SYNTHETIC.md):** cijela priča ADR-071–080, sa svim
+  pokušajima, rezultatima i ogradama.
+- **Grafikoni** (`reports/figures/task057-fig1..6*.svg`, brojevi u `task057-synthesis-data.json`,
+  skripta `scripts/plot_task057_synthesis.py`): put v1 → hibrid, provjera signala, testovi po
+  budžetu, fine-tuning, gubici po požaru i broj pobjeda.
+- **Poster:** `reports/figures/task057-poster.html` i `task057-poster.pdf` (A0, položeno).
+- **Odluka tima o fazi 4 (stvarni TRAIN požari):** prag ADR-079 nije prođen, pa faza 4 ide samo uz
+  izričitu odluku tima s razlogom. Inače se projekat zaključuje sintetičkim nalazom.
+
 ## 2026-12-13 — faza 2b završena (ADR-080); sljedeća je faza 3 (sinteza)
 
 - **Primarno:** nijedan od 4 testa ne prolazi prag (Holm preko 4):

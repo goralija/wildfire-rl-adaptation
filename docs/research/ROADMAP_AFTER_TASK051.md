@@ -126,6 +126,11 @@ Konačni Holm preko 4: nijedan test ne prolazi. B − A je negativno. Opisno su 
 
 ## Faza 3 — sinteza: izvještaj, grafikoni, poster (TASK-009, ~4–6 h)
 
+**Stanje (2026-12-13): izvještaj, grafikoni i poster su gotovi**
+([izvještaj](FINAL_REPORT_SYNTHETIC.md); 6 SVG grafikona, tabela brojeva i poster u HTML i PDF u
+`reports/figures/`). **Uslov za fazu 4 nije ispunjen automatski:** A/B nisu prošli prag, pa faza 4
+traži izričitu odluku tima s razlogom.
+
 - **Šta:** cijela priča (TASK-051 i faza 2), svi pokušaji i ograde.
 - **Izvještaj sadrži:**
   - pitanje i simulator;

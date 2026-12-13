@@ -52,6 +52,7 @@ korišteni.
 | 12 | TASK-057 faza 1: preregistracija A i B, T2 | 12.12 | plan zamrznut prije T2; T2 = 187 požara | da (okvir) | ADR-079, task-057-hybrid-v1, T2 manifest |
 | 13 | TASK-057 faza 2a: hibrid A na T2 | 12–13.12 | +0,89 pp (B=2), +0,60 pp (B=4); prag nije prođen; opisno bolji na većini požara | **da (rezultat)** | ADR-079 dopuna, task-057-hybrid-A-v1 |
 | 14 | TASK-057 faza 2b: dotrening B na T2 | 13.12 | B +0,64 / +0,19 pp; nijedan od 4 testa ne prolazi (Holm); B − A negativno | **da (rezultat)** | ADR-080, task-057-hybrid-B-v1 |
+| 15 | Faza 3: sinteza (TASK-009) | 13.12 | izvještaj, 6 grafikona, poster | — | FINAL_REPORT_SYNTHETIC, reports/figures |
 
 ## Tok ideja i odluka (presjek poslije svakog koraka)
 
@@ -74,6 +75,7 @@ ishod mehanički slijedio kriterij zapisan prije mjerenja.
 | 12 | preregistracija A i B, T2 | plan prije podataka | po ADR-078; mjera i B=2/B=4 korisnik 2026-12-12 (ADR-079) | T2: 187 požara | 2a |
 | 13 | hibrid A na T2 | bez treninga | po planu (ADR-079 dopuna) | +0,89 / +0,60 pp; prag nije prođen; bolji na 108/117 od 187 | 2b po planu |
 | 14 | dotrening B na T2 | agent u A vidi stanja na koja nije treniran | po planu (ADR-080) | +0,64 / +0,19 pp; prag nije prođen; B − A negativno | sinteza, pa odluka tima o fazi 4 |
+| 15 | sinteza: izvještaj, grafikoni, poster | plan ADR-078 (faza 3 ide uvijek) | po planu | [FINAL_REPORT_SYNTHETIC](FINAL_REPORT_SYNTHETIC.md) | **odluka tima o fazi 4** |
 
 **Gdje su rezultati mjereni:**
 - **TRAIN (in-sample):** koraci 3, 4, 7, 8. Ovo je uloga „validacije“: biranje i provjera prije

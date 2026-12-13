@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="Razlika po požaru prema tome koliko downwind spasi, B=2"><title>Razlika po požaru prema tome koliko downwind spasi, B=2</title>
+<rect width="100%%" height="100%%" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Gdje se gubi: razlika po požaru prema uspjehu downwind (B=2)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Svaka tačka je jedan novi požar (prosjek varijanti i 10 agenata).</text>
+<line x1="80.0" y1="360.0" x2="460.0" y2="360.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="364.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-40</text>
+<line x1="80.0" y1="310.9" x2="460.0" y2="310.9" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="314.9" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-30</text>
+<line x1="80.0" y1="261.8" x2="460.0" y2="261.8" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="265.8" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-20</text>
+<line x1="80.0" y1="212.7" x2="460.0" y2="212.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="216.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-10</text>
+<line x1="80.0" y1="163.6" x2="460.0" y2="163.6" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="72.0" y="167.6" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0</text>
+<line x1="80.0" y1="114.5" x2="460.0" y2="114.5" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="118.5" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+10</text>
+<text x="80.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0%</text>
+<text x="175.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">20%</text>
+<text x="270.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">40%</text>
+<text x="365.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">60%</text>
+<text x="460.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">80%</text>
+<text x="270.0" y="80.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v3 agent sam (test 1)</text>
+<text x="270.0" y="398.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">downwind spasi (%)</text>
+<circle cx="88.5" cy="154.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.8%, razlika +1.96 pp</title></circle>
+<circle cx="351.4" cy="360.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 57.1%, razlika -42.35 pp</title></circle>
+<circle cx="164.5" cy="113.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 17.8%, razlika +10.28 pp</title></circle>
+<circle cx="85.6" cy="144.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.2%, razlika +3.96 pp</title></circle>
+<circle cx="89.3" cy="165.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.0%, razlika -0.45 pp</title></circle>
+<circle cx="132.1" cy="140.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.0%, razlika +4.82 pp</title></circle>
+<circle cx="89.4" cy="90.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.0%, razlika +15.49 pp</title></circle>
+<circle cx="80.0" cy="127.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +7.27 pp</title></circle>
+<circle cx="145.8" cy="160.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 13.9%, razlika +0.67 pp</title></circle>
+<circle cx="78.1" cy="121.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -0.4%, razlika +8.57 pp</title></circle>
+<circle cx="132.9" cy="148.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.1%, razlika +3.19 pp</title></circle>
+<circle cx="362.0" cy="180.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 59.4%, razlika -3.51 pp</title></circle>
+<circle cx="166.8" cy="216.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 18.3%, razlika -10.69 pp</title></circle>
+<circle cx="80.1" cy="157.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +1.17 pp</title></circle>
+<circle cx="138.8" cy="169.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 12.4%, razlika -1.10 pp</title></circle>
+<circle cx="146.7" cy="199.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.1%, razlika -7.40 pp</title></circle>
+<circle cx="72.1" cy="143.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -1.7%, razlika +4.11 pp</title></circle>
+<circle cx="92.3" cy="159.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.6%, razlika +0.95 pp</title></circle>
+<circle cx="98.4" cy="117.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.9%, razlika +9.32 pp</title></circle>
+<circle cx="179.6" cy="198.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 21.0%, razlika -7.11 pp</title></circle>
+<circle cx="126.9" cy="177.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 9.9%, razlika -2.74 pp</title></circle>
+<circle cx="192.4" cy="134.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 23.7%, razlika +5.87 pp</title></circle>
+<circle cx="126.3" cy="138.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 9.8%, razlika +5.15 pp</title></circle>
+<circle cx="109.2" cy="120.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.1%, razlika +8.70 pp</title></circle>
+<circle cx="93.9" cy="158.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.9%, razlika +0.98 pp</title></circle>
+<circle cx="174.7" cy="213.3" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 19.9%, razlika -10.12 pp</title></circle>
+<circle cx="134.6" cy="201.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.5%, razlika -7.75 pp</title></circle>
+<circle cx="98.4" cy="169.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.9%, razlika -1.28 pp</title></circle>
+<circle cx="70.4" cy="107.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -2.0%, razlika +11.35 pp</title></circle>
+<circle cx="80.1" cy="193.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika -5.98 pp</title></circle>
+<circle cx="113.8" cy="161.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 7.1%, razlika +0.39 pp</title></circle>
+<circle cx="98.4" cy="164.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.9%, razlika -0.23 pp</title></circle>
+<circle cx="227.6" cy="306.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 31.1%, razlika -29.16 pp</title></circle>
+<circle cx="80.0" cy="161.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.41 pp</title></circle>
+<circle cx="243.4" cy="168.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 34.4%, razlika -0.91 pp</title></circle>
+<circle cx="148.0" cy="150.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.3%, razlika +2.72 pp</title></circle>
+<circle cx="114.9" cy="188.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 7.3%, razlika -4.98 pp</title></circle>
+<circle cx="120.0" cy="142.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 8.4%, razlika +4.32 pp</title></circle>
+<circle cx="92.0" cy="130.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.5%, razlika +6.83 pp</title></circle>
+<circle cx="295.2" cy="214.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 45.3%, razlika -10.27 pp</title></circle>
+<circle cx="82.4" cy="157.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.5%, razlika +1.25 pp</title></circle>
+<circle cx="119.5" cy="172.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 8.3%, razlika -1.81 pp</title></circle>
+<circle cx="80.0" cy="162.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.28 pp</title></circle>
+<circle cx="127.4" cy="149.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 10.0%, razlika +2.87 pp</title></circle>
+<circle cx="85.9" cy="163.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.2%, razlika +0.02 pp</title></circle>
+<circle cx="109.7" cy="178.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.2%, razlika -2.95 pp</title></circle>
+<circle cx="85.1" cy="97.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.1%, razlika +13.52 pp</title></circle>
+<circle cx="413.8" cy="276.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 70.3%, razlika -23.03 pp</title></circle>
+<circle cx="258.6" cy="315.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 37.6%, razlika -31.01 pp</title></circle>
+<circle cx="84.7" cy="155.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.0%, razlika +1.74 pp</title></circle>
+<circle cx="156.1" cy="231.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 16.0%, razlika -13.87 pp</title></circle>
+<circle cx="80.0" cy="161.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.35 pp</title></circle>
+<circle cx="109.0" cy="109.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.1%, razlika +10.98 pp</title></circle>
+<circle cx="292.0" cy="204.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 44.6%, razlika -8.41 pp</title></circle>
+<circle cx="241.0" cy="229.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 33.9%, razlika -13.43 pp</title></circle>
+<circle cx="157.5" cy="171.6" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 16.3%, razlika -1.63 pp</title></circle>
+<line x1="500.0" y1="360.0" x2="880.0" y2="360.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="492.0" y="364.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-40</text>
+<line x1="500.0" y1="310.9" x2="880.0" y2="310.9" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="492.0" y="314.9" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-30</text>
+<line x1="500.0" y1="261.8" x2="880.0" y2="261.8" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="492.0" y="265.8" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-20</text>
+<line x1="500.0" y1="212.7" x2="880.0" y2="212.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="492.0" y="216.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-10</text>
+<line x1="500.0" y1="163.6" x2="880.0" y2="163.6" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="492.0" y="167.6" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0</text>
+<line x1="500.0" y1="114.5" x2="880.0" y2="114.5" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="492.0" y="118.5" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+10</text>
+<text x="500.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0%</text>
+<text x="595.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">20%</text>
+<text x="690.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">40%</text>
+<text x="785.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">60%</text>
+<text x="880.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">80%</text>
+<text x="690.0" y="80.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">hibrid A (T2)</text>
+<text x="690.0" y="398.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">downwind spasi (%)</text>
+<circle cx="499.6" cy="161.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -0.1%, razlika +0.35 pp</title></circle>
+<circle cx="507.3" cy="150.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.5%, razlika +2.76 pp</title></circle>
+<circle cx="529.0" cy="149.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.1%, razlika +2.88 pp</title></circle>
+<circle cx="606.3" cy="159.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 22.4%, razlika +0.81 pp</title></circle>
+<circle cx="500.0" cy="163.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.12 pp</title></circle>
+<circle cx="710.4" cy="178.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 44.3%, razlika -3.09 pp</title></circle>
+<circle cx="504.1" cy="158.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.9%, razlika +1.11 pp</title></circle>
+<circle cx="559.1" cy="123.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 12.4%, razlika +8.10 pp</title></circle>
+<circle cx="500.0" cy="153.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +2.03 pp</title></circle>
+<circle cx="528.7" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.0%, razlika +0.01 pp</title></circle>
+<circle cx="549.1" cy="158.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 10.3%, razlika +0.97 pp</title></circle>
+<circle cx="500.0" cy="149.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +2.96 pp</title></circle>
+<circle cx="511.8" cy="156.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.5%, razlika +1.50 pp</title></circle>
+<circle cx="505.0" cy="117.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.1%, razlika +9.47 pp</title></circle>
+<circle cx="514.4" cy="164.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.0%, razlika -0.25 pp</title></circle>
+<circle cx="446.9" cy="180.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -11.2%, razlika -3.43 pp</title></circle>
+<circle cx="580.2" cy="176.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 16.9%, razlika -2.69 pp</title></circle>
+<circle cx="517.3" cy="100.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.6%, razlika +12.86 pp</title></circle>
+<circle cx="531.0" cy="174.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.5%, razlika -2.12 pp</title></circle>
+<circle cx="511.6" cy="163.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.5%, razlika +0.07 pp</title></circle>
+<circle cx="501.4" cy="151.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.3%, razlika +2.56 pp</title></circle>
+<circle cx="526.3" cy="164.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.5%, razlika -0.21 pp</title></circle>
+<circle cx="475.3" cy="97.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -5.2%, razlika +13.57 pp</title></circle>
+<circle cx="506.7" cy="165.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.4%, razlika -0.31 pp</title></circle>
+<circle cx="500.0" cy="157.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +1.22 pp</title></circle>
+<circle cx="657.6" cy="158.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 33.2%, razlika +0.99 pp</title></circle>
+<circle cx="507.0" cy="164.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.5%, razlika -0.17 pp</title></circle>
+<circle cx="501.0" cy="155.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.2%, razlika +1.60 pp</title></circle>
+<circle cx="646.2" cy="155.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 30.8%, razlika +1.58 pp</title></circle>
+<circle cx="503.8" cy="156.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.8%, razlika +1.53 pp</title></circle>
+<circle cx="500.0" cy="157.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +1.31 pp</title></circle>
+<circle cx="859.4" cy="154.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 75.7%, razlika +1.89 pp</title></circle>
+<circle cx="655.6" cy="137.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 32.8%, razlika +5.38 pp</title></circle>
+<circle cx="527.8" cy="125.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.9%, razlika +7.74 pp</title></circle>
+<circle cx="747.8" cy="142.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 52.2%, razlika +4.21 pp</title></circle>
+<circle cx="483.2" cy="128.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -3.5%, razlika +7.10 pp</title></circle>
+<circle cx="534.8" cy="172.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 7.3%, razlika -1.88 pp</title></circle>
+<circle cx="555.7" cy="127.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.7%, razlika +7.41 pp</title></circle>
+<circle cx="497.9" cy="166.3" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -0.4%, razlika -0.55 pp</title></circle>
+<circle cx="500.0" cy="145.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +3.77 pp</title></circle>
+<circle cx="515.5" cy="166.6" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.3%, razlika -0.60 pp</title></circle>
+<circle cx="553.2" cy="150.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.2%, razlika +2.73 pp</title></circle>
+<circle cx="504.9" cy="150.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.0%, razlika +2.61 pp</title></circle>
+<circle cx="618.4" cy="178.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 24.9%, razlika -3.07 pp</title></circle>
+<circle cx="606.4" cy="154.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 22.4%, razlika +1.91 pp</title></circle>
+<circle cx="450.2" cy="167.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -10.5%, razlika -0.71 pp</title></circle>
+<circle cx="520.7" cy="157.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 4.4%, razlika +1.17 pp</title></circle>
+<circle cx="513.8" cy="156.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.9%, razlika +1.43 pp</title></circle>
+<circle cx="500.1" cy="155.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +1.77 pp</title></circle>
+<circle cx="459.3" cy="131.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -8.6%, razlika +6.58 pp</title></circle>
+<circle cx="527.4" cy="171.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.8%, razlika -1.64 pp</title></circle>
+<circle cx="763.3" cy="168.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 55.4%, razlika -1.05 pp</title></circle>
+<circle cx="509.9" cy="154.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.1%, razlika +1.88 pp</title></circle>
+<circle cx="562.9" cy="128.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 13.2%, razlika +7.20 pp</title></circle>
+<circle cx="725.4" cy="215.3" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 47.4%, razlika -10.52 pp</title></circle>
+<circle cx="554.9" cy="110.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.6%, razlika +10.76 pp</title></circle>
+<circle cx="497.1" cy="154.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -0.6%, razlika +1.80 pp</title></circle>
+<circle cx="495.4" cy="127.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -1.0%, razlika +7.37 pp</title></circle>
+<circle cx="501.8" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.4%, razlika +0.00 pp</title></circle>
+<circle cx="611.9" cy="208.6" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 23.5%, razlika -9.15 pp</title></circle>
+<circle cx="680.8" cy="195.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 38.1%, razlika -6.55 pp</title></circle>
+<circle cx="781.2" cy="209.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 59.2%, razlika -9.41 pp</title></circle>
+<circle cx="703.1" cy="167.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 42.8%, razlika -0.86 pp</title></circle>
+<circle cx="516.1" cy="153.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.4%, razlika +2.03 pp</title></circle>
+<circle cx="503.1" cy="110.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.6%, razlika +10.79 pp</title></circle>
+<circle cx="500.0" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.00 pp</title></circle>
+<circle cx="567.7" cy="134.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.2%, razlika +5.90 pp</title></circle>
+<circle cx="545.8" cy="188.4" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 9.7%, razlika -5.05 pp</title></circle>
+<circle cx="511.2" cy="163.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.3%, razlika +0.10 pp</title></circle>
+<circle cx="515.2" cy="179.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.2%, razlika -3.17 pp</title></circle>
+<circle cx="545.1" cy="164.6" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 9.5%, razlika -0.20 pp</title></circle>
+<circle cx="530.5" cy="173.3" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.4%, razlika -1.97 pp</title></circle>
+<circle cx="512.7" cy="141.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.7%, razlika +4.58 pp</title></circle>
+<circle cx="514.3" cy="174.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.0%, razlika -2.27 pp</title></circle>
+<circle cx="525.6" cy="139.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.4%, razlika +4.98 pp</title></circle>
+<circle cx="553.3" cy="170.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.2%, razlika -1.32 pp</title></circle>
+<circle cx="541.6" cy="194.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 8.8%, razlika -6.35 pp</title></circle>
+<circle cx="506.0" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.3%, razlika +0.00 pp</title></circle>
+<circle cx="610.7" cy="163.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 23.3%, razlika -0.03 pp</title></circle>
+<circle cx="500.5" cy="159.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.1%, razlika +0.90 pp</title></circle>
+<circle cx="512.9" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.7%, razlika +0.00 pp</title></circle>
+<circle cx="570.4" cy="165.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.8%, razlika -0.31 pp</title></circle>
+<circle cx="593.8" cy="161.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 19.7%, razlika +0.47 pp</title></circle>
+<circle cx="743.2" cy="360.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 51.2%, razlika -50.76 pp</title></circle>
+<circle cx="499.9" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -0.0%, razlika +0.01 pp</title></circle>
+<circle cx="536.8" cy="166.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 7.7%, razlika -0.53 pp</title></circle>
+<circle cx="500.1" cy="163.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika -0.06 pp</title></circle>
+<circle cx="506.5" cy="151.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.4%, razlika +2.40 pp</title></circle>
+<circle cx="581.9" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 17.2%, razlika +0.00 pp</title></circle>
+<circle cx="585.9" cy="181.4" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 18.1%, razlika -3.62 pp</title></circle>
+<circle cx="508.7" cy="157.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.8%, razlika +1.16 pp</title></circle>
+<circle cx="517.6" cy="137.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.7%, razlika +5.30 pp</title></circle>
+<circle cx="500.9" cy="163.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.2%, razlika +0.02 pp</title></circle>
+<circle cx="511.7" cy="173.6" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.5%, razlika -2.03 pp</title></circle>
+<circle cx="605.4" cy="161.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 22.2%, razlika +0.35 pp</title></circle>
+<circle cx="528.0" cy="166.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.9%, razlika -0.57 pp</title></circle>
+<circle cx="591.1" cy="116.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 19.2%, razlika +9.69 pp</title></circle>
+<circle cx="609.9" cy="189.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 23.1%, razlika -5.32 pp</title></circle>
+<circle cx="500.0" cy="162.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.26 pp</title></circle>
+<circle cx="500.0" cy="149.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +2.85 pp</title></circle>
+<circle cx="517.1" cy="160.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.6%, razlika +0.57 pp</title></circle>
+<circle cx="502.4" cy="131.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.5%, razlika +6.59 pp</title></circle>
+<circle cx="676.0" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 37.1%, razlika +0.00 pp</title></circle>
+<circle cx="532.7" cy="152.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.9%, razlika +2.34 pp</title></circle>
+<circle cx="552.5" cy="156.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.1%, razlika +1.51 pp</title></circle>
+<circle cx="500.4" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.1%, razlika +0.00 pp</title></circle>
+<circle cx="500.2" cy="158.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +1.15 pp</title></circle>
+<circle cx="550.0" cy="163.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 10.5%, razlika -0.06 pp</title></circle>
+<circle cx="510.3" cy="174.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 2.2%, razlika -2.27 pp</title></circle>
+<circle cx="832.1" cy="167.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 69.9%, razlika -0.74 pp</title></circle>
+<circle cx="539.6" cy="186.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 8.3%, razlika -4.59 pp</title></circle>
+<circle cx="432.4" cy="90.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -14.2%, razlika +22.85 pp</title></circle>
+<circle cx="508.9" cy="102.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.9%, razlika +12.43 pp</title></circle>
+<circle cx="548.2" cy="183.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 10.1%, razlika -3.95 pp</title></circle>
+<circle cx="779.7" cy="123.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 58.9%, razlika +8.11 pp</title></circle>
+<circle cx="761.3" cy="154.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 55.0%, razlika +1.94 pp</title></circle>
+<circle cx="648.2" cy="173.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 31.2%, razlika -1.93 pp</title></circle>
+<circle cx="569.8" cy="183.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.7%, razlika -4.08 pp</title></circle>
+<circle cx="640.2" cy="133.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 29.5%, razlika +6.20 pp</title></circle>
+<circle cx="520.0" cy="157.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 4.2%, razlika +1.23 pp</title></circle>
+<circle cx="619.5" cy="164.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 25.2%, razlika -0.10 pp</title></circle>
+<circle cx="495.2" cy="156.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -1.0%, razlika +1.48 pp</title></circle>
+<circle cx="553.3" cy="160.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 11.2%, razlika +0.63 pp</title></circle>
+<circle cx="516.8" cy="159.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.5%, razlika +0.88 pp</title></circle>
+<circle cx="686.9" cy="162.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 39.4%, razlika +0.28 pp</title></circle>
+<circle cx="525.6" cy="176.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.4%, razlika -2.54 pp</title></circle>
+<circle cx="518.5" cy="164.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.9%, razlika -0.24 pp</title></circle>
+<circle cx="560.9" cy="152.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 12.8%, razlika +2.32 pp</title></circle>
+<circle cx="592.8" cy="129.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 19.5%, razlika +6.99 pp</title></circle>
+<circle cx="500.0" cy="163.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.07 pp</title></circle>
+<circle cx="535.0" cy="161.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 7.4%, razlika +0.42 pp</title></circle>
+<circle cx="602.0" cy="160.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 21.5%, razlika +0.56 pp</title></circle>
+<circle cx="546.5" cy="165.6" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 9.8%, razlika -0.39 pp</title></circle>
+<circle cx="508.6" cy="170.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.8%, razlika -1.30 pp</title></circle>
+<circle cx="500.0" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.00 pp</title></circle>
+<circle cx="505.8" cy="163.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.2%, razlika +0.13 pp</title></circle>
+<circle cx="528.7" cy="200.3" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.0%, razlika -7.47 pp</title></circle>
+<circle cx="524.6" cy="90.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.2%, razlika +18.40 pp</title></circle>
+<circle cx="546.5" cy="154.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 9.8%, razlika +1.82 pp</title></circle>
+<circle cx="517.2" cy="101.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.6%, razlika +12.57 pp</title></circle>
+<circle cx="545.7" cy="144.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 9.6%, razlika +3.94 pp</title></circle>
+<circle cx="499.9" cy="161.7" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -0.0%, razlika +0.40 pp</title></circle>
+<circle cx="643.0" cy="153.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 30.1%, razlika +2.09 pp</title></circle>
+<circle cx="774.8" cy="168.8" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 57.8%, razlika -1.05 pp</title></circle>
+<circle cx="592.2" cy="182.3" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 19.4%, razlika -3.80 pp</title></circle>
+<circle cx="646.8" cy="116.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 30.9%, razlika +9.53 pp</title></circle>
+<circle cx="425.8" cy="124.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -15.6%, razlika +7.99 pp</title></circle>
+<circle cx="790.0" cy="174.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 61.1%, razlika -2.26 pp</title></circle>
+<circle cx="629.4" cy="172.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 27.2%, razlika -1.88 pp</title></circle>
+<circle cx="505.3" cy="128.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.1%, razlika +7.16 pp</title></circle>
+<circle cx="590.3" cy="155.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 19.0%, razlika +1.69 pp</title></circle>
+<circle cx="565.5" cy="148.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 13.8%, razlika +3.14 pp</title></circle>
+<circle cx="523.6" cy="144.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 5.0%, razlika +3.83 pp</title></circle>
+<circle cx="500.7" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.1%, razlika +0.00 pp</title></circle>
+<circle cx="598.5" cy="244.7" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 20.7%, razlika -16.52 pp</title></circle>
+<circle cx="774.0" cy="169.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 57.7%, razlika -1.14 pp</title></circle>
+<circle cx="529.8" cy="150.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.3%, razlika +2.77 pp</title></circle>
+<circle cx="504.5" cy="157.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.0%, razlika +1.26 pp</title></circle>
+<circle cx="517.7" cy="169.6" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.7%, razlika -1.21 pp</title></circle>
+<circle cx="503.0" cy="151.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.6%, razlika +2.53 pp</title></circle>
+<circle cx="502.5" cy="157.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.5%, razlika +1.34 pp</title></circle>
+<circle cx="671.5" cy="137.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 36.1%, razlika +5.42 pp</title></circle>
+<circle cx="603.3" cy="252.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 21.7%, razlika -18.01 pp</title></circle>
+<circle cx="522.2" cy="183.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 4.7%, razlika -3.97 pp</title></circle>
+<circle cx="570.9" cy="165.1" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.9%, razlika -0.29 pp</title></circle>
+<circle cx="507.4" cy="128.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.6%, razlika +7.14 pp</title></circle>
+<circle cx="447.7" cy="135.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -11.0%, razlika +5.81 pp</title></circle>
+<circle cx="500.0" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.00 pp</title></circle>
+<circle cx="501.8" cy="120.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.4%, razlika +8.86 pp</title></circle>
+<circle cx="568.3" cy="158.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.4%, razlika +1.06 pp</title></circle>
+<circle cx="500.0" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika +0.00 pp</title></circle>
+<circle cx="567.0" cy="213.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.1%, razlika -10.10 pp</title></circle>
+<circle cx="583.0" cy="193.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 17.5%, razlika -5.97 pp</title></circle>
+<circle cx="773.3" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 57.5%, razlika +0.00 pp</title></circle>
+<circle cx="582.9" cy="163.4" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 17.4%, razlika +0.06 pp</title></circle>
+<circle cx="746.3" cy="189.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 51.9%, razlika -5.27 pp</title></circle>
+<circle cx="574.7" cy="204.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 15.7%, razlika -8.21 pp</title></circle>
+<circle cx="500.1" cy="166.2" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.0%, razlika -0.51 pp</title></circle>
+<circle cx="740.0" cy="163.6" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 50.5%, razlika +0.00 pp</title></circle>
+<circle cx="508.2" cy="159.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.7%, razlika +0.78 pp</title></circle>
+<circle cx="505.4" cy="149.2" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.1%, razlika +2.94 pp</title></circle>
+<circle cx="517.4" cy="165.5" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 3.7%, razlika -0.39 pp</title></circle>
+<circle cx="718.4" cy="162.8" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 46.0%, razlika +0.17 pp</title></circle>
+<circle cx="686.0" cy="147.3" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 39.2%, razlika +3.34 pp</title></circle>
+<circle cx="566.4" cy="114.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.0%, razlika +9.92 pp</title></circle>
+<circle cx="500.3" cy="164.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.1%, razlika -0.26 pp</title></circle>
+<circle cx="538.4" cy="124.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 8.1%, razlika +7.97 pp</title></circle>
+<text x="24.0" y="415.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Plava = politika bolja, crvena = lošija; y u pp, isti raspon u oba panela. Tačke ispod −40 pp su na donjoj ivici (2 lijevo: do −42; 3 desno: do −51).</text>
+</svg>
