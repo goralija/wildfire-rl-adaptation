@@ -266,6 +266,18 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - **Lekcija:** jedini korisni zahvat je bio strukturni (ko donosi prvu odluku), a ne više treninga.
   Efekat od ~0,5–0,9 pp je stvaran po broju pobjeda, ali ispod praga od 1 pp koji je tim zadao.
 
+## 15. Faza 3 i usklađivanje s početnim planom (2026-12-13/14)
+
+- **Urađeno:** [završni izvještaj](FINAL_REPORT_SYNTHETIC.md), 6 grafikona i poster;
+  [preostali posao](PROJECT_REMAINING_WORK.md) (MD i PDF).
+- **Provjera prema [protokolu](PROTOCOL.md):** RQ-001 / H1 je odgovoreno u simulatoru, a svako
+  odstupanje (platforma, budžeti {1, 2, 4}) ima ADR. **Negativno za plan:** RQ-002 / H2
+  (TASK-007) je u planu od 2026-12-06 bio stavka „oko 1 dan", ali nije ušao u faze ADR-078 i
+  izvještaj ga nije spominjao. Sada je zapisan kao otvoren, uz opcije i razloge.
+- **Merge:** uz Harunovu dozvolu lanac #30 → #34 je spojen u `main` redom, merge commitom.
+- **Lekcija:** kad se pravi novi plan faza, treba provjeriti da pokriva sva pitanja iz protokola
+  ili izričito zapisati koje ne pokriva.
+
 ## Bugovi, prekidi i infrastruktura
 
 | Događaj | Uzrok | Posljedica i rješenje |

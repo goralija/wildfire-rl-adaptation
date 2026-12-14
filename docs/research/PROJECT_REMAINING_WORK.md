@@ -14,7 +14,7 @@ sources:
 ---
 # Šta je ostalo do kraja projekta i od čega zavisi
 
-Stanje: 2026-12-13, poslije faze 3 (ADR-078 plan). PDF verzija:
+Stanje: 2026-12-13, poslije faze 3 (ADR-078 plan); dopunjeno 2026-12-14 (merge, detaljan plan). PDF verzija:
 `reports/figures/project-remaining-work.pdf`.
 
 ## 1. Početni plan u jednoj rečenici po stavci
@@ -62,7 +62,7 @@ Iz [protokola](PROTOCOL.md):
 | 5 | Faza 6: TEST 2024, jednom, na kraju | Faza 5 zapisana; tim odluči da ide na konačni test | ~0,5 dana | tim |
 | 6 | **Odluka o TASK-007** (RQ-002 / H2, prioritetna područja) | odluka tima: uraditi mali preregistrovani eksperiment ili zapisati da RQ-002 nije adresirano | odluka; rad ~1 dan | tim |
 | 7 | TASK-056 (CA naspram SimFire-a) | opciono, nezavisno; odluka tima | ~1 dan | tim |
-| 8 | Merge PR-ova #30 → #31 → #32 → #33 → #34 | pregled; redom, po lancu | — | Harun |
+| 8 | Merge PR-ova #30 → #31 → #32 → #33 → #34 | **urađeno 2026-12-14** uz Harunovu dozvolu (redom, merge commit) | — | — |
 | 9 | Google dokument uskladiti sa završnim stanjem repozitorija | izvještaj (#1) i odluke #2 i #6 | nekoliko sati | tim |
 | 10 | Čišćenje `.local/` (modeli, backupi) | poslije merge-a; checkpoints i sha256 ostaju zapisani u `jobs/*.json` | sat | tim |
 | 11 | Priprema za usmeni ispit / odbranu | izvještaj i poster | — | tim |
@@ -127,7 +127,72 @@ ograda u izvještaju i na posteru. Bez računanja.
 
 Bez odluke tima ništa od ovoga ne počinje.
 
-## 6. Šta se ne dira bez nove odluke
+## 6. Detaljan plan izvođenja (dopuna 2026-12-14)
+
+### Pravila za stvarne skupove
+
+| Skup | Požara | Koliko puta | Ranija upotreba |
+| --- | --- | --- | --- |
+| TRAIN 2018–2019 | 98 | koliko god puta (razvoj) | stage 2, SimFire (ADR-032); u `dispatch` nije korišten |
+| VALIDATION 2023 | 20 | jednom po studiji, po preregistraciji | jednom u SimFire studiji (ADR-031/032) |
+| TEST 2024 | još nije izgrađen | jednom, na kraju | nikad otvoren; ulazi nisu preuzeti |
+
+„Jedan pogled" znači da se sve mjere zapišu prije pokretanja, ne da se smije mjeriti samo jedna
+stvar. Prioritetni gubici (stvarno gorivo 91) mogu biti sekundarna, opisna mjera u istom
+pokretanju. Na stvarnim podacima se ne trenira; pokreće se hibrid A i `downwind`.
+
+### TASK-007 korak po korak (ako tim izabere opciju A)
+
+| # | Korak | Rad / računanje |
+| --- | --- | --- |
+| 1 | ADR-081 + zamrznuti config: zona, težine (npr. 1 / 10 / 50), mjere (ukupna i prioritetna šteta), statistika, prag, skup T3 | ~2 h |
+| 2 | Testovi prije koda: zona deterministička iz seeda; s težinom 1 nagrada bit po bit ista kao danas; tačne ponderisane mjere | ~1,5 h |
+| 3 | Kod: generator zone, ponderisana nagrada isključena po defaultu, mjere, runner | ~2–3 h |
+| 4 | Izgradnja T3 (187 požara) iz korisnikovog terminala | ~40 min računanja |
+| 5 | Mjerenje: minimalno (postojeće politike + pravilo svjesno zone, ~2–3 h) ili puno (dotrening s težinom, 10 seedova, ~8–10 h) | računanje |
+| 6 | Analiza, grafikon kompromisa, ADR, izvještaj i poster | ~2 h |
+
+Samo puna verzija je pravi test H2 (adaptacija agenta na prioritet). Ništa od ovoga ne mijenja
+dosadašnje rezultate: opcija je isključena po defaultu, T2 se ne dira, a zaključak o H1 ostaje.
+
+Mogući zaključci: (a) ponderisani agent bolje čuva zonu uz malu cijenu u ukupnoj šteti, pa je H2
+potvrđena u simulatoru; (b) nema razlike, pa H2 nije potvrđena; (c) pravilo svjesno zone je
+jednako dobro ili bolje, kao kod H1.
+
+### Faze 4–6
+
+| Faza | Glavni posao | Računanje | Rizik |
+| --- | --- | --- | --- |
+| 4 | ADR; adapter `EpisodeSpec` → `LineCase` (`synthetic_real_cases.py` već gradi stvarne epizode); isječak 128×128 naspram mape 256×256 za v3; filter ≥ 500 ćelija | ~1–2 h, može više puta | broj upotrebljivih požara nepoznat; prenos opažanja |
+| 5 | preregistracija, jedno pokretanje | < 1 h | 20 požara, široki intervali |
+| 6 | izgradnja ulaza za 2024, preregistracija, jedno pokretanje | < 1 h (+ ~pola dana izgradnje) | — |
+
+Očekivanje: isti obrazac kao na T2 i u SimFire studiji (hibrid blizu `downwind`, bez dokazive
+razlike). Vrijednost je u uslovu 2 definicije „gotovo" i u tehničkoj provjeri prenosa na stvarne
+mape i vrijeme. Širenje vatre je i dalje naš simulator.
+
+### Raspored (računanje jedno po jedno)
+
+| Dan | Rad | Računanje (korisnikov terminal) |
+| --- | --- | --- |
+| 0 | odluke tima | — |
+| 1 | TASK-007 koraci 1–3 | T3 + mjerenje preko noći |
+| 2 | TASK-007 analiza; faza 4 ADR i adapter | — |
+| 3 | završetak adaptera | faza 4 na TRAIN-u |
+| 3–4 | izvještaj faze 4, odluka, preregistracija VALIDATION | VALIDATION jednom |
+| 4–5 | ulazi i preregistracija TEST 2024 | TEST jednom |
+| 5–6 | izvještaj, poster, Google dokument | — |
+
+Bez faze 4 ostaje ~2 dana (TASK-007 i završetak). Procjene su okvirne.
+
+### Šta je sigurno, a šta nije u gitu
+
+- U gitu (`main` poslije mergea): kod, testovi, ADR-ovi, zamrznuti configi s hashovima, JSON
+  rezultati, izvještaj, grafikoni, poster.
+- Samo lokalno (`.local/`, disk C:, i backup na istom disku): v3 i B modeli, `sample-train.pkl`,
+  T2 pkl, `jobs/*.json`. Preporučena je kopija van računara.
+
+## 7. Šta se ne dira bez nove odluke
 
 - VALIDATION 2023 i TEST 2024 (stvarni FEDS).
 - T2 rezultati: mjera se ne mijenja i požari se ne izbacuju.

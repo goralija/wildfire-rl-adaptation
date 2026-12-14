@@ -207,6 +207,8 @@ common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
 - Nije potvrđena fizička kalibracija SimFire-a, korist RL-a u stvarnom gašenju, niti
   korist prilagodbe budžetu. FEDS su satelitske procjene, gridMET je grubi proxy.
 - Prioritetna područja (TASK-007), gradnja linije kroz vrijeme i TEST evaluacija nisu rađeni.
+  *2026-12-14:* RQ-002 / H2 (TASK-007) je zapisan kao otvoren i čeka odluku tima
+  ([preostali posao](../docs/research/PROJECT_REMAINING_WORK.md)).
 
 ## Šta prvo raditi
 

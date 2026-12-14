@@ -4,6 +4,15 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-14 — lanac #30 → #34 spojen; otvorene su dvije odluke tima
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-052 (faza 4) | čeka odluku tima s razlogom (prag ADR-079 nije prođen) | adapter FEDS → `LineCase`; bez treninga na stvarnim podacima |
+| TASK-007 | čeka odluku tima | RQ-002 / H2; nezavisno od faze 4; opcije u [preostalom poslu](research/PROJECT_REMAINING_WORK.md) |
+| Google dokument | čeka | uskladiti sa završnim stanjem poslije obje odluke |
+| `.local` backup | preporučeno | v3 i B modeli, `sample-train.pkl`, T2 pkl i `jobs/*.json` su samo na disku C: |
+
 ## 2026-12-12 (kasnije) — plan po fazama (ADR-078)
 
 | Faza | ID | Stanje | Uslov prelaska |
@@ -17,6 +26,7 @@ title: Naredni zadaci
 | 5 | VALIDATION | čeka fazu 4 | jednom, po planu |
 | 6 | TEST 2024 | na kraju projekta | jednom |
 | — | TASK-056 | predloženo, nezavisno | odluka tima |
+| — | TASK-007 | čeka odluku tima; nije u fazama ADR-078 ([preostali posao](research/PROJECT_REMAINING_WORK.md)) | RQ-002 / H2: preregistrovani sintetički eksperiment na T3 ili ADR „nije adresirano“ |
 
 ## 2026-12-12 — TASK-051 završen (ADR-077)
 

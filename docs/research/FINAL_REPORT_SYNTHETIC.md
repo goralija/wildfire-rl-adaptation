@@ -42,6 +42,9 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
 6. **Sigurnost** je u svim varijantama jednaka pravilu (0 izgubljenih jedinica).
 7. **Ograda:** sve važi za sintetički CA simulator sa skriptovanim buldožerima. Stvarni FEDS
    VALIDATION i TEST 2024 nisu korišteni.
+8. **Ovo je odgovor na RQ-001 / H1 iz [protokola](PROTOCOL.md).** Drugo pitanje (RQ-002 / H2:
+   kompromis ukupne štete i zaštite prioritetnih područja, TASK-007) **još nije adresirano**;
+   razlozi i opcije su u [preostalom poslu](PROJECT_REMAINING_WORK.md).
 
 ## 1. Pitanje i simulator
 
@@ -202,6 +205,8 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
 - **Test skupovi:** isti generator i populacija kao trening (novi seedovi), pa tvrdnje važe za
   simulator, ne za stvarne požare.
 - **Mjera:** spašeni udio bez težina (bez urbanih područja ili vrijednosti imovine).
+- **RQ-002 / H2 nije adresirano:** sintetički požari imaju oko 0,1% urbanih ćelija, a nagrada
+  nema težina, pa zaštita prioritetnih područja ovdje nije mjerena (TASK-007, odluka tima).
 
 ## 9. Sljedeći koraci (odluka tima)
 
@@ -215,6 +220,9 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
 - **Ostale ideje** (nisu testirane, svaka traži novi preregistrovani plan, ocjena na T3):
   - učenik koji koristi tablice svih akcija za drugu odluku (provjera signala je tu dala +2 pp);
   - bogatije opažanje.
+- **TASK-007 (RQ-002 / H2, prioritetna područja):** nezavisno od faze 4. Ili mali
+  preregistrovani eksperiment sa sintetičkom prioritetnom zonom i ponderisanom nagradom na T3,
+  ili zapis da RQ-002 nije adresirano. Detalji: [preostali posao](PROJECT_REMAINING_WORK.md).
 
 ## Reproducibilnost
 

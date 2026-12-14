@@ -41,7 +41,8 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 6. **Dugi runovi** idu iz korisnikovog terminala (Claude Code gasi pozadinske procese pri malo
    RAM-a), s najviše 3 radnika i s checkpointima.
 7. **Git:** novi rad ide u grane složene na postojeće: #30 → #31 → #32 → #33 → …. Nikad squash;
-   merge radi Harun.
+   merge radi Harun. *Dopuna 2026-12-14:* uz Harunovu dozvolu lanac #30 → #34 je spojen u `main`
+   (merge commit, redom); novi rad (TASK-007, faza 4) ide u nove grane iz `main`.
 
 ## Faza 0 — dokumentacija i plan (završeno 2026-12-12)
 
@@ -168,6 +169,26 @@ traži izričitu odluku tima s razlogom.
 ## Faza 6 — TEST 2024 (stvarni), na kraju projekta, jednom
 
 - **Šta:** konačna tvrdnja. Zaključan do tada.
+
+## Dopuna 2026-12-14 — šta važi za faze 4–6 i gdje je TASK-007
+
+- **Na stvarnim podacima se ne trenira.** Pokreće se gotova politika (hibrid A) i `downwind`;
+  TRAIN smije više puta, VALIDATION i TEST po jednom, po preregistraciji.
+- **Prioritetni gubici** (stvarne urbane ćelije, gorivo 91) mogu ući u istu preregistraciju kao
+  sekundarna, opisna mjera. To ne troši dodatni pogled na VALIDATION ili TEST.
+- **VALIDATION (20 požara) je već korišten jednom u SimFire studiji (ADR-031/032).** Za novu
+  politiku je to novi preregistrovani pogled, ali se to navodi u izvještaju.
+- **Računanje ide jedno po jedno** (RAM, najviše 3 radnika); preklapa se samo pisanje koda i
+  dokumentacije.
+
+### Zasebna grana — TASK-007 (RQ-002 / H2, prioritetna područja)
+
+Plan ADR-078 pokriva samo RQ-001. Drugo pitanje iz [protokola](PROTOCOL.md) nije u fazama 1–6 i
+zasebno čeka odluku tima. Ne zavisi od faza 4–6 i ne mijenja njihove rezultate. Opcije, razlozi
+zašto nije rađeno i koraci su u [preostalom poslu](PROJECT_REMAINING_WORK.md):
+- mali preregistrovani eksperiment na sintetici (zona na putu požara, ponderisana nagrada,
+  ocjena na T3; ~1 dan rada + računanje preko noći), ili
+- ADR koji zapisuje da RQ-002 nije adresirano, s razlozima.
 
 ## Praktične napomene za izvođenje
 

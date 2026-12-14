@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-08
+title: Trenutno stanje — 2026-12-14
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,20 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-08
+# Trenutno stanje — 2026-12-14
+
+## 2026-12-14 — lanac PR-ova #30 → #34 spojen u `main`; RQ-002 zapisan kao otvoren
+
+- **Merge:** uz Harunovu dozvolu PR-ovi #30 → #31 → #32 → #33 → #34 su spojeni redom, merge
+  commitom. PR #26 (TimedLineEnv) ostaje otvoren. Novi rad ide u nove grane iz `main`.
+- **Usklađenost s početnim planom:** RQ-001 / H1 je odgovoreno u simulatoru (ADR-077, 079, 080).
+  RQ-002 / H2 (prioritetna područja, TASK-007) nije bilo u fazama ADR-078; sada je to zapisano u
+  izvještaju, posteru, [planu](research/ROADMAP_AFTER_TASK051.md) i
+  [preostalom poslu](research/PROJECT_REMAINING_WORK.md) (PDF u `reports/figures/`).
+- **Otvorene odluke tima:** faza 4 (stvarni TRAIN, s razlogom) i TASK-007 (eksperiment na T3 ili
+  zapis „nije adresirano“). Nezavisne su; računanje ide jedno po jedno.
+- **Rizik:** modeli i uzorci u `.local/` nisu u gitu i backup je na istom disku; preporučena je
+  kopija van računara.
 
 ## 2026-12-13 (kasnije) — faza 3 završena (TASK-009); čeka se odluka tima o fazi 4
 

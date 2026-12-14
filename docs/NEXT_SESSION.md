@@ -1,8 +1,20 @@
 ---
 type: Handoff
-title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
+title: Naredni korak — odluke tima o fazi 4 i TASK-007 (2026-12-14)
 ---
 # Naredni korak
+
+## 2026-12-14 — poslije mergea #30 → #34: dvije odluke tima
+
+Sintetički dio je u `main` (izvještaj, grafikoni, poster, ADR-071–080). Prije novog rada tim
+odlučuje, a svaka odluka ide u novi ADR i novu granu iz `main`:
+1. **Faza 4 (TASK-052, stvarni TRAIN) da ili ne, s razlogom.** Ako da: ADR, adapter
+   `EpisodeSpec` → `LineCase` (isječak 128×128 naspram mape 256×256 za v3), filter ≥ 500 ćelija,
+   pokretanje hibrida A i `downwind` na 98 TRAIN požara (~1–2 h računanja, bez treninga). Zatim
+   faze 5 i 6 po [planu](research/ROADMAP_AFTER_TASK051.md).
+2. **TASK-007 (RQ-002 / H2):** preregistrovani eksperiment na T3 (seedovi od 77000) ili ADR
+   „nije adresirano“. Koraci i procjene: [preostali posao](research/PROJECT_REMAINING_WORK.md).
+3. Poslije odluka: Google dokument, backup `.local/`, priprema odbrane.
 
 ## 2026-12-13 (kasnije) — odluka tima o fazi 4
 

@@ -11,7 +11,10 @@ title: Rad na projektu
 - Opisno su A i B bolji od `downwind` na 57–63% požara (svih 10 seedova A iznad), a B ne dodaje
   ništa preko A. Faza 3 je gotova ([izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), grafikoni i
   poster u `reports/figures/`); faza 4 traži izričitu odluku tima.
-- Kod: `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`; PR #34 složen na #33.
+- Kod: `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`; lanac PR-ova #30 → #34 spojen u `main` 2026-12-14.
+- RQ-002 / H2 (prioritetna područja, TASK-007) nije bilo u fazama ADR-078 i zapisano je kao otvoreno
+  ([preostali posao](docs/research/PROJECT_REMAINING_WORK.md)). Tim odlučuje o fazi 4 i o TASK-007;
+  novi rad ide u nove grane iz `main`.
 
 **Ranije — 2026-12-12, ADR-077/078:**
 - TASK-051 je završen; na 65 eval požara nijedan primarni test ne prolazi.
