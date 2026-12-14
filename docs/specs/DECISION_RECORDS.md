@@ -2585,10 +2585,11 @@ ADR-078 traži prednost koja prolazi prag ADR-079. To **nije ispunjeno**, pa faz
 odluku tima s razlogom. T2 je iskorišten; T3 (77000+) ostaje netaknut. VALIDATION i TEST 2024 ostaju
 zatvoreni.
 
-## ADR-081 — TASK-007: prioritetna područja (RQ-002 / H2) na sintetičkoj platformi — PRIJEDLOG (2026-12-14)
+## ADR-081 — TASK-007: prioritetna područja (RQ-002 / H2) na sintetičkoj platformi (2026-12-14)
 
-**Status:** prijedlog za pregled tima. Nema koda, nema T3 i nema mjerenja. Po pravilu ADR-078
-ništa se ne pokreće dok tim ne potvrdi ovaj plan; poslije potvrde se plan zamrzava u
+**Status:** prihvaćeno kao plan 2026-12-14, **prije** koda, prije gradnje T3 i prije ijednog
+mjerenja. Korisnik je izabrao parametre iz tačke 12 (težina 10, prag 3 pp, zona poluprečnika 8 s
+≥ 20 ćelija, primarni budžeti B=2 i B=4). Plan se zamrzava u
 `configs/frozen/task-007-priority-v1.json` i više se ne mijenja. Grana `f/task-007-priority`,
 poseban PR iz `main`.
 
@@ -2677,7 +2678,7 @@ isto kao `dispatch-line-v3`. Stvarni FEDS podaci (TRAIN, VALIDATION, TEST 2024) 
 - Statistika kao ADR-079: upareni sign-flip test po požaru, Holm preko 2, dvonivojski bootstrap
   (seed × požar) za 95% interval.
 - **H2 je podržana na budžetu** ako: Holm p < 0,05 **i** prosječno smanjenje prioritetnog gubitka
-  ≥ **5 pp** **i** gornja granica intervala < 0.
+  ≥ **3 pp** **i** gornja granica intervala < 0.
 - **Cijena (uvijek prijavljena, ne odlučuje):** P − K u ukupnom spašenom udjelu s intervalom. H2
   dozvoljava pad; ako je pad veći od 2 pp, to se ističe u zaključku.
 - **Uvijek prijavljeno, ne odlučuje:** medijan, broj požara gdje je P bolji / lošiji / isti, sign
@@ -2717,9 +2718,10 @@ isto kao `dispatch-line-v3`. Stvarni FEDS podaci (TRAIN, VALIDATION, TEST 2024) 
   TASK-007; prioritetni gubitak na stvarnom gorivu 91 može ući u njenu preregistraciju samo kao
   sekundarna mjera.
 
-### 12. Otvoreno za tim (prije zamrzavanja)
+### 12. Odluke korisnika (2026-12-14, prije podataka)
 
-1. Težina `w = 10` (jedna) ili dvije težine (npr. 10 i 50, ~+7 h računanja).
-2. Prag 5 pp za prioritetni gubitak i granica cijene 2 pp.
-3. Veličina zone (poluprečnik 8) i uslov ≥ 20 izgorjelih ćelija zone u no-op.
-4. Primarni budžeti B=2 i B=4 (kao ADR-079).
+1. Jedna težina, `w = 10` (ne 10 i 50).
+2. Prag za prioritetni gubitak **3 pp** (korisnik je dao 3 ili 4; uzeto je 3 prije ikakvih podataka).
+   Granica cijene od 2 pp ostaje samo za isticanje u zaključku.
+3. Zona poluprečnika 8 ćelija, prihvaćena ako u no-op izgori ≥ 20 njenih ćelija.
+4. Primarni budžeti B=2 i B=4.
