@@ -13,6 +13,8 @@ test_budget_learning.TrainingTests.test_training_writes_learning_diagnostics
 test_budget_learning.TrainingTests.test_chunked_training_equals_one_long_run_and_resumes
 test_hybrid.TrainingTests.test_continued_chunked_training_equals_one_finetune_and_resumes
 test_hybrid.TrainingTests.test_runner_phases_end_to_end
+test_priority.WidenTests.test_widened_model_equals_the_original_at_start
+test_priority.WidenTests.test_runner_phases_end_to_end
 
 # Needs the pinned SimFire runtime (Python 3.9 venv); runs locally, not in CI.
 unittest.loader.ModuleSkipped.test_feds_simfire_spread

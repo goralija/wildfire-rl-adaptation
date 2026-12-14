@@ -2725,3 +2725,21 @@ isto kao `dispatch-line-v3`. Stvarni FEDS podaci (TRAIN, VALIDATION, TEST 2024) 
    Granica cijene od 2 pp ostaje samo za isticanje u zaključku.
 3. Zona poluprečnika 8 ćelija, prihvaćena ako u no-op izgori ≥ 20 njenih ćelija.
 4. Primarni budžeti B=2 i B=4.
+
+### Dopuna 2026-12-14 — kod i zamrznuti config (prije T3)
+
+- **Config:** [`configs/frozen/task-007-priority-v1.json`](../../configs/frozen/task-007-priority-v1.json),
+  sha256 `7cfb855a76b17d97ea900a00e2a97530bdeb1a33a476ca7ae821329a3907a54b`. Isti v3 modeli i TRAIN
+  uzorak (sa sha256) kao ADR-079.
+- **Kod:** `src/wildfire_rl/priority.py` (zona, `PriorityLineEnv`, `toward_zone`, `widen_model`) i
+  `scripts/run_task007_priority.py` (`build`, `run --phase train`, `run --phase eval`). Postojeći
+  moduli se ne mijenjaju; `PriorityLineEnv` nasljeđuje `DispatchLineEnv`.
+- **Testovi (napisani prije koda, 21):** zona je deterministička i ispravna; s `w = 1` i bez
+  obilježja okruženje je bit po bit `dispatch-line-v3`; s obilježjima je prvih 82 vrijednosti i
+  nagrada ista; povrat = ponderisani spašeni udio; no-op gubi cijelu zonu; prošireni model na
+  startu daje iste vjerovatnoće i vrijednosti kao v3; T3 graditelj uzima prve prihvaćene požare
+  redom i ne zavisi od broja radnika; analiza nalazi poznati efekat i odbija efekat ispod 3 pp.
+  Dva testa s torch-om su u `tests/ci_expected_skips.txt`.
+- **Napomena o uzorku za trening:** slučajevi TRAIN uzorka bez zone se izbacuju i zapisuju pri
+  gradnji (isti skup za P i K).
+- **Nije pokrenuto:** T3 nije izgrađen i nijedna politika nije ocijenjena.

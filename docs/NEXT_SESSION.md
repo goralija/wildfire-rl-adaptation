@@ -4,13 +4,23 @@ title: Naredni korak — odluke tima o fazi 4 i TASK-007 (2026-12-14)
 ---
 # Naredni korak
 
-## 2026-12-14 (kasnije) — TASK-007: pregled ADR-081, pa testovi i kod
+## 2026-12-14 (kasnije) — TASK-007: kod i config su gotovi; sljedeće je gradnja T3
 
-1. ADR-081 je prihvaćen (w = 10, prag 3 pp, zona r = 8 s ≥ 20 ćelija, B=2 i B=4).
-2. Zamrznuti config `configs/frozen/task-007-priority-v1.json`; testovi prije koda; kod (zona,
-   `dispatch-line-v3p`, prenos težina, ponderisana nagrada, mjere, runner).
-3. Iz korisnikovog terminala: gradnja T3, dotrening P i K (~13–14 h), ocjena (~3–4 h).
-4. Rezultat u ADR-082; zatim faza 4 (stvarni TRAIN).
+ADR-081 je prihvaćen i zamrznut (config sha256 `7cfb855a…`), kod i 21 test su na PR #35. Tri
+koraka iz korisnikovog terminala, jedan po jedan (najviše 3 radnika), iz worktreea
+`.worktrees/task-051-budget-learning` (grana `f/task-007-priority`); `<R>` je glavni klon:
+
+```powershell
+# 1) T3 sa zonama + zone TRAIN uzorka (~45 min); poslije: commit manifesta
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task007_priority.py build --config configs\frozen\task-007-priority-v1.json --out <R>\.local\task-007\run-1 --local-root <R> --workers 3
+# 2) dotrening P i K, 10 seedova (~13–14 h)
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task007_priority.py run --phase train --config configs\frozen\task-007-priority-v1.json --out <R>\.local\task-007\run-1 --local-root <R> --workers 3
+# 3) ocjena na T3 (~3–4 h) -> reports/synthetic/task-007-priority-v1.json
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task007_priority.py run --phase eval --config configs\frozen\task-007-priority-v1.json --out <R>\.local\task-007\run-1 --local-root <R> --workers 3
+```
+
+Prekinut korak se nastavlja istom komandom. Poslije koraka 3: ADR-082 (Holm preko 2, cijena,
+sekundarno), izvještaj i poster; zatim faza 4 (stvarni TRAIN).
 
 ## 2026-12-14 — poslije mergea #30 → #34: dvije odluke tima
 
