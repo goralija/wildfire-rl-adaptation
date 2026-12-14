@@ -16,12 +16,17 @@ plan TASK-051 mora zapisati prije koda i prije ijednog ishoda, po pravilima proj
 zamrzava u `configs/frozen/` s hashom, a odluka ide u ADR. Lista je ista za oba okruženja,
 `timed` (PR #26, ADR-066) i `dispatch` (PR #28, ADR-069). Tim bira jedno.
 
+**Dopuna 2026-12-07:** tim je izabrao `dispatch` (ADR-070). Plan koji odgovara na ovu listu je
+[TASK_051_PLAN](TASK_051_PLAN.md). Stavke samo za `timed` se ne primjenjuju, a §7 (sigurnost)
+je obavezan.
+
 ## 1. Platforma
 
-- [ ] Koje okruženje: `TimedLineEnv` (`timed-line-v2`) ili `DispatchLineEnv` (`dispatch-line-v2`).
-- [ ] Ako je `dispatch`: novi ADR, jer ADR-065 je izabrao `timed`. Razlog zapisati, npr.
+- [x] Koje okruženje: `TimedLineEnv` (`timed-line-v2`) ili `DispatchLineEnv` (`dispatch-line-v2`).
+      Izabran je `dispatch` (ADR-070).
+- [x] Ako je `dispatch`: novi ADR (ADR-070), jer ADR-065 je izabrao `timed`. Razlog zapisati, npr.
       realističnija ekipa, uz manji efekat budžeta u TASK-053 (R1 +6,6 naspram +12,4 pp).
-- [ ] Ako je `timed`: model radnog vremena ekipe. Zamrznuti runner i okruženje čuvaju minute
+- [ ] *(ne primjenjuje se, izabran je `dispatch`)* Ako je `timed`: model radnog vremena ekipe. Zamrznuti runner i okruženje čuvaju minute
       koje ekipa ne iskoristi i troše ih kasnije. Dijagnostika u PR #25 pokazuje da prosjeci
       ostaju gotovo isti, ali pojedine epizode se mijenjaju do 35 pp, a prihvatljivost
       `timed` u fazi B zavisi od toga (dopuna ADR-065). Opcije: zadržati (paritet s

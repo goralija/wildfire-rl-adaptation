@@ -4,6 +4,19 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-07 — `dispatch` izabran (ADR-070); plan TASK-051 predložen
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-055 | završeno: izbor `dispatch`, PR-ovi #23–#25, #29 i #28 spojeni, #26 otvoren kao rezerva ([izbor](research/PLATFORM_CHOICE.md)) | — |
+| TASK-051 | plan predložen (ADR-071), nije zamrznut ([plan](research/TASK_051_PLAN.md)) | odobrenje tima → testovi → runner → timing pilot → freeze → trening |
+| TASK-052 | predloženo, traži ADR | stvarni FEDS TRAIN početci na `dispatch`; javni ulazi (~2,3 GB), adapter FEDS → `LineCase`; poslije TASK-051 |
+| TASK-056 | predloženo ([dokazi i plan](research/CA_VS_SIMFIRE_EVIDENCE.md)) | CA naspram SimFire-a (i SimFire s niskim WAF-om) na TRAIN; Python 3.9 i Build Tools za SimFire |
+| faza 3 (ADR-030) | zatvorena ADR-070 | zamijenjena s TASK-051 |
+| `dispatch` | platforma (ADR-070) | ranija oznaka „razvojni kandidat, nije platforma“ više ne važi |
+| TASK-007 | čeka | jedno pravilo za gorivo 91 na platformi; poslije TASK-051 |
+| TASK-009 | čeka | sinteza, grafikoni i poster; zavisi od TASK-051 (i TASK-052) |
+
 ## 2026-12-07 — review PR-ova #24–#29; obje platforme spremne
 
 | ID | Stanje | Sljedeće / zavisi od |

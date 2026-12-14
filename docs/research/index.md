@@ -6,7 +6,10 @@
 
 ## Dokumenti
 
-- [`dispatch` okruženje](DISPATCH_CONTROL_ENV.md) - TASK-054/ADR-069: ugovor `dispatch-line-v2` (74 vrijednosti, historija linija); alternativa B za TASK-050 (PR #28).
+- [TASK-051 plan](TASK_051_PLAN.md) - ADR-071 (predloženo): ciljevi C1–C3, uzorak, učenik, statistika i računanje na `dispatch` platformi.
+- [Izbor platforme](PLATFORM_CHOICE.md) - TASK-055/ADR-070: sva mjerenja `timed` naspram `dispatch` i razlog za `dispatch`.
+- [CA naspram SimFire-a](CA_VS_SIMFIRE_EVIDENCE.md) - TASK-056: postojeći dokazi, ograde i plan poštenog TRAIN mjerenja.
+- [`dispatch` okruženje](DISPATCH_CONTROL_ENV.md) - TASK-054/ADR-069/070: ugovor `dispatch-line-v2` (74 vrijednosti, historija linija); izabrana platforma.
 - [TASK-051 checklista za preregistraciju](TASK_051_PREREG_CHECKLIST.md) - šta plan mora fiksirati prije koda i ishoda, ista za `timed` i `dispatch`; ne donosi odluke.
 - [Da li budžet djeluje](BUDGET_RESPONSE_CHECK.md) - TASK-053/ADR-067: preregistrovana provjera prije TASK-051; najbolji plan s više smjena, ocijenjen na drugom seedu.
 - [Faza B: tri varijante kontrole linije](CA_PHASE_B_COMPARISON.md) - TASK-048/ADR-064–065: preregistrovano poređenje na 59 sintetičkih požara; izbor `timed`.

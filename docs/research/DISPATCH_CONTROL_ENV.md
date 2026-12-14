@@ -19,6 +19,11 @@ učenja (TASK-050), da tim kroz review izabere **jedno**:
 Oba PR-a su bazirana direktno na #29 (TASK-053) i ne zavise jedan od drugog. Spaja se tačno
 jedan. Plan je u [HANDOFF](../../HANDOFF.md). **Nema treninga ni novog eksperimenta.**
 
+**Odluka 2026-12-07 (ADR-070):** tim je izabrao **ovo okruženje** za TASK-051, a PR #28 je
+spojen u `main`. `timed` je mjerno jači, a `dispatch` je izabran jer reaguje na budžet i
+mnogo je realniji ([sva mjerenja i razlog](PLATFORM_CHOICE.md)). PR #26 ostaje otvoren kao
+rezerva.
+
 ## Ugovor (`dispatch-line-v2`)
 
 *Dopuna 2026-12-07 (review):* v1 je imao 57 vrijednosti opažanja, bez historije. v2 dodaje
@@ -131,8 +136,7 @@ grubo mjerenje za plan računanja, ne preregistrovan ishod.
   vođa ili staging bliži sektoru bi vjerovatno povećali učinak.
 - Sigurnost se samo prijavljuje; nije dio nagrade. Kako je trening tretira (kazna u nagradi,
   samo prijava ili uslov neinferiornosti), mora zapisati preregistracija TASK-051.
-- Izbor B mijenja platformu iz ADR-065. Ako ga tim izabere, prije TASK-051 treba novi ADR
-  koji to zapisuje. TASK-051 traži vlastitu preregistraciju; šta mora fiksirati:
+- Izbor B mijenja platformu iz ADR-065; to je zapisano u ADR-070. TASK-051 traži vlastitu preregistraciju; šta mora fiksirati:
   [checklista](TASK_051_PREREG_CHECKLIST.md).
 
 Zamrznuti `ca_phase_b.py` nije mijenjan.

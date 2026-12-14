@@ -13,6 +13,34 @@ sources:
 ---
 # Trenutno stanje — 2026-12-07
 
+## 2026-12-07 — tim je izabrao `dispatch` (ADR-070); PR-ovi spojeni; plan TASK-051 predložen
+
+- **Merge:** `main` sada sadrži PR-ove #23, #24, #25, #29 i #28 (merge commitovi, posljednji
+  `13df34a`). PR #26 (`timed`) je otvoren kao rezerva. Puni suite na `main`-u: 416 testova,
+  jedini pad je poznati Windows-only `test_feds_crosswalk`.
+- **Odluka (ADR-070):** platforma za TASK-051 je `dispatch`. `timed` je mjerno jači na svim
+  osama: R1 +12,4 naspram +6,6 pp, headroom na B=4 32,3 naspram 14,8 pp, ~2,5× brži. Izbor je
+  `dispatch` jer reaguje na budžet (donja granica R1 +2,2 pp) i mnogo je realniji model ekipe.
+  [Sva mjerenja i razlog](research/PLATFORM_CHOICE.md). Faza 3 iz ADR-030 je zatvorena;
+  zamjenjuje je TASK-051.
+- **Plan TASK-051 (ADR-071, predloženo):** [ciljevi C1–C3](research/TASK_051_PLAN.md):
+  - osnova naspram pravila;
+  - fine-tune naspram osnove i kontrole iste dužine;
+  - sigurnost kao uslov neinferiornosti.
+
+  Plan ima nove seedove, 10 seedova treninga i ~47 CPU-sati bez učenika. Zamrzava se tek
+  poslije timing pilota i odobrenja tima.
+- **MaskablePPO radi na Windowsu:** `.local/rl-venv` po
+  `requirements/rl-windows-py311.freeze.txt`; smoke test na `DispatchLineEnv` prolazi.
+- **CA naspram SimFire-a (TASK-056):** [postojeći dokazi i plan](research/CA_VS_SIMFIRE_EVIDENCE.md).
+  Na 61 stvarnom TRAIN požaru (arhiva, ADR-048) CA bliže prati novu površinu (greška 2.132
+  naspram 6.642 ha) i malo bolje preklapanje (IoU +0,039 [+0,009; +0,070]). Ograda: SimFire je
+  u postavci koja previše raste, a poređenje sa SimFire-om s niskim WAF-om nije urađeno.
+  Preflight: svi ulazi su javni (~2,3 GB) i mogu se izgraditi na Windows računaru; SimFire
+  traži Python 3.9 i C++ Build Tools.
+
+Nema treninga, FEDS ishoda, VALIDATION-a ni TEST-a 2024.
+
 ## 2026-12-07 — review PR-ova #24–#29: obje alternative spremne za preregistraciju i trening
 
 `main` = PR #22 (`f0840e2`). PR-ovi #23–#26, #28 i #29 su otvoreni; ništa nije spojeno ni

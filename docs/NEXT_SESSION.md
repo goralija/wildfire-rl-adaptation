@@ -1,8 +1,24 @@
 ---
 type: Handoff
-title: Naredni korak — izbor okruženja (TASK-050) i TASK-051 (2026-12-07)
+title: Naredni korak — plan TASK-051 na `dispatch` platformi (2026-12-07)
 ---
 # Naredni korak
+
+## 2026-12-07 — `dispatch` izabran i spojen; sljedeće je odobrenje plana TASK-051
+
+1. **Tim odobrava [plan TASK-051](research/TASK_051_PLAN.md)** (ADR-071, predloženo). Otvoreno:
+   - dužine treninga (prijedlog 20.000 + 5.000 odluka);
+   - gornja granica računanja (prijedlog ≤ 30 h na 3 radnika);
+   - prag neinferiornosti za bliske susrete (prijedlog 0,25 po epizodi).
+2. **TASK-051, redom:** testovi → runner → timing pilot (samo vrijeme) → freeze JSON + ADR →
+   trening i ocjena → ADR s rezultatom. Učenik je MaskablePPO u `.local/rl-venv`
+   (`requirements/rl-windows-py311.freeze.txt`).
+3. **TASK-056 (CA naspram SimFire-a), uz odobrenje:**
+   - preuzimanje javnih TRAIN ulaza (~2,3 GB);
+   - Python 3.9 s C++ Build Tools za SimFire, ili Harunov venv;
+   - plan prije ishoda ([dokument](research/CA_VS_SIMFIRE_EVIDENCE.md)).
+4. **TASK-052 (stvarni FEDS TRAIN početci na `dispatch`):** isti ulazi kao TASK-056, plus novi
+   adapter FEDS → `LineCase` i vlastita preregistracija. Logično poslije TASK-051.
 
 ## 2026-12-07 — review PR-ova završen; čeka se izbor platforme, pa preregistracija TASK-051
 

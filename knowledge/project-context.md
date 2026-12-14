@@ -13,7 +13,15 @@ sources:
 ---
 # Projektni kontekst
 
-## Najnovije — 2026-12-07, review PR-ova #24–#29
+## Najnovije — 2026-12-07, ADR-070: `dispatch` je platforma
+
+Tim je izabrao `DispatchLineEnv`; `timed` je mjerno jači, ali `dispatch` reaguje na budžet i
+realniji je ([sva mjerenja](../docs/research/PLATFORM_CHOICE.md)). PR-ovi #23–#25, #29 i #28 su
+u `main`-u, a #26 je otvoren kao rezerva. [Plan TASK-051](../docs/research/TASK_051_PLAN.md)
+(ADR-071) je predložen i čeka odobrenje tima. Postojeći dokazi CA naspram SimFire-a i plan
+poštenog mjerenja: [TASK-056](../docs/research/CA_VS_SIMFIRE_EVIDENCE.md).
+
+## 2026-12-07, review PR-ova #24–#29
 
 Obje alternative za TASK-050 su u ugovoru v2 (74 vrijednosti opažanja, s historijom linija po
 sektoru), s filterom malih požara i testovima spremnosti za trening; tim spaja jednu. Ispravke

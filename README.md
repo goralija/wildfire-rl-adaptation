@@ -8,14 +8,13 @@ Istražujemo može li prilagodba unaprijed treniranog RL agenta **različitim bu
 intervencija** smanjiti opožarenu površinu u odnosu na početni agent i heuristike,
 uz posebno ispitivanje zaštite prioritetnih područja.
 
-**Stanje (2026-12-07):** aktivni pravac je sintetički CA. Faza B je izabrala model linije
-`timed` (ADR-065, izbor na granici); okruženje za učenje postoji u dvije alternative, `timed`
-(PR #26) i `dispatch` (PR #28), obje spremne za trening, a tim spaja jednu.
-[Provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md) pokazuje da na većim požarima
-budžet djeluje (ADR-068); nakon izbora slijedi preregistrovan pilot učenja po budžetu
-(TASK-051). SimFire put (ADR-031/032) nije dao pouzdanu RL prednost. Simulatori nisu
-fizički validirani; TEST 2024 i novi VALIDATION ostaju zatvoreni. Otvoreni PR-ovi i plan
-merganja: [HANDOFF](HANDOFF.md).
+**Stanje (2026-12-07):** aktivni pravac je sintetički CA. Tim je izabrao `dispatch` platformu,
+realnu ekipu koja putuje, kopa i povlači se ([izbor](docs/research/PLATFORM_CHOICE.md), ADR-070).
+[Provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md) pokazuje da na većim požarima budžet
+djeluje (ADR-068). Sljedeći je preregistrovan pilot učenja i fine-tuninga po budžetu
+([plan TASK-051](docs/research/TASK_051_PLAN.md), predložen). SimFire put (ADR-031/032) nije dao
+pouzdanu RL prednost. Simulatori nisu fizički validirani; TEST 2024 i novi VALIDATION ostaju
+zatvoreni. Stanje PR-ova: [HANDOFF](HANDOFF.md).
 
 Tim: Amar Hodžić, Belmin Durmo, Harun Goralija. Predmet MPVI.
 

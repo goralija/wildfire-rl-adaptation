@@ -4,6 +4,13 @@ title: Work log
 ---
 # Work log
 
+2026-12-07 — Tim je izabrao `dispatch`; uz Harunovu dozvolu spojeni su PR-ovi #23, #24, #25,
+#29 i #28 (merge commitovi, CI zelen prije svakog), #26 ostaje otvoren. ADR-070 (odluka),
+ADR-071 (plan TASK-051, predloženo), TASK-056 dokument. `.local/rl-venv` (torch 2.15 CPU,
+sb3_contrib 2.9.2): MaskablePPO smoke na `DispatchLineEnv` prolazi. Preflight podataka: HEAD
+zahtjevi na Zenodo/gridMET/LANDFIRE i `pip --dry-run` SimFire zavisnosti za Windows/Python 3.9;
+bez preuzimanja i bez ishoda. Puni suite na `main`-u 416 testova, jedini pad poznati Windows test.
+
 2026-12-07 — Review PR-ova #24–#29 (korisnikov zahtjev: oba okruženja spremna za
 preregistraciju i trening, ništa se ne spaja ni zatvara, #23 se ne dira). Commitovi na #24
 (testovi vjetra i 48 h), #25 (testovi pravila i `timed` ekipe, dijagnostika radnog vremena,

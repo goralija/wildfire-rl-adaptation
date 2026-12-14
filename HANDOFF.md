@@ -4,7 +4,7 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-Stanje **2026-12-07**. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
+Stanje **2026-12-07** (poslije mergea). Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
 
 ## Gdje je projekat (jedan pasus)
 
@@ -19,89 +19,28 @@ jednostavnih pravila, i pomaže li fine-tuning za zadani B.
 - **TASK-053 (ADR-067/068)** je provjerio da na većim požarima budžet zaista djeluje:
   - `timed`: R1 +12,4 pp [+5,8; +20,0];
   - `dispatch`, opisno: +6,6 pp [+2,2; +12,2].
-- **Okruženje za učenje (TASK-050)** postoji u dvije alternative, spremne za review:
-  `TimedLineEnv` (PR #26, ADR-066) i `DispatchLineEnv` (PR #28, TASK-054, ADR-069).
-- **Sljedeće:** tim bira jednu platformu i spaja PR-ove po planu ispod; zatim preregistracija
-  TASK-051 (učenje i fine-tuning po budžetu).
+- **Platforma (ADR-070, 2026-12-07):** tim je izabrao `dispatch` ([`DispatchLineEnv`](docs/research/DISPATCH_CONTROL_ENV.md),
+  prava ekipa koja putuje, kopa i povlači se). `timed` je mjerno jači, ali je izbor `dispatch`
+  jer reaguje na budžet i mnogo je realniji ([sva mjerenja](docs/research/PLATFORM_CHOICE.md)).
+- **Sljedeće:** tim odobrava [plan TASK-051](docs/research/TASK_051_PLAN.md) (ADR-071,
+  predloženo), pa testovi, runner, timing pilot, freeze i trening.
 
 Nema dokaza o RL prednosti, fizičkoj validnosti simulatora ni koristi u stvarnom gašenju.
 TEST 2024 i VALIDATION ostaju zatvoreni.
 
-**Ova grana je PR #28, alternativa B za TASK-050** ([`DispatchLineEnv`](docs/research/DISPATCH_CONTROL_ENV.md)). Ako je
-spojena, PR #26 se zatvara.
+## Stanje PR-ova (2026-12-07)
 
-## Otvoreni PR-ovi i plan merganja (tim bira `timed` ILI `dispatch`)
+`main` sadrži PR-ove #22, #23, #24, #25, #29 i #28 (merge commitovi, redom; posljednji je
+`13df34a`). Spajanje je izvršeno po ranijem planu, uz Harunovu dozvolu.
+- **#26 (`TimedLineEnv`, ADR-066) je otvoren kao rezerva.** Ne spaja se bez nove odluke tima.
+  ADR-066 zato nije na `main`-u (rupa u numeraciji).
+- #27 je ranije automatski označen kao „merged“ u granu `f/task-050-timed-env`; ignoriše se.
+- Arhivske grane `archive/task-053-first-run`, `archive/task-050-timed-env-v1` i
+  `archive/task-054-dispatch-env-v1` se ne spajaju.
 
-`main` = merge PR-a #22 (`f0840e2`). PR-ovi #23–#25 i #29 su zajednička osnova i ulaze u oba
-izbora. #26 i #28 su **dvije alternative** za TASK-050 (okruženje za učenje). Obje su
-bazirane direktno na #29 i ne zavise jedna od druge, pa se spaja **tačno jedna**.
-
-```
-main ← #23 ← #24 ← #25 ← #29 (TASK-053: dokaz za izbor)
-                              ├─ #26  TimedLineEnv     (izbor A: timed)
-                              └─ #28  DispatchLineEnv  (izbor B: dispatch)
-```
-
-| PR | Grana | Sadržaj | ADR |
-|---|---|---|---|
-| #23 | `codex/action-value-pilot` | action-value pilot i robusnost (TASK-047/049) | 059–062 |
-| #24 | `f/task-048-ca-parity-spec` | paritet native CA i bridgea (TASK-048 A) | 063 |
-| #25 | `f/task-048-phase-b-comparison` | tri modela linije, pravilo bira `timed` (TASK-048 B) | 064–065 |
-| #29 | `f/task-053-budget-response` | provjera budžeta: `timed` po pravilu, `dispatch` opisno (TASK-053) | 067–068 |
-| #26 | `f/task-050-timed-env` | alternativa A: `TimedLineEnv` (TASK-050) | 066 |
-| #28 | `f/task-054-dispatch-env` | alternativa B: `DispatchLineEnv` (TASK-054) | 069 |
-
-**Šta spojiti, a šta zatvoriti:**
-
-| Odluka tima | Spojiti, ovim redom | Zatvoriti |
-|---|---|---|
-| A. platforma `timed` | #23 → #24 → #25 → #29 → **#26** | #28 |
-| B. platforma `dispatch` | #23 → #24 → #25 → #29 → **#28** | #26 |
-
-Izbor B mijenja platformu koju je izabrao ADR-065. Zato prije TASK-051 treba novi ADR koji
-zapisuje odluku tima i razlog (npr. realističnija ekipa, +6,6 pp opisno u TASK-053). Izbor A
-samo potvrđuje ADR-065/068. U oba slučaja ostaje rupa u numeraciji ADR-ova (066 ili 069 neće
-biti na `main`-u); zatvoreni PR i arhivska grana ostaju trag.
-
-**Čime se odlučuje.** `timed` daje oko dvostruko jači budžetski signal (R1 +12,4 naspram
-+6,6 pp) i oko 3× je brži, pa je jeftiniji za učenje. `dispatch` je realističniji model
-intervencije (putovanje, povlačenje, sigurnost u `info`), ali s manjim prostorom za učenje.
-Oba okruženja imaju isti oblik akcija, budžeta, opažanja i nagrade.
-
-**Historija grana (2026-12-06).** Ranija verzija je imala #28 na #26, pa bi izbor `dispatch`
-povukao i `timed` u `main`. Zato je struktura prepravljena: TASK-053 je prebačen direktno na #25,
-a TASK-053 je ponovo pokrenut na novim commitovima. Brojke su identične prvom runu; razlikuje
-se samo vrijeme. Stare verzije su sačuvane na granama `archive/task-053-first-run`,
-`archive/task-050-timed-env-v1` i `archive/task-054-dispatch-env-v1`. Ne spajati ih.
-Pri tom prebacivanju je GitHub PR #27 automatski označio kao „merged" u granu
-`f/task-050-timed-env` (ne u `main`), jer je ta grana tada sadržavala sve njegove commitove.
-Spojen PR se ne može ponovo otvoriti, pa TASK-053 sada nosi **PR #29** s istom granom
-`f/task-053-budget-response`. #27 se ignoriše.
-
-**Review 2026-12-07.** PR-ovi #24, #25, #29, #26 i #28 dobili su commitove s ispravkama i
-testovima; #23 nije diran, ništa nije spojeno ni zatvoreno, baze PR-ova su iste. Spajanje
-ide istim redom kao u tabeli ispod, običnim merge commitom. Ispravke roditelja su u njihovim
-fajlovima, a zajednička dokumentacija stanja je samo u listovima #26 i #28, s istim tekstom,
-pa redoslijed iz tabele ne daje konflikte (provjereno `git merge-tree` za oba izbora).
-Sažetak je u [STATUS](docs/STATUS.md).
-
-**Kako tačno spojiti, da se ne napravi greška:**
-1. Spajati **jedan po jedan, odozdo**, kao **„Create a merge commit"**, nikad „Squash" ni
-   „Rebase". Squash bi prepisao commitove pa bi se sljedeći PR-ovi sukobili, a hashovi
-   preregistracije u izvještajima ne bi postojali u `main`-u.
-2. Na repou je `delete_branch_on_merge` isključen, pa GitHub **ne** prebacuje sljedeći PR na
-   `main` sam. Nakon svakog mergea, u sljedećem PR-u: **Edit → base: `main`**, sačekati CI, pa
-   spojiti. Ako se ovo preskoči, PR se spaja u granu prethodnog PR-a, a ne u `main`.
-3. Poslije posljednjeg mergea: `git fetch origin`, provjeriti da `origin/main` sadrži
-   `reports/synthetic/budget-response-check-v1.json` i tačno jedan od
-   `src/wildfire_rl/timed_control.py` (A) ili `src/wildfire_rl/dispatch_control.py` (B), pa
-   zatvoriti nespojeni PR s komentarom koji navodi odluku. Grana zatvorenog PR-a se ne briše.
-4. Zatim, u zasebnom malom PR-u, ažurirati trenutne blokove (STATUS, NEXT_SESSION, HANDOFF,
-   AGENTS, README, ulazi za agente i BACKLOG): spojeni list opisuje stanje *prije* izbora, s
-   obje alternative otvorene. Za izbor B taj PR nosi i novi ADR.
-
-Merge radi Harun. Na Windows klonu treba `git config core.autocrlf false`, jer hash testovi
-zamrznutih zapisa inače padaju.
+Novi rad ide u novu granu od `main`-a i novi PR. Za merge: „Create a merge commit“, nikad
+squash ni rebase (hashovi preregistracija moraju ostati u historiji). Na Windows klonu treba
+`git config core.autocrlf false`.
 
 ## Šta pročitati, redom
 
@@ -109,9 +48,10 @@ zamrznutih zapisa inače padaju.
 2. [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) i [BACKLOG](docs/BACKLOG.md).
    Najnovije sekcije su na vrhu; starije opisuju stanje na svoj datum. Na primjer, rečenice
    „PR #22 nije mergean" ili „PR #19 čeka merge" više ne važe: oba su spojena.
-3. [TASK-053](docs/research/BUDGET_RESPONSE_CHECK.md), [faza B](docs/research/CA_PHASE_B_COMPARISON.md),
-   [paritet](docs/research/CA_CONTROL_PARITY.md). Specifikacije okruženja su u PR-ovima #26
-   (`TIMED_CONTROL_ENV.md`) i #28 (`DISPATCH_CONTROL_ENV.md`).
+3. [Izbor platforme](docs/research/PLATFORM_CHOICE.md), [plan TASK-051](docs/research/TASK_051_PLAN.md),
+   [`dispatch` okruženje](docs/research/DISPATCH_CONTROL_ENV.md), [TASK-053](docs/research/BUDGET_RESPONSE_CHECK.md),
+   [faza B](docs/research/CA_PHASE_B_COMPARISON.md) i [paritet](docs/research/CA_CONTROL_PARITY.md).
+   Specifikacija `timed` okruženja je samo u otvorenom PR-u #26 (`TIMED_CONTROL_ENV.md`).
 4. Najnoviji zapisi u [odlukama](docs/specs/DECISION_RECORDS.md) i
    [experiment logu](docs/research/EXPERIMENT_LOG.md).
 5. [Mapa koda](knowledge/code-map.md) za provjere ili implementaciju.
@@ -123,7 +63,8 @@ Ranija istraživačka historija (ADR-033–057) je na arhivskoj grani `codex/sep
 ## Pravila koja važe za svakog ko nastavlja
 
 - Agent radi push i otvara PR samo uz Harunov nalog (za faze 1 i 2 dat je dopunom ADR-030, za
-  pregled 2026-11-11 u razgovoru), uz nezavisnu reviziju. **Svaki merge radi Harun.**
+  pregled 2026-11-11 u razgovoru), uz nezavisnu reviziju. **Svaki merge radi Harun** ili onaj kome on to izričito dozvoli
+  (2026-12-07: lanac #23–#25, #29 i #28 spojen uz njegovu dozvolu).
 - TEST 2024 se ne preuzima ni ne otvara. VALIDATION se koristi samo unaprijed registrovano.
 - Ne mijenjati gate, kandidate, metrike, statistiku ni pravilo izbora nakon rezultata;
   nova pravila idu u novi ADR prije pokretanja.
