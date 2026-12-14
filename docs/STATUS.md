@@ -15,6 +15,15 @@ sources:
 ---
 # Trenutno stanje — 2026-12-14
 
+## 2026-12-14 (kasnije) — TASK-007 počinje: nacrt ADR-081 čeka pregled tima
+
+- Tim je odlučio: prvo TASK-007 (RQ-002 / H2), pa stvarni podaci (faza 4). Poseban PR, grana
+  `f/task-007-priority` iz `main`.
+- [ADR-081](specs/DECISION_RECORDS.md) je **prijedlog**: zona kao maska vrijednosti, opažanje
+  `dispatch-line-v3p` (92), dotrening iz v3 s nultim novim ulazima, uslovi P (`w = 10`) i K (`w = 1`),
+  T3 (187 požara od 77000), 2 primarna testa (B=2, 4), prag 5 pp. Nema koda ni mjerenja dok tim ne
+  potvrdi plan.
+
 ## 2026-12-14 — lanac PR-ova #30 → #34 spojen u `main`; RQ-002 zapisan kao otvoren
 
 - **Merge:** uz Harunovu dozvolu PR-ovi #30 → #31 → #32 → #33 → #34 su spojeni redom, merge

@@ -4,6 +4,13 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-14 (kasnije) — TASK-007 prije faze 4
+
+| ID | Stanje | Sljedeće |
+| --- | --- | --- |
+| TASK-007 | nacrt ADR-081 (prijedlog), grana `f/task-007-priority` | pregled tima → config → testovi → kod → T3 → run |
+| TASK-052 (faza 4) | poslije TASK-007 | razlog tima u ADR, adapter |
+
 ## 2026-12-14 — lanac #30 → #34 spojen; otvorene su dvije odluke tima
 
 | ID | Stanje | Sljedeće / zavisi od |

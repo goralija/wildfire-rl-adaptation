@@ -4,6 +4,14 @@ title: Naredni korak — odluke tima o fazi 4 i TASK-007 (2026-12-14)
 ---
 # Naredni korak
 
+## 2026-12-14 (kasnije) — TASK-007: pregled ADR-081, pa testovi i kod
+
+1. Tim pregleda ADR-081 i odluči tačku 12 (težina, prag, zona, budžeti).
+2. Zamrznuti config `configs/frozen/task-007-priority-v1.json`; testovi prije koda; kod (zona,
+   `dispatch-line-v3p`, prenos težina, ponderisana nagrada, mjere, runner).
+3. Iz korisnikovog terminala: gradnja T3, dotrening P i K (~13–14 h), ocjena (~3–4 h).
+4. Rezultat u ADR-082; zatim faza 4 (stvarni TRAIN).
+
 ## 2026-12-14 — poslije mergea #30 → #34: dvije odluke tima
 
 Sintetički dio je u `main` (izvještaj, grafikoni, poster, ADR-071–080). Prije novog rada tim
