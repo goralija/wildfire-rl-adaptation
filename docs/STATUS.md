@@ -23,8 +23,9 @@ sources:
   `dispatch-line-v3p` (92), dotrening iz v3 s nultim novim ulazima, uslovi P (`w = 10`) i K (`w = 1`),
   T3 (187 požara od 77000), 2 primarna testa (B=2, 4), prag 3 pp. Parametre je korisnik izabrao
   2026-12-14, prije koda i podataka.
-- Kod (`priority.py`, `run_task007_priority.py`), 21 test i zamrznuti config su gotovi; T3 još nije
-  izgrađen i ništa nije mjereno.
+- Kod (`priority.py`, `run_task007_priority.py`), 21 test i zamrznuti config su gotovi.
+- T3 izgrađen: 187 požara, 321 slučaj, zone u svih 8 sektora; TRAIN zone za 376/376 slučajeva.
+  Nijedna politika još nije pokrenuta; sljedeći je dotrening P i K (~13–14 h).
 
 ## 2026-12-14 — lanac PR-ova #30 → #34 spojen u `main`; RQ-002 zapisan kao otvoren
 

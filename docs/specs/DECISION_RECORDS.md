@@ -2743,3 +2743,14 @@ isto kao `dispatch-line-v3`. Stvarni FEDS podaci (TRAIN, VALIDATION, TEST 2024) 
 - **Napomena o uzorku za trening:** slučajevi TRAIN uzorka bez zone se izbacuju i zapisuju pri
   gradnji (isti skup za P i K).
 - **Nije pokrenuto:** T3 nije izgrađen i nijedna politika nije ocijenjena.
+
+### Dopuna 2026-12-14 — T3 i zone za trening izgrađeni (bez ijedne politike)
+
+- **T3:** 187 požara, 321 slučaj, seedovi 77000–77340 (114 seedova bez požara, 40 požara bez
+  varijante, 133 izbačene varijante, **nijedna zbog zone**), ~30 min na 3 radnika, commit `8eec6a7`.
+  Manifest: [`reports/synthetic/task-007-t3-manifest.json`](../../reports/synthetic/task-007-t3-manifest.json)
+  (otisak skupa, otisak zona, sha256 pickla).
+- **Zone:** sve prihvaćene iz prvog pokušaja; 116–197 ćelija (medijan 197), u no-op izgori 20–197
+  (medijan 122). Sektori zone su ravnomjerni (37–47 po sektoru), pa zona nije uvijek niz vjetar.
+- **TRAIN uzorak:** zona za svih 376 slučajeva (0 izbačenih), isti skup za P i K.
+- Nijedna politika nije pokrenuta na T3. Sljedeće: `run --phase train`.
