@@ -25,7 +25,7 @@ sources:
   2026-12-14, prije koda i podataka.
 - Kod (`priority.py`, `run_task007_priority.py`), 21 test i zamrznuti config su gotovi.
 - T3 izgrađen: 187 požara, 321 slučaj, zone u svih 8 sektora; TRAIN zone za 376/376 slučajeva.
-  Nijedna politika još nije pokrenuta; sljedeći je dotrening P i K (~13–14 h).
+  Dotrening P i K je završen (20 modela, hashovi provjereni); sljedeća je ocjena na T3 (~3–4 h).
 
 ## 2026-12-14 — lanac PR-ova #30 → #34 spojen u `main`; RQ-002 zapisan kao otvoren
 

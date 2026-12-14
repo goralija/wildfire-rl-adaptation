@@ -2754,3 +2754,12 @@ isto kao `dispatch-line-v3`. Stvarni FEDS podaci (TRAIN, VALIDATION, TEST 2024) 
   (medijan 122). Sektori zone su ravnomjerni (37–47 po sektoru), pa zona nije uvijek niz vjetar.
 - **TRAIN uzorak:** zona za svih 376 slučajeva (0 izbačenih), isti skup za P i K.
 - Nijedna politika nije pokrenuta na T3. Sljedeće: `run --phase train`.
+
+### Dopuna 2026-12-14/15 — dotrening P i K završen (TRAIN požari, opisno)
+
+- 20 modela (P i K × 10 seedova), po 10.112 odluka na 376 TRAIN slučajeva, ~1,3–1,5 h po modelu na
+  3 radnika, bez prekida; svih 20 hashova se slaže s fajlovima.
+- Optimizer se pomjerao: prosječni KL 0,014–0,018, clip 0,08–0,11 po modelu (slično dotreningu B).
+- Prosječni povrat zadnjih 100 epizoda (prvih 5 naspram zadnjih 5 iteracija): P 0,144 → 0,160 (raste
+  kod 7/10 seedova), K 0,142 → 0,140 (5/10). Povrat P je ponderisan, a K nije, pa ih ovaj broj ne
+  poredi; to je samo provjera da je trening tekao. Ništa se ne zaključuje prije ocjene na T3.

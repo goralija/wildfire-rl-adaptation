@@ -4,7 +4,7 @@ title: Naredni korak — odluke tima o fazi 4 i TASK-007 (2026-12-14)
 ---
 # Naredni korak
 
-## 2026-12-14 (kasnije) — TASK-007: T3 izgrađen (korak 1 gotov); sljedeći je dotrening (korak 2)
+## 2026-12-15 — TASK-007: T3 i dotrening gotovi (koraci 1 i 2); sljedeća je ocjena (korak 3)
 
 ADR-081 je prihvaćen i zamrznut (config sha256 `7cfb855a…`), kod i 21 test su na PR #35. Tri
 koraka iz korisnikovog terminala, jedan po jedan (najviše 3 radnika), iz worktreea
