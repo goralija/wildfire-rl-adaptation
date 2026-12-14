@@ -4,6 +4,13 @@ title: Work log
 ---
 # Work log
 
+2026-12-08 — TASK-051 do freeza (korisnik: „kreni sa TASK-051“, pa „idemo prema planiranom,
+35 sati… ne pokreći trening još“). Redoslijed: testovi, modul, runner, timing pilot, freeze i
+ADR-072. Prvi pilot je odbačen jer se preklopio s testovima i obradom podataka; ponovljen je
+na mirnom računaru. Usput: rano gašenje požara u pravilima, dijeljena no-op referenca, raspored
+po zadacima. TASK-056: TRAIN ulazi preuzeti; jedan LANDFIRE slučaj (`county`) je pao zbog
+prekinute veze i ponovljen je pojedinačno; commitovani izvještaj o pokrivenosti je vraćen.
+
 2026-12-07 — Tim je izabrao `dispatch`; uz Harunovu dozvolu spojeni su PR-ovi #23, #24, #25,
 #29 i #28 (merge commitovi, CI zelen prije svakog), #26 ostaje otvoren. ADR-070 (odluka),
 ADR-071 (plan TASK-051, predloženo), TASK-056 dokument. `.local/rl-venv` (torch 2.15 CPU,

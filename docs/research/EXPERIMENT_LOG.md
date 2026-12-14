@@ -4,6 +4,19 @@ title: Experiment log
 ---
 # Experiment log
 
+## TASK-051 — plan zamrznut, trening nije pokrenut, 2026-12-08 (ADR-072)
+
+- **Redoslijed prije ishoda:**
+  - testovi prije koda (`tests/test_budget_learning.py`);
+  - modul `budget_learning.py` i runner `scripts/run_task051_budget_learning.py`;
+  - timing pilot;
+  - zamrznut zapis `configs/frozen/task-051-budget-learning-v1.json` (`ef29c0bf…`) i ADR-072.
+- **Pilot:** samo vrijeme, seedovi 72990–72992 s posebnim solima, ishodi odbačeni u radnicima.
+  Kad 3 radnika rade istovremeno: trening 0,73 s po odluci, ocjena 2,7 s po epizodi, oracle
+  442 s po požaru. Procjena je ~35 h na 3 radnika. Prvi pilot (1,58 s po odluci) se
+  preklopio s drugim lokalnim poslovima i odbačen je. Lokalno: `.local/task-051/pilot-2/`.
+- **Run:** još nije pokrenut; čeka korisnikov znak.
+
 ## Review 2026-12-07 — dijagnostika radnog vremena `timed` ekipe i brzina okruženja (opisno)
 
 - **Nije preregistrovan eksperiment** i ne ulazi ni u jedno pravilo odluke. Samo fiksne

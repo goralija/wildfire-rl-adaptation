@@ -5,7 +5,7 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
-- [TASK-051: plan učenja i fine-tuninga po budžetu](docs/research/TASK_051_PLAN.md) - ADR-071 (predloženo): ciljevi C1–C3, uzorak, učenik, statistika i računanje; čeka odobrenje tima.
+- [TASK-051: plan učenja i fine-tuninga po budžetu](docs/research/TASK_051_PLAN.md) - ADR-072 (zamrznuto): ciljevi C1–C3, uzorak, učenik, statistika, pilot i računanje (~35 h); trening čeka korisnikov znak.
 - [TASK-055: izbor platforme `dispatch`](docs/research/PLATFORM_CHOICE.md) - ADR-070: sva mjerenja `timed` naspram `dispatch`; `timed` jači, `dispatch` izabran jer reaguje na budžet i realniji je.
 - [TASK-056: CA naspram SimFire-a](docs/research/CA_VS_SIMFIRE_EVIDENCE.md) - postojeći dokazi na 61 TRAIN požaru (ADR-048, arhiva), ograde i plan poštenog mjerenja; preflight podataka.
 - [TASK-054: `dispatch` okruženje](docs/research/DISPATCH_CONTROL_ENV.md) - ADR-069/070: `DispatchLineEnv`, izabrana platforma za TASK-051 (PR #28, spojen).

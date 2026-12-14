@@ -13,7 +13,7 @@
     "HANDOFF.md",
     "knowledge/project-context.md"
   ],
-  "current_research_task": "TASK-051: team approval of the pre-registered budget learning and fine-tuning plan on the dispatch platform (ADR-070/071)",
+  "current_research_task": "TASK-051: pre-registered budget learning and fine-tuning plan frozen (ADR-072); training run waits for the user",
   "quality_command": "python3 scripts/validate_knowledge.py --strict",
   "project_extensions": [
     "strict local links",

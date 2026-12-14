@@ -1,0 +1,134 @@
+{
+  "best_fixed_in_sample": "sector3",
+  "budget": 2,
+  "case_range": [
+    60,
+    120
+  ],
+  "cases": 60,
+  "chosen": null,
+  "criterion": "at least 2 of 3 seeds: mean normalized entropy <= 0.85 and saved > uniform random",
+  "data": "TRAIN fires only",
+  "rules_saved": {
+    "downwind": 0.03010844921660814,
+    "sector0": 0.02408201467218707,
+    "sector1": 0.02160575140157939,
+    "sector2": 0.01583831682356948,
+    "sector3": 0.03860911973291992,
+    "sector4": 0.023687863110877446,
+    "sector5": 0.013009103387046592,
+    "sector6": 0.031548994193395276,
+    "sector7": 0.029713256191814728
+  },
+  "seeds": {
+    "base-K1": {
+      "curve": {
+        "approx_kl": {
+          "first10pct": 0.007979707773333334,
+          "last10pct": 0.0060751073266666665
+        },
+        "clip_fraction": {
+          "first10pct": 0.05260416666666667,
+          "last10pct": 0.04770833333333334
+        },
+        "entropy_loss": {
+          "first10pct": -1.1761341041326523,
+          "last10pct": -0.36741690874099725
+        },
+        "ep_rew_mean": {
+          "first10pct": 0.021426908097222228,
+          "last10pct": 0.034310252
+        },
+        "explained_variance": {
+          "first10pct": -5.983452359835307,
+          "last10pct": -0.16257283290227253
+        },
+        "updates": 157
+      },
+      "lines_mean": 2.0,
+      "max_normalized_entropy": 0.37079946171887723,
+      "mean_normalized_entropy": 0.22436670478733822,
+      "minus_best_fixed_in_sample": -0.014283446410244097,
+      "minus_downwind": -0.005782775893932314,
+      "minus_random": -0.006398487524722437,
+      "passes": false,
+      "saved": 0.024325673322675826
+    },
+    "base-K2": {
+      "curve": {
+        "approx_kl": {
+          "first10pct": 0.018568020733333333,
+          "last10pct": 0.017733894866666666
+        },
+        "clip_fraction": {
+          "first10pct": 0.1798958333333333,
+          "last10pct": 0.14645833333333333
+        },
+        "entropy_loss": {
+          "first10pct": -1.0779191292325656,
+          "last10pct": -0.607781542489926
+        },
+        "ep_rew_mean": {
+          "first10pct": 0.023661441694444445,
+          "last10pct": 0.029599032666666667
+        },
+        "explained_variance": {
+          "first10pct": -3.6770333369572956,
+          "last10pct": -0.09581191142400106
+        },
+        "updates": 157
+      },
+      "lines_mean": 2.0,
+      "max_normalized_entropy": 0.7802978343157287,
+      "mean_normalized_entropy": 0.5962876112481588,
+      "minus_best_fixed_in_sample": -0.01234543535495522,
+      "minus_downwind": -0.0038447648386434365,
+      "minus_random": -0.004460476469433559,
+      "passes": false,
+      "saved": 0.026263684377964704
+    },
+    "base-K3": {
+      "curve": {
+        "approx_kl": {
+          "first10pct": 0.005910379457142857,
+          "last10pct": 0.0030129038057142856
+        },
+        "clip_fraction": {
+          "first10pct": 0.03404017857142857,
+          "last10pct": 0.0171875
+        },
+        "entropy_loss": {
+          "first10pct": -1.2166914384279932,
+          "last10pct": -0.2348511891705649
+        },
+        "ep_rew_mean": {
+          "first10pct": 0.019704154107142855,
+          "last10pct": 0.03897075571428572
+        },
+        "explained_variance": {
+          "first10pct": -9.781714269093104,
+          "last10pct": 0.10670313664845057
+        },
+        "updates": 79
+      },
+      "lines_mean": 2.0,
+      "max_normalized_entropy": 0.3903255968907539,
+      "mean_normalized_entropy": 0.28968438957568077,
+      "minus_best_fixed_in_sample": -0.014921256622042477,
+      "minus_downwind": -0.006420586105730694,
+      "minus_random": -0.007036297736520817,
+      "passes": false,
+      "saved": 0.023687863110877446
+    }
+  },
+  "task": "TASK-051 learner tuning (ADR-073)",
+  "uniform_random_per_seed": {
+    "0": 0.020630074269843535,
+    "1": 0.026515612835455678,
+    "2": 0.014579388272593308,
+    "3": 0.03541472482953783,
+    "4": 0.05648100402956096
+  },
+  "uniform_random_saved": 0.030724160847398263,
+  "verdict": "NONE"
+}

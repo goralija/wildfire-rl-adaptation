@@ -1,9 +1,13 @@
 ---
 type: Experiment Plan
-title: "TASK-051 — plan učenja i fine-tuninga po budžetu na `dispatch` platformi (prijedlog prije freeza)"
-description: "Prijedlog preregistracije TASK-051: ciljevi C1–C3, poređenja i kontrola, uzorak i seedovi, učenik, statistika, pragovi i računanje; zamrzava se tek poslije timing pilota i odobrenja tima."
-status: draft
+title: "TASK-051 — plan učenja i fine-tuninga po budžetu na `dispatch` platformi (zamrznut, ADR-072)"
+description: "Preregistracija TASK-051: ciljevi C1–C3, poređenja i kontrola, uzorak i seedovi, učenik, statistika, pragovi i računanje; zamrznuto 2026-12-08 (ADR-072) poslije timing pilota, prije treninga."
+status: current
 sources:
+  - resource: /configs/frozen/task-051-budget-learning-v1.json
+  - resource: /scripts/run_task051_budget_learning.py
+  - resource: /src/wildfire_rl/budget_learning.py
+  - resource: /tests/test_budget_learning.py
   - resource: /docs/research/TASK_051_PREREG_CHECKLIST.md
   - resource: /docs/research/PLATFORM_CHOICE.md
   - resource: /docs/research/DISPATCH_CONTROL_ENV.md
@@ -15,11 +19,12 @@ sources:
 ---
 # TASK-051: plan učenja i fine-tuninga po budžetu
 
-Stanje 2026-12-07, ADR-071 (predloženo). Ovo je **prijedlog plana**, napisan prije koda i
-prije ijednog ishoda. Zamrzava se tek kad tim odobri vrijednosti označene s **[odobrava tim]**
-i poslije timing pilota. Tada se pravi `configs/frozen/task-051-budget-learning-v1.json`
-(sha256 u izvještaju) i ADR o freezu, po obrascu ADR-064 i ADR-067. Dotad se nijedan trening
-ni ocjena ne pokreću.
+Stanje 2026-12-08: **zamrznuto (ADR-072)**, prije ijednog treninga i ishoda. Zapis je
+[`configs/frozen/task-051-budget-learning-v1.json`](../../configs/frozen/task-051-budget-learning-v1.json)
+(sha256 `ef29c0bf…`), a runner ga provjerava prema konstantama u testiranom kodu. Vrijednosti
+označene s **[odobrava tim]** odobrio je korisnik 2026-12-07: 20.000 i 5.000 odluka, 0,25
+bliskih susreta. Granica računanja je poslije pilota podignuta na 40 h (vidi
+[zamrznuto](#zamrznuto-2026-12-08-adr-072)). Tekst ispod je plan kako je predložen (ADR-071).
 
 ## Pitanje
 
@@ -144,3 +149,57 @@ Mjereno: `dispatch` ~0,385 s po odluci i ~1,49 s po epizodi na ovom računaru
 - Rezultat važi za sintetički CA i skriptovanog vođu ekipe. Nije dokaz o stvarnom gašenju.
 - Ako C1 ne prođe, C2 i dalje odgovara na pitanje profesora, ali uz ogradu da osnova nije
   bolja od pravila.
+
+## Zamrznuto 2026-12-08 (ADR-072)
+
+**Timing pilot (samo vrijeme).** Seedovi 72990–72992 s posebnim solima; ishodi se odbacuju u
+radnicima prije upisa. Kad rade 3 radnika istovremeno, niži prioritet:
+
+| Dio | Vrijeme |
+|---|---:|
+| Trening | 0,73 s po odluci |
+| Ocjena (agent ili pravilo) | 2,7 s po epizodi |
+| Oracle | 442 s po požaru (102 epizode) |
+
+Prvi pilot se preklopio s drugim lokalnim poslovima (testovi, obrada podataka) i dao je
+1,58 s po odluci. Odbačen je i ponovljen na mirnom računaru.
+
+**Računanje po pilotu**, uz ~120 prihvaćenih požara (stopa iz TASK-053, 36 od 60):
+
+| Dio | Radni sati |
+|---|---:|
+| Trening: 10 × (20.000 + 3 × 5.000) odluka | ~71 |
+| Ocjena agenata: 10 seedova × 7 kombinacija × ~120 slučajeva | ~6 |
+| Pravila: 9 × 3 B na ~600 slučajeva | ~12 |
+| Oracle: ~120 slučajeva | ~15 |
+| Uzorak i no-op reference | ~2 |
+| **Ukupno** | **~106, oko 35 h na 3 radnika** |
+
+Prijedlog ≤ 30 h ne bi stao uz sve dijelove. Korisnik je izabrao plan bez skraćenja, pa je
+granica 40 h.
+
+**Promjene prema prijedlogu, prije ishoda:**
+- **Checkpointi:** MaskablePPO `.zip` sa sha256, a ne `save_policy_arrays` (`.npz`). Zip čuva
+  stanje optimizatora za fine-tune, a `load_policy_arrays` pravi model s opažanjem od 536
+  vrijednosti umjesto 74. Učitavanje ide tek poslije provjere hasha.
+- **Rano gašenje:** kad se požar ugasi prije posljednje odluke, pravila igraju no-op, kao
+  zamrznuti runner. Paritet je testiran na B ∈ {1, 2, 4}, uključujući takav požar.
+- **Raspored:** posao po zadacima (osnova → fine-tune i kontrola → ocjena; pravila i oracle
+  popunjavaju prazne radnike). Svaki zadatak se upisuje čim završi, pa se run nastavlja.
+- Seedovi učenika su 0–9, posebno od seedova požara.
+
+**Pokretanje** (tek kad korisnik kaže). Komanda se pokreće iz worktreea grane
+`f/task-051-budget-learning`, s apsolutnim putanjama, jer worktree nema svoj `.local/` (`R` je
+glavni klon):
+
+```
+R=/c/Users/Korisnik/Desktop/wildfire-rl-adaptation
+PYTHONPATH=src $R/.local/rl-venv/Scripts/python.exe -u scripts/run_task051_budget_learning.py \
+    --config configs/frozen/task-051-budget-learning-v1.json --out $R/.local/task-051/run-1 --workers 3
+```
+
+- Računar mora biti na struji (sleep na AC je isključen) i Windows Update pauziran.
+- Za vrijeme runa nema teških paralelnih poslova.
+- Prije punog runa ide provjera učenja: [dopuna ADR-072](../specs/DECISION_RECORDS.md). Ona
+  pokreće `--only base-0,base-1,base-2` u isti direktorij, a puni run te poslove poslije
+  preskače.

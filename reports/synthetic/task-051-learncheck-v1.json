@@ -1,0 +1,130 @@
+{
+  "best_fixed_in_sample": "sector4",
+  "budget": 2,
+  "cases": 60,
+  "criterion": "at least 2 of 3 seeds: mean normalized entropy <= 0.85 and saved > uniform random",
+  "data": "TRAIN fires only",
+  "rules_saved": {
+    "downwind": 0.0332607541307904,
+    "sector0": 0.02003461379682716,
+    "sector1": 0.014071860537009576,
+    "sector2": 0.03274460294607489,
+    "sector3": 0.015271879794315787,
+    "sector4": 0.050193869590479646,
+    "sector5": 0.022412360483750986,
+    "sector6": 0.02318740164081968,
+    "sector7": 0.02484074119460983
+  },
+  "seeds": {
+    "base-0": {
+      "curve": {
+        "approx_kl": {
+          "first10pct": 3.5804846477419356e-07,
+          "last10pct": 5.407078606129031e-07
+        },
+        "clip_fraction": {
+          "first10pct": 0.0,
+          "last10pct": 0.0
+        },
+        "entropy_loss": {
+          "first10pct": -1.231744360539221,
+          "last10pct": -1.183981349391322
+        },
+        "ep_rew_mean": {
+          "first10pct": 0.021644683282073824,
+          "last10pct": 0.02198122584
+        },
+        "explained_variance": {
+          "first10pct": -169980589887790.03,
+          "last10pct": -9092053937024.463
+        },
+        "updates": 1250
+      },
+      "lines_mean": 2.0,
+      "max_normalized_entropy": 0.9860778925053905,
+      "mean_normalized_entropy": 0.9752304605493681,
+      "minus_best_fixed_in_sample": -0.02765270739901502,
+      "minus_downwind": -0.010719591939325777,
+      "minus_random": -0.0034759632209195243,
+      "passes": false,
+      "saved": 0.022541162191464625
+    },
+    "base-1": {
+      "curve": {
+        "approx_kl": {
+          "first10pct": 2.687316269193548e-07,
+          "last10pct": 5.209998730161289e-07
+        },
+        "clip_fraction": {
+          "first10pct": 0.0,
+          "last10pct": 0.0
+        },
+        "entropy_loss": {
+          "first10pct": -1.2438467274750433,
+          "last10pct": -1.1383197259518407
+        },
+        "ep_rew_mean": {
+          "first10pct": 0.023162141219055056,
+          "last10pct": 0.03031904576
+        },
+        "explained_variance": {
+          "first10pct": -165463.28594901293,
+          "last10pct": null
+        },
+        "updates": 1250
+      },
+      "lines_mean": 2.0,
+      "max_normalized_entropy": 0.9919255319449272,
+      "mean_normalized_entropy": 0.9769751733244052,
+      "minus_best_fixed_in_sample": -0.02214688660129829,
+      "minus_downwind": -0.005213771141609046,
+      "minus_random": 0.0020298575767972067,
+      "passes": false,
+      "saved": 0.028046982989181356
+    },
+    "base-2": {
+      "curve": {
+        "approx_kl": {
+          "first10pct": 3.2515174938709677e-07,
+          "last10pct": 6.617497506048386e-07
+        },
+        "clip_fraction": {
+          "first10pct": 0.0,
+          "last10pct": 0.0
+        },
+        "entropy_loss": {
+          "first10pct": -1.2314719230897966,
+          "last10pct": -1.1324851113942362
+        },
+        "ep_rew_mean": {
+          "first10pct": 0.02351522609410011,
+          "last10pct": 0.02907814968
+        },
+        "explained_variance": {
+          "first10pct": -29305398323073.625,
+          "last10pct": -498995570803451.5
+        },
+        "updates": 1250
+      },
+      "lines_mean": 2.0,
+      "max_normalized_entropy": 0.950130922374327,
+      "mean_normalized_entropy": 0.9264651357498856,
+      "minus_best_fixed_in_sample": -0.027006467949659968,
+      "minus_downwind": -0.010073352489970724,
+      "minus_random": -0.0028297237715644713,
+      "passes": false,
+      "saved": 0.02318740164081968
+    }
+  },
+  "seeds_passing": 0,
+  "task": "TASK-051 learnability check (ADR-072 addendum)",
+  "uniform_random_per_seed": {
+    "0": 0.02250386837074133,
+    "1": 0.008336603334646066,
+    "2": 0.036640392619588534,
+    "3": 0.025706120250768554,
+    "4": 0.036898642486176254
+  },
+  "uniform_random_saved": 0.02601712541238415,
+  "verdict": "FAIL"
+}

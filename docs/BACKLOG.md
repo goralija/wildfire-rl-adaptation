@@ -4,12 +4,21 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-12 — TASK-051 završen (ADR-077)
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-051 | završeno: C1, C2 i C2k nisu pokazani, C3 prolazi ([ADR-077](specs/DECISION_RECORDS.md), [dijagnoza](research/TASK_051_DIAGNOSIS.md)) | zatvaranje i merge (tim) |
+| TASK-009 | sljedeće | sinteza, grafikoni i poster sa svim pokušajima ADR-072–077 |
+| TASK-052 | upitno | stvarni FEDS početci; traži novo pitanje i odluku tima |
+| TASK-056 | predloženo | CA naspram SimFire-a; nezavisno od TASK-051 |
+
 ## 2026-12-07 — `dispatch` izabran (ADR-070); plan TASK-051 predložen
 
 | ID | Stanje | Sljedeće / zavisi od |
 | --- | --- | --- |
 | TASK-055 | završeno: izbor `dispatch`, PR-ovi #23–#25, #29 i #28 spojeni, #26 otvoren kao rezerva ([izbor](research/PLATFORM_CHOICE.md)) | — |
-| TASK-051 | plan predložen (ADR-071), nije zamrznut ([plan](research/TASK_051_PLAN.md)) | odobrenje tima → testovi → runner → timing pilot → freeze → trening |
+| TASK-051 | plan zamrznut (ADR-072); testovi, runner i timing pilot urađeni ([plan](research/TASK_051_PLAN.md)) | trening (~35 h, na korisnikov znak) → izvještaj → ADR s rezultatom |
 | TASK-052 | predloženo, traži ADR | stvarni FEDS TRAIN početci na `dispatch`; javni ulazi (~2,3 GB), adapter FEDS → `LineCase`; poslije TASK-051 |
 | TASK-056 | predloženo ([dokazi i plan](research/CA_VS_SIMFIRE_EVIDENCE.md)) | CA naspram SimFire-a (i SimFire s niskim WAF-om) na TRAIN; Python 3.9 i Build Tools za SimFire |
 | faza 3 (ADR-030) | zatvorena ADR-070 | zamijenjena s TASK-051 |

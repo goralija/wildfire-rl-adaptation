@@ -274,3 +274,68 @@ class TrainingReadinessTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InterventionOptionTests(unittest.TestCase):
+    """TASK-051 diagnosis follow-up: crew type, standoff and fire-trend features as options.
+
+    Defaults must keep the frozen behaviour (the reproduction tests above use defaults)."""
+
+    def test_defaults_are_the_frozen_contract(self):
+        env = DispatchLineEnv(cases(), budgets=(2,))
+        self.assertEqual((env.crew, env.standoff, env.trend_features), ("hand", 4, False))
+        self.assertEqual(env.contract, CONTRACT_VERSION)
+        self.assertEqual(env.observation_space.shape, (FEATURE_DIM,))
+
+    def test_bad_options_are_refused(self):
+        for kwargs in (dict(crew="tank"), dict(standoff=0), dict(standoff=2.5),
+                       dict(trend_features="yes")):
+            with self.assertRaises(ValueError):
+                DispatchLineEnv(cases(), budgets=(2,), **kwargs)
+
+    def test_dozer_dispatches_dozers_and_builds_at_least_as_much_line(self):
+        hand = DispatchLineEnv(cases(), budgets=(2,))
+        dozer = DispatchLineEnv(cases(), budgets=(2,), crew="dozer")
+        policy = pb.make_policy("downwind")
+        built = {}
+        for name, env in (("hand", hand), ("dozer", dozer)):
+            total = 0
+            for i in range(2):
+                play(env, i, 2, policy)
+                total += int(env.fire.line.sum())
+            built[name] = total
+        self.assertTrue(all(u.kind == 1 for u in dozer.native.units))
+        self.assertTrue(all(u.kind == 0 for u in hand.native.units))
+        self.assertGreaterEqual(built["dozer"], built["hand"])
+
+    def test_standoff_moves_the_line_and_reaches_the_native_foreman(self):
+        near = DispatchLineEnv(cases(), budgets=(2,), standoff=4)
+        far = DispatchLineEnv(cases(), budgets=(2,), standoff=7)
+        near.reset(options={"case_index": 0, "budget": 2})
+        far.reset(options={"case_index": 0, "budget": 2})
+        self.assertEqual(far.native.standoff, 7)
+        burning = np.argwhere(far.fire.burning)
+
+        def mean_gap(env):
+            gaps = []
+            for s in range(8):
+                for r, c in pb.sector_cells(env.fire, s, env.standoff):
+                    gaps.append(np.min(np.abs(burning - (r, c)).max(axis=1)))
+            return float(np.mean(gaps))
+        self.assertGreater(mean_gap(far), mean_gap(near))
+
+    def test_trend_features_extend_the_observation(self):
+        env = DispatchLineEnv(cases(), budgets=(2,), trend_features=True)
+        self.assertEqual(env.contract, "dispatch-line-v3")
+        self.assertEqual(env.observation_space.shape, (FEATURE_DIM + 8,))
+        obs, _ = env.reset(options={"case_index": 0, "budget": 2})
+        self.assertEqual(obs.shape, (FEATURE_DIM + 8,))
+        np.testing.assert_array_equal(obs[-8:], 0.0)  # nothing to compare with at hour 0
+        obs, *_ = env.step(0)
+        self.assertTrue(np.isfinite(obs).all())
+        self.assertTrue((np.abs(obs) <= 3.0).all())
+        self.assertGreater(float(np.abs(obs[-8:]).sum()), 0.0)  # the fire moved somewhere
+        base = DispatchLineEnv(cases(), budgets=(2,))
+        o0, _ = base.reset(options={"case_index": 0, "budget": 2})
+        o1, *_ = base.step(0)
+        np.testing.assert_array_equal(obs[:FEATURE_DIM], o1)  # first 74 values unchanged

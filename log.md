@@ -1,5 +1,12 @@
 # Promjene baze znanja
 
+## 2026-12-08: plan TASK-051 zamrznut (ADR-072)
+
+Dodani su `budget_learning.py`, runner TASK-051 s testovima i zamrznut zapis
+`configs/frozen/task-051-budget-learning-v1.json`. Plan je dobio sekciju „Zamrznuto“ (pilot,
+računanje, promjene prije ishoda). Osvježeni su ADR-072, EXPERIMENT_LOG, STATUS, NEXT_SESSION,
+HANDOFF, BACKLOG, AGENTS, ulazi za agente, indeksi i projektni kontekst. Trening nije pokrenut.
+
 ## 2026-12-07: `dispatch` izabran i spojen, plan TASK-051, dokazi CA naspram SimFire-a
 
 PR-ovi #23–#25, #29 i #28 spojeni u `main`; #26 otvoren kao rezerva. Dodani su

@@ -1,7 +1,9 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-07
+title: Trenutno stanje — 2026-12-08
 sources:
+- resource: /docs/research/TASK_051_PLAN.md
+- resource: /configs/frozen/task-051-budget-learning-v1.json
 - resource: /docs/research/BUDGET_RESPONSE_CHECK.md
 - resource: /reports/synthetic/budget-response-check-v1.json
 - resource: /docs/research/CA_PHASE_B_COMPARISON.md
@@ -11,7 +13,100 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-07
+# Trenutno stanje — 2026-12-08
+
+## 2026-12-12 — TASK-051 završen: rezultat na novim požarima (ADR-077)
+
+Puni run v3 je završen (164/164 poslova, ~33 h). Ocjena je na 65 eval požara 73000–73099, koje
+nijedan raniji korak nije koristio ([izvještaj](../reports/synthetic/task-051-budget-learning-v1.json)):
+
+| | Agent | `downwind` | Razlika |
+|---|---:|---:|---:|
+| B=1 | 8,60% | 9,95% | −1,35 pp |
+| **B=2 (C1)** | **11,57%** | **13,22%** | **−1,65 pp** [−4,8; +1,2] |
+| B=4 | 14,01% | 13,82% | +0,19 pp |
+
+- **C1 nije pokazan.** Agent je bolji na 31 požaru, a lošiji na 25 (medijan +0,37 pp), ali na
+  dijelu požara gubi mnogo.
+- **C2 nije pokazan.** Fine-tuning za B=1 i B=4 daje +0,1 do +0,95 pp, sve ispod praga.
+- **C3 prolazi:** 0 izgubljenih jedinica, bliski susreti +0,03 do +0,05 po epizodi.
+- **Prednost iz provjere učenja se nije prenijela:** +1,7 pp na trening požarima nije ostalo na
+  novim požarima.
+
+Nema aktivnog runa. TASK-051 čeka odluku tima o zatvaranju i sljedećem koraku.
+
+## 2026-12-10 — v3 (ADR-076): agent nadmašuje `downwind` na provjeri učenja; puni run spreman
+
+- **Provjera učenja v2 (ADR-075):** FAIL, 1 od 3. Agent uči (+6 pp iznad slučajnog izbora), ali
+  ostaje na nivou `downwind`. Tačka povratka:
+  [TASK_051_RESTORE_V2](research/TASK_051_RESTORE_V2.md), tag `task051-v2-downwind-level`.
+- **v3 (ADR-076):** učenik K1e (`ent_coef` 0,03), 60.000 odluka, checkpoint svakih 10.240 odluka.
+- **Provjera učenja v3:** **PASS, 3 od 3.** Na TRAIN slučajevima 0–119 agenti spašavaju
+  15,6–15,7%, a `downwind` 13,97% (+1,6 do +1,8 pp).
+  [Izvještaj](../reports/synthetic/task-051-learncheck-v3.json). Tag
+  `task051-v3-beats-downwind`, kopija u `.local/backups/task-051-v3-beats-downwind/`.
+- **Sljedeće:** puni run v3 u run-3 (~33–35 h, korisnikov terminal). Tek tu se C1 i C2 mjere na
+  eval požarima 73000–73099.
+- **Ograda:** rezultat važi za buldožere (postavka S2); s ručnim ekipama nema naučivog signala
+  ([dijagnoza](research/TASK_051_DIAGNOSIS.md)). Svi pokušaji su u ADR-072–076.
+
+## 2026-12-09 — dijagnoza, provjera signala (ADR-074) i v2 plan (ADR-075); čeka provjeru učenja v2
+
+- **Provjera učenja v1 i podešavanje:** FAIL / NONE (ADR-072 dopuna, ADR-073 dopuna).
+- **[Dijagnoza](research/TASK_051_DIAGNOSIS.md):** na zamrznutoj postavci ručne ekipe grade ~4
+  ćelije linije po epizodi, a dobar izbor zavisi od neopaženog seeda širenja. Agent je naučio
+  najbolji fiksni sektor i više od toga nema.
+- **Provjera signala (ADR-074):** buldožer (S1, S2) daje uticaj (medijan najboljeg izbora ~27–29%
+  naspram 4%). Druga odluka u 12 h je naučiva iz opažanja s trendom vatre (+2 do +3 pp iznad
+  najboljeg fiksnog, donja granica > 0). Po pravilu je izabrana S2. U3 = 0, pa je očekivanje za
+  C2 slabo.
+- **v2 plan (ADR-075):** config `task-051-budget-learning-v2.json`, učenik K1; provjera učenja v2
+  ide u run-2.
+
+## 2026-12-08 (kasnije) — review prije treninga; provjera učenja pokrenuta (dopuna ADR-072)
+
+- **Rizik:** s istim `PPO_SETTINGS` arhivski piloti nisu pokazali učenje (ADR-052, ADR-054,
+  ADR-056). Prije punog runa od ~35 h zato ide provjera učenja: pravi poslovi `base-0..2`
+  zamrznutog plana. Kriterij je upisan prije pokretanja i mjeri se samo na TRAIN požarima.
+- **Bug popravljen:** fine-tune i kontrola nisu bili seedani, jer je `set_random_seed` išao prije
+  `set_env`. Test sada traži isti `policy_digest` za dva ista fine-tunea.
+- **Dijagnostika:** svaki trening piše `progress.csv` (entropija, KL, clip_fraction,
+  explained_variance).
+- **Novo:** runner opcija `--only` i skripta `scripts/task051_learncheck.py`.
+- **RL testovi u `rl-venv` prolaze:** 24/24 `test_budget_learning` i 2/2
+  `test_common_control_rl`, bez preskakanja.
+- Zamrznuti config (`ef29c0bf…`) i uzorak nisu mijenjani.
+- **Memorija** (nađeno pri pokretanju; nijedan broj se ne mijenja, testovi pokazuju identične
+  epizode):
+  - keš širenja (`log_q_cache`, ~250 MB po požaru) se oslobađa, pa u memoriji ostaje samo
+    trenutni požar;
+  - radnik učitava samo dio uzorka koji mu treba (train ili eval), a koordinator ne drži uzorak;
+  - `slope_into` se ne čuva poslije učitavanja: train dio pada s 1.428 na 952 MB po radniku.
+- **Uzorak:** 134 trening požara (376 slučajeva; 119 požara s barem jednom varijantom) i 65
+  požara za ocjenu (95 slučajeva).
+- **Izmjerena brzina:** ~0,57 s po odluci. Projekcija za puni run je ~30 h na 3 radnika.
+- **Prvi pokušaj provjere učenja je prekinut:** Claude Code je zaustavio proces zbog malo
+  slobodnog RAM-a nakon ~7.700 od 20.000 odluka po osnovi. Poslovi `base-0..2` kreću ponovo od
+  nule.
+
+## 2026-12-08 — plan TASK-051 zamrznut (ADR-072); trening nije pokrenut
+
+- **Kod i testovi:**
+  - `src/wildfire_rl/budget_learning.py` i `scripts/run_task051_budget_learning.py`;
+  - testovi napisani prije koda, uključujući paritet pravila sa zamrznutim runnerom na
+    B ∈ {1, 2, 4} i cijeli lanac poslova s nastavkom poslije prekida.
+- **Nalaz:** kad se požar ugasi prije 36 h, `DispatchLineEnv.policy_view()` nema sat odluke.
+  Pravila tada igraju no-op, kao zamrznuti runner. Okruženje nije mijenjano.
+- **Timing pilot** (samo vrijeme, posebni seedovi), 3 radnika istovremeno: trening 0,73 s po
+  odluci, ocjena 2,7 s po epizodi, oracle 442 s po požaru. Procjena je ~106 radnih sati, oko
+  35 h. Korisnik je izabrao plan bez skraćenja, pa je granica 40 h.
+- **Freeze:** [`configs/frozen/task-051-budget-learning-v1.json`](../configs/frozen/task-051-budget-learning-v1.json)
+  (`ef29c0bf…`), [plan](research/TASK_051_PLAN.md), ADR-072. Trening kreće tek na korisnikov znak.
+- **TASK-056 podaci (TRAIN 2018/2019) preuzeti na ovom računaru:**
+  - FEDS perimetri i fireline (MD5 provjeren) i gridMET;
+  - LANDFIRE za svih 98 TRAIN požara: fuel i teren su identični commitovanom izvještaju;
+  - maske početnog stanja se razlikuju jer je taj izvještaj iz 2026-11-03, prije popravke
+    ADR-029/030; commitovani izvještaj nije mijenjan.
 
 ## 2026-12-07 — tim je izabrao `dispatch` (ADR-070); PR-ovi spojeni; plan TASK-051 predložen
 
