@@ -1,0 +1,219 @@
+---
+type: Research Note
+title: "TASK-051 — potpuna historija razvoja (2026-12-07 do 2026-12-12)"
+description: "Hronološki zapis cijelog TASK-051: plan, review, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, puni run, analiza gubitaka; pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi, prekidi i lekcije."
+status: current
+sources:
+  - resource: /docs/specs/DECISION_RECORDS.md
+  - resource: /docs/research/TASK_051_PLAN.md
+  - resource: /docs/research/TASK_051_DIAGNOSIS.md
+  - resource: /docs/research/TASK_051_LOSS_ANALYSIS.md
+  - resource: /docs/research/TASK_051_RESTORE_V2.md
+  - resource: /docs/research/ROADMAP_AFTER_TASK051.md
+  - resource: /reports/synthetic/task-051-budget-learning-v1.json
+  - resource: /reports/synthetic/task-051-learncheck-v1.json
+  - resource: /reports/synthetic/task-051-tuning-v1.json
+  - resource: /reports/synthetic/task-051-diagnosis-v1.json
+  - resource: /reports/synthetic/task-051-signal-check-v1.json
+  - resource: /reports/synthetic/task-051-learncheck-v2.json
+  - resource: /reports/synthetic/task-051-learncheck-v3.json
+---
+# TASK-051: potpuna historija razvoja
+
+Ovo je zapis za historiju projekta i za buduće radove. Obuhvata i ono što je uspjelo i ono što
+nije, i ono što se koristi u zaključku i ono što se ne koristi. Kanonske odluke su ADR-072 do
+ADR-078 u [DECISION_RECORDS](../specs/DECISION_RECORDS.md).
+
+## Pitanje
+
+> Može li RL agent koji raspoređuje B jedinica protiv požara spasiti više od jednostavnih pravila, i
+> pomaže li dodatni trening (fine-tuning) za zadani B?
+
+Sve je rađeno na **sintetičkom CA simulatoru** (`DispatchLineEnv`, platforma `dispatch`,
+ADR-070). Agent odlučuje u 0, 12, 24 i 36 h: no-op ili jedan od 8 sektora oko požara. Metrika je
+naplaćeni spašeni udio u odnosu na no-op. Stvarni požari (FEDS VALIDATION i TEST 2024) nisu
+korišteni.
+
+## Pregled po fazama
+
+| # | Faza | Datum | Ishod | Koristi se u zaključku? | Zapis |
+|---|---|---|---|---|---|
+| 1 | Plan i freeze | 07–08.12 | plan v1 zamrznut | da (okvir) | ADR-071/072, config v1 |
+| 2 | Review prije treninga | 08.12 | 3 bitna buga popravljena | da (ispravnost) | ADR-072 dopuna |
+| 3 | Provjera učenja v1 | 08.12 | **FAIL**, agent se ne pomjera | ne (negativan nalaz) | learncheck-v1 |
+| 4 | Podešavanje učenika | 08–09.12 | **NONE**, agent uči, ali nije bolji od slučajnog | ne | ADR-073, tuning-v1 |
+| 5 | Dijagnoza | 09.12 | **uzrok pronađen** | da | TASK_051_DIAGNOSIS, diagnosis-v1 |
+| 6 | Provjera signala | 09.12 | S1/S2 (buldožer) prolaze, S0 (ručne ekipe) ne | da | ADR-074, signal-check-v1 |
+| 7 | v2 (S2, K1, 20k) | 09.12 | **FAIL**, agent na nivou `downwind` | da (korak) | ADR-075, learncheck-v2, tag v2 |
+| 8 | v3 (S2, K1e, 60k) | 10.12 | **PASS** na trening požarima | da (korak) | ADR-076, learncheck-v3, tag v3 |
+| 9 | Puni run v3 i test | 10–11.12 | **nijedan primarni test ne prolazi**; sigurnost OK | **da (konačni rezultat)** | ADR-077, budget-learning-v1 |
+| 10 | Analiza gubitaka | 12.12 | gubitak nose rijetki požari; prva odluka | da (opisno) | TASK_051_LOSS_ANALYSIS |
+| 11 | Plan dalje | 12.12 | faze A → B → sinteza → stvarni podaci | — | ADR-078, ROADMAP_AFTER_TASK051 |
+
+## 1. Plan i freeze (ADR-071, ADR-072)
+
+- **Ciljevi:**
+  - C1: osnova (B=2) naspram `downwind` i najboljeg fiksnog sektora;
+  - C2: fine-tune na B=1 i B=4 naspram osnove;
+  - C2k: fine-tune naspram kontrole iste dužine na B=2;
+  - C3: sigurnost kao uslov neinferiornosti.
+- **Statistika:** 6 primarnih testova, upareni sign-flip po požarima, Holm, dvonivojski
+  bootstrap. „Pomaže“ znači p < 0,05 poslije Holma, prosjek ≥ 1 pp i donja granica > 0.
+- **Uzorak:**
+  - trening: seedovi 72000–72199, 134 prihvaćena požara, 376 slučajeva;
+  - test: seedovi 73000–73099, 65 požara, 95 slučajeva;
+  - prag rasta ≥ 500 ćelija;
+  - varijante širenja preko soli (`TASK051-train`, `TASK051-eval`).
+- **Učenik v1:** MaskablePPO s `common_control_rl.PPO_SETTINGS` (lr 1e-4, batch 16, 2 epohe,
+  clip 0,1, ent 0,001), 20.000 odluka osnova i 5.000 fine-tune, 10 seedova.
+- **Timing pilot:** 0,73 s po odluci, procjena ~35 h.
+
+## 2. Review prije treninga (2026-12-08)
+
+Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo padao:
+1. **Neseedan fine-tune:** `set_random_seed` je zvan prije `set_env`, pa SB3 nije seedao novo
+   okruženje. Fine-tune i kontrola zato nisu bili reproducibilni.
+2. **Memorijska bomba:** `Landscape.log_q_cache` drži ~250 MB po požaru. Uzorak bi imao ~47 GB,
+   a svaki radnik ~30 GB RAM-a; računar ima 16 GB. Timing pilot s 1 požarom to nije mogao
+   pokazati.
+3. **Koordinator je držao cijeli uzorak** (2,3 GB), jer su lokalne reference ostale.
+4. Usput: `slope_into` se ne koristi poslije kreiranja i oslobađa se (−476 MB po radniku), uz test
+   identičnih epizoda.
+5. Dodano: dijagnostika učenja (`progress.csv`), `--only` za podskup poslova, CI lista preskakanja
+   za RL testove.
+
+## 3. Provjera učenja v1 — FAIL (ADR-072 dopuna)
+
+- `base-0..2`, 20.000 odluka, ocjena na trening slučajevima 0–119.
+- Agent 2,3–2,8%, slučajni izbor 2,6%, `downwind` 3,3%.
+- **Optimizer se ne pomjera:** KL ~5·10⁻⁷, clip_fraction 0, entropija 0,93–0,98 uniformne. Isti
+  obrazac je bio u arhivskim pilotima (ADR-052/054/056).
+- Puni run se zato nije pokrenuo; tako je izbjegnuto ~35 h uzaludnog računanja.
+
+## 4. Podešavanje učenika — NONE (ADR-073)
+
+- **Kandidati** (seed 100, 20.000 odluka; izbor na trening slučajevima 60–119):
+  - K1: lr 3e-4, n_steps 128, batch 32, 10 epoha, clip 0,2, ent 0,01;
+  - K2: K1 s lr 1e-3;
+  - K3: K1 s n_steps 256, batch 64, ent 0.
+- **Rezultat:** optimizer sada radi (KL 0,003–0,018, entropija 0,22–0,60), ali deterministički
+  saved je 2,4–2,6%, ispod slučajnog izbora (3,1%) i `downwind` (3,0%). Ishod je NONE.
+- **Nekorišteno dalje:** K2 i K3. K1 je kasnije uzet kao osnova za v2.
+
+## 5. Dijagnoza (TASK_051_DIAGNOSIS)
+
+- Na 120 trening slučajeva s ručnim ekipama:
+  - ekipe grade medijan **4 ćelije linije** po epizodi, naspram rasta od 1.386 ćelija (~0,3%);
+  - ekipe se povlače 54–101 puta po epizodi;
+  - medijan spašenog je 0,0%.
+- Varijante istog požara imaju identično prvo opažanje, a korelacija vrijednosti sektora između
+  varijanti je 0,03. Dobar izbor zato određuje neopaženi seed širenja.
+- Agent je naučio najbolji fiksni sektor (K3 je 100% isto što i `sector4`). Ono što izgleda kao
+  „slučajni je bolji“ je šum podskupa.
+- **Lekcija o alatu:** kNN s mnogo nevažnih vrijednosti potcjenjuje naučivost (test na sintetičkoj
+  tablici), pa je za provjeru signala dodan ridge.
+
+## 6. Provjera signala (ADR-074)
+
+- Bez učenja: S0 (ručna ekipa, standoff 4), S1 (buldožer, 4), S2 (buldožer, 7).
+- Mjereno je:
+  - U1: uticaj;
+  - U2: naučivost prve i druge odluke, leave-fire-out kNN i ridge, naspram najboljeg fiksnog;
+  - U3: zavisnost od budžeta, samo prijava.
+
+| | S0 | S1 | S2 |
+|---|---:|---:|---:|
+| U1 medijan najboljeg izbora | 4,2% | 29,2% | 26,8% |
+| U2 druga odluka (kNN / ridge) | +0,6 / −0,5 pp | +3,0 / +2,9 pp | +3,0 / +2,0 pp |
+| prolazi | ne | da | **da (izabrano)** |
+
+- **Prva odluka** ni u jednoj postavci nema naučivu prednost.
+- **U3 = 0:** isto pravilo je najbolje na B=2 i B=4. Ovo je bio rani znak da C2 vjerovatno neće
+  proći.
+- **Nekorišteno dalje:** S1. Prošao je, ali S2 ima stabilniji signal (donja granica +1,2 naspram
+  +0,2 pp).
+
+## 7. v2 — FAIL, agent na nivou `downwind` (ADR-075)
+
+- S2 s učenikom K1, 20.000 odluka.
+- Agent 13,2–14,0%, `downwind` 13,97%, slučajni 7,4%. Prvi put agent jasno uči (+6 pp iznad
+  slučajnog), ali prerano zaključi (entropija 0,07–0,22).
+- Tačka povratka: tag `task051-v2-downwind-level` i backup
+  (vidi [TASK_051_RESTORE_V2](TASK_051_RESTORE_V2.md)).
+
+## 8. v3 — PASS na trening požarima (ADR-076)
+
+- K1e (= K1 s `ent_coef` 0,03), 60.000 odluka, checkpoint svakih 10.240 odluka (`train_chunked`;
+  test pokazuje da je bez prekida isto kao jedan `learn`).
+- Agenti 15,6–15,7% naspram `downwind` 13,97%, što je +1,6 do +1,8 pp; prolaze 3 od 3.
+- Tag `task051-v3-beats-downwind`.
+
+## 9. Puni run v3 i test — konačni rezultat (ADR-077)
+
+- **Run:** 164/164 poslova, ~33 h (10.12. 12:08 do 11.12. 20:51), u korisnikovom terminalu.
+  Nijedan posao nije morao nastaviti od checkpointa.
+- **Test:** 65 novih požara (95 slučajeva), oko 9.200 epizoda.
+
+| Test | Rezultat | Prolazi |
+|---|---|:---:|
+| C1 osnova − `downwind`, B=2 | −1,65 pp [−4,8; +1,2], medijan +0,37 pp, 31/25 požara | ne |
+| C2 ft1 − osnova / ft4 − osnova | +0,10 / +0,38 pp | ne |
+| C2k ft1 − kontrola / ft4 − kontrola | +0,58 / +0,95 pp (Holm 0,37) | ne |
+| C3 sigurnost | 0 izgubljenih, bliski susreti +0,03 do +0,05 po epizodi | **da** |
+
+- **Validacija naspram testa:** +1,7 pp na trening požarima, a −1,65 pp na novim. Prednost se nije
+  prenijela.
+- **Modeli (lokalno, nisu u gitu):** `.local/task-051/run-3/checkpoints/` sadrži 40 zip fajlova
+  (10 × base, ft1, ft4 i control) sa sha256 u `jobs/*.json`. Kopija s `MANIFEST.sha256` je u
+  `.local/backups/task-051-v3-full-run-models/` (2026-12-12).
+
+## 10. Analiza gubitaka (opisno, TASK_051_LOSS_ANALYSIS)
+
+- 5 požara nosi 58% gubitaka. To su požari gdje `downwind` spasi ≥ 30%; agent tu gubi na svih 9.
+  Gdje `downwind` spasi < 5%, agent je bolji na 16 od 20.
+- Agent u 75% slučajeva šalje prvu jedinicu drugdje, najčešće u susjedni sektor (139 od 202),
+  iako prva odluka nema naučivu prednost (ADR-074).
+- **B=4 (opisno):** +0,19 pp za osnovu i +0,57 pp za ft4, oba bez značajnosti. Agent je „barem
+  jednako dobar“.
+- **Korištenje budžeta:** B4 − B1 je +5,4 pp za agenta naspram +3,9 pp za `downwind`.
+- Najgori požari nisu posebni po vidljivim osobinama (vjetar, front, gorivo).
+
+## Bugovi, prekidi i infrastruktura
+
+| Događaj | Uzrok | Posljedica i rješenje |
+|---|---|---|
+| Uzorak bi imao ~47 GB | keš širenja u svakom požaru | `release_caches`, test identičnih epizoda |
+| Koordinator 2,3 GB | lokalne reference | ispravljeno, uzorak po dijelovima |
+| Run provjere v1 ugašen (2×) | Claude Code gasi pozadinske procese pri malo RAM-a | dugi runovi idu iz korisnikovog terminala |
+| Podešavanje ugašeno na 8.300 od 20.000 odluka | isto | ponovljeno iz korisnikovog terminala |
+| Ocjena v3 ugašena, a drugi korak se nije pokrenuo | isto, plus komanda nije poslana | ponovljeno ručno |
+| CI pao 3× | novi RL testovi nisu bili na listi preskakanja | lista dopunjena |
+| Historija repozitorija prepisana (Harun) | promjena autora | sadržaj identičan; lokalne grane od prije su zastarjele |
+
+## Šta se koristi, a šta ne
+
+- **Koristi se kao zaključak:** ADR-077 (test na 65 požara), dijagnoza, provjera signala, analiza
+  gubitaka (opisno).
+- **Koristi se kao osnova za dalje:** v3 modeli (`run-3`), opcije okruženja (`crew`, `standoff`,
+  `trend_features`), alati (`signal_check`, `task051_learncheck`, `task051_diagnose`,
+  `task051_eval_actions`).
+- **Ne koristi se, ostaje za historiju:**
+  - v1 i podešavanje (K2, K3), S1, v2 modeli (tačka povratka);
+  - kNN kao jedini alat naučivosti;
+  - oracle iz ADR-067, koji se u v2/v3 ne pokreće jer ne zna buldožere.
+- **Odbačene ideje** (s razlogom):
+  - izbacivanje loših požara poslije rezultata: pristrasno;
+  - promjena prosjeka u medijan poslije rezultata: biranje mjere;
+  - testiranje na pravim VALIDATION/TEST podacima „da vidimo“: troši jednokratne skupove.
+
+## Lekcije za buduće radove
+
+1. **Provjera signala prije treninga** (U1/U2) bi odmah otkrila da s ručnim ekipama nema šta da
+   se nauči.
+2. **Odvojen test je presudan:** in-sample prednost (+1,7 pp) nije preživjela.
+3. **Prva odluka bez informacije** (sat 0) se ne može naučiti bolje od pravila. Agent je ipak
+   „preuči“ i tu gubi.
+4. **Dugi runovi na laptopu:** pokretati iz vlastitog terminala, s checkpointima i uz praćenje
+   memorije.
+5. **Mjeru i pragove odrediti unaprijed.** Robusnije mjere (medijan, broj pobjeda) mogu biti
+   primarne, ali samo ako su zapisane prije testa (ADR-078).

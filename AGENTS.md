@@ -4,10 +4,13 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**Aktuelno — 2026-12-12, ADR-077:** puni run TASK-051 v3 je završen. Na 65 eval požara
-nijedan primarni test ne pokazuje korist: osnova je −1,65 pp prema `downwind` na B=2, a
-fine-tuning nije pokazan. Sigurnost je neinferiorna. Nijedan run nije aktivan; TASK-051 čeka
-odluku tima. Stanje i koraci:
+**Aktuelno — 2026-12-12, ADR-077/078:**
+- TASK-051 je završen; na 65 eval požara nijedan primarni test ne prolazi.
+- Plan tima je u [ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md): faza 1
+  (preregistracija hibrida A i dotreninga B i novi test skup T2 od 187 požara) → 2a → 2b → 3
+  sinteza → 4 stvarni TRAIN → 5 VALIDATION jednom → 6 TEST 2024 na kraju. Svaka faza ima uslov
+  prelaska.
+- Cijela historija je u [TASK_051_HISTORY](docs/research/TASK_051_HISTORY.md). Stanje i koraci:
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md); povratak:
 [TASK_051_RESTORE_V2](docs/research/TASK_051_RESTORE_V2.md) i tag `task051-v3-beats-downwind`.
 Dugi poslovi: najviše 4 procesa (3 radnika i koordinator), niži prioritet procesa, uz najavu

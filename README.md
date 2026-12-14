@@ -8,7 +8,8 @@ Istražujemo može li prilagodba unaprijed treniranog RL agenta **različitim bu
 intervencija** smanjiti opožarenu površinu u odnosu na početni agent i heuristike,
 uz posebno ispitivanje zaštite prioritetnih područja.
 
-**Stanje (2026-12-12):** TASK-051 je završen (ADR-077). Na novim požarima PPO agent s
+**Stanje (2026-12-12):** plan dalje je u [ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md)
+(ADR-078), a sljedeće je faza 1. TASK-051 je završen (ADR-077). Na novim požarima PPO agent s
 buldožerima dostiže nivo `downwind`, ali ga pouzdano ne nadmašuje (−1,65 pp prosjek, bolji na 31
 od 56 požara s razlikom). Fine-tuning po budžetu nije pokazan, a sigurnost je jednaka pravilu
 ([STATUS](docs/STATUS.md)). Ranije stanje (2026-12-08): aktivni pravac je sintetički CA. Tim je izabrao `dispatch` platformu,

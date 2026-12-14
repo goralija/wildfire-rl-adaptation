@@ -62,3 +62,39 @@ Tabela pokazuje obrazac, ne dokaz.
 - **Moguća sljedeća hipoteza** (nije testirana i traži novi preregistrovani plan): prva jedinica
   po `downwind`, a agent uči samo drugu odluku. To bi ciljalo jedini dio za koji je provjera
   signala pokazala naučiv signal.
+
+## Dopuna 2026-12-12: svi budžeti, korištenje budžeta i osobine najgorih požara (opisno)
+
+Agent − `downwind` po požaru (56 eval požara s razlikom; prosjek 10 seedova; CI po požarima).
+Ništa od ovoga nije bilo primarni test; služi samo za opis.
+
+| Poređenje | Prosjek | Medijan | 95% CI | Bolji / lošiji / isto | p (sign-flip) |
+|---|---:|---:|---|---:|---:|
+| osnova B=1 | −1,35 pp | +0,02 pp | [−3,6; +0,8] | 28 / 25 / 3 | 0,24 |
+| osnova B=2 | −1,65 pp | +0,37 pp | [−4,6; +1,0] | 31 / 25 / 0 | 0,27 |
+| osnova B=4 | +0,19 pp | +0,68 pp | [−2,1; +2,4] | 33 / 23 / 0 | 0,88 |
+| ft4 na B=4 | +0,57 pp | +0,87 pp | [−1,8; +2,8] | 34 / 22 / 0 | 0,64 |
+| ft1 na B=1 | −1,25 pp | 0,00 pp | [−3,3; +0,6] | 25 / 25 / 6 | 0,24 |
+
+- **B=4:** agent je opisno malo iznad `downwind`, ali interval obuhvata nulu (p 0,88). Ispravan
+  opis je „barem jednako dobar“, ne „bolji“. Na svim budžetima su agent i `downwind` statistički
+  izjednačeni.
+- **Medijan i broj pobjeda** su pozitivni na B=2 i B=4, ali ni test po broju pobjeda nije
+  značajan. Promjena mjere poslije rezultata se ne koristi kao zaključak; za buduće testove mjera
+  se bira unaprijed (ADR-078).
+- **Korištenje budžeta (B4 − B1):** agent +5,4 pp, `downwind` +3,9 pp. Budžet pomaže svima, a
+  agent opisno bolje koristi dodatne jedinice. „Ne pomaže“ se odnosi samo na fine-tuning (C2),
+  ne na sam budžet.
+- **Osobine 5 najgorih požara na B=2** naspram ostalih:
+
+  | Osobina | 5 najgorih | Ostali | Veza s razlikom |
+  |---|---:|---:|---:|
+  | stalnost vjetra | 0,94 | 0,95 | ≈ 0 |
+  | brzina vjetra | 0,54 | 0,57 | +0,21 |
+  | veličina fronta | 44 | 41 | +0,21 |
+  | udio goriva | 0,93 | 0,93 | ≈ 0 |
+
+  Po vidljivim osobinama nisu posebni. Zajedničko im je samo da `downwind` tu spasi 30–70%, jer
+  njegov sektor presiječe glavni pravac. To su legitimni požari, a ne loši podaci; izbacivanje bi
+  bilo pristrasno. Opisno: bez 3 najgora požara prosjek je +0,2 pp, što ni tada ne prelazi prag
+  od 1 pp.

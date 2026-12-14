@@ -15,6 +15,23 @@ sources:
 ---
 # Trenutno stanje — 2026-12-08
 
+## 2026-12-12 (kasnije) — dogovoren plan dalje (ADR-078); sljedeća je faza 1
+
+- **Historija:** cijeli TASK-051 je zapisan u
+  [TASK_051_HISTORY](research/TASK_051_HISTORY.md), pozitivni i negativni rezultati, korišteno i
+  nekorišteno, bugovi, prekidi i lekcije.
+- **[Analiza gubitaka](research/TASK_051_LOSS_ANALYSIS.md), opisno:**
+  - gubitak nose rijetki požari gdje `downwind` pogađa tačno;
+  - agent u 75% slučajeva mijenja prvu odluku;
+  - na B=4 agent je opisno barem jednako dobar (+0,19 pp, p 0,88);
+  - budžet pomaže agentu više nego pravilu (+5,4 naspram +3,9 pp, B4 − B1).
+- **[Plan](research/ROADMAP_AFTER_TASK051.md) (ADR-078):**
+  - faza 1: preregistracija hibrida A i dotreninga B (ADR-079) i test skup T2 od 187 požara;
+  - zatim 2a, 2b, 3 (sinteza), 4 (stvarni TRAIN), 5 (VALIDATION jednom), 6 (TEST 2024 na kraju);
+  - svaka faza ima uslov prelaska.
+- **Git:** PR #33 (`f/task-057-roadmap`) je složen na #32. Ništa nije zatvoreno ni spojeno.
+- Nema aktivnog runa.
+
 ## 2026-12-12 — TASK-051 završen: rezultat na novim požarima (ADR-077)
 
 Puni run v3 je završen (164/164 poslova, ~33 h). Ocjena je na 65 eval požara 73000–73099, koje
