@@ -4,19 +4,29 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-14 — lanac #30 → #34 spojen; otvorene su dvije odluke tima
+
+| ID | Stanje | Sljedeće / zavisi od |
+| --- | --- | --- |
+| TASK-052 (faza 4) | čeka odluku tima s razlogom (prag ADR-079 nije prođen) | adapter FEDS → `LineCase`; bez treninga na stvarnim podacima |
+| TASK-007 | čeka odluku tima | RQ-002 / H2; nezavisno od faze 4; opcije u [preostalom poslu](research/PROJECT_REMAINING_WORK.md) |
+| Google dokument | čeka | uskladiti sa završnim stanjem poslije obje odluke |
+| `.local` backup | preporučeno | v3 i B modeli, `sample-train.pkl`, T2 pkl i `jobs/*.json` su samo na disku C: |
+
 ## 2026-12-12 (kasnije) — plan po fazama (ADR-078)
 
 | Faza | ID | Stanje | Uslov prelaska |
 | --- | --- | --- | --- |
 | 0 | dokumentacija | završeno ([historija](research/TASK_051_HISTORY.md), [plan](research/ROADMAP_AFTER_TASK051.md)) | — |
-| 1 | TASK-057 prereg | **sljedeće**: ADR-079, kod, T2 (187 požara) | ADR i config commitani prije ocjene; T2 izgrađen |
-| 2a | TASK-057 A | čeka fazu 1 | rezultat A zapisan |
-| 2b | TASK-057 B | čeka 2a | rezultat B zapisan |
-| 3 | TASK-009 | čeka 2b | izvještaj napisan i razlog za stvarne podatke |
+| 1 | TASK-057 prereg | završeno: ADR-079, kod, T2 (187 požara, 328 slučajeva) | ispunjen |
+| 2a | TASK-057 A | završeno: +0,89 pp (B=2), +0,60 pp (B=4), prag nije prođen; opisno bolji na 108/117 od 187 požara | ispunjen (rezultat zapisan) |
+| 2b | TASK-057 B | završeno (ADR-080): B +0,64 / +0,19 pp, prag nije prođen; B − A negativno | ispunjen (rezultat zapisan) |
+| 3 | TASK-009 | završeno: izvještaj, 6 grafikona, poster | izvještaj napisan ✓; razlog za stvarne podatke: **odluka tima** (prag nije prođen) |
 | 4 | TASK-052 | čeka fazu 3 | politika opravdava trošenje VALIDATION skupa |
 | 5 | VALIDATION | čeka fazu 4 | jednom, po planu |
 | 6 | TEST 2024 | na kraju projekta | jednom |
 | — | TASK-056 | predloženo, nezavisno | odluka tima |
+| — | TASK-007 | čeka odluku tima; nije u fazama ADR-078 ([preostali posao](research/PROJECT_REMAINING_WORK.md)) | RQ-002 / H2: preregistrovani sintetički eksperiment na T3 ili ADR „nije adresirano“ |
 
 ## 2026-12-12 — TASK-051 završen (ADR-077)
 

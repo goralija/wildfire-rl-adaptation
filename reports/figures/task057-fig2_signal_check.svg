@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-label="Provjera signala: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila"><title>Provjera signala: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila</title>
+<rect width="100%%" height="100%%" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Provjera signala (bez učenja): šta se uopšte može naučiti?</text>
+<text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Dobitak izbora iz opažanja nad najboljim fiksnim pravilom, trening požari, 95% interval po požarima (ADR-074).</text>
+<line x1="80.0" y1="360.0" x2="880.0" y2="360.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="364.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-3</text>
+<line x1="80.0" y1="332.6" x2="880.0" y2="332.6" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="336.6" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-2</text>
+<line x1="80.0" y1="305.3" x2="880.0" y2="305.3" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="309.3" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-1</text>
+<line x1="80.0" y1="277.9" x2="880.0" y2="277.9" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="72.0" y="281.9" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0</text>
+<line x1="80.0" y1="250.5" x2="880.0" y2="250.5" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="254.5" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+1</text>
+<line x1="80.0" y1="223.2" x2="880.0" y2="223.2" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="227.2" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+2</text>
+<line x1="80.0" y1="195.8" x2="880.0" y2="195.8" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="199.8" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+3</text>
+<line x1="80.0" y1="168.4" x2="880.0" y2="168.4" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="172.4" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+4</text>
+<line x1="80.0" y1="141.1" x2="880.0" y2="141.1" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="145.1" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+5</text>
+<line x1="80.0" y1="113.7" x2="880.0" y2="113.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="117.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+6</text>
+<line x1="80.0" y1="250.5" x2="880.0" y2="250.5" stroke="#666666" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<circle cx="86.0" cy="80.0" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#257de0" stroke-width="2"></circle>
+<text x="98.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">kNN</text>
+<circle cx="152.5" cy="80.0" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#f47230" stroke-width="2"></circle>
+<text x="164.5" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ridge</text>
+<text x="346.7" y="244.5" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prag 1 pp</text>
+<text x="146.7" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prva (0 h)</text>
+<text x="213.3" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">S0 ručne, 4</text>
+<line x1="132.7" y1="304.7" x2="132.7" y2="202.9" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="132.7" cy="261.7" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S0 prva (0 h) knn: +0.59 pp</title></circle>
+<line x1="160.7" y1="340.0" x2="160.7" y2="225.2" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="160.7" cy="283.6" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S0 prva (0 h) ridge: -0.21 pp</title></circle>
+<text x="280.0" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">druga (12 h)</text>
+<line x1="266.0" y1="284.6" x2="266.0" y2="232.6" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="266.0" cy="262.1" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S0 druga (12 h) knn: +0.58 pp</title></circle>
+<line x1="294.0" y1="313.9" x2="294.0" y2="273.9" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="294.0" cy="292.1" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S0 druga (12 h) ridge: -0.52 pp</title></circle>
+<text x="413.3" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prva (0 h)</text>
+<text x="480.0" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">S1 buldožer, 4</text>
+<line x1="399.3" y1="334.1" x2="399.3" y2="132.7" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="399.3" cy="235.0" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S1 prva (0 h) knn: +1.57 pp</title></circle>
+<line x1="427.3" y1="341.3" x2="427.3" y2="191.4" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="427.3" cy="267.7" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S1 prva (0 h) ridge: +0.37 pp</title></circle>
+<text x="546.7" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">druga (12 h)</text>
+<line x1="532.7" y1="272.1" x2="532.7" y2="111.5" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="532.7" cy="195.6" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S1 druga (12 h) knn: +3.01 pp</title></circle>
+<line x1="560.7" y1="267.7" x2="560.7" y2="117.9" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="560.7" cy="199.1" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S1 druga (12 h) ridge: +2.88 pp</title></circle>
+<text x="680.0" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prva (0 h)</text>
+<text x="746.7" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">S2 buldožer, 7</text>
+<line x1="666.0" y1="334.6" x2="666.0" y2="190.9" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="666.0" cy="260.2" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S2 prva (0 h) knn: +0.65 pp</title></circle>
+<line x1="694.0" y1="322.6" x2="694.0" y2="213.2" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="694.0" cy="269.4" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S2 prva (0 h) ridge: +0.31 pp</title></circle>
+<text x="813.3" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">druga (12 h)</text>
+<line x1="799.3" y1="245.9" x2="799.3" y2="138.1" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="799.3" cy="195.7" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S2 druga (12 h) knn: +3.00 pp</title></circle>
+<line x1="827.3" y1="252.5" x2="827.3" y2="191.1" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="827.3" cy="223.8" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S2 druga (12 h) ridge: +1.98 pp</title></circle>
+<text x="24.0" y="425.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Samo druga odluka (12 h) s buldožerima ima naučiv dobitak; prva (0 h) nigdje. Odatle ideja hibrida.</text>
+</svg>

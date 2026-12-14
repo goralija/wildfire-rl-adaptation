@@ -1,7 +1,7 @@
 ---
 type: Research Note
 title: "TASK-051 — potpuna historija razvoja (2026-12-07 do 2026-12-12)"
-description: "Hronološki zapis cijelog TASK-051: plan, review, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, puni run, analiza gubitaka; pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi, prekidi i lekcije."
+description: "Hronološki zapis cijelog TASK-051 i nastavka TASK-057 (hibrid A, dotrening B, ADR-079/080): plan, review, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, puni run, analiza gubitaka; pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi, prekidi i lekcije."
 status: current
 sources:
   - resource: /docs/specs/DECISION_RECORDS.md
@@ -49,6 +49,41 @@ korišteni.
 | 9 | Puni run v3 i test | 10–11.12 | **nijedan primarni test ne prolazi**; sigurnost OK | **da (konačni rezultat)** | ADR-077, budget-learning-v1 |
 | 10 | Analiza gubitaka | 12.12 | gubitak nose rijetki požari; prva odluka | da (opisno) | TASK_051_LOSS_ANALYSIS |
 | 11 | Plan dalje | 12.12 | faze A → B → sinteza → stvarni podaci | — | ADR-078, ROADMAP_AFTER_TASK051 |
+| 12 | TASK-057 faza 1: preregistracija A i B, T2 | 12.12 | plan zamrznut prije T2; T2 = 187 požara | da (okvir) | ADR-079, task-057-hybrid-v1, T2 manifest |
+| 13 | TASK-057 faza 2a: hibrid A na T2 | 12–13.12 | +0,89 pp (B=2), +0,60 pp (B=4); prag nije prođen; opisno bolji na većini požara | **da (rezultat)** | ADR-079 dopuna, task-057-hybrid-A-v1 |
+| 14 | TASK-057 faza 2b: dotrening B na T2 | 13.12 | B +0,64 / +0,19 pp; nijedan od 4 testa ne prolazi (Holm); B − A negativno | **da (rezultat)** | ADR-080, task-057-hybrid-B-v1 |
+| 15 | Faza 3: sinteza (TASK-009) | 13.12 | izvještaj, 6 grafikona, poster | — | FINAL_REPORT_SYNTHETIC, reports/figures |
+
+## Tok ideja i odluka (presjek poslije svakog koraka)
+
+Svaki red je jedan korak. **Ko je odlučio** je prepisano iz statusa ADR-a; „po pravilu“ znači da je
+ishod mehanički slijedio kriterij zapisan prije mjerenja.
+
+| # | Ideja / pitanje | Zašto | Ko je odlučio | Rezultat (na čemu) | Šta je slijedilo |
+|---|---|---|---|---|---|
+| 1 | PPO uči raspored B jedinica, fine-tune po B (C1–C3) | pitanje profesora; budžet djeluje na većim požarima (ADR-068) | plan predložen (ADR-071), korisnik odobrio 2026-12-07 (ADR-072) | — | review prije runa |
+| 2 | review prije 35 h runa | izbjeći skup uzaludan run | korisnik (ADR-072 dopuna) | 3 buga popravljena prije treninga | provjera učenja v1 |
+| 3 | provjera učenja v1 (ručne ekipe) | da li agent uopšte uči | po pravilu (ADR-072 dopuna) | **FAIL** na TRAIN: 2,3–2,8% naspram slučajnog 2,6% | podešavanje |
+| 4 | podešavanje učenika K1–K3 | optimizer se nije pomjerao | korisnik 2026-12-08 (ADR-073) | **NONE** na TRAIN: uči, ali nije bolji od slučajnog | dijagnoza |
+| 5 | dijagnoza: zašto nema učenja | treba uzrok, ne nova podešavanja | korisnik | ekipe grade ~4 ćelije linije; izbor zavisi od neopaženog seeda | provjera signala |
+| 6 | **buldožeri** i veći standoff (S1/S2), provjera signala bez učenja | s ručnim ekipama nema šta da se nauči | korisnik 2026-12-09 (ADR-074); S2 izabran po pravilu | S1, S2 prolaze; naučiva je samo **druga odluka** (+2–3 pp) | v2 |
+| 7 | v2: S2, K1, 20k odluka | prva postavka s naučivim signalom | po pravilu ADR-074 (ADR-075) | **FAIL** na TRAIN: agent = `downwind` | odluka korisnika |
+| 8 | v3: više istraživanja (K1e), 60k odluka | „moramo nadmašiti `downwind`“ | korisnik 2026-12-09 (ADR-076) | **PASS** na TRAIN: +1,6 do +1,8 pp | puni run |
+| 9 | puni run v3, test na 65 novih požara | pošteni test generalizacije | po planu (ADR-077) | **nijedan primarni test**: −1,65 pp (B=2); sigurnost OK | analiza gubitaka |
+| 10 | analiza gubitaka (opisno) | zašto se prednost nije prenijela | korisnik | agent mijenja prvu odluku u 75% slučajeva i tu gubi | plan tima |
+| 11 | **hibrid A** (prva odluka pravilu) i **dotrening B** (samo odluke od 12 h); novi test skup od 187 požara | prva odluka je nenaučiva (ADR-074), a tu agent gubi | korisnik i tim 2026-12-12 (ADR-078) | — | preregistracija |
+| 12 | preregistracija A i B, T2 | plan prije podataka | po ADR-078; mjera i B=2/B=4 korisnik 2026-12-12 (ADR-079) | T2: 187 požara | 2a |
+| 13 | hibrid A na T2 | bez treninga | po planu (ADR-079 dopuna) | +0,89 / +0,60 pp; prag nije prođen; bolji na 108/117 od 187 | 2b po planu |
+| 14 | dotrening B na T2 | agent u A vidi stanja na koja nije treniran | po planu (ADR-080) | +0,64 / +0,19 pp; prag nije prođen; B − A negativno | sinteza, pa odluka tima o fazi 4 |
+| 15 | sinteza: izvještaj, grafikoni, poster | plan ADR-078 (faza 3 ide uvijek) | po planu | [FINAL_REPORT_SYNTHETIC](FINAL_REPORT_SYNTHETIC.md) | **odluka tima o fazi 4** |
+
+**Gdje su rezultati mjereni:**
+- **TRAIN (in-sample):** koraci 3, 4, 7, 8. Ovo je uloga „validacije“: biranje i provjera prije
+  testa.
+- **Sintetički test:** korak 9 (65 požara, 73000–73099) i koraci 13–14 (T2, 187 požara,
+  76000–76325).
+- **Stvarni FEDS VALIDATION i TEST 2024 nisu korišteni ni u jednom koraku** (zatvoreni po planu,
+  faze 5 i 6).
 
 ## 1. Plan i freeze (ADR-071, ADR-072)
 
@@ -178,6 +213,71 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - **Korištenje budžeta:** B4 − B1 je +5,4 pp za agenta naspram +3,9 pp za `downwind`.
 - Najgori požari nisu posebni po vidljivim osobinama (vjetar, front, gorivo).
 
+## 12. TASK-057 faza 1 — preregistracija A i B i test skup T2 (ADR-079)
+
+- **Plan prije podataka:**
+  - hibrid A: `downwind` u 0 h, pa v3 osnovni agent;
+  - B: isti hibrid, v3 modeli dodatno trenirani samo na odlukama od 12 h, uz wrapper
+    `FirstDecisionByRule`, 10.000 odluka i K1e.
+- **Testovi i mjera:** primarno je A i B − `downwind` na B=2 i B=4, Holm preko 4.
+  - Mjera je prosjek. Medijan, pobjede i sign test se uvijek prijavljuju (odluka korisnika).
+  - Na B=1 je hibrid isto što i `downwind`, pa B=1 služi samo kao provjera ispravnosti.
+- **T2:** 187 požara i 328 slučajeva (seedovi 76000–76325, 46 požara s jednom varijantom).
+  - Kod odbija sve ranije opsege seedova; hashovi su u manifestu.
+- **Prekid:** prvu gradnju T2 je Claude Code ugasio zbog malo RAM-a (koordinator drži ~2,3 GB
+  slučajeva). Ponovljena je iz korisnikovog terminala (~38 min, duže od procjene od ~15 min).
+- **Promjena prema prijedlogu iz plana, prije podataka:** checkpoint za B svakih 2.560 umjesto
+  10.240 odluka, jer bi 10.240 > 10.000 dalo nula checkpointa.
+- **Novi kod:** `hybrid.py`, `run_task057_hybrid.py` i `train_chunked(model=...)` za nastavak
+  učitanog modela.
+
+## 13. TASK-057 faza 2a — hibrid A na T2 (dopuna ADR-079)
+
+- **Run:** 57 poslova za 3,6 h iz korisnikovog terminala. Radnici su držali ~1,9 GB svaki, a
+  slobodno je ostalo ~2,7 GB; bez prekida.
+- **Provjera B=1:** hibrid je identičan `downwind` na svih 328 slučajeva, pa kod radi kako je
+  zamišljeno.
+- **Negativno (primarno):** A ne prolazi prag ni na B=2 (+0,89 pp, CI [−0,09; +1,83], p 0,047, 4p
+  0,19) ni na B=4 (+0,60 pp). Prosjek je ispod 1 pp, a donja granica ispod 0.
+- **Pozitivno (opisno, nije test):**
+  - prvi put je na novom test skupu politika s agentom iznad `downwind` na svih 10 seedova;
+  - hibrid je bolji na 108 (B=2) i 117 (B=4) od 187 požara, a lošiji na 66;
+  - medijan je +0,40 i +0,71 pp;
+  - sigurnost je jednaka pravilu.
+- **Šta to znači:** uklanjanje prve odluke iz ruku agenta je pretvorilo −1,65 pp (ADR-077, drugi
+  test skup) u mali, dosljedan plus. To potvrđuje analizu gubitaka, ali efekat je ispod
+  preregistrovanog praga.
+
+## 14. TASK-057 faza 2b — dotrening B i konačni rezultat (ADR-080)
+
+- **Run:** 10 dotreninga (10.112 odluka svaki) i 30 ocjena za 8,5 h, bez prekida i bez nastavka od
+  checkpointa. Provjera B=1 prolazi i za B.
+- **Trening:** optimizer se pomjerao (KL ~0,012), a povrat od 12 h na TRAIN požarima je porastao
+  kod 8 od 10 seedova (~13,1% → ~14,4%).
+- **Negativno (primarno):**
+  - B − `downwind` je +0,64 pp (B=2) i +0,19 pp (B=4);
+  - konačni Holm preko 4: nijedan test (A ni B) ne prolazi;
+  - B − A je −0,25 i −0,41 pp, pa dotrening ne pomaže; dobitak na trening požarima se opet ne
+    prenosi na nove (kao ADR-077).
+- **Pozitivno (opisno):**
+  - sve četiri varijante su bolje od `downwind` na 57–63% od 187 požara, s pozitivnim medijanom;
+  - sigurnost je jednaka;
+  - prepuštanje prve odluke pravilu je pretvorilo −1,65 pp u +0,89 pp.
+- **Lekcija:** jedini korisni zahvat je bio strukturni (ko donosi prvu odluku), a ne više treninga.
+  Efekat od ~0,5–0,9 pp je stvaran po broju pobjeda, ali ispod praga od 1 pp koji je tim zadao.
+
+## 15. Faza 3 i usklađivanje s početnim planom (2026-12-13/14)
+
+- **Urađeno:** [završni izvještaj](FINAL_REPORT_SYNTHETIC.md), 6 grafikona i poster;
+  [preostali posao](PROJECT_REMAINING_WORK.md) (MD i PDF).
+- **Provjera prema [protokolu](PROTOCOL.md):** RQ-001 / H1 je odgovoreno u simulatoru, a svako
+  odstupanje (platforma, budžeti {1, 2, 4}) ima ADR. **Negativno za plan:** RQ-002 / H2
+  (TASK-007) je u planu od 2026-12-06 bio stavka „oko 1 dan", ali nije ušao u faze ADR-078 i
+  izvještaj ga nije spominjao. Sada je zapisan kao otvoren, uz opcije i razloge.
+- **Merge:** uz Harunovu dozvolu lanac #30 → #34 je spojen u `main` redom, merge commitom.
+- **Lekcija:** kad se pravi novi plan faza, treba provjeriti da pokriva sva pitanja iz protokola
+  ili izričito zapisati koje ne pokriva.
+
 ## Bugovi, prekidi i infrastruktura
 
 | Događaj | Uzrok | Posljedica i rješenje |
@@ -194,6 +294,10 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 
 - **Koristi se kao zaključak:** ADR-077 (test na 65 požara), dijagnoza, provjera signala, analiza
   gubitaka (opisno).
+- **Koristi se kao zaključak (TASK-057):** ADR-080 (A i B na T2, 187 požara), uz opisne mjere
+  (broj pobjeda, medijan). T2 je iskorišten; T3 (77000+) je netaknut.
+- **Ne koristi se dalje:** B modeli (`.local/task-057/run-1/checkpoints/seed*-B.zip`), jer B nije
+  bolji od A; ostaju za historiju.
 - **Koristi se kao osnova za dalje:** v3 modeli (`run-3`), opcije okruženja (`crew`, `standoff`,
   `trend_features`), alati (`signal_check`, `task051_learncheck`, `task051_diagnose`,
   `task051_eval_actions`).
@@ -217,3 +321,9 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
    memorije.
 5. **Mjeru i pragove odrediti unaprijed.** Robusnije mjere (medijan, broj pobjeda) mogu biti
    primarne, ali samo ako su zapisane prije testa (ADR-078).
+
+6. **Struktura prije treninga (TASK-057):** kad je prva, nenaučiva odluka vraćena pravilu, isti
+   modeli su s −1,65 pp prešli na +0,89 pp. Dodatni trening (B) nije dodao ništa.
+7. **Mali, dosljedan efekat nije isto što i prolaz praga:** 58–63% pobjeda i svih 10 seedova iznad
+   `downwind`, ali prosjek je ispod 1 pp. Oboje se prijavljuje, a odluka ide po unaprijed zapisanoj
+   mjeri.

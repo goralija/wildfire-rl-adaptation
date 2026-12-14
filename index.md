@@ -5,6 +5,10 @@ okf_version: "0.2"
 
 ## Počni ovdje
 
+- [Završni izvještaj (sintetički dio)](docs/research/FINAL_REPORT_SYNTHETIC.md) - TASK-009 (2026-12-13): pitanje, metoda, svi pokušaji, rezultati na testu 1 i T2, grafikoni, poster i ograde.
+- [Šta je ostalo do kraja projekta](docs/research/PROJECT_REMAINING_WORK.md) - 2026-12-13: preostale stavke, zavisnosti i odluke tima (faza 4, TASK-007).
+- [Plan poslije TASK-051 i stanje faza](docs/research/ROADMAP_AFTER_TASK051.md) - ADR-078–080 (2026-12-13): hibrid A i dotrening B na T2 (187 požara) ne prolaze prag; opisno bolji od `downwind` na 57–63% požara; sljedeća je sinteza.
+- [TASK-051 historija](docs/research/TASK_051_HISTORY.md) - sve faze TASK-051 i TASK-057, pozitivni i negativni rezultati, lekcije.
 - [TASK-051: plan učenja i fine-tuninga po budžetu](docs/research/TASK_051_PLAN.md) - ADR-072 (zamrznuto): ciljevi C1–C3, uzorak, učenik, statistika, pilot i računanje (~35 h); trening čeka korisnikov znak.
 - [TASK-055: izbor platforme `dispatch`](docs/research/PLATFORM_CHOICE.md) - ADR-070: sva mjerenja `timed` naspram `dispatch`; `timed` jači, `dispatch` izabran jer reaguje na budžet i realniji je.
 - [TASK-056: CA naspram SimFire-a](docs/research/CA_VS_SIMFIRE_EVIDENCE.md) - postojeći dokazi na 61 TRAIN požaru (ADR-048, arhiva), ograde i plan poštenog mjerenja; preflight podataka.

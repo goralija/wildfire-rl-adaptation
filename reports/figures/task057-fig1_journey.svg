@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-label="Put od v1 do hibrida: razlika prema downwind na B=2"><title>Put od v1 do hibrida: razlika prema downwind na B=2</title>
+<rect width="100%%" height="100%%" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Put od v1 do hibrida: agent − downwind na B=2 (pp)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Tačke: 3 ili 10 nezavisno treniranih agenata; crtica: prosjek. Lijevo trening požari (in-sample), desno novi požari (test).</text>
+<line x1="80.0" y1="430.0" x2="880.0" y2="430.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="434.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-5</text>
+<line x1="80.0" y1="384.7" x2="880.0" y2="384.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="388.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-4</text>
+<line x1="80.0" y1="339.3" x2="880.0" y2="339.3" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="343.3" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-3</text>
+<line x1="80.0" y1="294.0" x2="880.0" y2="294.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="298.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-2</text>
+<line x1="80.0" y1="248.7" x2="880.0" y2="248.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="252.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-1</text>
+<line x1="80.0" y1="203.3" x2="880.0" y2="203.3" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="72.0" y="207.3" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0</text>
+<line x1="80.0" y1="158.0" x2="880.0" y2="158.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="162.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+1</text>
+<line x1="80.0" y1="112.7" x2="880.0" y2="112.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="116.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+2</text>
+<rect x="537.1" y="80.0" width="342.9" height="350.0" rx="0" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<line x1="80.0" y1="430.0" x2="880.0" y2="430.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="434.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-5</text>
+<line x1="80.0" y1="384.7" x2="880.0" y2="384.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="388.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-4</text>
+<line x1="80.0" y1="339.3" x2="880.0" y2="339.3" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="343.3" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-3</text>
+<line x1="80.0" y1="294.0" x2="880.0" y2="294.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="298.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-2</text>
+<line x1="80.0" y1="248.7" x2="880.0" y2="248.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="252.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-1</text>
+<line x1="80.0" y1="203.3" x2="880.0" y2="203.3" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="72.0" y="207.3" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0</text>
+<line x1="80.0" y1="158.0" x2="880.0" y2="158.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="162.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+1</text>
+<line x1="80.0" y1="112.7" x2="880.0" y2="112.7" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="72.0" y="116.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+2</text>
+<text x="308.6" y="74.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">trening požari (provjere učenja)</text>
+<text x="708.6" y="74.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">novi požari (test)</text>
+<line x1="537.1" y1="158.0" x2="880.0" y2="158.0" stroke="#666666" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<text x="531.1" y="162.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prag 1 pp</text>
+<text x="84.0" y="197.3" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">= downwind</text>
+<circle cx="132.1" cy="251.9" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v1 ručne ekipe, agent 0: -1.07 pp</title></circle>
+<circle cx="137.1" cy="227.0" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v1 ručne ekipe, agent 1: -0.52 pp</title></circle>
+<circle cx="142.1" cy="249.0" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v1 ručne ekipe, agent 2: -1.01 pp</title></circle>
+<line x1="119.1" y1="242.6" x2="155.1" y2="242.6" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="167.1" y="246.6" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-0.87</text>
+<text x="137.1" y="452.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v1</text>
+<text x="137.1" y="467.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ručne ekipe</text>
+<circle cx="246.4" cy="229.5" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>podešavanje K1–K3, agent 0: -0.58 pp</title></circle>
+<circle cx="251.4" cy="220.8" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>podešavanje K1–K3, agent 1: -0.38 pp</title></circle>
+<circle cx="256.4" cy="232.4" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>podešavanje K1–K3, agent 2: -0.64 pp</title></circle>
+<line x1="233.4" y1="227.6" x2="269.4" y2="227.6" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="281.4" y="231.6" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-0.53</text>
+<text x="251.4" y="452.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">podešavanje</text>
+<text x="251.4" y="467.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">K1–K3</text>
+<circle cx="360.7" cy="200.4" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v2 buldožeri, agent 0: +0.06 pp</title></circle>
+<circle cx="365.7" cy="218.6" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v2 buldožeri, agent 1: -0.34 pp</title></circle>
+<circle cx="370.7" cy="239.9" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v2 buldožeri, agent 2: -0.81 pp</title></circle>
+<line x1="347.7" y1="219.6" x2="383.7" y2="219.6" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="395.7" y="223.6" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-0.36</text>
+<text x="365.7" y="452.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v2</text>
+<text x="365.7" y="467.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">buldožeri</text>
+<circle cx="475.0" cy="123.1" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 duže učenje, agent 0: +1.77 pp</title></circle>
+<circle cx="480.0" cy="128.6" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 duže učenje, agent 1: +1.65 pp</title></circle>
+<circle cx="485.0" cy="129.1" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 duže učenje, agent 2: +1.64 pp</title></circle>
+<line x1="462.0" y1="126.9" x2="498.0" y2="126.9" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="510.0" y="130.9" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+1.69</text>
+<text x="480.0" y="452.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v3</text>
+<text x="480.0" y="467.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">duže učenje</text>
+<circle cx="571.8" cy="355.8" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 0: -3.36 pp</title></circle>
+<circle cx="576.8" cy="275.5" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 1: -1.59 pp</title></circle>
+<circle cx="581.8" cy="276.6" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 2: -1.62 pp</title></circle>
+<circle cx="586.8" cy="261.0" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 3: -1.27 pp</title></circle>
+<circle cx="591.8" cy="284.3" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 4: -1.79 pp</title></circle>
+<circle cx="596.8" cy="214.8" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 5: -0.25 pp</title></circle>
+<circle cx="601.8" cy="280.7" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 6: -1.71 pp</title></circle>
+<circle cx="606.8" cy="341.5" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 7: -3.05 pp</title></circle>
+<circle cx="611.8" cy="264.2" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 8: -1.34 pp</title></circle>
+<circle cx="616.8" cy="229.1" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>v3 sam test 1, agent 9: -0.57 pp</title></circle>
+<line x1="594.3" y1="420.8" x2="594.3" y2="151.0" stroke="#191919" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="576.3" y1="278.4" x2="612.3" y2="278.4" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="624.3" y="282.4" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-1.65</text>
+<text x="594.3" y="452.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v3 sam</text>
+<text x="594.3" y="467.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">test 1</text>
+<circle cx="686.1" cy="142.1" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 0: +1.35 pp</title></circle>
+<circle cx="691.1" cy="166.9" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 1: +0.80 pp</title></circle>
+<circle cx="696.1" cy="129.9" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 2: +1.62 pp</title></circle>
+<circle cx="701.1" cy="185.6" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 3: +0.39 pp</title></circle>
+<circle cx="706.1" cy="158.8" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 4: +0.98 pp</title></circle>
+<circle cx="711.1" cy="183.0" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 5: +0.45 pp</title></circle>
+<circle cx="716.1" cy="159.0" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 6: +0.98 pp</title></circle>
+<circle cx="721.1" cy="186.3" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 7: +0.37 pp</title></circle>
+<circle cx="726.1" cy="150.3" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 8: +1.17 pp</title></circle>
+<circle cx="731.1" cy="166.1" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>hibrid A T2, agent 9: +0.82 pp</title></circle>
+<line x1="708.6" y1="207.5" x2="708.6" y2="120.3" stroke="#191919" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="690.6" y1="162.8" x2="726.6" y2="162.8" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="738.6" y="166.8" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+0.89</text>
+<text x="708.6" y="452.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">hibrid A</text>
+<text x="708.6" y="467.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">T2</text>
+<circle cx="800.4" cy="169.5" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 0: +0.75 pp</title></circle>
+<circle cx="805.4" cy="173.5" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 1: +0.66 pp</title></circle>
+<circle cx="810.4" cy="178.6" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 2: +0.55 pp</title></circle>
+<circle cx="815.4" cy="168.6" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 3: +0.77 pp</title></circle>
+<circle cx="820.4" cy="178.1" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 4: +0.56 pp</title></circle>
+<circle cx="825.4" cy="175.2" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 5: +0.62 pp</title></circle>
+<circle cx="830.4" cy="168.6" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 6: +0.77 pp</title></circle>
+<circle cx="835.4" cy="196.9" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 7: +0.14 pp</title></circle>
+<circle cx="840.4" cy="149.2" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 8: +1.19 pp</title></circle>
+<circle cx="845.4" cy="184.3" r="4.5" fill="#257de0" fill-opacity="0.55" stroke="#ffffff" stroke-width="2"><title>dotrening B T2, agent 9: +0.42 pp</title></circle>
+<line x1="822.9" y1="215.6" x2="822.9" y2="137.2" stroke="#191919" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="804.9" y1="174.2" x2="840.9" y2="174.2" stroke="#191919" stroke-width="3" stroke-linecap="round"/>
+<text x="852.9" y="178.2" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+0.64</text>
+<text x="822.9" y="452.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">dotrening B</text>
+<text x="822.9" y="467.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">T2</text>
+<text x="24.0" y="505.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v1 i podešavanje: ručne ekipe (S0); od v2: buldožeri, standoff 7 (S2). Test: vertikalna crta = 95% interval (seed × požar).</text>
+</svg>

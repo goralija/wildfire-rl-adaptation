@@ -2361,3 +2361,226 @@ validacija ni dokaz o stvarnom gašenju. TEST 2024 i VALIDATION ostaju zatvoreni
 - **Kod:** prije gradnje T2 u listu iskorištenih seedova se upisuju 72000–72199, 72990–72992,
   73000–73099 i 74000–74001.
 - Ostatak ADR-078 se ne mijenja.
+
+## ADR-079 — TASK-057: preregistracija hibrida A i dotreninga B, test skup T2 (2026-12-12)
+
+**Status:** prihvaćeno kao plan **prije** gradnje T2 i prije ijedne ocjene na T2 (faza 1 iz
+ADR-078). Mjeru i primarne budžete je izabrao korisnik 2026-12-12, prije podataka. Zapis:
+[`configs/frozen/task-057-hybrid-v1.json`](../../configs/frozen/task-057-hybrid-v1.json); kod:
+`src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`, testovi `tests/test_hybrid.py`.
+
+**Pitanje.** Na sintetičkoj platformi `dispatch` (postavka S2: buldožeri, standoff 7, trend vatre):
+1. **A:** da li hibrid, u kojem prvu jedinicu u 0 h šalje `downwind`, a od 12 h odlučuje postojeći
+   v3 osnovni agent, spašava više od samog `downwind`? Bez treninga.
+2. **B:** da li to radi isti hibrid kad se v3 modeli dodatno treniraju samo za odluke od 12 h?
+
+**Zašto.** ADR-074: prva odluka (0 h) nema naučivu prednost, a druga (12 h) ima +2–3 pp.
+[Analiza gubitaka](../research/TASK_051_LOSS_ANALYSIS.md): agent u 75% slučajeva mijenja prvu
+odluku i tu gubi, najviše na požarima gdje `downwind` pogađa tačno.
+
+**Politike:**
+- **Hibrid A:** odluka 0 (0 h) je `downwind`; odluke 1–3 (12, 24, 36 h) donosi v3 osnovni model
+  istog seeda (`run-3/checkpoints/seed*-base.zip`, 10 seedova, sha256 u configu), deterministički
+  i s maskama. Bez treninga.
+  - Na **B=1** je hibrid isto što i `downwind` (jedina jedinica ide u 0 h). To je provjera
+    ispravnosti, ne test (vidi ispod).
+  - Agent u 12 h vidi stanje poslije `downwind` prve jedinice, a ne stanje na koje je treniran;
+    zbog toga postoji B.
+- **B:** isti hibrid s modelom koji je nastavio trening od v3 osnove istog seeda:
+  - samo na TRAIN uzorku (`run-3/sample-train.pkl`, 376 slučajeva, 134 požara, sha256 u configu),
+    na B=2, uz slučajni izbor slučaja i varijante po epizodi, kao osnova;
+  - wrapper `FirstDecisionByRule`: `reset()` odigra `downwind` u 0 h i vrati opažanje u 12 h, pa
+    PPO vidi samo odluke 1–3 (isto opažanje od 82 vrijednosti, iste maske). Nagrada odluke u 0 h
+    ne ide PPO-u; uz gamma 1 to je konstanta epizode;
+  - **10.000 PPO odluka po seedu** (SB3 dovrši zadnji rollout: 79 × 128 = 10.112), postavke K1e
+    sačuvane u modelu, seed učenika s;
+  - **checkpoint svakih 2.560 odluka.** Prijedlog iz plana (10.240) je duži od cijelog treninga i
+    ne bi dao nijedan checkpoint. Bez prekida su dijelovi isti kao jedan poziv `learn`
+    (test); nastavak poslije prekida se bilježi.
+
+**Test skup T2** (gradi se jednom, poslije commita ovog ADR-a):
+- prvih **187 prihvaćenih požara** od seeda **76000** naviše, redom, sol `TASK057-test2`, 2
+  varijante širenja, mapa 256×256;
+- **prihvaćen požar:** generator nađe požar s ≥ 500 no-op ćelija u 32 pokušaja **i** bar jedna od
+  2 varijante ima ≥ 500 no-op ćelija. Varijanta ispod praga se izbacuje i bilježi (filter
+  TASK-051). Ništa se ne zamjenjuje i ne izbacuje poslije gradnje;
+- T2 ne smije preći u T3 (77000+). Kod odbija sve ranije korištene seedove: 72000–72199,
+  72990–72992, 73000–73099, 74000–74099 (jedinični testovi), 74100–75999 (slobodno po dopuni
+  ADR-078) i starije opsege;
+- broj, svi seedovi (prihvaćeni i izbačeni), hash svakog slučaja, hash skupa i sha256 pickle
+  fajla idu u `reports/synthetic/task-057-t2-manifest.json`; runner odbija T2 koji se ne slaže.
+
+**Mjera (odluka korisnika, prije podataka).** Primarna mjera je **prosjek** razlike po T2 požaru
+(prosjek varijanti, pa 10 seedova). Uvijek se prijavljuju i, jednako vidljivo:
+- medijan;
+- broj požara gdje je hibrid bolji / lošiji / isti i udio pobjeda;
+- egzaktni dvostrani sign test na broju pobjeda;
+- prosjek bez najvećeg požara, raspon po seedovima i apsolutni prosjeci svih politika.
+
+Ove mjere su opisne i ne mijenjaju odluku. Ako jedna od njih ide u korist hibrida, to se piše uz
+primarni ishod, ali se ne prikazuje kao prolaz testa.
+
+**Primarni testovi (odluka korisnika: B=2 i B=4):**
+
+| Test | Poređenje |
+|---|---|
+| A_minus_downwind_B2 | hibrid A − `downwind`, B=2 |
+| A_minus_downwind_B4 | hibrid A − `downwind`, B=4 |
+| B_minus_downwind_B2 | hibrid B − `downwind`, B=2 |
+| B_minus_downwind_B4 | hibrid B − `downwind`, B=4 |
+
+**Statistika i pragovi** (kao ADR-072):
+- dvostrani upareni sign-flip po požarima (10.000), **Holm preko 4 primarna testa**, dvonivojski
+  bootstrap (seed × požar, 10.000), seed 0;
+- „pomaže“: Holm p < 0,05 **i** prosjek ≥ 1 pp **i** donja granica 95% intervala > 0;
+- hibrid nadmašuje `downwind` na B samo ako pomaže **i** prođe sigurnosni uslov na tom B:
+  gornja granica razlike bliskih susreta po epizodi ≤ 0,25 i izgubljenih jedinica po seedu ne više
+  od `downwind`;
+- **međurezultat u fazi 2a:** Holm traži i B. Zato A u 2a dobija i min(1, 4p), gornju granicu
+  konačnog Holm p. A prolazi već u 2a samo ako 4p < 0,05 uz ostala dva uslova; konačna odluka je
+  Holm u ADR-080.
+
+**Provjera ispravnosti na B=1** (prije tumačenja): za A i za B, na svakom slučaju gdje `downwind`
+šalje jedinicu u 0 h, hibrid mora imati istu prvu akciju i isti spašeni udio, bliske susrete i
+izgubljene jedinice kao `downwind`. Slučajevi bez slanja u 0 h se broje. Ako provjera ne prođe,
+to je bug: faza staje prije tumačenja.
+
+**Sekundarno (bez Holma, opisno):** A i B − `downwind` na B=1; B − A na B=1, 2 i 4; sve politike
+na B=1, 2 i 4 i B4 − B1; udio epizoda u kojima je akcija u 12 h ista kao kod `downwind`; prosječan
+broj poslanih jedinica.
+
+**Tok:**
+- **2a:** hibrid A i 9 pravila na T2, B=1, 2, 4 → `reports/synthetic/task-057-hybrid-A-v1.json`,
+  dopuna ovog ADR-a. B se izvodi u svakom slučaju.
+- **2b:** dotrening B (10 seedova), pa B na T2 → `reports/synthetic/task-057-hybrid-B-v1.json`
+  (konačni Holm za A i B), ADR-080.
+- Ako se B mijenja poslije rezultata A: novi ADR i ocjena na T3 (od 77000, sol `TASK057-test3`).
+- **Računanje** (procjena): 2a ~21.300 epizoda, 4–5,5 h; 2b ~8–10 h. Oboje iz korisnikovog
+  terminala, najviše 3 radnika, niži prioritet.
+
+**Zatvoreno:** FEDS, VALIDATION, TEST 2024, merge. **Ograde:** sintetički CA i skriptovani
+buldožeri, nije dokaz o stvarnom gašenju; A ocjenjuje agenta na stanjima u 12 h na kojima nije
+treniran; B nastavlja v3 agente, ne trenira od nule.
+
+### ADR-079 dopuna — T2 izgrađen; faza 1 završena (2026-12-12)
+
+T2 je izgrađen po zamrznutom pravilu, komandom `run_task057_hybrid.py build-t2` iz korisnikovog
+terminala (prvi pokušaj u Claude Code-u je ugašen zbog malo RAM-a prije ikakvog zapisa).
+[Manifest](../../reports/synthetic/task-057-t2-manifest.json):
+
+| | Vrijednost |
+|---|---:|
+| prihvaćenih požara | **187** |
+| slučajeva (varijanti) | 328 (141 požar s obje varijante, 46 s jednom) |
+| korišteni seedovi | 76000–76325 (326 seedova; poslije 76325 ništa) |
+| seedovi bez požara ≥ 500 ćelija | 107 |
+| požari bez ijedne varijante ≥ 500 ćelija | 32 |
+| izbačene varijante ukupno | 110 |
+| hash skupa (`set_fingerprint`) | `7ea87756…4081553` |
+| sha256 `t2.pkl` | `e96a2e50…f8cc9333` |
+| config / kod | `c178fe9e…` / `f9cbb442` |
+
+- Na T2 nije pokrenuta nijedna politika; gradnja pokreće samo generator i no-op prag.
+- Procjena za 2a s 328 slučajeva: ~18.700 epizoda, ~3,5–4,7 h na 3 radnika.
+- **Uslov prelaska faze 1 je ispunjen:** ADR-079 i config su commitani prije gradnje T2 i prije
+  ocjene, testovi prolaze, T2 ima tačno 187 požara, a broj i hashovi su zapisani.
+
+### ADR-079 dopuna — faza 2a: rezultat hibrida A na T2 (2026-12-13)
+
+**Status:** rezultat po zamrznutom planu, bez ikakve promjene. Config `c178fe9e…`, kod `6431a388`;
+T2 ima 187 požara i 328 slučajeva. Run je išao iz korisnikovog terminala: 57/57 poslova, 3,6 h.
+[Izvještaj](../../reports/synthetic/task-057-hybrid-A-v1.json).
+
+**Provjera ispravnosti B=1: prolazi.** Na svih 328 slučajeva i za svih 10 seedova hibrid daje isto
+što i `downwind` (`downwind` je svuda poslao jedinicu u 0 h). A − `downwind` na B=1 je tačno 0.
+
+**Primarni testovi A** (konačni Holm preko 4 dolazi s B u ADR-080; 4p je njegova gornja granica):
+
+| Test | A | `downwind` | Prosjek | 95% CI | p (sirovi) | 4p | Prolazi |
+|---|---:|---:|---:|---|---:|---:|:---:|
+| A − `downwind`, B=2 | 13,43% | 12,53% | **+0,89 pp** | [−0,09; +1,83] | 0,047 | 0,19 | ne |
+| A − `downwind`, B=4 | 14,98% | 14,38% | **+0,60 pp** | [−0,36; +1,49] | 0,18 | 0,73 | ne |
+
+- **A ne prolazi preregistrovani prag ni na B=2 ni na B=4.** Taj ishod ne zavisi od B: prosjek
+  je ispod 1 pp, a donja granica intervala je ispod 0. Bootstrap ne zavisi od Holma, pa A ne može
+  proći ni u ADR-080.
+- **Uvijek prijavljene mjere (opisno, ne odlučuju):**
+
+  | | B=2 | B=4 |
+  |---|---:|---:|
+  | medijan | +0,40 pp | +0,71 pp |
+  | bolji / lošiji / isti požari | 108 / 66 / 13 | 117 / 66 / 4 |
+  | udio pobjeda | 58% | 63% |
+  | sign test (egzaktni, bez korekcije) | p 0,002 | p 0,0002 |
+  | prosjek bez najvećeg požara | +1,17 pp | +0,80 pp |
+  | raspon po seedovima | +0,38 do +1,62 pp | +0,07 do +1,25 pp |
+
+  Svih 10 seedova je iznad `downwind` na oba budžeta. Hibrid je bolji na znatno više požara nego
+  što je lošiji. Broj pobjeda nije bio primarna mjera, pa se ovo ne prikazuje kao prolaz testa.
+- **Sigurnost: neinferiorna.** Bliski susreti su +0,014 (B=2) i +0,048 (B=4) po epizodi; gornje
+  granice 0,04 i 0,10 su ispod 0,25. Nijedna jedinica nije izgubljena.
+- **Ponašanje:** u 12 h agent u ~24% epizoda bira isti sektor kao `downwind`, a u ostalima drugi.
+- **Poređenje s ADR-077 (opisno, drugi test skup):** v3 agent sam je na B=2 bio −1,65 pp ispod
+  `downwind`, a hibrid s istim modelima je +0,89 pp. Prepuštanje prve odluke pravilu je uklonilo
+  gubitak i dalo mali, dosljedan dobitak, ali ispod praga od 1 pp. To odgovara analizi gubitaka;
+  B i dalje ima smisla, jer agent u 12 h vidi stanja na koja nije treniran.
+- **Ostala pravila (B=2):** sektori 5,1–8,5%, `downwind` 12,5% (najbolje pravilo). B4 − B1 je
+  +5,1 pp za A i +4,5 pp za `downwind`.
+
+**Posljedica po planu:** faza 2b (dotrening B) ide bez ikakve promjene plana, na T2. Konačni Holm
+preko 4 testa i odluka za B su u ADR-080.
+
+## ADR-080 — TASK-057 rezultat: ni hibrid A ni dotrening B ne prolaze prag; oba su opisno iznad `downwind` na većini požara (2026-12-13)
+
+**Status:** rezultat, mehanički po planu ADR-079 (config `c178fe9e…`, bez ikakve promjene).
+Faza 2b je išla iz korisnikovog terminala: 40/40 poslova, 8,5 h, bez nastavka od checkpointa; kod
+`12e1e2cd`. [Izvještaj](../../reports/synthetic/task-057-hybrid-B-v1.json) (sadrži i A);
+[izvještaj A](../../reports/synthetic/task-057-hybrid-A-v1.json).
+
+**Provjera B=1: prolazi** za A i za B (identično `downwind` na svih 328 slučajeva, svih 10 seedova).
+
+**Primarni testovi, konačni Holm preko 4:**
+
+| Test | Politika | `downwind` | Prosjek | 95% CI | p | Holm p | Prolazi |
+|---|---:|---:|---:|---|---:|---:|:---:|
+| A − `downwind`, B=2 | 13,43% | 12,53% | +0,89 pp | [−0,09; +1,83] | 0,047 | 0,19 | ne |
+| A − `downwind`, B=4 | 14,98% | 14,38% | +0,60 pp | [−0,36; +1,49] | 0,18 | 0,38 | ne |
+| B − `downwind`, B=2 | 13,17% | 12,53% | +0,64 pp | [−0,27; +1,46] | 0,13 | 0,38 | ne |
+| B − `downwind`, B=4 | 14,57% | 14,38% | +0,19 pp | [−0,73; +1,03] | 0,65 | 0,65 | ne |
+
+**Uvijek prijavljene mjere (opisno, ne odlučuju):**
+
+| | A, B=2 | A, B=4 | B, B=2 | B, B=4 |
+|---|---:|---:|---:|---:|
+| medijan | +0,40 pp | +0,71 pp | +0,70 pp | +0,62 pp |
+| bolji / lošiji / isti požari | 108 / 66 / 13 | 117 / 66 / 4 | 116 / 63 / 8 | 106 / 78 / 3 |
+| udio pobjeda | 58% | 63% | 62% | 57% |
+| sign test (bez korekcije) | 0,002 | 0,0002 | 0,0001 | 0,046 |
+| prosjek bez najvećeg požara | +1,17 pp | +0,80 pp | +0,89 pp | +0,37 pp |
+| raspon po seedovima | +0,38 do +1,62 | +0,07 do +1,25 | +0,14 do +1,19 | −0,52 do +1,23 pp |
+
+**Sigurnost:** neinferiorna za A i B na B=2 i B=4. Bliski susreti su +0,014 do +0,048 po
+epizodi (gornje granice ≤ 0,10 < 0,25); nijedna jedinica nije izgubljena.
+
+**Sekundarno (bez Holma):**
+- **B − A:** −0,25 pp na B=2 (p 0,09; 89 / 88 požara) i −0,41 pp na B=4 (p 0,008; 94 / 90). Dotrening
+  nije pomogao hibridu; u prosjeku je malo lošiji, a po broju požara izjednačen.
+- **Trening B (TRAIN požari):** optimizer se pomjerao (KL ~0,012, clip ~0,08), a povrat od 12 h
+  je porastao kod 8 od 10 seedova (~13,1% → ~14,4%). Kao u ADR-077, dobitak na trening požarima
+  se ne prenosi na nove.
+- **Ponašanje:** A i B u 12 h biraju isti sektor kao `downwind` u ~23% epizoda.
+- **B4 − B1:** A +5,1 pp, B +4,7 pp, `downwind` +4,5 pp.
+
+**Zaključak TASK-057 (simulator, buldožeri, S2):**
+1. Nijedna od 4 preregistrovane tvrdnje ne prolazi prag (prosjek ≥ 1 pp, Holm p < 0,05, donja
+   granica > 0). Hibrid **nije pokazan** kao bolji od `downwind` u smislu plana.
+2. Opisno su sve četiri varijante iznad `downwind`: bolje na 57–63% požara, s pozitivnim medijanom.
+   A je iznad `downwind` na svih 10 seedova. Efekat je mali (~0,2–0,9 pp) i ispod praga.
+3. Prepuštanje prve odluke pravilu je glavni pomak: isti v3 modeli su sami bili −1,65 pp
+   (ADR-077, drugi test skup), a kao hibrid su +0,89 pp.
+4. Dodatni trening samo za odluke od 12 h (B) ne dodaje ništa preko A.
+
+**Uslov prelaska na fazu 3 je ispunjen** (A i B su zapisani). Za fazu 4 (stvarni TRAIN) uslov iz
+ADR-078 traži prednost koja prolazi prag ADR-079. To **nije ispunjeno**, pa faza 4 traži izričitu
+odluku tima s razlogom. T2 je iskorišten; T3 (77000+) ostaje netaknut. VALIDATION i TEST 2024 ostaju
+zatvoreni.

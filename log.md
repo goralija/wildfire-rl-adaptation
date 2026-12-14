@@ -1,5 +1,20 @@
 # Promjene baze znanja
 
+## 2026-12-13: faza 3, sinteza (TASK-009)
+
+Dodani su [završni izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), `scripts/plot_task057_synthesis.py`,
+6 SVG grafikona, tabela brojeva i poster (HTML, PDF) u `reports/figures/`. Osvježeni su STATUS,
+NEXT_SESSION, BACKLOG, ROADMAP, historija, indeksi i ulazni fajlovi.
+
+## 2026-12-13: TASK-057 faze 1, 2a i 2b (ADR-079, ADR-080)
+
+Dodani su `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`, `tests/test_hybrid.py`,
+zamrznut zapis `configs/frozen/task-057-hybrid-v1.json`, manifest T2 i izvještaji
+`task-057-hybrid-A-v1.json` i `task-057-hybrid-B-v1.json`. `train_chunked` može nastaviti učitani
+model. Osvježeni su ADR-079 (dvije dopune), ADR-080, STATUS, NEXT_SESSION, BACKLOG, HANDOFF,
+AGENTS, ulazi za agente, README, projektni kontekst, indeks, mapa koda, ROADMAP, historija,
+EXPERIMENT_LOG i WORK_LOG.
+
 ## 2026-12-08: plan TASK-051 zamrznut (ADR-072)
 
 Dodani su `budget_learning.py`, runner TASK-051 s testovima i zamrznut zapis

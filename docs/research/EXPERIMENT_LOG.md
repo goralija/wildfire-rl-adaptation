@@ -4,6 +4,28 @@ title: Experiment log
 ---
 # Experiment log
 
+## TASK-057 — hibrid A i dotrening B na T2, 2026-12-12/13 (ADR-079, ADR-080)
+
+- **Plan:** ADR-079 i config `task-057-hybrid-v1.json` (`c178fe9e…`), commitani prije gradnje T2.
+- **T2:** 187 požara, 328 slučajeva, seedovi 76000–76325, sol `TASK057-test2`; gradnja ~38 min
+  ([manifest](../../reports/synthetic/task-057-t2-manifest.json)).
+- **2a:** hibrid A i 9 pravila, B=1, 2, 4; 57 poslova, 3,6 h na 3 radnika
+  ([izvještaj](../../reports/synthetic/task-057-hybrid-A-v1.json)).
+- **2b:** 10 dotreninga (10.112 odluka, K1e, samo odluke od 12 h) i 30 ocjena; 40 poslova, 8,5 h,
+  bez nastavka od checkpointa ([izvještaj](../../reports/synthetic/task-057-hybrid-B-v1.json)).
+- **Provjera B=1:** A i B identični `downwind` na svih 328 slučajeva.
+- **Rezultat:**
+
+  | | Prosjek | 95% CI | Holm p | bolji / lošiji požari |
+  |---|---:|---|---:|---:|
+  | A, B=2 | +0,89 pp | [−0,09; +1,83] | 0,19 | 108 / 66 |
+  | A, B=4 | +0,60 pp | [−0,36; +1,49] | 0,38 | 117 / 66 |
+  | B, B=2 | +0,64 pp | [−0,27; +1,46] | 0,38 | 116 / 63 |
+  | B, B=4 | +0,19 pp | [−0,73; +1,03] | 0,65 | 106 / 78 |
+
+  Nijedan test ne prolazi. Sigurnost je neinferiorna. B − A: −0,25 / −0,41 pp.
+- **Lokalno:** `.local/task-057/run-1/` (T2, poslovi, checkpointi B, logovi treninga, redovi).
+
 ## TASK-051 — plan zamrznut, trening nije pokrenut, 2026-12-08 (ADR-072)
 
 - **Redoslijed prije ishoda:**

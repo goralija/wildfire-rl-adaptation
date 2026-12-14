@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-08
+title: Trenutno stanje — 2026-12-14
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,80 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-08
+# Trenutno stanje — 2026-12-14
+
+## 2026-12-14 — lanac PR-ova #30 → #34 spojen u `main`; RQ-002 zapisan kao otvoren
+
+- **Merge:** uz Harunovu dozvolu PR-ovi #30 → #31 → #32 → #33 → #34 su spojeni redom, merge
+  commitom. PR #26 (TimedLineEnv) ostaje otvoren. Novi rad ide u nove grane iz `main`.
+- **Usklađenost s početnim planom:** RQ-001 / H1 je odgovoreno u simulatoru (ADR-077, 079, 080).
+  RQ-002 / H2 (prioritetna područja, TASK-007) nije bilo u fazama ADR-078; sada je to zapisano u
+  izvještaju, posteru, [planu](research/ROADMAP_AFTER_TASK051.md) i
+  [preostalom poslu](research/PROJECT_REMAINING_WORK.md) (PDF u `reports/figures/`).
+- **Otvorene odluke tima:** faza 4 (stvarni TRAIN, s razlogom) i TASK-007 (eksperiment na T3 ili
+  zapis „nije adresirano“). Nezavisne su; računanje ide jedno po jedno.
+- **Rizik:** modeli i uzorci u `.local/` nisu u gitu i backup je na istom disku; preporučena je
+  kopija van računara.
+
+## 2026-12-13 (kasnije) — faza 3 završena (TASK-009); čeka se odluka tima o fazi 4
+
+- **[Završni izvještaj](research/FINAL_REPORT_SYNTHETIC.md):** cijela priča ADR-071–080, sa svim
+  pokušajima, rezultatima i ogradama.
+- **Grafikoni** (`reports/figures/task057-fig1..6*.svg`, brojevi u `task057-synthesis-data.json`,
+  skripta `scripts/plot_task057_synthesis.py`): put v1 → hibrid, provjera signala, testovi po
+  budžetu, fine-tuning, gubici po požaru i broj pobjeda.
+- **Poster:** `reports/figures/task057-poster.html` i `task057-poster.pdf` (A0, položeno).
+- **Odluka tima o fazi 4 (stvarni TRAIN požari):** prag ADR-079 nije prođen, pa faza 4 ide samo uz
+  izričitu odluku tima s razlogom. Inače se projekat zaključuje sintetičkim nalazom.
+
+## 2026-12-13 — faza 2b završena (ADR-080); sljedeća je faza 3 (sinteza)
+
+- **Primarno:** nijedan od 4 testa ne prolazi prag (Holm preko 4):
+
+  | | Prosjek | 95% CI | Holm p |
+  |---|---:|---|---:|
+  | A, B=2 | +0,89 pp | [−0,09; +1,83] | 0,19 |
+  | A, B=4 | +0,60 pp | [−0,36; +1,49] | 0,38 |
+  | B, B=2 | +0,64 pp | [−0,27; +1,46] | 0,38 |
+  | B, B=4 | +0,19 pp | [−0,73; +1,03] | 0,65 |
+
+- **Opisno:** sve četiri varijante su bolje od `downwind` na 57–63% od 187 požara, s pozitivnim
+  medijanom (+0,4 do +0,7 pp). Sigurnost je neinferiorna, a provjera B=1 prolazi za A i B.
+- **Dotrening B ne pomaže:** B − A je −0,25 pp (B=2) i −0,41 pp (B=4). Dobitak na trening
+  požarima se ne prenosi.
+- **Glavni pomak:** prva odluka prepuštena pravilu: −1,65 pp (ADR-077) → +0,89 pp (A).
+- **Sljedeće:** faza 3 (sinteza, TASK-009). Faza 4 (stvarni TRAIN) traži izričitu odluku tima, jer
+  prag nije prođen.
+
+## 2026-12-13 — faza 2a završena (dopuna ADR-079); sljedeća je faza 2b
+
+- **Rezultat A (B=2):** hibrid 13,43% naspram `downwind` 12,53%, **+0,89 pp** [−0,09; +1,83],
+  p 0,047 (4p 0,19). **Prag nije prođen**, jer je prosjek < 1 pp i donja granica < 0.
+- **Rezultat A (B=4):** +0,60 pp [−0,36; +1,49]. Prag nije prođen.
+- **Opisno, u korist hibrida:**
+  - medijan +0,40 / +0,71 pp;
+  - bolji na 108 / 117 požara, a lošiji na 66 (sign test p 0,002 / 0,0002, bez korekcije);
+  - svih 10 seedova je iznad `downwind`.
+- **Sigurnost:** neinferiorna. Provjera B=1 prolazi (identično `downwind` na svih 328 slučajeva).
+- **Poređenje s ADR-077:** sam v3 agent je bio −1,65 pp, a hibrid s istim modelima je +0,89 pp.
+- **Sljedeće:** faza 2b (dotrening B, ~8–10 h) iz korisnikovog terminala, plan nepromijenjen.
+  Konačni Holm i ADR-080 dolaze poslije nje. Izvještaj:
+  [task-057-hybrid-A-v1](../reports/synthetic/task-057-hybrid-A-v1.json).
+
+## 2026-12-12 (veče) — faza 1 završena (ADR-079); sljedeća je faza 2a
+
+- **ADR-079** preregistruje hibrid A (`downwind` u 0 h, zatim v3 agent, bez treninga) i dotrening
+  B (isti hibrid, v3 modeli dodatno trenirani samo za odluke od 12 h, na TRAIN požarima)
+  zajedno, prije gradnje T2. Config: `configs/frozen/task-057-hybrid-v1.json`.
+- **Primarno** (odluka korisnika prije podataka): A i B − `downwind` na B=2 i B=4, Holm preko 4,
+  prosjek kao mjera. Medijan, broj pobjeda, udio pobjeda i sign test se uvijek prijavljuju, ali
+  ne odlučuju.
+- **T2:** 187 požara, 328 slučajeva, seedovi 76000–76325, sol `TASK057-test2`; hashovi su u
+  [manifestu](../reports/synthetic/task-057-t2-manifest.json). Nijedna politika nije pokrenuta
+  na T2.
+- **Kod:** `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`, `tests/test_hybrid.py`.
+- **Git:** grana `f/task-057-hybrid`, draft PR #34 složen na #33.
+- **Sljedeće:** faza 2a (hibrid A i 9 pravila na T2, ~3,5–4,7 h) iz korisnikovog terminala.
 
 ## 2026-12-12 (kasnije) — dogovoren plan dalje (ADR-078); sljedeća je faza 1
 

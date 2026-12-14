@@ -41,7 +41,8 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 6. **Dugi runovi** idu iz korisnikovog terminala (Claude Code gasi pozadinske procese pri malo
    RAM-a), s najviše 3 radnika i s checkpointima.
 7. **Git:** novi rad ide u grane složene na postojeće: #30 → #31 → #32 → #33 → …. Nikad squash;
-   merge radi Harun.
+   merge radi Harun. *Dopuna 2026-12-14:* uz Harunovu dozvolu lanac #30 → #34 je spojen u `main`
+   (merge commit, redom); novi rad (TASK-007, faza 4) ide u nove grane iz `main`.
 
 ## Faza 0 — dokumentacija i plan (završeno 2026-12-12)
 
@@ -50,6 +51,12 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 - **Uslov prelaska:** ispunjen.
 
 ## Faza 1 — preregistracija A i B i novi test skup T2 (~2–3 h rada, bez dugog računanja)
+
+**Stanje (2026-12-12): završeno.** ADR-079 i config `task-057-hybrid-v1.json` (`c178fe9e…`) su
+commitani prije gradnje T2. T2 ima 187 požara i 328 slučajeva (seedovi 76000–76325,
+[manifest](../../reports/synthetic/task-057-t2-manifest.json)). Primarni testovi su A i B −
+`downwind` na B=2 i B=4 (Holm preko 4), a primarna mjera je prosjek; medijan, broj pobjeda i sign
+test se uvijek prijavljuju. Checkpoint za B je svakih 2.560 odluka, jer 10.240 > 10.000.
 
 **Cilj:** prije ijednog mjerenja zapisati plan za opciju A i opciju B zajedno, i napraviti T2.
 
@@ -95,6 +102,10 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 
 ## Faza 2a — opcija A na T2 (~2–3 h računanja, bez treninga)
 
+**Stanje (2026-12-13): završeno** (dopuna ADR-079, 3,6 h). A − `downwind`: +0,89 pp na B=2
+[−0,09; +1,83] i +0,60 pp na B=4. Prag nije prođen, ali je A opisno bolji na 108 i 117 od 187
+požara. Provjera B=1 prolazi, a sigurnost je neinferiorna. B se radi po planu, bez promjene.
+
 - **Šta:** hibrid A (10 seedova) i 9 pravila na T2, na B=1, 2 i 4.
 - **Ishod:** izvještaj `reports/synthetic/task-057-hybrid-A-v1.json` i dopuna ADR-079 s rezultatom.
 - **Uslov prelaska na 2b:** A je izvedena i zapisana točno po planu, bez obzira na rezultat. B se
@@ -105,12 +116,21 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 
 ## Faza 2b — opcija B: dotrening i ocjena na T2 (~7–8 h)
 
+**Stanje (2026-12-13): završeno** (ADR-080, 8,5 h). B − `downwind`: +0,64 pp (B=2) i +0,19 pp (B=4).
+Konačni Holm preko 4: nijedan test ne prolazi. B − A je negativno. Opisno su A i B bolji od
+`downwind` na 57–63% požara. Uslov za fazu 4 (prolaz praga) nije ispunjen; potrebna je odluka tima.
+
 - **Šta:** dotrening 10 v3 modela na trening požarima (samo odluke od 12 h), pa ocjena na T2.
 - **Ishod:** izvještaj `reports/synthetic/task-057-hybrid-B-v1.json` i ADR s rezultatom (ADR-080).
 - **Uslov prelaska na fazu 3:** A i B su zapisani. Faza 3 ide uvijek, jer se rezultati pišu
   kakvi god jesu.
 
 ## Faza 3 — sinteza: izvještaj, grafikoni, poster (TASK-009, ~4–6 h)
+
+**Stanje (2026-12-13): izvještaj, grafikoni i poster su gotovi**
+([izvještaj](FINAL_REPORT_SYNTHETIC.md); 6 SVG grafikona, tabela brojeva i poster u HTML i PDF u
+`reports/figures/`). **Uslov za fazu 4 nije ispunjen automatski:** A/B nisu prošli prag, pa faza 4
+traži izričitu odluku tima s razlogom.
 
 - **Šta:** cijela priča (TASK-051 i faza 2), svi pokušaji i ograde.
 - **Izvještaj sadrži:**
@@ -149,6 +169,26 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
 ## Faza 6 — TEST 2024 (stvarni), na kraju projekta, jednom
 
 - **Šta:** konačna tvrdnja. Zaključan do tada.
+
+## Dopuna 2026-12-14 — šta važi za faze 4–6 i gdje je TASK-007
+
+- **Na stvarnim podacima se ne trenira.** Pokreće se gotova politika (hibrid A) i `downwind`;
+  TRAIN smije više puta, VALIDATION i TEST po jednom, po preregistraciji.
+- **Prioritetni gubici** (stvarne urbane ćelije, gorivo 91) mogu ući u istu preregistraciju kao
+  sekundarna, opisna mjera. To ne troši dodatni pogled na VALIDATION ili TEST.
+- **VALIDATION (20 požara) je već korišten jednom u SimFire studiji (ADR-031/032).** Za novu
+  politiku je to novi preregistrovani pogled, ali se to navodi u izvještaju.
+- **Računanje ide jedno po jedno** (RAM, najviše 3 radnika); preklapa se samo pisanje koda i
+  dokumentacije.
+
+### Zasebna grana — TASK-007 (RQ-002 / H2, prioritetna područja)
+
+Plan ADR-078 pokriva samo RQ-001. Drugo pitanje iz [protokola](PROTOCOL.md) nije u fazama 1–6 i
+zasebno čeka odluku tima. Ne zavisi od faza 4–6 i ne mijenja njihove rezultate. Opcije, razlozi
+zašto nije rađeno i koraci su u [preostalom poslu](PROJECT_REMAINING_WORK.md):
+- mali preregistrovani eksperiment na sintetici (zona na putu požara, ponderisana nagrada,
+  ocjena na T3; ~1 dan rada + računanje preko noći), ili
+- ADR koji zapisuje da RQ-002 nije adresirano, s razlozima.
 
 ## Praktične napomene za izvođenje
 

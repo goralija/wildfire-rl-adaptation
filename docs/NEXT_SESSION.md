@@ -1,8 +1,75 @@
 ---
 type: Handoff
-title: Naredni korak — trening TASK-051 po zamrznutom planu (2026-12-08)
+title: Naredni korak — odluke tima o fazi 4 i TASK-007 (2026-12-14)
 ---
 # Naredni korak
+
+## 2026-12-14 — poslije mergea #30 → #34: dvije odluke tima
+
+Sintetički dio je u `main` (izvještaj, grafikoni, poster, ADR-071–080). Prije novog rada tim
+odlučuje, a svaka odluka ide u novi ADR i novu granu iz `main`:
+1. **Faza 4 (TASK-052, stvarni TRAIN) da ili ne, s razlogom.** Ako da: ADR, adapter
+   `EpisodeSpec` → `LineCase` (isječak 128×128 naspram mape 256×256 za v3), filter ≥ 500 ćelija,
+   pokretanje hibrida A i `downwind` na 98 TRAIN požara (~1–2 h računanja, bez treninga). Zatim
+   faze 5 i 6 po [planu](research/ROADMAP_AFTER_TASK051.md).
+2. **TASK-007 (RQ-002 / H2):** preregistrovani eksperiment na T3 (seedovi od 77000) ili ADR
+   „nije adresirano“. Koraci i procjene: [preostali posao](research/PROJECT_REMAINING_WORK.md).
+3. Poslije odluka: Google dokument, backup `.local/`, priprema odbrane.
+
+## 2026-12-13 (kasnije) — odluka tima o fazi 4
+
+Faza 3 je gotova ([izvještaj](research/FINAL_REPORT_SYNTHETIC.md), grafikoni i poster u
+`reports/figures/`). Prije bilo čega dalje tim odlučuje:
+1. **Faza 4 (stvarni FEDS TRAIN, TASK-052) da ili ne.** Ako da: zapisati razlog u novi ADR, jer
+   prag ADR-079 nije prođen. Zatim preregistracija adaptera FEDS → `LineCase` i politike (hibrid A
+   ili `downwind`).
+2. **Ako ne:** projekat se zaključuje sintetičkim nalazom; merge lanca #30 → #34 radi Harun.
+3. Ostale ideje (učenik s tablicama akcija za drugu odluku, bogatije opažanje) traže novi plan i
+   T3.
+
+## 2026-12-13 — faza 3: sinteza (TASK-009), zatim odluka tima o fazi 4
+
+Faze 2a i 2b su završene (ADR-079 dopuna, ADR-080): A i B nisu prošli prag, a opisno su iznad
+`downwind` na većini požara.
+1. `docs/research/FINAL_REPORT_SYNTHETIC.md`, grafikoni u `reports/figures/` i poster: svi pokušaji
+   (ADR-072–080), rezultati i ograde.
+2. Zatim stati i pitati tim: postoji li razlog za fazu 4 (stvarni TRAIN požari)? Po ADR-078 to
+   traži izričitu odluku s razlogom, jer A/B nisu prošli prag.
+
+## 2026-12-13 — faza 2b: dotrening B i ocjena na T2 (ADR-079)
+
+Faza 2a je završena: A je +0,89 pp na B=2 i +0,60 pp na B=4, prag nije prođen, a opisno je A
+bolji na većini požara (dopuna ADR-079). Iz korisnikovog terminala, iz worktreea
+`.worktrees/task-051-budget-learning` (grana `f/task-057-hybrid`, PR #34), ~8–10 h:
+
+```powershell
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task057_hybrid.py run --phase B --config configs\frozen\task-057-hybrid-v1.json --out <R>\.local\task-057\run-1 --local-root <R> --workers 3
+```
+
+**Poslije runa:**
+1. Pročitati `reports/synthetic/task-057-hybrid-B-v1.json`. Prvo provjera B=1
+   (`budget_one_check.B.ok`).
+2. Zapisati ADR-080: konačni Holm preko 4 testa za A i B, sigurnost i sve opisne mjere.
+3. Zatim faza 3 (sinteza, TASK-009).
+
+## 2026-12-12 (veče) — faza 2a: hibrid A na T2 (ADR-079)
+
+Faza 1 je završena (ADR-079 i dopuna, T2 izgrađen). Iz korisnikovog terminala, iz worktreea
+`.worktrees/task-051-budget-learning` (grana `f/task-057-hybrid`), ~3,5–4,7 h:
+
+```powershell
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task057_hybrid.py run --phase A --config configs\frozen\task-057-hybrid-v1.json --out <R>\.local\task-057\run-1 --local-root <R> --workers 3
+```
+
+`<R>` je glavni klon. Prekinut run se nastavlja istom komandom (svaki posao se odmah upisuje).
+
+**Poslije runa:**
+1. Pročitati `reports/synthetic/task-057-hybrid-A-v1.json`. Prvo provjera B=1
+   (`budget_one_check.A.ok` mora biti `true`); ako nije, stati, jer je to bug.
+2. Zapisati rezultat kao dopunu ADR-079: prosjek, medijan, pobjede, sign test, 4p kao gornja
+   granica Holma i sigurnost. Konačni Holm dolazi tek u ADR-080.
+3. Faza 2b (dotrening B, ~8–10 h) ide u svakom slučaju, istom komandom s `--phase B`. Ako se B
+   mijenja poslije rezultata A: novi ADR i T3.
 
 ## 2026-12-12 (kasnije) — sljedeće: faza 1 iz ADR-078
 

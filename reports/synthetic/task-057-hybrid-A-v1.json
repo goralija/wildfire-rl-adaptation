@@ -1,0 +1,181 @@
+{
+  "adr": "ADR-079",
+  "analysis": {
+    "behaviour": {
+      "A_B2": {
+        "mean_lines": 2.0,
+        "second_action_as_downwind_share": 0.236890243902439
+      },
+      "A_B4": {
+        "mean_lines": 3.9560975609756097,
+        "second_action_as_downwind_share": 0.23170731707317074
+      }
+    },
+    "budget_one_check": {
+      "A": {
+        "identical_cases_required": 328,
+        "mismatches": [],
+        "n_mismatches": 0,
+        "ok": true,
+        "rule_no_dispatch_at_0h": 0
+      }
+    },
+    "conclusions": {
+      "A_beats_downwind_B2_interim": false,
+      "A_beats_downwind_B4_interim": false
+    },
+    "primary_tests": {
+      "A_minus_downwind_B2": {
+        "agent_mean": 0.1342608487404657,
+        "ci95": [
+          -0.0009231911739414586,
+          0.0183245891683541
+        ],
+        "downwind_mean": 0.12531913942418,
+        "fires": 187,
+        "helps_interim": false,
+        "mean": 0.008941709316285748,
+        "mean_without_largest": 0.011719003502453881,
+        "median": 0.003980539584254755,
+        "negative": 66,
+        "p": 0.046995300469953004,
+        "p_bonferroni_bound": 0.18798120187981202,
+        "positive": 108,
+        "seed_max": 0.01619723551401452,
+        "seed_min": 0.003746679442781317,
+        "sign_test_p": 0.001800199793547577,
+        "win_share": 0.5775401069518716,
+        "zero": 13
+      },
+      "A_minus_downwind_B4": {
+        "agent_mean": 0.14976051959067244,
+        "ci95": [
+          -0.003567521837887579,
+          0.014898481525172378
+        ],
+        "downwind_mean": 0.14375836036361384,
+        "fires": 187,
+        "helps_interim": false,
+        "mean": 0.0060021592270586,
+        "mean_without_largest": 0.007999747976832639,
+        "median": 0.007099280289578372,
+        "negative": 66,
+        "p": 0.18318168183181682,
+        "p_bonferroni_bound": 0.7327267273272673,
+        "positive": 117,
+        "seed_max": 0.012459565036320399,
+        "seed_min": 0.0007146287868375753,
+        "sign_test_p": 0.00020079695094794666,
+        "win_share": 0.6256684491978609,
+        "zero": 4
+      }
+    },
+    "safety": {
+      "A_B2": {
+        "close_call_diff_ci95": [
+          -0.0106951871657754,
+          0.038502673796791446
+        ],
+        "close_call_diff_mean": 0.014171122994652407,
+        "non_inferior": true,
+        "units_lost_agent_per_seed": 0.0,
+        "units_lost_downwind": 0
+      },
+      "A_B4": {
+        "close_call_diff_ci95": [
+          0.0024064171122994654,
+          0.09572192513368984
+        ],
+        "close_call_diff_mean": 0.04839572192513369,
+        "non_inferior": true,
+        "units_lost_agent_per_seed": 0.0,
+        "units_lost_downwind": 0
+      }
+    },
+    "secondary_means": {
+      "A_B1": 0.09888298722184234,
+      "A_B2": 0.1342608487404657,
+      "A_B4": 0.14976051959067244,
+      "A_B4_minus_B1": 0.050877532368830095,
+      "downwind_B1": 0.09888298722184233,
+      "downwind_B2": 0.12531913942418,
+      "downwind_B4": 0.14375836036361384,
+      "downwind_B4_minus_B1": 0.04487537314177151,
+      "sector0_B1": 0.06591574568211138,
+      "sector0_B2": 0.08373254290218043,
+      "sector0_B4": 0.0870989992998327,
+      "sector0_B4_minus_B1": 0.021183253617721318,
+      "sector1_B1": 0.04475858180457817,
+      "sector1_B2": 0.05131950422284746,
+      "sector1_B4": 0.054371213959525024,
+      "sector1_B4_minus_B1": 0.009612632154946857,
+      "sector2_B1": 0.04754620038052364,
+      "sector2_B2": 0.07060576295284754,
+      "sector2_B4": 0.07474579951414133,
+      "sector2_B4_minus_B1": 0.02719959913361769,
+      "sector3_B1": 0.045638468664099124,
+      "sector3_B2": 0.05239308864360399,
+      "sector3_B4": 0.056109975039107515,
+      "sector3_B4_minus_B1": 0.010471506375008391,
+      "sector4_B1": 0.05422359038422142,
+      "sector4_B2": 0.0743968509676263,
+      "sector4_B4": 0.08259437992721058,
+      "sector4_B4_minus_B1": 0.02837078954298916,
+      "sector5_B1": 0.05088627742742344,
+      "sector5_B2": 0.06376719839709832,
+      "sector5_B4": 0.06666278352921914,
+      "sector5_B4_minus_B1": 0.015776506101795706,
+      "sector6_B1": 0.06590793589378909,
+      "sector6_B2": 0.08458233568478715,
+      "sector6_B4": 0.09016583672467067,
+      "sector6_B4_minus_B1": 0.024257900830881585,
+      "sector7_B1": 0.04913198990767595,
+      "sector7_B2": 0.05792327122628078,
+      "sector7_B4": 0.06019681303282677,
+      "sector7_B4_minus_B1": 0.011064823125150822
+    },
+    "secondary_tests": {
+      "A_minus_downwind_B1": {
+        "agent_mean": 0.09888298722184234,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "downwind_mean": 0.09888298722184233,
+        "fires": 187,
+        "mean": 0.0,
+        "mean_without_largest": 0.0,
+        "median": 0.0,
+        "negative": 0,
+        "p": 1.0,
+        "positive": 0,
+        "seed_max": 0.0,
+        "seed_min": 0.0,
+        "sign_test_p": 1.0,
+        "win_share": 0.0,
+        "zero": 187
+      }
+    }
+  },
+  "checkpoints_B": null,
+  "code_commit": "6431a3884c69f1a387c9d627c7a71ce39e45d030",
+  "config": "configs/frozen/task-057-hybrid-v1.json",
+  "config_sha256": "c178fe9e09bd52e933e9527f0e36d0a12a15a175c6cc058742dcfb6392dfb2a4",
+  "cpu_seconds_all_jobs": 37651.0,
+  "data": "synthetic procedural fires only (T2); no FEDS, VALIDATION or TEST 2024 data",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "workers": 3
+  },
+  "phase": "A",
+  "schema_version": "task-057-hybrid/1.0",
+  "task": "TASK-057",
+  "test_set": {
+    "cases": 328,
+    "fires": 187,
+    "name": "T2",
+    "set_fingerprint": "7ea8775643dcbf53eb7fe9736133659cf11ba2657cd9883a6db6d392c4081553"
+  },
+  "wall_seconds_this_invocation": 12842.6
+}

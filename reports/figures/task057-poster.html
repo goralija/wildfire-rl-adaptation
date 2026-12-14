@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Poster: učenje raspoređivanja jedinica protiv požara (sintetički simulator)</title>
+<style>
+  @page { size: 1189mm 841mm; margin: 0; }
+  :root {
+    --surface-1: #ffffff; --surface-2: #f4f4f4;
+    --text-primary: #191919; --text-secondary: #666666;
+    --series-1: #257de0; --good: #2370cd; --bad: #ec4647;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-1); color: var(--text-primary);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .poster { width: 1189mm; height: 841mm; padding: 22mm 26mm; display: grid;
+            grid-template-rows: auto auto 1fr auto; gap: 12mm; }
+  header h1 { font-size: 78px; margin: 0 0 10px; line-height: 1.1; }
+  header p { font-size: 32px; margin: 0; color: var(--text-secondary); }
+  .heroes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10mm; }
+  .hero { background: var(--surface-2); border-radius: 16px; padding: 22px 28px; }
+  .hero .n { font-size: 80px; font-weight: 700; line-height: 1; }
+  .hero .l { font-size: 26px; color: var(--text-secondary); margin-top: 10px; }
+  .cols { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 14mm; min-height: 0; }
+  section h2 { font-size: 44px; margin: 0 0 12px; border-bottom: 3px solid var(--text-primary);
+               padding-bottom: 6px; }
+  section p, section li { font-size: 31px; line-height: 1.4; }
+  section ul { padding-left: 28px; margin: 6px 0 14px; }
+  figure { margin: 0 0 14px; }
+  figure img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 25px; color: var(--text-secondary); margin-top: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 29px; margin: 8px 0 14px; }
+  th, td { border-bottom: 1px solid #d6d6d6; padding: 6px 8px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  footer { font-size: 20px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+  .warn { background: var(--surface-2); border-left: 8px solid var(--text-secondary);
+          padding: 12px 18px; font-size: 30px; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <h1>Može li RL agent rasporediti buldožere protiv požara bolje od jednostavnog pravila?</h1>
+    <p>Sintetički CA simulator · MaskablePPO · preregistrovani testovi na novim požarima ·
+       TASK-051 i TASK-057 (ADR-071–080) · stvarni FEDS VALIDATION i TEST 2024 nisu korišteni</p>
+  </header>
+
+  <div class="heroes">
+    <div class="hero"><div class="n">−1,65 pp</div>
+      <div class="l">v3 agent sam naspram <code>downwind</code>, 56 novih požara (B=2)</div></div>
+    <div class="hero"><div class="n">+0,89 pp</div>
+      <div class="l">hibrid: prvu jedinicu šalje <code>downwind</code>, dalje isti agent; 187 novih požara (B=2)</div></div>
+    <div class="hero"><div class="n">108 : 66</div>
+      <div class="l">požara gdje je hibrid bolji : lošiji (B=2); svih 10 agenata iznad pravila</div></div>
+    <div class="hero"><div class="n">0 od 4</div>
+      <div class="l">preregistrovanih testova prolazi prag (≥ 1 pp, Holm p &lt; 0,05, donja granica &gt; 0)</div></div>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h2>Pitanje i metoda</h2>
+      <ul>
+        <li>U 0, 12, 24 i 36 h agent šalje jednu od B ∈ {1, 2, 4} jedinica u jedan od 8 sektora ili ne radi ništa.</li>
+        <li>Mjera: spašeni udio naspram „ne radi ništa“; poređenje s 9 pravila, najbolje je <code>downwind</code>.</li>
+        <li>Plan, mjera i prag su zapisani <b>prije</b> svakog mjerenja; test skupovi se gledaju jednom.</li>
+        <li>Trening: 134 požara. Test 1: 56 požara. T2: 187 požara. 10 agenata po varijanti.</li>
+      </ul>
+      <h2>Šta se može naučiti?</h2>
+      <figure><img src="task057-fig2_signal_check.svg" alt="Provjera signala: samo druga odluka s buldožerima ima naučiv dobitak">
+        <figcaption>Bez učenja: samo druga odluka (12 h) s buldožerima ima naučiv dobitak; prva (0 h) nigdje.</figcaption></figure>
+      <h2>Fine-tuning po budžetu</h2>
+      <figure><img src="task057-fig4_finetune.svg" alt="Fine-tuning za B=1 i B=4 nije pokazan">
+        <figcaption>Pitanje profesora: dodatni trening za zadani B ne pomaže ni prema osnovi ni prema kontroli iste dužine.</figcaption></figure>
+      <h2>Ograde</h2>
+      <p class="warn">Sintetički CA, skriptovani buldožeri, jedna porodica učenika. Nalazi važe za simulator, ne za stvarno gašenje.
+        Opisne mjere (broj pobjeda, medijan) su prijavljene, ali ne odlučuju.
+        Ovo odgovara na RQ-001 (fine-tuning po budžetu); RQ-002 (prioritetna područja) još nije adresirano.</p>
+    </section>
+
+    <section>
+      <h2>Put: trening izgleda dobro, novi požari ne</h2>
+      <figure><img src="task057-fig1_journey.svg" alt="Put od v1 do hibrida, razlika prema downwind">
+        <figcaption>v3 je +1,7 pp na trening požarima, a −1,65 pp na novim. Hibrid s istim modelima je +0,89 pp.</figcaption></figure>
+      <h2>Gdje agent gubi</h2>
+      <figure><img src="task057-fig5_loss_by_fire.svg" alt="Razlika po požaru prema uspjehu downwind">
+        <figcaption>Agent mijenja prvu odluku u 75% slučajeva i gubi tamo gdje <code>downwind</code> pogađa; hibrid te gubitke uglavnom uklanja.</figcaption></figure>
+    </section>
+
+    <section>
+      <h2>Rezultat na 187 novih požara (T2)</h2>
+      <figure><img src="task057-fig3_tests_by_budget.svg" alt="Razlika prema downwind po budžetu s intervalima"></figure>
+      <table>
+        <tr><th>Primarni test</th><th>Razlika</th><th>95% interval</th><th>Holm p</th></tr>
+        <tr><td>hibrid A, B=2</td><td>+0,89 pp</td><td>[−0,09; +1,83]</td><td>0,19</td></tr>
+        <tr><td>hibrid A, B=4</td><td>+0,60 pp</td><td>[−0,36; +1,49]</td><td>0,38</td></tr>
+        <tr><td>dotrening B, B=2</td><td>+0,64 pp</td><td>[−0,27; +1,46]</td><td>0,38</td></tr>
+        <tr><td>dotrening B, B=4</td><td>+0,19 pp</td><td>[−0,73; +1,03]</td><td>0,65</td></tr>
+      </table>
+      <figure><img src="task057-fig6_wins.svg" alt="Broj požara gdje je politika bolja, ista ili lošija"></figure>
+      <h2>Zaključak</h2>
+      <ul>
+        <li><b>Struktura &gt; trening:</b> vratiti nenaučivu prvu odluku pravilu je jedini zahvat koji je pomogao.</li>
+        <li><b>Dodatni trening se ne prenosi</b> na nove požare (v3, dotrening B).</li>
+        <li>Hibrid je <b>barem jednako dobar i češće bolji</b>, ali ne prolazi prag; fine-tuning po budžetu nije pokazan.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>wildfire-rl-adaptation · izvještaj: docs/research/FINAL_REPORT_SYNTHETIC.md · odluke: ADR-071–080</span>
+    <span>Brojevi: reports/synthetic/*.json · grafikoni: scripts/plot_task057_synthesis.py · 2026-12-13</span>
+  </footer>
+</div>
+</body>
+</html>
