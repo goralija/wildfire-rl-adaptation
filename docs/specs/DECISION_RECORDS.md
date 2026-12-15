@@ -2763,3 +2763,69 @@ isto kao `dispatch-line-v3`. Stvarni FEDS podaci (TRAIN, VALIDATION, TEST 2024) 
 - Prosječni povrat zadnjih 100 epizoda (prvih 5 naspram zadnjih 5 iteracija): P 0,144 → 0,160 (raste
   kod 7/10 seedova), K 0,142 → 0,140 (5/10). Povrat P je ponderisan, a K nije, pa ih ovaj broj ne
   poredi; to je samo provjera da je trening tekao. Ništa se ne zaključuje prije ocjene na T3.
+
+## ADR-082 — TASK-007 rezultat: prioritetna adaptacija smanjuje gubitak zone za ~4 pp bez mjerljive cijene; pravilo `toward_zone` čuva zonu još više (2026-12-15)
+
+**Status:** rezultat po planu ADR-081, bez izmjena poslije podataka. Izvještaj:
+[`reports/synthetic/task-007-priority-v1.json`](../../reports/synthetic/task-007-priority-v1.json)
+(config `7cfb855a…`, kod `74d960b`, T3: 187 požara / 321 slučaj). Ocjena je trajala 5,5 h na 3
+radnika (46 CPU-sati s treningom). Samo sintetički požari; FEDS, VALIDATION i TEST 2024 nisu korišteni.
+
+**Primarno (Holm preko 2; gubitak zone = naplaćene ćelije zone / ćelije zone izgorjele u no-op):**
+
+| Test | K | P | K − P | 95% CI | p | Holm p | H2 |
+|---|---:|---:|---:|---|---:|---:|---|
+| B=2 | 86,9% | 82,9% | **+4,04 pp** | [+2,38; +5,89] | 0,0001 | 0,0002 | **podržana** |
+| B=4 | 86,0% | 82,0% | **+4,00 pp** | [+2,43; +5,73] | 0,0001 | 0,0002 | **podržana** |
+
+Sva tri uslova su ispunjena na oba budžeta: Holm p < 0,05, prosjek ≥ 3 pp, donja granica > 0.
+
+**Uvijek prijavljeno (opisno):**
+
+| | B=2 | B=4 |
+|---|---:|---:|
+| medijan K − P | +0,69 pp | +1,21 pp |
+| požari: P bolji / lošiji / isto | 113 / 49 / 25 | 124 / 41 / 22 |
+| udio pobjeda | 60% | 66% |
+| sign test | < 0,001 | < 0,001 |
+| prosjek bez najvećeg požara | +3,80 pp | +3,75 pp |
+| raspon po seedovima | +0,68 do +6,38 pp | +1,29 do +6,12 pp |
+
+Efekat je pozitivan kod svih 10 seedova, ali je raspoređen neravnomjerno: medijan je oko 1 pp, a
+prosjek od 4 pp nosi dio požara gdje P sačuva velik dio zone.
+
+**Cijena u ukupnoj šteti (P − K, spašeni udio bez težina):** −0,12 pp [−1,26; +1,03] na B=2 i
+−0,18 pp [−1,25; +0,90] na B=4; po broju požara izjednačeno (93/93 i 90/96). Pad nije veći od 2 pp,
+pa nije istaknut. **Mjerljive cijene nema.** H2 je dozvoljavala rast ukupne štete; on nije opažen.
+
+**Sigurnost:** bliski susreti P − K −0,005 i −0,001 po epizodi (intervali unutar ±0,033); nijedna
+izgubljena jedinica (P, K i V).
+
+**Sekundarno (bez Holma):**
+
+| B=2 (B=4 slično) | gubitak zone | spašeno ukupno | ponderisano spašeno (w = 10) |
+|---|---:|---:|---:|
+| `toward_zone` (pravilo) | **70,5%** | 9,0% | **17,3%** |
+| P (prioritet) | 82,9% | 10,7% | 13,4% |
+| K (kontrola) | 86,9% | 10,8% | 11,8% |
+| V (v3, bez dodatnog treninga) | 88,9% | 10,4% | 10,8% |
+| `downwind` | 89,4% | 10,3% | 10,9% |
+
+- **Pravilo `toward_zone` čuva zonu mnogo više od P:** gubitak zone je za 12,4 pp manji (B=2;
+  12,6 pp na B=4), a ukupno spasi 1,7–1,9 pp manje (interval uključuje nulu). Na ponderisanoj mjeri,
+  za koju je P treniran, pravilo je bolje (17,3% naspram 13,4%).
+- **P naspram `downwind`:** gubitak zone 6,6–6,7 pp manji; ukupno +0,4–0,5 pp (nije značajno).
+- **K − V:** i sam dotrening s obilježjima zone, bez težine, smanjuje gubitak zone za ~2 pp; težina
+  dodaje još ~4 pp (P naspram V ukupno ~6 pp).
+- **Ponašanje (prva odluka):** smjer `toward_zone` bira P u 30%, K u 23% i v3 u 19–20% slučajeva.
+
+**Zaključak TASK-007 (RQ-002 / H2; simulator, buldožeri, S2, sintetička zona):**
+1. **H2 je podržana po planu na oba budžeta:** agent dotreniran s težinom zone gubi ~4 pp manje
+   zone od istog agenta bez težine, bez mjerljivog rasta ukupne štete.
+2. **Jednostavno pravilo `toward_zone` čuva zonu još znatno više** (~12 pp manje gubitka od P), uz
+   mali, neznačajan pad ukupne spašene površine. Kao kod H1, RL uči u dobrom smjeru, ali ne
+   dostiže jednostavno pravilo na cilju za koji je treniran.
+3. Efekat je stvaran (svih 10 seedova, 60–66% požara), ali skroman (medijan ~1 pp).
+4. Ograde: zona je sintetička (maska vrijednosti, ne naselje), jedna težina (10), jedan učenik
+   (MaskablePPO, 10.112 odluka dotreninga). Zaključak o H1 (ADR-077–080) se ne mijenja. T3 je
+   iskorišten; seedovi 78000+ ostaju slobodni. Sljedeće po dogovoru: faza 4 (stvarni TRAIN).
