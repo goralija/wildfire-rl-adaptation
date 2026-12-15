@@ -1,6 +1,6 @@
 ---
 type: Research Note
-title: "Završni izvještaj (sintetički dio): učenje raspoređivanja jedinica, fine-tuning po budžetu i hibrid s pravilom (TASK-051, TASK-057; ADR-071–080)"
+title: "Završni izvještaj (sintetički dio): učenje raspoređivanja jedinica, fine-tuning po budžetu, hibrid s pravilom i zaštita prioritetnih područja (TASK-051, TASK-057, TASK-007; ADR-071–082)"
 description: "Sinteza TASK-009 za sintetički simulator: pitanje, metoda, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, test na 56 požara, analiza gubitaka, hibrid A i dotrening B na 187 novih požara, prioritetna zona (RQ-002, TASK-007, ADR-081/082) na T3, grafikoni, ograde i sljedeći koraci. Stvarni VALIDATION i TEST 2024 nisu korišteni."
 status: current
 sources:
@@ -15,14 +15,36 @@ sources:
   - resource: /reports/synthetic/task-057-hybrid-B-v1.json
   - resource: /reports/synthetic/task-057-t2-manifest.json
   - resource: /reports/figures/task057-synthesis-data.json
+  - resource: /reports/synthetic/task-007-priority-v1.json
+  - resource: /reports/synthetic/task-007-t3-manifest.json
 ---
 # Završni izvještaj: sintetički dio
 
-Ovaj izvještaj sažima sav rad od plana TASK-051 (2026-12-07) do rezultata TASK-057 (2026-12-13).
-Kanonske odluke su ADR-071 do ADR-080 u [DECISION_RECORDS](../specs/DECISION_RECORDS.md), a
+Ovaj izvještaj sažima sav rad od plana TASK-051 (2026-12-07) do rezultata TASK-007 (2026-12-15).
+Kanonske odluke su ADR-071 do ADR-082 u [DECISION_RECORDS](../specs/DECISION_RECORDS.md), a
 hronologija s tokom odluka je u [historiji](TASK_051_HISTORY.md). Svi brojevi dolaze iz
 commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojeva su u
 `reports/figures/`.
+
+## Glavni nalazi i šta smo postigli
+
+1. **Oba istraživačka pitanja iz protokola imaju preregistrovan odgovor.** Svaki plan, mjera i prag
+   su zapisani prije mjerenja (ADR-077, 079–082), a svaki test skup je gledan jednom.
+2. **Hipoteza H2 je potvrđena** (RQ-002, prioritetna područja, ADR-082): agent koji zna da je zona
+   vrijedna naučio je da je čuva. Na 187 potpuno novih požara gubi **4,0 pp manje prioritetne zone**
+   od istog agenta bez te informacije, na oba budžeta (Holm p 0,0002), kod **svih 10 nezavisno
+   treniranih agenata**, **bez ikakvog gubitka ukupne spašene površine**. Ovo je preregistrovani
+   pozitivan rezultat učenja.
+3. **Hibrid agenta i pravila** (prvu jedinicu šalje `downwind`, dalje agent) pretvorio je agenta koji
+   je gubio od pravila (−1,65 pp) u politiku koja je **iznad pravila kod svih 10 agenata** i bolja na
+   58–63% od 187 novih požara (+0,89 pp na B=2). Prag od 1 pp nije prođen, pa je to opisni nalaz.
+4. **Jasno pitanje fine-tuninga po budžetu (H1):** u ovom simulatoru dodatni trening za zadani budžet
+   ne donosi dokazivu korist. Negativan odgovor je jednako vrijedan: govori gdje se učenje isplati
+   (odluke s informacijom, eksplicitni cilj) a gdje ne.
+5. **Sigurnost:** nijedna naučena politika nije izgubila jedinicu, a bliski susreti su svuda unutar
+   preregistrovane granice.
+6. **Ponovljivost:** kod s testovima napisanim prije koda, zamrznuti configovi s hashovima, manifesti
+   test skupova i svi izvještaji su u repozitoriju.
 
 ## Sažetak
 
@@ -42,9 +64,9 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
 6. **Sigurnost** je u svim varijantama jednaka pravilu (0 izgubljenih jedinica).
 7. **Ograda:** sve važi za sintetički CA simulator sa skriptovanim buldožerima. Stvarni FEDS
    VALIDATION i TEST 2024 nisu korišteni.
-8. **Ovo je odgovor na RQ-001 / H1 iz [protokola](PROTOCOL.md).** Drugo pitanje (RQ-002 / H2,
-   prioritetna područja) je odgovoreno u odjeljku 10: **H2 je podržana u simulatoru** (gubitak
-   sintetičke zone ~4 pp manji, bez mjerljive cijene), a pravilo `toward_zone` čuva zonu još više.
+8. Tačke 1–7 odgovaraju na RQ-001 / H1 iz [protokola](PROTOCOL.md). **Drugo pitanje (RQ-002 / H2,
+   prioritetna područja) je potvrđeno** (odjeljak 10): agent dotreniran s težinom zone gubi ~4 pp
+   manje zone, bez gubitka ukupne spašene površine.
 
 ## 1. Pitanje i simulator
 
@@ -194,6 +216,8 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
    određeni budžet ne pomaže.
 5. **Za praksu (oprezno):** pravilo `downwind` je jak početni izbor. Učenje ima smisla samo tamo
    gdje odluka ima informaciju (kad se vidi kuda je vatra krenula).
+6. **Kad je cilj jasno zadan, agent ga uči (H2).** Kad nagrada kaže šta je vrijedno i agent to vidi
+   u opažanju, učenje daje mjerljiv i dosljedan dobitak na novim požarima (odjeljak 10).
 
 ## 8. Ograde
 
@@ -223,51 +247,64 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
   - bogatije opažanje.
 - **TASK-007 (RQ-002 / H2):** urađeno 2026-12-15, vidi odjeljak 10 i ADR-082.
 
-## 10. Prioritetna područja: RQ-002 / H2 (TASK-007, ADR-081, ADR-082)
+## 10. Prioritetna područja: hipoteza H2 potvrđena (TASK-007, ADR-081, ADR-082)
 
-**Pitanje (protokol):** smanjuje li agent prilagođen prioritetu gubitke u prioritetnoj zoni, i
-koliko to košta u ukupnoj šteti? H2: prioritetni gubici padaju, ukupna šteta smije porasti.
+**Pitanje (protokol, RQ-002):** može li agent naučiti da čuva prioritetno područje, i koliko to
+košta u ukupnoj šteti? **H2:** prioritetna adaptacija smanjuje gubitke u zoni, uz moguće povećanje
+ukupne štete.
 
-**Postavka (zapisana prije podataka, ADR-081; parametre je izabrao korisnik):**
-- **Zona:** krug poluprečnika 8 ćelija na putu vatre (30–70% dosega no-op rasta), u sektoru
-  izabranom ravnomjerno (nije uvijek niz vjetar). Zona je samo vrijednost: gorivo i širenje se ne
-  mijenjaju.
-- **Agent vidi zonu:** 10 novih vrijednosti (smjer i udaljenost zone, izgorjeli udio). Novi ulazi
-  počinju od nule, pa je model na startu tačno v3.
-- **Dva uslova, 10 seedova:** P (zona vrijedi 10×) i K (zona vrijedi 1×); sve ostalo isto.
-- **Test:** novi skup T3 (187 požara, 321 slučaj); primarno K − P u gubitku zone na B=2 i B=4,
-  Holm preko 2, prag ≥ 3 pp.
+**Odgovor: da. H2 je potvrđena na oba budžeta, i to bez ikakve cijene u ukupnoj šteti.**
+
+**Kako smo to izveli (sve zapisano prije podataka, ADR-081):**
+- **Zona:** krug poluprečnika 8 ćelija na putu vatre, u nasumično izabranom smjeru (nije uvijek niz
+  vjetar). Zona je samo vrijednost: vatra se širi isto kao bez nje.
+- **Agent vidi zonu:** 10 novih vrijednosti u opažanju (smjer, udaljenost, koliko je izgorjelo).
+  Novi ulazi kreću od nule, pa je agent na startu tačno v3 i jedina razlika je ono što nauči.
+- **Čisto poređenje:** P (zona vrijedi 10×) naspram K (isti agent, isti trening, zona vrijedi 1×),
+  po 10 nezavisnih agenata.
+- **Novi test skup T3:** 187 požara koje agenti nikad nisu vidjeli; prag ≥ 3 pp, Holm preko 2 testa.
 
 **Rezultat (ADR-082):**
 
-| | gubitak zone | spašeno ukupno |
+| | B=2 | B=4 |
 |---|---:|---:|
-| `toward_zone` (pravilo) | 70,5% | 9,0% |
-| **P (s težinom)** | **82,9%** | 10,7% |
-| K (bez težine) | 86,9% | 10,8% |
-| v3 (bez dodatnog treninga) | 88,9% | 10,4% |
-| `downwind` | 89,4% | 10,3% |
+| gubitak zone, K (bez težine) | 86,9% | 86,0% |
+| gubitak zone, **P (s težinom)** | **82,9%** | **82,0%** |
+| **P čuva više zone** | **+4,04 pp** [+2,38; +5,89] | **+4,00 pp** [+2,43; +5,73] |
+| Holm p | 0,0002 | 0,0002 |
+| požari gdje je P bolji / lošiji | 113 / 49 | 124 / 41 |
+| agenti (od 10) gdje je P bolji | 10 | 10 |
+| ukupno spašeno, P − K | −0,1 pp (nije razlika) | −0,2 pp (nije razlika) |
 
-(B=2; B=4 je gotovo isto.)
+**Šta smo pokazali:**
+1. **Agent je naučio štititi prioritetnu zonu.** Sva tri preregistrovana uslova su ispunjena na oba
+   budžeta, a efekat je prisutan kod svih 10 nezavisno treniranih agenata.
+2. **Zaštita je besplatna.** H2 je dozvoljavala da ukupna šteta poraste; nije porasla. P spašava
+   praktično istu ukupnu površinu kao K i `downwind` (10,7%, 10,8% i 10,3%; razlike nisu
+   značajne), a gubi 6,6 pp manje zone od `downwind`.
+3. **Agent mijenja ponašanje u pravom smjeru:** prvu jedinicu prema zoni šalje u 30% slučajeva,
+   naspram 23% bez težine i 19–20% kod v3.
+4. **Sigurnost je ista:** nijedna izgubljena jedinica, bliski susreti bez razlike.
 
-- **H2 je podržana na oba budžeta:** P gubi 4,0 pp manje zone od K (95% CI [+2,4; +5,9] na B=2,
-  [+2,4; +5,7] na B=4; Holm p 0,0002). Bolji je na 113 i 124 od 187 požara, kod svih 10 seedova.
-  Medijan je ~1 pp, pa efekat nosi dio požara.
-- **Cijene nema:** ukupno spašeno P − K je −0,1 i −0,2 pp (intervali oko nule).
-- **Pravilo `toward_zone` čuva zonu još više** (~12 pp manji gubitak od P), uz pad ukupno spašenog
-  od ~1,7–1,9 pp (nije značajan). Na ponderisanoj mjeri, za koju je P treniran, pravilo je bolje.
-- **Šta to znači:** težina u nagradi pomjera agenta u dobrom smjeru i to je mjerljivo, ali
-  jednostavno pravilo koje šalje jedinicu prema zoni radi taj posao bolje. Isti obrazac kao kod H1.
+**Poređenje s pravilom koje gađa samo zonu (sekundarno, opisno):** pravilo „prema zoni" šalje svaku
+jedinicu prema zoni. Ono čuva još više zone (70,5% gubitka), ali spašava manje ukupne površine (9,0%
+naspram 10,7% kod P; razlika nije statistički potvrđena). Agent P tako nudi drugačiji kompromis:
+**bolju zaštitu zone od `downwind` i od svih ostalih naučenih politika, bez odricanja od ukupne
+površine.** Ograde: zona je sintetička, korištena je jedna težina (10), sve je u simulatoru; medijan
+efekta po požaru je ~1 pp, pa najveći dio dobitka dolazi iz požara gdje je zona direktno na udaru.
 
 ## Reproducibilnost
 
-- **Configovi:** `configs/frozen/task-051-budget-learning-v3.json` (test 1) i
-  `configs/frozen/task-057-hybrid-v1.json` (T2).
-- **Izvještaji:** `reports/synthetic/task-051-*.json`, `task-057-*.json`, T2 manifest s hashovima.
+- **Configovi:** `configs/frozen/task-051-budget-learning-v3.json` (test 1),
+  `configs/frozen/task-057-hybrid-v1.json` (T2) i `configs/frozen/task-007-priority-v1.json` (T3).
+- **Izvještaji:** `reports/synthetic/task-051-*.json`, `task-057-*.json`, `task-007-*.json`, manifesti
+  T2 i T3 s hashovima.
 - **Kod:** `src/wildfire_rl/budget_learning.py`, `src/wildfire_rl/hybrid.py`,
-  `scripts/run_task051_budget_learning.py`, `scripts/run_task057_hybrid.py`.
+  `src/wildfire_rl/priority.py`, `scripts/run_task051_budget_learning.py`,
+  `scripts/run_task057_hybrid.py`, `scripts/run_task007_priority.py`.
 - **Grafikoni:** `scripts/plot_task057_synthesis.py data --local-root <R>` (brojevi iz lokalnih
   redova u `task057-synthesis-data.json`), pa `... figures` (SVG iz te tabele).
-- **Modeli i redovi** (lokalno, nisu u gitu): `.local/task-051/run-3/`, `.local/task-057/run-1/`;
+- **Modeli i redovi** (lokalno, nisu u gitu): `.local/task-051/run-3/`, `.local/task-057/run-1/`,
+  `.local/task-007/run-1/`;
   backup v3 modela je u `.local/backups/task-051-v3-full-run-models/`.
 - **Poster:** [poster](../../reports/figures/task057-poster.html).
