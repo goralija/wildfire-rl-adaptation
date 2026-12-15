@@ -6,6 +6,7 @@ okf_version: "0.2"
 ## Počni ovdje
 
 - [Završni izvještaj (sintetički dio)](docs/research/FINAL_REPORT_SYNTHETIC.md) - TASK-009 (2026-12-13, dopuna 2026-12-15): pitanje, metoda, svi pokušaji, rezultati na testu 1 i T2, prioritetna zona (RQ-002) na T3, grafikoni, poster i ograde.
+- [Program završne faze](docs/research/FINAL_PHASE_PLAN.md) - 2026-12-15: faze 4–6 (stvarni požari), odluke, raspored.
 - [Šta je ostalo do kraja projekta](docs/research/PROJECT_REMAINING_WORK.md) - 2026-12-13: preostale stavke, zavisnosti i odluke tima (faza 4, TASK-007).
 - [Plan poslije TASK-051 i stanje faza](docs/research/ROADMAP_AFTER_TASK051.md) - ADR-078–080 (2026-12-13): hibrid A i dotrening B na T2 (187 požara) ne prolaze prag; opisno bolji od `downwind` na 57–63% požara; sljedeća je sinteza.
 - [TASK-051 historija](docs/research/TASK_051_HISTORY.md) - sve faze TASK-051 i TASK-057, pozitivni i negativni rezultati, lekcije.

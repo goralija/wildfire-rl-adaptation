@@ -15,6 +15,13 @@ sources:
 ---
 # Trenutno stanje — 2026-12-15
 
+## 2026-12-15 (kasnije) — PR #35 spojen; završna faza pripremljena (ništa nije pokrenuto)
+
+- PR #35 (TASK-007, H2 potvrđena) je spojen u `main`; izvještaj i poster vode s postignutim.
+- Grana `f/task-052-real-fires`: [program završne faze](research/FINAL_PHASE_PLAN.md) i ADR-083
+  (prijedlog) za fazu 4. Provjera učitavanja: 98/98 stvarnih TRAIN požara se učitava (128×128,
+  60 h), urbano gorivo u 60/98. Čeka odluke D1–D6, pa testovi i kod.
+
 ## 2026-12-15 — TASK-007 završen (ADR-082): H2 podržana u simulatoru
 
 - **Primarno (T3, 187 požara, Holm preko 2):** agent dotreniran s težinom zone (P) gubi **4,0 pp**

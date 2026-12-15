@@ -1,8 +1,19 @@
 ---
 type: Handoff
-title: "Naredni korak — faza 4: stvarni TRAIN požari (2026-12-15)"
+title: "Naredni korak — završna faza: odluke D1–D6, pa faza 4 (2026-12-15)"
 ---
 # Naredni korak
+
+## 2026-12-15 (kasnije) — završna faza pripremljena; prvo odluke D1–D6
+
+Sve je u [programu završne faze](research/FINAL_PHASE_PLAN.md) i ADR-083 (prijedlog), grana
+`f/task-052-real-fires`. Redoslijed:
+1. Korisnik bira D1–D6 (razlog, politike, vjetar 0,10, filter 500, 2 varijante, kapija za VALIDATION).
+2. Agent: ADR-083 prihvaćen + zamrznuti config → testovi → `real_cases.py` i
+   `scripts/run_task052_real_train.py`.
+3. Korisnik: kopija ulaza iz `.worktrees/task-056-ca-vs-simfire/.local/` u glavni `.local`, zatim
+   `prepare` (`.venv`) i `run` (`rl-venv`, ~1–2 h). Tačne komande dolaze s kodom.
+4. Razvojni izvještaj, kapija D6, pa faza 5 (VALIDATION jednom) i faza 6 (TEST 2024).
 
 ## 2026-12-15 — TASK-007 završen; sljedeća je faza 4 (stvarni TRAIN, TASK-052)
 

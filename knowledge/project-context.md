@@ -210,6 +210,8 @@ common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
   *2026-12-15:* TASK-007 je urađen (ADR-081/082): H2 je podržana u simulatoru (gubitak sintetičke
   zone ~4 pp manji, bez mjerljive cijene), a pravilo `toward_zone` čuva zonu još više
   ([preostali posao](../docs/research/PROJECT_REMAINING_WORK.md)).
+  *2026-12-15:* završna faza pripremljena (docs/research/FINAL_PHASE_PLAN.md, ADR-083 prijedlog);
+  ništa nije pokrenuto, odluke D1–D6 prije koda.
 
 ## Šta prvo raditi
 
