@@ -1,8 +1,20 @@
 ---
 type: Handoff
-title: Naredni korak — odluke tima o fazi 4 i TASK-007 (2026-12-14)
+title: "Naredni korak — faza 4: stvarni TRAIN požari (2026-12-15)"
 ---
 # Naredni korak
+
+## 2026-12-15 — TASK-007 završen; sljedeća je faza 4 (stvarni TRAIN, TASK-052)
+
+TASK-007 je gotov (ADR-082: H2 podržana u simulatoru; PR #35 čeka Harunov merge). Po dogovoru tima
+sada ide faza 4, nova grana iz `main` (ili složena na `f/task-007-priority` dok #35 nije spojen):
+1. **ADR-083:** razlog tima za fazu 4 (prag ADR-079 nije prođen; npr. uslov 2 definicije završetka i
+   pitanje profesora), politika (hibrid A i `downwind`), mjere (spašeni udio; gubitak stvarnog
+   urbanog goriva 91 samo opisno), šta opravdava VALIDATION.
+2. **Testovi pa adapter** `EpisodeSpec` → `LineCase` (`synthetic_real_cases.py`; isječak 128×128
+   naspram 256×256 za v3, provjera 82 obilježja), filter ≥ 500 ćelija.
+3. Pokretanje na 98 TRAIN požara iz korisnikovog terminala (~1–2 h, bez treninga), razvojni izvještaj.
+4. VALIDATION (jednom, preregistrovano) i TEST 2024 (na kraju) po [planu](research/ROADMAP_AFTER_TASK051.md).
 
 ## 2026-12-15 — TASK-007: T3 i dotrening gotovi (koraci 1 i 2); sljedeća je ocjena (korak 3)
 

@@ -1,7 +1,7 @@
 ---
 type: Research Note
 title: "Završni izvještaj (sintetički dio): učenje raspoređivanja jedinica, fine-tuning po budžetu i hibrid s pravilom (TASK-051, TASK-057; ADR-071–080)"
-description: "Sinteza TASK-009 za sintetički simulator: pitanje, metoda, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, test na 56 požara, analiza gubitaka, hibrid A i dotrening B na 187 novih požara, grafikoni, ograde i sljedeći koraci. Stvarni VALIDATION i TEST 2024 nisu korišteni."
+description: "Sinteza TASK-009 za sintetički simulator: pitanje, metoda, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, test na 56 požara, analiza gubitaka, hibrid A i dotrening B na 187 novih požara, prioritetna zona (RQ-002, TASK-007, ADR-081/082) na T3, grafikoni, ograde i sljedeći koraci. Stvarni VALIDATION i TEST 2024 nisu korišteni."
 status: current
 sources:
   - resource: /docs/specs/DECISION_RECORDS.md
@@ -42,9 +42,9 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
 6. **Sigurnost** je u svim varijantama jednaka pravilu (0 izgubljenih jedinica).
 7. **Ograda:** sve važi za sintetički CA simulator sa skriptovanim buldožerima. Stvarni FEDS
    VALIDATION i TEST 2024 nisu korišteni.
-8. **Ovo je odgovor na RQ-001 / H1 iz [protokola](PROTOCOL.md).** Drugo pitanje (RQ-002 / H2:
-   kompromis ukupne štete i zaštite prioritetnih područja, TASK-007) **još nije adresirano**;
-   razlozi i opcije su u [preostalom poslu](PROJECT_REMAINING_WORK.md).
+8. **Ovo je odgovor na RQ-001 / H1 iz [protokola](PROTOCOL.md).** Drugo pitanje (RQ-002 / H2,
+   prioritetna područja) je odgovoreno u odjeljku 10: **H2 je podržana u simulatoru** (gubitak
+   sintetičke zone ~4 pp manji, bez mjerljive cijene), a pravilo `toward_zone` čuva zonu još više.
 
 ## 1. Pitanje i simulator
 
@@ -205,8 +205,9 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
 - **Test skupovi:** isti generator i populacija kao trening (novi seedovi), pa tvrdnje važe za
   simulator, ne za stvarne požare.
 - **Mjera:** spašeni udio bez težina (bez urbanih područja ili vrijednosti imovine).
-- **RQ-002 / H2 nije adresirano:** sintetički požari imaju oko 0,1% urbanih ćelija, a nagrada
-  nema težina, pa zaštita prioritetnih područja ovdje nije mjerena (TASK-007, odluka tima).
+- **RQ-002 / H2 (odjeljak 10):** zona je sintetička maska vrijednosti na putu vatre, ne naselje;
+  jedna težina (10) i jedan učenik. Stvarni požari imaju malo urbanog goriva, pa se rezultat ne
+  prenosi direktno na zaštitu naselja.
 
 ## 9. Sljedeći koraci (odluka tima)
 
@@ -220,9 +221,43 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
 - **Ostale ideje** (nisu testirane, svaka traži novi preregistrovani plan, ocjena na T3):
   - učenik koji koristi tablice svih akcija za drugu odluku (provjera signala je tu dala +2 pp);
   - bogatije opažanje.
-- **TASK-007 (RQ-002 / H2, prioritetna područja):** nezavisno od faze 4. Ili mali
-  preregistrovani eksperiment sa sintetičkom prioritetnom zonom i ponderisanom nagradom na T3,
-  ili zapis da RQ-002 nije adresirano. Detalji: [preostali posao](PROJECT_REMAINING_WORK.md).
+- **TASK-007 (RQ-002 / H2):** urađeno 2026-12-15, vidi odjeljak 10 i ADR-082.
+
+## 10. Prioritetna područja: RQ-002 / H2 (TASK-007, ADR-081, ADR-082)
+
+**Pitanje (protokol):** smanjuje li agent prilagođen prioritetu gubitke u prioritetnoj zoni, i
+koliko to košta u ukupnoj šteti? H2: prioritetni gubici padaju, ukupna šteta smije porasti.
+
+**Postavka (zapisana prije podataka, ADR-081; parametre je izabrao korisnik):**
+- **Zona:** krug poluprečnika 8 ćelija na putu vatre (30–70% dosega no-op rasta), u sektoru
+  izabranom ravnomjerno (nije uvijek niz vjetar). Zona je samo vrijednost: gorivo i širenje se ne
+  mijenjaju.
+- **Agent vidi zonu:** 10 novih vrijednosti (smjer i udaljenost zone, izgorjeli udio). Novi ulazi
+  počinju od nule, pa je model na startu tačno v3.
+- **Dva uslova, 10 seedova:** P (zona vrijedi 10×) i K (zona vrijedi 1×); sve ostalo isto.
+- **Test:** novi skup T3 (187 požara, 321 slučaj); primarno K − P u gubitku zone na B=2 i B=4,
+  Holm preko 2, prag ≥ 3 pp.
+
+**Rezultat (ADR-082):**
+
+| | gubitak zone | spašeno ukupno |
+|---|---:|---:|
+| `toward_zone` (pravilo) | 70,5% | 9,0% |
+| **P (s težinom)** | **82,9%** | 10,7% |
+| K (bez težine) | 86,9% | 10,8% |
+| v3 (bez dodatnog treninga) | 88,9% | 10,4% |
+| `downwind` | 89,4% | 10,3% |
+
+(B=2; B=4 je gotovo isto.)
+
+- **H2 je podržana na oba budžeta:** P gubi 4,0 pp manje zone od K (95% CI [+2,4; +5,9] na B=2,
+  [+2,4; +5,7] na B=4; Holm p 0,0002). Bolji je na 113 i 124 od 187 požara, kod svih 10 seedova.
+  Medijan je ~1 pp, pa efekat nosi dio požara.
+- **Cijene nema:** ukupno spašeno P − K je −0,1 i −0,2 pp (intervali oko nule).
+- **Pravilo `toward_zone` čuva zonu još više** (~12 pp manji gubitak od P), uz pad ukupno spašenog
+  od ~1,7–1,9 pp (nije značajan). Na ponderisanoj mjeri, za koju je P treniran, pravilo je bolje.
+- **Šta to znači:** težina u nagradi pomjera agenta u dobrom smjeru i to je mjerljivo, ali
+  jednostavno pravilo koje šalje jedinicu prema zoni radi taj posao bolje. Isti obrazac kao kod H1.
 
 ## Reproducibilnost
 

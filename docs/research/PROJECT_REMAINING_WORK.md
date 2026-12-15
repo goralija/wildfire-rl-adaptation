@@ -14,7 +14,8 @@ sources:
 ---
 # Šta je ostalo do kraja projekta i od čega zavisi
 
-Stanje: 2026-12-13, poslije faze 3 (ADR-078 plan); dopunjeno 2026-12-14 (merge, detaljan plan). PDF verzija:
+Stanje: 2026-12-13, poslije faze 3 (ADR-078 plan); dopunjeno 2026-12-14 (merge, detaljan plan) i
+2026-12-15 (TASK-007 urađen, ADR-082). Tačka 5 ispod je historija odluke. PDF verzija:
 `reports/figures/project-remaining-work.pdf`.
 
 ## 1. Početni plan u jednoj rečenici po stavci
@@ -49,7 +50,7 @@ Iz [protokola](PROTOCOL.md):
 | Pitanje | Odgovor sada | Ograda |
 | --- | --- | --- |
 | RQ-001 / H1 (fine-tuning po budžetu) | **U simulatoru nije potvrđena.** Nijedan od 4 primarna testa na T2 ne prolazi (A: +0,89 / +0,60 pp; B: +0,64 / +0,19 pp prema `downwind`, Holm p ≥ 0,19). Opisno: A i B su bolji od `downwind` na 57–63% požara. | Samo sintetički simulator. Na stvarnim požarima nije provjereno. |
-| RQ-002 / H2 (prioritetna područja) | **Nije adresirano.** Nema eksperimenta ni rezultata. | Vidi tačku 5. |
+| RQ-002 / H2 (prioritetna područja) | **Podržana u simulatoru** (ADR-082, 2026-12-15): agent dotreniran s težinom zone gubi ~4 pp manje zone od kontrole na B=2 i B=4 (Holm p 0,0002), bez mjerljive cijene u ukupnoj šteti. Pravilo `toward_zone` čuva zonu ~12 pp više od agenta. | Sintetička zona (maska vrijednosti), jedna težina, samo simulator. |
 
 ## 4. Šta je ostalo i od čega zavisi
 
@@ -60,7 +61,7 @@ Iz [protokola](PROTOCOL.md):
 | 3 | Faza 4: adapter FEDS → `LineCase`, pokretanje politike i pravila na TRAIN 2018–2019 | odluka iz #2; ulazi su preuzeti (TASK-056 preflight) | ~1–2 dana | tim + agent |
 | 4 | Faza 5: VALIDATION 2023, jednom | Faza 4 radi tehnički ispravno **i** pokazuje rezultat koji opravdava trošenje VALIDATION skupa; preregistracija prije pokretanja | ~1 dan | tim |
 | 5 | Faza 6: TEST 2024, jednom, na kraju | Faza 5 zapisana; tim odluči da ide na konačni test | ~0,5 dana | tim |
-| 6 | **Odluka o TASK-007** (RQ-002 / H2, prioritetna područja) | odluka tima: uraditi mali preregistrovani eksperiment ili zapisati da RQ-002 nije adresirano | odluka; rad ~1 dan | tim |
+| 6 | TASK-007 (RQ-002 / H2, prioritetna područja) | **urađeno 2026-12-15** (ADR-081/082, PR #35) | — | — |
 | 7 | TASK-056 (CA naspram SimFire-a) | opciono, nezavisno; odluka tima | ~1 dan | tim |
 | 8 | Merge PR-ova #30 → #31 → #32 → #33 → #34 | **urađeno 2026-12-14** uz Harunovu dozvolu (redom, merge commit) | — | — |
 | 9 | Google dokument uskladiti sa završnim stanjem repozitorija | izvještaj (#1) i odluke #2 i #6 | nekoliko sati | tim |

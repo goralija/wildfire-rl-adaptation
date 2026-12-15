@@ -17,11 +17,11 @@ reports/synthetic/task-057-t2-manifest.json). Phase 2a done (ADR-079 addendum: A
 +0.60 pp at B=4, threshold not met; better on 108/117 of 187 fires, descriptive). Phase 2b done (ADR-080: none of the 4
 primary tests passes after Holm; B does not add to A; A and B better than downwind on 57-63% of fires,
 descriptive). Phase 3 done (docs/research/FINAL_REPORT_SYNTHETIC.md, figures and poster in reports/figures/).
-2026-12-14: PRs #30 -> #34 merged into main in order (Harun's approval). RQ-002 / H2 (priority areas,
-TASK-007) was not part of the ADR-078 phases and is recorded as open (docs/research/PROJECT_REMAINING_WORK.md).
-Next: two independent team decisions, phase 4 (real TRAIN; threshold not met, needs an explicit reason) and
-TASK-007 (pre-registered synthetic experiment on T3, or an ADR that RQ-002 is not addressed). New work
-branches from main.
+2026-12-14: PRs #30 -> #34 merged into main in order (Harun's approval). 2026-12-15: TASK-007 (RQ-002 / H2,
+priority areas; ADR-081 plan, ADR-082 result, PR #35): on T3 (187 fires) the agent fine-tuned with a zone
+weight loses ~4 pp less of the zone than the unweighted control at B=2 and B=4 (Holm p 0.0002, H2 supported),
+with no measurable cost in total damage; the simple rule toward_zone protects the zone ~12 pp more. Simulator
+and synthetic zone only. Next (team decision): phase 4 (real TRAIN), then VALIDATION and TEST 2024 as planned.
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the
 repository, following [maintenance](knowledge/maintenance.md). This file is a routing

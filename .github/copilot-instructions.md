@@ -16,9 +16,12 @@ Phases 1, 2a and 2b done (ADR-079/080, TASK-057): on the new test set T2 (187 fi
 hybrid A (downwind at 0 h, then the v3 agent) nor fine-tune B passes the pre-registered threshold
 (A +0.89/+0.60 pp, B +0.64/+0.19 pp at B=2/4); both beat downwind on 57-63% of fires
 (descriptive); B adds nothing over A. Phase 3 done (docs/research/FINAL_REPORT_SYNTHETIC.md, figures and poster in reports/figures/).
-2026-12-14: PRs #30 -> #34 merged into main in order. RQ-002 / H2 (priority areas, TASK-007) is recorded
-as open (docs/research/PROJECT_REMAINING_WORK.md). Next: two independent team decisions, phase 4 (real
-TRAIN, needs an explicit reason) and TASK-007. No run is active. New work branches from main.
+2026-12-14: PRs #30 -> #34 merged into main in order (Harun's approval). 2026-12-15: TASK-007 (RQ-002 / H2,
+priority areas; ADR-081 plan, ADR-082 result, PR #35): on T3 (187 fires) the agent fine-tuned with a zone
+weight loses ~4 pp less of the zone than the unweighted control at B=2 and B=4 (Holm p 0.0002, H2 supported),
+with no measurable cost in total damage; the simple rule toward_zone protects the zone ~12 pp more. Simulator
+and synthetic zone only. Next (team decision): phase 4 (real TRAIN), then VALIDATION and TEST 2024 as planned.
+No run is active.
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 The synthetic pilot and legacy runtime verification
 are not evidence of RL advantage or physical validation. Save decisions/evidence using

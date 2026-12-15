@@ -183,6 +183,9 @@ traži izričitu odluku tima s razlogom.
 
 ### Zasebna grana — TASK-007 (RQ-002 / H2, prioritetna područja)
 
+*2026-12-15: urađeno (ADR-081 plan, ADR-082 rezultat: H2 podržana u simulatoru). Tekst ispod je
+historija odluke.*
+
 Plan ADR-078 pokriva samo RQ-001. Drugo pitanje iz [protokola](PROTOCOL.md) nije u fazama 1–6 i
 zasebno čeka odluku tima. Ne zavisi od faza 4–6 i ne mijenja njihove rezultate. Opcije, razlozi
 zašto nije rađeno i koraci su u [preostalom poslu](PROJECT_REMAINING_WORK.md):

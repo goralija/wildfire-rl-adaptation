@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-14
+title: Trenutno stanje — 2026-12-15
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,19 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-14
+# Trenutno stanje — 2026-12-15
+
+## 2026-12-15 — TASK-007 završen (ADR-082): H2 podržana u simulatoru
+
+- **Primarno (T3, 187 požara, Holm preko 2):** agent dotreniran s težinom zone (P) gubi **4,0 pp**
+  manje zone od istog agenta bez težine (K) na B=2 [+2,4; +5,9] i B=4 [+2,4; +5,7], Holm p 0,0002.
+  H2 je podržana na oba budžeta. Opisno: P bolji na 113 i 124 požara, kod svih 10 seedova; medijan
+  ~1 pp.
+- **Cijena:** ukupno spašeno P − K je −0,1 i −0,2 pp (intervali oko nule); nema izgubljenih jedinica.
+- **Sekundarno:** pravilo `toward_zone` čuva zonu ~12 pp više od P, uz neznačajan pad ukupno
+  spašenog (~1,8 pp). RL uči u dobrom smjeru, ali jednostavno pravilo je bolje na tom cilju.
+- **Ograde:** sintetička zona (maska vrijednosti), jedna težina, samo simulator. H1 se ne mijenja.
+- Izvještaj, poster i plan su dopunjeni; PR #35 čeka merge (Harun). Sljedeće: faza 4 (stvarni TRAIN).
 
 ## 2026-12-14 (kasnije) — TASK-007 počinje: plan ADR-081 prihvaćen (parametri korisnika)
 

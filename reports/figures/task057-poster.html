@@ -42,7 +42,7 @@
   <header>
     <h1>Može li RL agent rasporediti buldožere protiv požara bolje od jednostavnog pravila?</h1>
     <p>Sintetički CA simulator · MaskablePPO · preregistrovani testovi na novim požarima ·
-       TASK-051 i TASK-057 (ADR-071–080) · stvarni FEDS VALIDATION i TEST 2024 nisu korišteni</p>
+       TASK-051, TASK-057 i TASK-007 (ADR-071–082) · stvarni FEDS VALIDATION i TEST 2024 nisu korišteni</p>
   </header>
 
   <div class="heroes">
@@ -74,7 +74,17 @@
       <h2>Ograde</h2>
       <p class="warn">Sintetički CA, skriptovani buldožeri, jedna porodica učenika. Nalazi važe za simulator, ne za stvarno gašenje.
         Opisne mjere (broj pobjeda, medijan) su prijavljene, ali ne odlučuju.
-        Ovo odgovara na RQ-001 (fine-tuning po budžetu); RQ-002 (prioritetna područja) još nije adresirano.</p>
+        Prioritetna zona je sintetička (maska vrijednosti), ne naselje.</p>
+      <h2>Prioritetna zona (RQ-002, T3)</h2>
+      <p>Zona na putu vatre vrijedi 10×; agent je vidi i dotrenira se s težinom (P) ili bez nje (K).</p>
+      <table>
+        <tr><th>B=2</th><th>izgori zone</th><th>spašeno ukupno</th></tr>
+        <tr><td>pravilo „prema zoni"</td><td>70,5%</td><td>9,0%</td></tr>
+        <tr><td><b>P (težina 10)</b></td><td><b>82,9%</b></td><td>10,7%</td></tr>
+        <tr><td>K (težina 1)</td><td>86,9%</td><td>10,8%</td></tr>
+        <tr><td><code>downwind</code></td><td>89,4%</td><td>10,3%</td></tr>
+      </table>
+      <p><b>H2 podržana:</b> P gubi 4,0 pp manje zone od K (B=2 i B=4, Holm p 0,0002), bez mjerljive cijene. Pravilo „prema zoni" čuva zonu još više.</p>
     </section>
 
     <section>
@@ -102,13 +112,14 @@
         <li><b>Struktura &gt; trening:</b> vratiti nenaučivu prvu odluku pravilu je jedini zahvat koji je pomogao.</li>
         <li><b>Dodatni trening se ne prenosi</b> na nove požare (v3, dotrening B).</li>
         <li>Hibrid je <b>barem jednako dobar i češće bolji</b>, ali ne prolazi prag; fine-tuning po budžetu nije pokazan.</li>
+        <li><b>Prioritet se može naučiti</b> kad je u nagradi i opažanju (−4 pp gubitka zone), ali jednostavno pravilo je i tu jače.</li>
       </ul>
     </section>
   </div>
 
   <footer>
-    <span>wildfire-rl-adaptation · izvještaj: docs/research/FINAL_REPORT_SYNTHETIC.md · odluke: ADR-071–080</span>
-    <span>Brojevi: reports/synthetic/*.json · grafikoni: scripts/plot_task057_synthesis.py · 2026-12-13</span>
+    <span>wildfire-rl-adaptation · izvještaj: docs/research/FINAL_REPORT_SYNTHETIC.md · odluke: ADR-071–082</span>
+    <span>Brojevi: reports/synthetic/*.json · grafikoni: scripts/plot_task057_synthesis.py · 2026-12-15</span>
   </footer>
 </div>
 </body>
