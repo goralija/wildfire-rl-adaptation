@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-14
+title: Trenutno stanje — 2026-12-15
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,31 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-14
+# Trenutno stanje — 2026-12-15
+
+## 2026-12-15 — TASK-007 završen (ADR-082): H2 podržana u simulatoru
+
+- **Primarno (T3, 187 požara, Holm preko 2):** agent dotreniran s težinom zone (P) gubi **4,0 pp**
+  manje zone od istog agenta bez težine (K) na B=2 [+2,4; +5,9] i B=4 [+2,4; +5,7], Holm p 0,0002.
+  H2 je podržana na oba budžeta. Opisno: P bolji na 113 i 124 požara, kod svih 10 seedova; medijan
+  ~1 pp.
+- **Cijena:** ukupno spašeno P − K je −0,1 i −0,2 pp (intervali oko nule); nema izgubljenih jedinica.
+- **Sekundarno:** pravilo `toward_zone` čuva zonu ~12 pp više od P, uz neznačajan pad ukupno
+  spašenog (~1,8 pp). RL uči u dobrom smjeru, ali jednostavno pravilo je bolje na tom cilju.
+- **Ograde:** sintetička zona (maska vrijednosti), jedna težina, samo simulator. H1 se ne mijenja.
+- Izvještaj, poster i plan su dopunjeni; PR #35 čeka merge (Harun). Sljedeće: faza 4 (stvarni TRAIN).
+
+## 2026-12-14 (kasnije) — TASK-007 počinje: plan ADR-081 prihvaćen (parametri korisnika)
+
+- Tim je odlučio: prvo TASK-007 (RQ-002 / H2), pa stvarni podaci (faza 4). Poseban PR, grana
+  `f/task-007-priority` iz `main`.
+- [ADR-081](specs/DECISION_RECORDS.md) je **prijedlog**: zona kao maska vrijednosti, opažanje
+  `dispatch-line-v3p` (92), dotrening iz v3 s nultim novim ulazima, uslovi P (`w = 10`) i K (`w = 1`),
+  T3 (187 požara od 77000), 2 primarna testa (B=2, 4), prag 3 pp. Parametre je korisnik izabrao
+  2026-12-14, prije koda i podataka.
+- Kod (`priority.py`, `run_task007_priority.py`), 21 test i zamrznuti config su gotovi.
+- T3 izgrađen: 187 požara, 321 slučaj, zone u svih 8 sektora; TRAIN zone za 376/376 slučajeva.
+  Dotrening P i K je završen (20 modela, hashovi provjereni); sljedeća je ocjena na T3 (~3–4 h).
 
 ## 2026-12-14 — lanac PR-ova #30 → #34 spojen u `main`; RQ-002 zapisan kao otvoren
 

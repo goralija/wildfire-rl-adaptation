@@ -1,0 +1,210 @@
+{
+  "schema_version": "task-007-priority-plan/1.0",
+  "task": "TASK-007",
+  "adr": "ADR-081",
+  "status": "frozen 2026-12-14 before T3 was built and before any policy ran on T3; parameters chosen by the user before any data (ADR-081 point 12)",
+  "question": "RQ-002 / H2: on the synthetic dispatch platform (S2), does a v3 agent fine-tuned with a priority-zone weight (P, w=10) lose less of the zone than the same agent fine-tuned without the weight (K, w=1), and at what cost in total damage?",
+  "data": "synthetic procedural fires only; T3 for evaluation, the frozen TASK-051 TRAIN sample (72000-72199) with zones for the fine-tunes; no FEDS, VALIDATION or TEST 2024 data",
+  "test_set": {
+    "name": "T3",
+    "start": 77000,
+    "stop": 78000,
+    "salt": "TASK057-test3",
+    "fires": 187,
+    "variants": [
+      0,
+      1
+    ]
+  },
+  "test_set_rule": "the first 187 accepted fires from seed 77000 upwards, in seed order. A spread variant is kept if it has >= 500 no-op cells AND gets a zone (zone rule below); a fire is accepted if at least one variant is kept. Dropped variants are logged; nothing is replaced or removed after the build. T3 was the ADR-078 reserve; B did not change after A, so T3 is untouched. Seeds 78000+ stay free (T4)",
+  "zone": {
+    "radius": 8,
+    "min_zone_noop": 20,
+    "tries": 16,
+    "band": [
+      0.3,
+      0.7
+    ],
+    "test_salt": "TASK007-zone",
+    "train_salt": "TASK007-zone-train"
+  },
+  "zone_rule": "value mask on existing fuel (fuel and spread unchanged). Candidates: new no-op burned cells at 30-70% of the largest distance of no-op growth from the initial fire; a sector (of 8, seen from the initial-fire centroid) is drawn uniformly among sectors with candidates, then a cell uniformly in it (rng from sha256(salt|case name)); zone = burnable cells within radius 8 of it, outside the initial fire; accepted if >= 20 zone cells burn in the no-op run, else up to 16 draws, else the case is dropped (priority.build_zone)",
+  "contract": "dispatch-line-v3p",
+  "zone_features": 10,
+  "observation": "the 82 dispatch-line-v3 values, then per sector the cosine between the sector direction and the direction from the burned centroid to the unburned-zone centroid (0 if the zone has burned), log1p(distance)/log1p(256), and the burned share of the zone",
+  "shape": [
+    256,
+    256
+  ],
+  "min_noop_growth_cells": 500,
+  "max_attempts": 32,
+  "environment": {
+    "crew": "dozer",
+    "standoff": 7,
+    "trend_features": true
+  },
+  "rules": [
+    "downwind",
+    "toward_zone"
+  ],
+  "rule_toward_zone": "the legal sector with the largest cosine to the zone direction (ties: lowest index); downwind if the zone has no direction left; no-op if nothing is legal or the budget is spent",
+  "eval_budgets": [
+    2,
+    4
+  ],
+  "primary_budgets": [
+    2,
+    4
+  ],
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "v3_models": {
+    "0": {
+      "path": ".local/task-051/run-3/checkpoints/seed0-base.zip",
+      "sha256": "ee078908521c33255d371118ce8ec64f380c6823c66c508355907dbbfa0d6f3b"
+    },
+    "1": {
+      "path": ".local/task-051/run-3/checkpoints/seed1-base.zip",
+      "sha256": "d188f1618427496b10e6b74c330954c3fc177c9452239c37c3da483a6a1ef7fc"
+    },
+    "2": {
+      "path": ".local/task-051/run-3/checkpoints/seed2-base.zip",
+      "sha256": "796d7e5e1d7c59009fdcdf266e03ff1b05749d39536a8a8aa25c639b477d9e2e"
+    },
+    "3": {
+      "path": ".local/task-051/run-3/checkpoints/seed3-base.zip",
+      "sha256": "85888405fb10eb0b8909d230d965f7d0e2ef03a5e00261d46336c9e2c1829d56"
+    },
+    "4": {
+      "path": ".local/task-051/run-3/checkpoints/seed4-base.zip",
+      "sha256": "e1ce3b54cf9daac7cb1442397c30c3cc9b002786e9b1f50a1f8f6621a6b2cd6b"
+    },
+    "5": {
+      "path": ".local/task-051/run-3/checkpoints/seed5-base.zip",
+      "sha256": "062487816adcf2096bb2a8549db46c0c5873d04744cc04e75f4a9cd4c84660da"
+    },
+    "6": {
+      "path": ".local/task-051/run-3/checkpoints/seed6-base.zip",
+      "sha256": "86d8edfb5fdb9c5f442c05ea6b8bb46b6f3fe3918a1d9d05857465694997d4e6"
+    },
+    "7": {
+      "path": ".local/task-051/run-3/checkpoints/seed7-base.zip",
+      "sha256": "adb7883da4b901ae21e352c3e730dabd4b719c0d7a2f52e78ebe5a8db421e032"
+    },
+    "8": {
+      "path": ".local/task-051/run-3/checkpoints/seed8-base.zip",
+      "sha256": "c67308868d9f0740e0f89a265c3b0494eb03807e0011495002d8e316827bd298"
+    },
+    "9": {
+      "path": ".local/task-051/run-3/checkpoints/seed9-base.zip",
+      "sha256": "ebab30e046e19d0a87f0e5b84beb0df6b78738359727e76390b80c1989dbd03a"
+    }
+  },
+  "finetune": {
+    "conditions": "P: weight 10 inside the zone; K: weight 1 (control). Same start, observation, settings, decisions and learner seed; the only difference is the weight",
+    "start": "the v3 base model of the seed, hash-checked, widened to 92 inputs with zero weights on the 10 zone inputs (priority.widen_model; starts exactly as v3, tested); fresh optimizer, the same for P and K",
+    "weights": {
+      "P": 10,
+      "K": 1
+    },
+    "settings_candidate": "K1e",
+    "settings": {
+      "gamma": 1.0,
+      "gae_lambda": 1.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "target_kl": null,
+      "n_epochs": 10,
+      "clip_range": 0.2,
+      "learning_rate": 0.0003,
+      "n_steps": 128,
+      "batch_size": 32,
+      "ent_coef": 0.03
+    },
+    "budget": 2,
+    "decisions": 10000,
+    "decisions_note": "all four decisions (no hybrid); SB3 completes the last rollout, so 79 x 128 = 10,112 are taken (about 2,500 episodes)",
+    "checkpoint_every": 2560,
+    "training_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "rng_seed": "learner seed s for model s, for P and K alike",
+    "train_sample": {
+      "path": ".local/task-051/run-3/sample-train.pkl",
+      "sha256": "4d5c347c5fc179f8a10103b0ccf551ff601a03a7ce3c6e49857500f88ca6342a",
+      "cases": 376,
+      "fires": 134
+    },
+    "case_sampling": "case drawn uniformly per episode at B=2 among TRAIN cases that have a zone (cases without a zone are dropped and logged at build)"
+  },
+  "reward": "decision k: (weighted no-op increment in window k - weighted charged increment in window k) / weighted no-op total; weight w in the zone, 1 elsewhere; charging as score_line_damage (burned or line in the no-op footprint). w=1 equals the old reward bit for bit (tested)",
+  "outcomes": {
+    "priority_loss": "charged zone cells / zone cells burned in the no-op run, per case (lower is better); unit is the T3 fire: mean over its variants, then over the 10 seeds",
+    "saved": "charged saved fraction without weights (the old measure): the cost of priority",
+    "weighted_saved": "weighted saved fraction (the training reward), descriptive"
+  },
+  "primary_tests": {
+    "K_minus_P_priority_loss_B2": "K(B2) - P(B2) in priority loss (positive = P loses less)",
+    "K_minus_P_priority_loss_B4": "K(B4) - P(B4) in priority loss"
+  },
+  "statistics": {
+    "test": "two-sided paired sign-flip on per-fire mean differences",
+    "sign_flip_resamples": 10000,
+    "multiple_testing": "Holm over the 2 primary tests",
+    "interval": "two-level bootstrap (training seed x fire) of the grand mean, 95%",
+    "bootstrap_resamples": 10000,
+    "seed": 0,
+    "min_effect": 0.03,
+    "n_primary": 2,
+    "cost_flag": 0.02
+  },
+  "decision": {
+    "supports_h2": "Holm-adjusted p < 0.05 and mean reduction >= 3 percentage points and bootstrap lower bound of K - P > 0",
+    "cost": "P - K in saved fraction with the same statistics, always reported; a mean drop larger than 2 points is flagged in the conclusion but does not decide",
+    "negative": "a negative or 'not shown' outcome is reported with the same weight"
+  },
+  "always_reported": [
+    "median",
+    "fires better / worse / equal",
+    "win share",
+    "exact two-sided sign test p (descriptive)",
+    "mean without the largest fire",
+    "min and max over the 10 seeds",
+    "absolute means of every policy and rule"
+  ],
+  "secondary": [
+    "P, K and V (widened v3, untrained) against downwind and toward_zone in priority loss and saved fraction at B=2 and B=4 (no Holm)",
+    "K - V in priority loss (does the extra training alone change it)",
+    "safety: close calls P - K (95% interval, margin 0.25) and lost units per seed",
+    "behaviour: share of first actions equal to toward_zone's and downwind's"
+  ],
+  "safety": {
+    "close_call_margin": 0.25,
+    "rule": "reported, not a gate for H2: P - K close calls per episode with a 95% interval, lost units per seed"
+  },
+  "phases": {
+    "build": "T3 with zones and the zones of the TRAIN sample; manifest reports/synthetic/task-007-t3-manifest.json; no policy runs",
+    "train": "20 fine-tunes (P and K x 10 seeds)",
+    "eval": "P, K, V and the 2 rules on T3 at B=2 and B=4; report reports/synthetic/task-007-priority-v1.json; ADR-082"
+  },
+  "compute_estimate": "build about 45 min; train 20 x 10,112 decisions at about 0.7 s (about 2 h each): 13-14 h on 3 workers; eval 60 model jobs + 4 rule jobs on about 330 cases: 3-4 h. From the user's terminal, at most 3 workers, below-normal priority"
+}

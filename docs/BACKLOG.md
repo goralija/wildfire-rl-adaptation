@@ -4,6 +4,13 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-15 — TASK-007 završen; sljedeća je faza 4
+
+| ID | Stanje | Sljedeće |
+| --- | --- | --- |
+| TASK-007 | **završeno** (ADR-081 plan, ADR-082 rezultat, PR #35): H2 podržana na B=2 i B=4 (−4 pp gubitka zone, bez mjerljive cijene); `toward_zone` čuva zonu ~12 pp više | merge PR #35 (Harun) |
+| TASK-052 (faza 4) | sljedeće, poslije TASK-007 | razlog tima u ADR, adapter |
+
 ## 2026-12-14 — lanac #30 → #34 spojen; otvorene su dvije odluke tima
 
 | ID | Stanje | Sljedeće / zavisi od |

@@ -12,9 +12,10 @@ title: Rad na projektu
   ništa preko A. Faza 3 je gotova ([izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), grafikoni i
   poster u `reports/figures/`); faza 4 traži izričitu odluku tima.
 - Kod: `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`; lanac PR-ova #30 → #34 spojen u `main` 2026-12-14.
-- RQ-002 / H2 (prioritetna područja, TASK-007) nije bilo u fazama ADR-078 i zapisano je kao otvoreno
-  ([preostali posao](docs/research/PROJECT_REMAINING_WORK.md)). Tim odlučuje o fazi 4 i o TASK-007;
-  novi rad ide u nove grane iz `main`.
+- **TASK-007 (RQ-002 / H2, 2026-12-15, ADR-081/082, PR #35):** na T3 (187 požara) agent dotreniran s
+  težinom zone gubi ~4 pp manje zone od kontrole bez težine na B=2 i B=4 (Holm p 0,0002, H2
+  podržana), bez mjerljive cijene u ukupnoj šteti; pravilo `toward_zone` čuva zonu ~12 pp više.
+  Samo simulator i sintetička zona. Sljedeće (odluka tima): faza 4 (stvarni TRAIN).
 
 **Ranije — 2026-12-12, ADR-077/078:**
 - TASK-051 je završen; na 65 eval požara nijedan primarni test ne prolazi.

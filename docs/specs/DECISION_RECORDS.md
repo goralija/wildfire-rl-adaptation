@@ -2584,3 +2584,248 @@ epizodi (gornje granice ≤ 0,10 < 0,25); nijedna jedinica nije izgubljena.
 ADR-078 traži prednost koja prolazi prag ADR-079. To **nije ispunjeno**, pa faza 4 traži izričitu
 odluku tima s razlogom. T2 je iskorišten; T3 (77000+) ostaje netaknut. VALIDATION i TEST 2024 ostaju
 zatvoreni.
+
+## ADR-081 — TASK-007: prioritetna područja (RQ-002 / H2) na sintetičkoj platformi (2026-12-14)
+
+**Status:** prihvaćeno kao plan 2026-12-14, **prije** koda, prije gradnje T3 i prije ijednog
+mjerenja. Korisnik je izabrao parametre iz tačke 12 (težina 10, prag 3 pp, zona poluprečnika 8 s
+≥ 20 ćelija, primarni budžeti B=2 i B=4). Plan se zamrzava u
+`configs/frozen/task-007-priority-v1.json` i više se ne mijenja. Grana `f/task-007-priority`,
+poseban PR iz `main`.
+
+**Pitanje (RQ-002 / H2 iz [protokola](../research/PROTOCOL.md)):** smanjuje li agent prilagođen
+prioritetu (dotreniran s većom težinom za prioritetnu zonu) gubitke u zoni u odnosu na isti agent
+dotreniran bez težine, i koliko ga to košta u ukupnoj šteti? H2: prioritetni gubici padaju, ukupna
+šteta može porasti. H2 može biti odbačena.
+
+**Zašto sada i zašto ovako** ([preostali posao](../research/PROJECT_REMAINING_WORK.md)): TASK-007
+je bio P1 poslije glavnog pitanja, pa blokiran P-11 (ADR-063/065), pa odgođen iza TASK-050/051, i
+nije ušao u faze ADR-078. Sintetički požari imaju oko 0,1% urbanih ćelija, a nagrada nema težina,
+pa postojeća platforma nema prioritetnog signala. Zato se zona pravi namjerno.
+
+**Šta se ne mijenja:** fizika širenja, gorivo, akcije, odluke (0/12/24/36 h), postavka S2
+(buldožeri, standoff 7, trend obilježja), stara mjera spašenog udjela, T2 i svi raniji rezultati.
+Sve novo je opcija isključena po defaultu; test mora pokazati da je bez nje okruženje bit po bit
+isto kao `dispatch-line-v3`. Stvarni FEDS podaci (TRAIN, VALIDATION, TEST 2024) se ne koriste.
+
+### 1. Prioritetna zona (samo vrijednost, ne gorivo)
+
+- Zona je **maska vrijednosti** na postojećem gorivu. Gorivo i širenje ostaju isti, pa je požar
+  bez intervencije identičan požaru bez zone.
+- Gradi se deterministički iz slučaja i soli (`TASK007-zone`), iz no-op izgorjele površine (ista
+  privilegovana informacija koju filter ≥ 500 ćelija već koristi):
+  1. kandidati su nove no-op izgorjele ćelije na udaljenosti 30–70% najveće udaljenosti no-op
+     rasta od početne vatre;
+  2. sektor (od 8, gledano iz težišta početne vatre) bira se **ravnomjerno** među sektorima koji
+     imaju kandidate, pa ćelija ravnomjerno unutar sektora. Time zona nije uvijek niz vjetar, pa
+     zaštita zone nije isto što i `downwind`;
+  3. zona = gorive ćelije u krugu poluprečnika **8 ćelija** oko izabrane ćelije, bez početne vatre;
+  4. slučaj se prihvata ako u no-op izgori **≥ 20 ćelija zone**; inače se deterministički probaju
+     sljedeći kandidati (najviše 16), pa se slučaj izbacuje i zapisuje.
+- Zona se pravi posebno za svaku varijantu širenja (svaka varijanta ima svoj no-op).
+
+### 2. Šta agent vidi (proširenje opažanja) i start iz v3
+
+- Novi ugovor `dispatch-line-v3p`: 82 postojeće vrijednosti, pa 10 novih:
+  - po sektoru (8): kosinus ugla između smjera sektora i smjera od težišta trenutne vatre prema
+    težištu neizgorjelog dijela zone (0 kad je zona sva izgorjela);
+  - globalno (2): udaljenost do zone (log skala, ograničeno) i udio zone koji je već izgorio.
+- **Prenos težina:** novi model ima isti oblik kao v3, osim ulaznog sloja s 92 ulaza. Težine za
+  82 stara ulaza se kopiraju iz v3 modela seeda, a za 10 novih ulaza su **nula**. Na startu je
+  politika zato tačno v3 (test: iste akcije i iste vrijednosti na istim opažanjima).
+
+### 3. Nagrada
+
+- Težina ćelije: 1 izvan zone, `w` u zoni. Nagrada odluke k = (ponderisani no-op prirast u
+  prozoru k − ponderisana naplaćena šteta agenta u prozoru k) / ponderisani no-op ukupno. Naplata
+  je ista kao do sada (`score_line_damage`: izgorjelo ili linija u no-op otisku).
+- S `w = 1` nagrada je bit po bit stara nagrada (test).
+
+### 4. Uslovi treninga (dotrening iz v3, 10 seedova 0–9)
+
+| Uslov | Opažanje | Nagrada | Uloga |
+| --- | --- | --- | --- |
+| **P (prioritet)** | v3p | `w = 10` | prioritetna adaptacija iz H2 |
+| **K (kontrola)** | v3p | `w = 1` | isto opažanje i isti trening, bez težine |
+
+- Isti start (v3 seeda s nultim novim ulazima), ista podešavanja K1e (lr 3e-4, n_steps 128, batch 32,
+  10 epoha, clip 0,2, ent 0,03, gamma 1), isti broj odluka kao B u ADR-079: **10.000 traženih
+  (10.112 uzetih)**, sve četiri odluke (bez hibrida, jer zona može tražiti drugačiju prvu odluku).
+- Trening požari: zamrznuti TRAIN uzorak TASK-051 (`sample-train.pkl`, 72000–72199), sa zonama
+  iz iste konstrukcije (sol `TASK007-zone-train`). Budžet u treningu B=2, kao v3 osnova i
+  dotrening B (ADR-079); 10.112 odluka je oko 2.500 epizoda.
+- `w = 10` je izabran tako da zona (~100–200 ćelija) nosi otprilike pola ponderisane no-op štete
+  tipičnog požara; jedna težina drži računanje u jednoj noći.
+
+### 5. Test skup T3
+
+- Po ADR-078: prvih **187** prihvaćenih požara od seeda **77000**, sol `TASK057-test3`, 2 varijante,
+  isti filter (no-op rast ≥ 500 ćelija), plus pravilo zone iz tačke 1. T3 je bio rezerva za
+  promjenu plana B; B se nije mijenjao, pa je T3 netaknut. Seedovi 78000+ ostaju rezerva (T4).
+- T3 se gradi tek poslije zamrzavanja ovog plana i gleda se jednom.
+
+### 6. Mjere
+
+- **Prioritetni gubitak** (primarno): naplaćene ćelije zone / ćelije zone izgorjele u no-op, po
+  slučaju; manje je bolje. Prosjek po požaru preko varijanti, pa preko seedova.
+- **Ukupni spašeni udio** (stara mjera, bez težina): cijena prioriteta.
+- **Ponderisani spašeni udio** (nagrada treninga): opisno.
+- **Sigurnost:** bliski susreti i izgubljene jedinice, kao ADR-079.
+
+### 7. Primarni testovi, statistika i prag
+
+- **2 primarna testa:** P − K u prioritetnom gubitku na **B=2** i **B=4**.
+- Statistika kao ADR-079: upareni sign-flip test po požaru, Holm preko 2, dvonivojski bootstrap
+  (seed × požar) za 95% interval.
+- **H2 je podržana na budžetu** ako: Holm p < 0,05 **i** prosječno smanjenje prioritetnog gubitka
+  ≥ **3 pp** **i** gornja granica intervala < 0.
+- **Cijena (uvijek prijavljena, ne odlučuje):** P − K u ukupnom spašenom udjelu s intervalom. H2
+  dozvoljava pad; ako je pad veći od 2 pp, to se ističe u zaključku.
+- **Uvijek prijavljeno, ne odlučuje:** medijan, broj požara gdje je P bolji / lošiji / isti, sign
+  test, raspon po seedovima, prosjek bez najvećeg požara.
+
+### 8. Sekundarno (bez Holma, opisno)
+
+- P i K naspram pravila `toward_zone` (legalni sektor najbliži smjeru zone; ako nijedan, `downwind`)
+  i naspram `downwind`, u obje mjere.
+- Zamrznuti v3 (nule na novim ulazima = v3) kao referenca.
+- Ponašanje: koliko često P bira sektor prema zoni, po odluci.
+
+### 9. Provjere prije i tokom runa
+
+- Test identiteta: bez zone okruženje je bit po bit `dispatch-line-v3`; `w = 1` daje staru nagradu;
+  prošireni model na startu daje iste akcije i vrijednosti kao v3.
+- Hashovi: v3 modeli i TRAIN uzorak kao u ADR-079; T3 manifest s otiskom skupa.
+- Novi testovi s torch-om idu u `tests/ci_expected_skips.txt`.
+
+### 10. Računanje (procjena, iz korisnikovog terminala, najviše 3 radnika)
+
+| Dio | Procjena |
+| --- | --- |
+| Gradnja T3 sa zonama | ~45 min |
+| Dotrening: 20 modela (P i K × 10 seedova) × ~2 h | ~13–14 h na 3 radnika |
+| Ocjena: 20 modela + 10 zamrznutih v3 × B=2, 4, plus pravila | ~3–4 h |
+| **Ukupno** | **~17–19 h**, u dva pokretanja (trening preko noći, pa ocjena) |
+
+### 11. Ishodi i šta znače
+
+- **H2 podržana:** težina u nagradi pomjera kompromis; prijavljuje se i cijena u ukupnoj šteti.
+- **H2 nije podržana:** agent s istom informacijom ne nauči čuvati zonu bolje od kontrole.
+- **`toward_zone` jednako dobar ili bolji od P** (opisno): kao kod H1, jednostavno pravilo rješava
+  problem.
+- U svakom ishodu RQ-002 dobija preregistrovan odgovor u simulatoru, uz ogradu da je zona
+  sintetička. Zaključak o H1 (ADR-077–080) se ne mijenja. Faza 4 (stvarni TRAIN) ostaje poslije
+  TASK-007; prioritetni gubitak na stvarnom gorivu 91 može ući u njenu preregistraciju samo kao
+  sekundarna mjera.
+
+### 12. Odluke korisnika (2026-12-14, prije podataka)
+
+1. Jedna težina, `w = 10` (ne 10 i 50).
+2. Prag za prioritetni gubitak **3 pp** (korisnik je dao 3 ili 4; uzeto je 3 prije ikakvih podataka).
+   Granica cijene od 2 pp ostaje samo za isticanje u zaključku.
+3. Zona poluprečnika 8 ćelija, prihvaćena ako u no-op izgori ≥ 20 njenih ćelija.
+4. Primarni budžeti B=2 i B=4.
+
+### Dopuna 2026-12-14 — kod i zamrznuti config (prije T3)
+
+- **Config:** [`configs/frozen/task-007-priority-v1.json`](../../configs/frozen/task-007-priority-v1.json),
+  sha256 `7cfb855a76b17d97ea900a00e2a97530bdeb1a33a476ca7ae821329a3907a54b`. Isti v3 modeli i TRAIN
+  uzorak (sa sha256) kao ADR-079.
+- **Kod:** `src/wildfire_rl/priority.py` (zona, `PriorityLineEnv`, `toward_zone`, `widen_model`) i
+  `scripts/run_task007_priority.py` (`build`, `run --phase train`, `run --phase eval`). Postojeći
+  moduli se ne mijenjaju; `PriorityLineEnv` nasljeđuje `DispatchLineEnv`.
+- **Testovi (napisani prije koda, 21):** zona je deterministička i ispravna; s `w = 1` i bez
+  obilježja okruženje je bit po bit `dispatch-line-v3`; s obilježjima je prvih 82 vrijednosti i
+  nagrada ista; povrat = ponderisani spašeni udio; no-op gubi cijelu zonu; prošireni model na
+  startu daje iste vjerovatnoće i vrijednosti kao v3; T3 graditelj uzima prve prihvaćene požare
+  redom i ne zavisi od broja radnika; analiza nalazi poznati efekat i odbija efekat ispod 3 pp.
+  Dva testa s torch-om su u `tests/ci_expected_skips.txt`.
+- **Napomena o uzorku za trening:** slučajevi TRAIN uzorka bez zone se izbacuju i zapisuju pri
+  gradnji (isti skup za P i K).
+- **Nije pokrenuto:** T3 nije izgrađen i nijedna politika nije ocijenjena.
+
+### Dopuna 2026-12-14 — T3 i zone za trening izgrađeni (bez ijedne politike)
+
+- **T3:** 187 požara, 321 slučaj, seedovi 77000–77340 (114 seedova bez požara, 40 požara bez
+  varijante, 133 izbačene varijante, **nijedna zbog zone**), ~30 min na 3 radnika, commit `8eec6a7`.
+  Manifest: [`reports/synthetic/task-007-t3-manifest.json`](../../reports/synthetic/task-007-t3-manifest.json)
+  (otisak skupa, otisak zona, sha256 pickla).
+- **Zone:** sve prihvaćene iz prvog pokušaja; 116–197 ćelija (medijan 197), u no-op izgori 20–197
+  (medijan 122). Sektori zone su ravnomjerni (37–47 po sektoru), pa zona nije uvijek niz vjetar.
+- **TRAIN uzorak:** zona za svih 376 slučajeva (0 izbačenih), isti skup za P i K.
+- Nijedna politika nije pokrenuta na T3. Sljedeće: `run --phase train`.
+
+### Dopuna 2026-12-14/15 — dotrening P i K završen (TRAIN požari, opisno)
+
+- 20 modela (P i K × 10 seedova), po 10.112 odluka na 376 TRAIN slučajeva, ~1,3–1,5 h po modelu na
+  3 radnika, bez prekida; svih 20 hashova se slaže s fajlovima.
+- Optimizer se pomjerao: prosječni KL 0,014–0,018, clip 0,08–0,11 po modelu (slično dotreningu B).
+- Prosječni povrat zadnjih 100 epizoda (prvih 5 naspram zadnjih 5 iteracija): P 0,144 → 0,160 (raste
+  kod 7/10 seedova), K 0,142 → 0,140 (5/10). Povrat P je ponderisan, a K nije, pa ih ovaj broj ne
+  poredi; to je samo provjera da je trening tekao. Ništa se ne zaključuje prije ocjene na T3.
+
+## ADR-082 — TASK-007 rezultat: prioritetna adaptacija smanjuje gubitak zone za ~4 pp bez mjerljive cijene; pravilo `toward_zone` čuva zonu još više (2026-12-15)
+
+**Status:** rezultat po planu ADR-081, bez izmjena poslije podataka. Izvještaj:
+[`reports/synthetic/task-007-priority-v1.json`](../../reports/synthetic/task-007-priority-v1.json)
+(config `7cfb855a…`, kod `74d960b`, T3: 187 požara / 321 slučaj). Ocjena je trajala 5,5 h na 3
+radnika (46 CPU-sati s treningom). Samo sintetički požari; FEDS, VALIDATION i TEST 2024 nisu korišteni.
+
+**Primarno (Holm preko 2; gubitak zone = naplaćene ćelije zone / ćelije zone izgorjele u no-op):**
+
+| Test | K | P | K − P | 95% CI | p | Holm p | H2 |
+|---|---:|---:|---:|---|---:|---:|---|
+| B=2 | 86,9% | 82,9% | **+4,04 pp** | [+2,38; +5,89] | 0,0001 | 0,0002 | **podržana** |
+| B=4 | 86,0% | 82,0% | **+4,00 pp** | [+2,43; +5,73] | 0,0001 | 0,0002 | **podržana** |
+
+Sva tri uslova su ispunjena na oba budžeta: Holm p < 0,05, prosjek ≥ 3 pp, donja granica > 0.
+
+**Uvijek prijavljeno (opisno):**
+
+| | B=2 | B=4 |
+|---|---:|---:|
+| medijan K − P | +0,69 pp | +1,21 pp |
+| požari: P bolji / lošiji / isto | 113 / 49 / 25 | 124 / 41 / 22 |
+| udio pobjeda | 60% | 66% |
+| sign test | < 0,001 | < 0,001 |
+| prosjek bez najvećeg požara | +3,80 pp | +3,75 pp |
+| raspon po seedovima | +0,68 do +6,38 pp | +1,29 do +6,12 pp |
+
+Efekat je pozitivan kod svih 10 seedova, ali je raspoređen neravnomjerno: medijan je oko 1 pp, a
+prosjek od 4 pp nosi dio požara gdje P sačuva velik dio zone.
+
+**Cijena u ukupnoj šteti (P − K, spašeni udio bez težina):** −0,12 pp [−1,26; +1,03] na B=2 i
+−0,18 pp [−1,25; +0,90] na B=4; po broju požara izjednačeno (93/93 i 90/96). Pad nije veći od 2 pp,
+pa nije istaknut. **Mjerljive cijene nema.** H2 je dozvoljavala rast ukupne štete; on nije opažen.
+
+**Sigurnost:** bliski susreti P − K −0,005 i −0,001 po epizodi (intervali unutar ±0,033); nijedna
+izgubljena jedinica (P, K i V).
+
+**Sekundarno (bez Holma):**
+
+| B=2 (B=4 slično) | gubitak zone | spašeno ukupno | ponderisano spašeno (w = 10) |
+|---|---:|---:|---:|
+| `toward_zone` (pravilo) | **70,5%** | 9,0% | **17,3%** |
+| P (prioritet) | 82,9% | 10,7% | 13,4% |
+| K (kontrola) | 86,9% | 10,8% | 11,8% |
+| V (v3, bez dodatnog treninga) | 88,9% | 10,4% | 10,8% |
+| `downwind` | 89,4% | 10,3% | 10,9% |
+
+- **Pravilo `toward_zone` čuva zonu mnogo više od P:** gubitak zone je za 12,4 pp manji (B=2;
+  12,6 pp na B=4), a ukupno spasi 1,7–1,9 pp manje (interval uključuje nulu). Na ponderisanoj mjeri,
+  za koju je P treniran, pravilo je bolje (17,3% naspram 13,4%).
+- **P naspram `downwind`:** gubitak zone 6,6–6,7 pp manji; ukupno +0,4–0,5 pp (nije značajno).
+- **K − V:** i sam dotrening s obilježjima zone, bez težine, smanjuje gubitak zone za ~2 pp; težina
+  dodaje još ~4 pp (P naspram V ukupno ~6 pp).
+- **Ponašanje (prva odluka):** smjer `toward_zone` bira P u 30%, K u 23% i v3 u 19–20% slučajeva.
+
+**Zaključak TASK-007 (RQ-002 / H2; simulator, buldožeri, S2, sintetička zona):**
+1. **H2 je podržana po planu na oba budžeta:** agent dotreniran s težinom zone gubi ~4 pp manje
+   zone od istog agenta bez težine, bez mjerljivog rasta ukupne štete.
+2. **Jednostavno pravilo `toward_zone` čuva zonu još znatno više** (~12 pp manje gubitka od P), uz
+   mali, neznačajan pad ukupne spašene površine. Kao kod H1, RL uči u dobrom smjeru, ali ne
+   dostiže jednostavno pravilo na cilju za koji je treniran.
+3. Efekat je stvaran (svih 10 seedova, 60–66% požara), ali skroman (medijan ~1 pp).
+4. Ograde: zona je sintetička (maska vrijednosti, ne naselje), jedna težina (10), jedan učenik
+   (MaskablePPO, 10.112 odluka dotreninga). Zaključak o H1 (ADR-077–080) se ne mijenja. T3 je
+   iskorišten; seedovi 78000+ ostaju slobodni. Sljedeće po dogovoru: faza 4 (stvarni TRAIN).

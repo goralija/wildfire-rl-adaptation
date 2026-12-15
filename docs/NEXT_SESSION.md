@@ -1,8 +1,38 @@
 ---
 type: Handoff
-title: Naredni korak — odluke tima o fazi 4 i TASK-007 (2026-12-14)
+title: "Naredni korak — faza 4: stvarni TRAIN požari (2026-12-15)"
 ---
 # Naredni korak
+
+## 2026-12-15 — TASK-007 završen; sljedeća je faza 4 (stvarni TRAIN, TASK-052)
+
+TASK-007 je gotov (ADR-082: H2 podržana u simulatoru; PR #35 čeka Harunov merge). Po dogovoru tima
+sada ide faza 4, nova grana iz `main` (ili složena na `f/task-007-priority` dok #35 nije spojen):
+1. **ADR-083:** razlog tima za fazu 4 (prag ADR-079 nije prođen; npr. uslov 2 definicije završetka i
+   pitanje profesora), politika (hibrid A i `downwind`), mjere (spašeni udio; gubitak stvarnog
+   urbanog goriva 91 samo opisno), šta opravdava VALIDATION.
+2. **Testovi pa adapter** `EpisodeSpec` → `LineCase` (`synthetic_real_cases.py`; isječak 128×128
+   naspram 256×256 za v3, provjera 82 obilježja), filter ≥ 500 ćelija.
+3. Pokretanje na 98 TRAIN požara iz korisnikovog terminala (~1–2 h, bez treninga), razvojni izvještaj.
+4. VALIDATION (jednom, preregistrovano) i TEST 2024 (na kraju) po [planu](research/ROADMAP_AFTER_TASK051.md).
+
+## 2026-12-15 — TASK-007: T3 i dotrening gotovi (koraci 1 i 2); sljedeća je ocjena (korak 3)
+
+ADR-081 je prihvaćen i zamrznut (config sha256 `7cfb855a…`), kod i 21 test su na PR #35. Tri
+koraka iz korisnikovog terminala, jedan po jedan (najviše 3 radnika), iz worktreea
+`.worktrees/task-051-budget-learning` (grana `f/task-007-priority`); `<R>` je glavni klon:
+
+```powershell
+# 1) T3 sa zonama + zone TRAIN uzorka (~45 min); poslije: commit manifesta
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task007_priority.py build --config configs\frozen\task-007-priority-v1.json --out <R>\.local\task-007\run-1 --local-root <R> --workers 3
+# 2) dotrening P i K, 10 seedova (~13–14 h)
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task007_priority.py run --phase train --config configs\frozen\task-007-priority-v1.json --out <R>\.local\task-007\run-1 --local-root <R> --workers 3
+# 3) ocjena na T3 (~3–4 h) -> reports/synthetic/task-007-priority-v1.json
+<R>\.local\rl-venv\Scripts\python.exe scripts\run_task007_priority.py run --phase eval --config configs\frozen\task-007-priority-v1.json --out <R>\.local\task-007\run-1 --local-root <R> --workers 3
+```
+
+Prekinut korak se nastavlja istom komandom. Poslije koraka 3: ADR-082 (Holm preko 2, cijena,
+sekundarno), izvještaj i poster; zatim faza 4 (stvarni TRAIN).
 
 ## 2026-12-14 — poslije mergea #30 → #34: dvije odluke tima
 

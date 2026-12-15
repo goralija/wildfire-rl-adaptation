@@ -278,6 +278,20 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - **Lekcija:** kad se pravi novi plan faza, treba provjeriti da pokriva sva pitanja iz protokola
   ili izričito zapisati koje ne pokriva.
 
+## 16. TASK-007 — prioritetna područja, RQ-002 / H2 (ADR-081, ADR-082, 2026-12-14/15)
+
+- **Ideja:** zona na putu vatre koja vrijedi više (maska vrijednosti, ne gorivo), agent vidi gdje
+  je, a novi ulazi kreću od nule pa je start tačno v3. P (težina 10) naspram K (težina 1), 10 seedova,
+  test na novom T3 (187 požara). Parametre (težina, prag 3 pp, zona, budžeti) je izabrao korisnik
+  prije podataka.
+- **Pozitivno (primarno):** H2 podržana na B=2 i B=4: P gubi 4,0 pp manje zone od K (Holm p 0,0002),
+  kod svih 10 seedova, bez mjerljive cijene u ukupnoj šteti. Prvi preregistrovani pozitivan RL
+  nalaz projekta.
+- **Negativno / ograda:** pravilo `toward_zone` čuva zonu ~12 pp više od P (i bolje je na
+  ponderisanoj mjeri); medijan efekta je ~1 pp; zona je sintetička.
+- **Lekcija:** kad cilj eksplicitno nosi signal (težina u nagradi + informacija u opažanju), RL ga
+  uči; i ovdje je jednostavno pravilo koje direktno cilja taj signal jače.
+
 ## Bugovi, prekidi i infrastruktura
 
 | Događaj | Uzrok | Posljedica i rješenje |
