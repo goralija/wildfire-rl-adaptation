@@ -17,7 +17,7 @@ title: Rad na projektu
   podržana), bez mjerljive cijene u ukupnoj šteti; pravilo `toward_zone` čuva zonu ~12 pp više.
   Samo simulator i sintetička zona. Sljedeće (odluka tima): faza 4 (stvarni TRAIN).
 - **Završna faza (2026-12-15, grana f/task-052-real-fires):** program u
-  docs/research/FINAL_PHASE_PLAN.md, ADR-083 prijedlog; ništa nije pokrenuto; odluke D1–D6 prije koda.
+  docs/research/FINAL_PHASE_PLAN.md, ADR-083 prijedlog; ništa nije pokrenuto; odluke D1–D7 prije koda.
 
 **Ranije — 2026-12-12, ADR-077/078:**
 - TASK-051 je završen; na 65 eval požara nijedan primarni test ne prolazi.

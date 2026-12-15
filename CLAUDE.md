@@ -23,7 +23,7 @@ weight loses ~4 pp less of the zone than the unweighted control at B=2 and B=4 (
 with no measurable cost in total damage; the simple rule toward_zone protects the zone ~12 pp more. Simulator
 and synthetic zone only. Next (team decision): phase 4 (real TRAIN), then VALIDATION and TEST 2024 as planned.
 2026-12-15: final phase prepared on branch f/task-052-real-fires (docs/research/FINAL_PHASE_PLAN.md,
-ADR-083 proposal, nothing run); decisions D1-D6 come before any code.
+ADR-083 proposal, nothing run); decisions D1-D7 come before any code.
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the
 repository, following [maintenance](knowledge/maintenance.md). This file is a routing

@@ -2832,7 +2832,7 @@ izgubljena jedinica (P, K i V).
 
 ## ADR-083 — Faza 4: hibrid A na stvarnim FEDS TRAIN požarima (TASK-052) — PRIJEDLOG (2026-12-15)
 
-**Status:** prijedlog. Nema koda i nema simulacije. Odluke D1–D6 bira korisnik/tim prije koda;
+**Status:** prijedlog. Nema koda i nema simulacije. Odluke D1–D7 bira korisnik/tim prije koda;
 zatim se plan zamrzava u `configs/frozen/task-052-real-train-v1.json`. Program cijele završne faze:
 [FINAL_PHASE_PLAN](../research/FINAL_PHASE_PLAN.md). Grana `f/task-052-real-fires`.
 
@@ -2847,12 +2847,14 @@ prema `downwind` na 98 stvarnih TRAIN požara? Širenje vatre je i dalje naš CA
 **Provjera izvodljivosti (2026-12-15, samo učitavanje, bez simulacije):** `load_real_episode_specs`
 učitava 98/98 TRAIN požara (isječak 128×128, ćelije 180 m, 60 h vremena); početna vatra medijan
 193 ćelije (12–5.373); 3 požara izlaze iz isječka; urbano gorivo 91 u isječku kod 60/98 požara.
+Rasteri su 256×256 (180 m) za svih 98 požara; na cijelom rasteru nijedna početna vatra ne dodiruje
+rub (medijan 116 ćelija do ruba, 1 požar bliže od 20).
 
-**Prijedlog plana (D2–D6):**
+**Prijedlog plana (D2–D7):**
 - **Politike (D2):** primarno hibrid A (10 v3 modela, ADR-079) i `downwind`; opisno v3 sam, 8
   sektorskih pravila i P (ADR-082) sa stvarnim gorivom 91 kao zonom (samo požari sa zonom).
-- **Okruženje:** `DispatchLineEnv` S2 (buldožeri, standoff 7, trend obilježja) na mapi 128×128,
-  B = 1, 2, 4. Bez treninga.
+- **Okruženje:** `DispatchLineEnv` S2 (buldožeri, standoff 7, trend obilježja) na **cijelom rasteru 256×256 (D7, ista veličina kao trening v3)**
+  umjesto isječka 128×128, B = 1, 2, 4. Bez treninga.
 - **Vjetar (D3):** faktor 0,10 (kao trening i ADR-031), umjesto starog 0,3 iz `synthetic_real_cases`.
 - **Filter (D4):** ≥ 500 no-op ćelija (kao trening); svi ostali požari opisno; ako prođe manje od 20,
   odluka se zapisuje prije ikakvog poređenja.

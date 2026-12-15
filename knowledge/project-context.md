@@ -211,7 +211,7 @@ common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
   zone ~4 pp manji, bez mjerljive cijene), a pravilo `toward_zone` čuva zonu još više
   ([preostali posao](../docs/research/PROJECT_REMAINING_WORK.md)).
   *2026-12-15:* završna faza pripremljena (docs/research/FINAL_PHASE_PLAN.md, ADR-083 prijedlog);
-  ništa nije pokrenuto, odluke D1–D6 prije koda.
+  ništa nije pokrenuto, odluke D1–D7 prije koda.
 
 ## Šta prvo raditi
 

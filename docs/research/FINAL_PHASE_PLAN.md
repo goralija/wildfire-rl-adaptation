@@ -48,6 +48,7 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 | D4 | Filter rasta | ≥ 500 no-op ćelija kao u treningu; svi požari ispod se izvještavaju opisno |
 | D5 | Varijante širenja po požaru | 2 (sol `TASK052-train`), kao T2/T3 |
 | D6 | Kapija za VALIDATION | tehnička provjera prolazi **i** hibrid A nije lošiji od `downwind` na TRAIN-u (prosjek ≥ 0 pp na B=2) **i** sigurnost jednaka |
+| D7 | Veličina mape | **cijeli raster 256×256** (180 m, kao trening v3) umjesto starog isječka 128×128 iz `synthetic_real_cases`; svih 98 rastera je 256×256, nijedna početna vatra ne dodiruje rub (medijan 116 ćelija do ruba, 1 požar bliže od 20) |
 
 ## 4. Faza 4 — stvarni TRAIN (TASK-052)
 
@@ -55,9 +56,12 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 - `synthetic_real_cases.load_real_episode_specs` učitava **svih 98 TRAIN požara** (LANDFIRE gorivo i
   teren, FEDS početni obod i front, gridMET vrijeme) kao isječak **128×128** ćelija od 180 m, s
   60 h vremena (48 + 12), što odgovara `dispatch` horizontu.
-- Početna vatra: medijan 193 ćelije (12–5.373); kod 3 požara početna vatra izlazi iz isječka.
-- **Stvarno urbano gorivo (kod 91)** postoji u isječku kod **60 od 98** požara (medijan 2 ćelije,
-  najviše 5.717).
+- Početna vatra: medijan 193 ćelije (12–5.373); kod 3 požara početna vatra izlazi iz isječka 128×128.
+- **Rasteri su 256×256 (180 m) za svih 98 požara** — ista veličina mape kao trening v3. Na cijelom
+  rasteru nijedna početna vatra ne dodiruje rub (medijan 116 ćelija do ruba). Zato se predlaže D7:
+  koristi se cijeli raster, a isječak 128×128 se napušta (uklanja i problem 3 požara izvan isječka).
+- **Stvarno urbano gorivo (kod 91)** postoji u isječku 128×128 kod **60 od 98** požara (medijan 2 ćelije,
+  najviše 5.717); na 256×256 se broji ponovo u koraku 4.5, prije ikakvog poređenja.
 - Ulazi su na disku u `.worktrees/task-056-ca-vs-simfire/.local/` (`feds-simfire-cases/`, 98 slučajeva,
   39 MB; `gridmet/feds-episode-weather-train-v1.json`).
 - Okruženja: učitavanje rastera traži `rasterio` (**`.venv`**), a modeli traže `torch`
@@ -67,8 +71,8 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 
 | # | Korak | Ko | Vrijeme |
 | --- | --- | --- | --- |
-| 4.1 | Odluke D1–D6, ADR-083 prihvaćen, zamrznuti config | korisnik + agent | ~30 min |
-| 4.2 | Testovi prije koda: adapter `EpisodeSpec` → `LineCase` (vrijeme 60 h, vjetar 0,10, oblik mape), `dispatch` na 128×128, B=1 provjera hibrida, odbijanje TEST-a | agent | ~2 h |
+| 4.1 | Odluke D1–D7, ADR-083 prihvaćen, zamrznuti config | korisnik + agent | ~30 min |
+| 4.2 | Testovi prije koda: adapter `EpisodeSpec` → `LineCase` (vrijeme 60 h, vjetar 0,10, oblik mape), `dispatch` na 256×256 (cijeli raster), B=1 provjera hibrida, odbijanje TEST-a | agent | ~2 h |
 | 4.3 | Kod: `src/wildfire_rl/real_cases.py` (adapter), `scripts/run_task052_real_train.py` (`prepare` u `.venv`, `run` u `rl-venv`, analiza) | agent | ~3 h |
 | 4.4 | Kopija ulaza u glavni `.local` (jednom, ~460 MB) | korisnik | ~2 min |
 | 4.5 | `prepare`: 98 požara × 2 varijante → `real-train.pkl` + manifest s hashovima i listom izbačenih | korisnik (`.venv`) | ~10–20 min |
@@ -76,11 +80,11 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 | 4.7 | Razvojni izvještaj + dopuna ADR-083: rezultat, B=1 provjera, kapija D6 | agent | ~2 h |
 
 **Rizici i šta radimo:**
-- **Malo požara prođe filter od 500 ćelija** (stvarni požari na 128×128 i vjetar 0,10 mogu rasti
-  sporije): broj se zapisuje; ako ih je manje od 20, odlučujemo prije ikakvog poređenja (ADR dopuna).
-- **v3 je treniran na 256×256:** obilježja su bez dimenzija, ali raspodjela se mijenja. Zato je
-  TRAIN razvojni skup: smije se gledati više puta.
-- **Početna vatra izvan isječka (3 požara):** zapisuje se; ne izbacuje se poslije rezultata.
+- **Malo požara prođe filter od 500 ćelija** (vjetar 0,10 i stvarno gorivo mogu dati sporiji rast): broj se zapisuje; ako ih je manje od 20, odlučujemo prije ikakvog poređenja (ADR dopuna).
+- **Ista mapa kao trening (D7, 256×256):** veličina mape više nije razlika; razlika ostaje stvarno
+  gorivo, teren, oblik početne vatre i vrijeme. Zato je TRAIN razvojni skup: smije se gledati više puta.
+- **Požar blizu ruba (1 bliže od 20 ćelija):** ako vatra stigne do ruba, to se zapisuje; požari se ne
+  izbacuju poslije rezultata.
 
 ## 5. Faza 5 — VALIDATION 2023 (20 požara), jednom
 
@@ -115,7 +119,7 @@ za drugu politiku i drugi simulator.
 
 | Dan | Agent | Korisnikov terminal |
 | --- | --- | --- |
-| 1 (veče) | odluke D1–D6 → ADR-083 i config → testovi → kod | 4.4 kopija ulaza, 4.5 `prepare` |
+| 1 (veče) | odluke D1–D7 → ADR-083 i config → testovi → kod | 4.4 kopija ulaza, 4.5 `prepare` |
 | 2 | provjera pripreme, analiza | 4.6 `run` (~1–2 h); zatim razvojni izvještaj i kapija |
 | 3 | ADR-084, priprema VALIDATION | 5.2 preuzimanje, 5.3 jedno pokretanje |
 | 4 | ADR-085, TEST kohorta i otvaranje | 6.4 preuzimanje i jedno pokretanje |

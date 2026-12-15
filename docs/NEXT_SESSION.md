@@ -1,14 +1,14 @@
 ---
 type: Handoff
-title: "Naredni korak — završna faza: odluke D1–D6, pa faza 4 (2026-12-15)"
+title: "Naredni korak — završna faza: odluke D1–D7, pa faza 4 (2026-12-15)"
 ---
 # Naredni korak
 
-## 2026-12-15 (kasnije) — završna faza pripremljena; prvo odluke D1–D6
+## 2026-12-15 (kasnije) — završna faza pripremljena; prvo odluke D1–D7
 
 Sve je u [programu završne faze](research/FINAL_PHASE_PLAN.md) i ADR-083 (prijedlog), grana
 `f/task-052-real-fires`. Redoslijed:
-1. Korisnik bira D1–D6 (razlog, politike, vjetar 0,10, filter 500, 2 varijante, kapija za VALIDATION).
+1. Korisnik bira D1–D7 (razlog, politike, vjetar 0,10, filter 500, 2 varijante, kapija za VALIDATION).
 2. Agent: ADR-083 prihvaćen + zamrznuti config → testovi → `real_cases.py` i
    `scripts/run_task052_real_train.py`.
 3. Korisnik: kopija ulaza iz `.worktrees/task-056-ca-vs-simfire/.local/` u glavni `.local`, zatim
@@ -22,8 +22,8 @@ sada ide faza 4, nova grana iz `main` (ili složena na `f/task-007-priority` dok
 1. **ADR-083:** razlog tima za fazu 4 (prag ADR-079 nije prođen; npr. uslov 2 definicije završetka i
    pitanje profesora), politika (hibrid A i `downwind`), mjere (spašeni udio; gubitak stvarnog
    urbanog goriva 91 samo opisno), šta opravdava VALIDATION.
-2. **Testovi pa adapter** `EpisodeSpec` → `LineCase` (`synthetic_real_cases.py`; isječak 128×128
-   naspram 256×256 za v3, provjera 82 obilježja), filter ≥ 500 ćelija.
+2. **Testovi pa adapter** `EpisodeSpec` → `LineCase` (`synthetic_real_cases.py`; cijeli raster 256×256
+   kao trening v3, D7; provjera 82 obilježja), filter ≥ 500 ćelija.
 3. Pokretanje na 98 TRAIN požara iz korisnikovog terminala (~1–2 h, bez treninga), razvojni izvještaj.
 4. VALIDATION (jednom, preregistrovano) i TEST 2024 (na kraju) po [planu](research/ROADMAP_AFTER_TASK051.md).
 
@@ -50,7 +50,7 @@ sekundarno), izvještaj i poster; zatim faza 4 (stvarni TRAIN).
 Sintetički dio je u `main` (izvještaj, grafikoni, poster, ADR-071–080). Prije novog rada tim
 odlučuje, a svaka odluka ide u novi ADR i novu granu iz `main`:
 1. **Faza 4 (TASK-052, stvarni TRAIN) da ili ne, s razlogom.** Ako da: ADR, adapter
-   `EpisodeSpec` → `LineCase` (isječak 128×128 naspram mape 256×256 za v3), filter ≥ 500 ćelija,
+   `EpisodeSpec` → `LineCase` (cijeli raster 256×256 kao trening v3, D7), filter ≥ 500 ćelija,
    pokretanje hibrida A i `downwind` na 98 TRAIN požara (~1–2 h računanja, bez treninga). Zatim
    faze 5 i 6 po [planu](research/ROADMAP_AFTER_TASK051.md).
 2. **TASK-007 (RQ-002 / H2):** preregistrovani eksperiment na T3 (seedovi od 77000) ili ADR
