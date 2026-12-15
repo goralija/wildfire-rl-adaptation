@@ -1,0 +1,491 @@
+"""TASK-052 runner (ADR-083): hybrid A and the rules on the 98 real FEDS TRAIN fires (phase 4).
+
+  # 1) prepare in .venv (rasterio, pyproj): load, verify, build variants, floor, urban subset
+  .venv/Scripts/python.exe scripts/run_task052_real_train.py prepare \
+      --config configs/frozen/task-052-real-train-v1.json --out <R>/.local/task-052/run-1 --local-root <R>
+  # 2) evaluate in .local/rl-venv (torch): no training, at most 3 workers
+  .local/rl-venv/Scripts/python.exe scripts/run_task052_real_train.py run \
+      --config configs/frozen/task-052-real-train-v1.json --out <R>/.local/task-052/run-1 --local-root <R> --workers 3
+
+<R> is the main clone (the worktree has no .local). TRAIN only; VALIDATION and TEST are not opened.
+Every job writes its result at once, so a stopped run resumes with the same command.
+"""
+import argparse
+import hashlib
+import json
+import os
+import pickle
+import platform
+import subprocess
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_name, "1")
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import numpy as np  # noqa: E402
+
+from wildfire_rl import budget_learning as bl  # noqa: E402
+from wildfire_rl import hybrid as hy  # noqa: E402
+from wildfire_rl import priority as pr  # noqa: E402
+from wildfire_rl import real_cases as rc  # noqa: E402
+
+REPORTS = ROOT / "reports" / "synthetic"
+MANIFEST = REPORTS / "task-052-real-train-manifest.json"
+REPORT = REPORTS / "task-052-real-train-v1.json"
+ENV_OPTIONS = dict(crew="dozer", standoff=7, trend_features=True)  # S2, as ADR-079
+PICKLE = "real-train.pkl"
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(1 << 24), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def _lower_priority():
+    try:
+        os.nice(19)
+    except (AttributeError, OSError):
+        if sys.platform == "win32":
+            import ctypes
+            handle = ctypes.windll.kernel32.GetCurrentProcess()
+            ctypes.windll.kernel32.SetPriorityClass(handle, 0x4000)  # BELOW_NORMAL
+    try:
+        import torch
+        torch.set_num_threads(1)
+    except ImportError:
+        pass
+
+
+def _commit():
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                          text=True).stdout.strip()
+
+
+# --------------------------------------------------------------- config
+
+def check_config(cfg):
+    """The frozen plan must match the tested module constants (no torch needed)."""
+    expected = dict(
+        task=rc.TASK, adr="ADR-083", map_size=rc.MAP_SIZE, wind_adjustment=rc.WIND_ADJUSTMENT,
+        salt=rc.SALT, variants=list(rc.VARIANTS), min_noop_growth_cells=rc.MIN_GROWTH_CELLS,
+        min_fires=rc.MIN_FIRES, environment=ENV_OPTIONS, first_rule=hy.FIRST_RULE,
+        rules=list(bl.RULES), training_seeds=list(range(10)))
+    for key, value in expected.items():
+        if cfg.get(key) != value:
+            raise SystemExit("config %r differs from the tested module" % key)
+    data = cfg["data"]
+    if data.get("split") != rc.PHASE4_SPLIT or data.get("fires") != 98:
+        raise SystemExit("phase 4 uses the 98 TRAIN fires only")
+    for key in ("manifest_sha256", "weather_sha256"):
+        if len(data.get(key, "")) != 64:
+            raise SystemExit("data needs %s" % key)
+    urban = cfg["urban_zone"]
+    if (urban.get("fuel_code") != rc.URBAN_FUEL or urban.get("min_zone_noop") != rc.URBAN_MIN_ZONE_NOOP
+            or urban.get("weight") != pr.PRIORITY_WEIGHT):
+        raise SystemExit("urban_zone differs from the plan")
+    budgets = {k: v["budgets"] for k, v in cfg["policies"].items()}
+    if budgets != dict(A=[1, 2, 4], downwind=[1, 2, 4], v3=[2], sectors=[2], urban=[2]):
+        raise SystemExit("policy budgets differ from the plan")
+    gate = cfg["gate_D6"]
+    if gate.get("min_mean_difference") != 0.0 or gate.get("budget") != 2:
+        raise SystemExit("gate_D6 differs from the plan")
+    if cfg["safety"].get("close_call_margin") != 0.25:
+        raise SystemExit("safety margin differs from ADR-079")
+    for group in ("v3_models", "P_models"):
+        models = cfg[group]
+        if sorted(models, key=int) != [str(s) for s in range(10)]:
+            raise SystemExit("%s needs seeds 0-9" % group)
+        if any(len(rec["sha256"]) != 64 for rec in models.values()):
+            raise SystemExit("every model needs its sha256")
+
+
+# --------------------------------------------------------------- prepare (.venv)
+
+def prepare(args, cfg, digest):
+    out = Path(args.out)
+    pkl = out / PICKLE
+    if pkl.exists():
+        raise SystemExit("%s exists; the real TRAIN set is prepared once" % pkl)
+    root = Path(args.local_root)
+    data = cfg["data"]
+    manifest_path = ROOT / data["manifest"]
+    weather_path = root / data["weather"]
+    input_root = root / data["input_root"]
+    if sha256_file(manifest_path) != data["manifest_sha256"]:
+        raise SystemExit("episode manifest differs from the frozen config")
+    if sha256_file(weather_path) != data["weather_sha256"]:
+        raise SystemExit("gridMET file differs from the frozen config")
+    from wildfire_rl.feds_simfire_setup import load_split_cases
+    total = len(load_split_cases(rc.PHASE4_SPLIT, manifest_path))
+    started = time.time()
+    loaded = rc.load_real_line_cases(rc.PHASE4_SPLIT, manifest_path=manifest_path,
+                                     weather_path=weather_path, input_root=input_root)
+    base = [c for c, _ in loaded]
+    meta = {c.name: m for c, m in loaded}
+    cases, zones, log = rc.build_real_set(base, cfg["salt"], cfg["variants"],
+                                          min_growth=cfg["min_noop_growth_cells"],
+                                          zone_min=cfg["urban_zone"]["min_zone_noop"])
+    tmp = out / (PICKLE + ".tmp")
+    with open(tmp, "wb") as fh:
+        pickle.dump(dict(cases=cases, zones=zones), fh)
+    os.replace(tmp, pkl)
+    accepted = len(log["accepted_fires"])
+    manifest = dict(
+        schema_version="task-052-real-set/1.0", task=rc.TASK, adr=cfg["adr"],
+        config=Path(args.config).as_posix(), config_sha256=digest, code_commit=_commit(),
+        built_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        build_seconds=round(time.time() - started, 1), split=rc.PHASE4_SPLIT,
+        fires_total=total, fires_loaded=len(loaded), accepted_fires=accepted,
+        cases=len(cases), urban_variants=len(zones), enough_fires=accepted >= cfg["min_fires"],
+        fires_below_floor=log["fires_below_floor"], excluded_variants=log["excluded_variants"],
+        variants=log["variants"], urban=log["urban"], fire_metadata=meta,
+        case_fingerprints={c.name: hy.case_fingerprint(c) for c in cases},
+        set_fingerprint=hy.set_fingerprint(cases), pickle_sha256=sha256_file(pkl),
+        policies_run="none (only loading, the no-op runs and the growth floor)")
+    text = json.dumps(manifest, indent=2, sort_keys=True, default=_json) + "\n"
+    (out / "manifest.json").write_text(text, encoding="utf-8")
+    Path(args.manifest).write_text(text, encoding="utf-8")
+    print("real TRAIN: %d/%d fires loaded, %d pass the floor (%d cases), %d urban variants"
+          % (len(loaded), total, accepted, len(cases), len(zones)))
+    if accepted < cfg["min_fires"]:
+        print("STOP: fewer than %d fires pass the floor; decide in an ADR-083 addendum before "
+              "any policy runs" % cfg["min_fires"])
+
+
+def _json(value):
+    if isinstance(value, (np.integer,)):
+        return int(value)
+    if isinstance(value, (np.floating,)):
+        return float(value)
+    if isinstance(value, (np.bool_,)):
+        return bool(value)
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    raise TypeError(type(value))
+
+
+# --------------------------------------------------------------- jobs (rl-venv)
+
+_SAMPLE = {}
+
+
+def _load(path):
+    key = str(path)
+    if key not in _SAMPLE:
+        _SAMPLE.clear()
+        with open(path, "rb") as fh:
+            data = pickle.load(fh)
+        bl.slim_cases(data["cases"])
+        _SAMPLE[key] = data
+    return _SAMPLE[key]
+
+
+def _env(path, cfg, budget):
+    return bl.make_env(_load(path)["cases"], budget, cfg["min_noop_growth_cells"],
+                       **dict(cfg["environment"]))
+
+
+def _penv(path, cfg, budget):
+    d = _load(path)
+    return pr.make_priority_env(d["cases"], d["zones"], budget, cfg["urban_zone"]["weight"],
+                                cfg["min_noop_growth_cells"], **dict(cfg["environment"]))
+
+
+def _job_A(path, cfg, seed, budget):
+    rec = cfg["v3_models"][str(seed)]
+    model = bl.load_model(rec["path"], rec["sha256"])
+    rows = hy.evaluate_logged(_env(path, cfg, budget), hy.hybrid_actor(model, cfg["first_rule"]),
+                              (budget,), "A")
+    return dict(rows=[dict(r, seed=seed) for r in rows])
+
+
+def _job_v3(path, cfg, seed, budget):
+    rec = cfg["v3_models"][str(seed)]
+    model = bl.load_model(rec["path"], rec["sha256"])
+    rows = hy.evaluate_logged(_env(path, cfg, budget), bl.model_actor(model), (budget,), "v3")
+    return dict(rows=[dict(r, seed=seed) for r in rows])
+
+
+def _job_rules(path, cfg, name, budget):
+    return dict(rows=hy.evaluate_logged(_env(path, cfg, budget), bl.rule_actor(name), (budget,), name))
+
+
+def _job_urbanP(path, cfg, seed, budget):
+    rec = cfg["P_models"][str(seed)]
+    model = bl.load_model(rec["path"], rec["sha256"])
+    rows = pr.evaluate(_penv(path, cfg, budget), bl.model_actor(model), (budget,), "P")
+    return dict(rows=[dict(r, seed=seed) for r in rows])
+
+
+def _job_urban_rules(path, cfg, name, budget):
+    return dict(rows=pr.evaluate(_penv(path, cfg, budget), pr.actor(name), (budget,), name))
+
+
+_JOBS = {"A": _job_A, "v3": _job_v3, "rules": _job_rules, "urbanP": _job_urbanP,
+         "urban-rules": _job_urban_rules}
+
+
+def _run_job(job):
+    kind, path, cfg, args = job
+    started = time.time()
+    try:
+        result = _JOBS[kind](path, cfg, *args)
+    finally:
+        for data in _SAMPLE.values():
+            bl.release_caches(data["cases"])
+    result["seconds"] = time.time() - started
+    return result
+
+
+def job_plan(cfg, urban=True):
+    """(name, kind, args) for every evaluation job; the urban jobs only if there are zones."""
+    pol, seeds, plan = cfg["policies"], cfg["training_seeds"], []
+    for s in seeds:
+        for b in pol["A"]["budgets"]:
+            plan.append(("A-%d-B%d" % (s, b), "A", (s, b)))
+        for b in pol["v3"]["budgets"]:
+            plan.append(("v3-%d-B%d" % (s, b), "v3", (s, b)))
+    for b in pol["downwind"]["budgets"]:
+        plan.append(("rules-downwind-B%d" % b, "rules", ("downwind", b)))
+    for name in cfg["rules"]:
+        if name == "downwind":
+            continue
+        for b in pol["sectors"]["budgets"]:
+            plan.append(("rules-%s-B%d" % (name, b), "rules", (name, b)))
+    if urban:
+        for b in pol["urban"]["budgets"]:
+            for s in seeds:
+                plan.append(("urbanP-%d-B%d" % (s, b), "urbanP", (s, b)))
+            for name in ("downwind", pr.TOWARD_ZONE):
+                plan.append(("urban-rules-%s-B%d" % (name, b), "urban-rules", (name, b)))
+    return plan
+
+
+def run_jobs(pool, plan, path, cfg, jobs_dir, workers, log=print):
+    """Each finished job is written at once, so a stopped run resumes with the same command."""
+    from concurrent.futures import FIRST_COMPLETED, wait
+    jobs_dir = Path(jobs_dir)
+    jobs_dir.mkdir(parents=True, exist_ok=True)
+    done = {}
+    for name, *_ in plan:
+        f = jobs_dir / (name + ".json")
+        if f.exists():
+            done[name] = json.loads(f.read_text(encoding="utf-8"))
+    waiting = [p for p in plan if p[0] not in done]
+    running = {}
+    while waiting or running:
+        while waiting and len(running) < workers:
+            name, kind, args = waiting.pop(0)
+            running[pool.submit(_run_job, (kind, path, cfg, args))] = name
+        finished, _ = wait(running, return_when=FIRST_COMPLETED)
+        for fut in finished:
+            name = running.pop(fut)
+            done[name] = fut.result()
+            (jobs_dir / (name + ".json")).write_text(json.dumps(done[name]) + "\n", encoding="utf-8")
+            log("%s done in %.0f s (%d/%d)" % (name, done[name]["seconds"], len(done), len(plan)))
+    return done
+
+
+def collect(done):
+    out = dict(agents=[], rules=[], urban=[])
+    for name, d in done.items():
+        key = ("urban" if name.startswith("urban") else
+               "rules" if name.startswith("rules-") else "agents")
+        out[key] += d["rows"]
+    return out
+
+
+# --------------------------------------------------------------- analysis
+
+def _stats(m, stats, extra=None):
+    fire_means = m.mean(axis=0)
+    p = bl.sign_flip_test(fire_means, n=stats["sign_flip_resamples"], seed=stats["seed"])
+    lo, hi = bl.two_level_bootstrap(m, n=stats["bootstrap_resamples"], seed=stats["seed"])
+    seed_means = m.mean(axis=1)
+    d = bl.describe(fire_means)
+    out = dict(p=p, ci95=[lo, hi], fires=int(m.shape[1]), seed_min=float(seed_means.min()),
+               seed_max=float(seed_means.max()), sign_test_p=hy.sign_test(fire_means),
+               win_share=d["positive"] / float(m.shape[1]), **d)
+    out.update(extra or {})
+    return out
+
+
+def analyse(cfg, rows, prep):
+    """ADR-083: the D6 gate (technical, A - downwind at B=2 >= 0, safety) and descriptions."""
+    agents, rules, urban = rows["agents"], rows["rules"], rows.get("urban") or []
+    seeds, stats, first = cfg["training_seeds"], cfg["statistics"], cfg["first_rule"]
+    pol = cfg["policies"]
+    fires = sorted({bl.fire_of(r["case"]) for r in rules if r["policy"] == first})
+    for label in ("A", "v3"):
+        for b in pol[label]["budgets"]:
+            ref = sorted(r["case"] for r in rules if r["policy"] == first and r["budget"] == b)
+            for s in seeds:
+                got = sorted(r["case"] for r in agents
+                             if r["policy"] == label and r["budget"] == b and r["seed"] == s)
+                if got != ref:
+                    raise ValueError("%s B%d seed %d is not paired with downwind" % (label, b, s))
+
+    def rule_vec(name, b, key="saved"):
+        pf = bl.per_fire([r for r in rules if r["policy"] == name and r["budget"] == b], key)
+        return np.array([pf[f] for f in fires])
+
+    def matrix(label, b, key="saved"):
+        m = np.zeros((len(seeds), len(fires)))
+        for i, s in enumerate(seeds):
+            pf = bl.per_fire([r for r in agents if r["policy"] == label and r["budget"] == b
+                              and r["seed"] == s], key)
+            m[i] = [pf[f] for f in fires]
+        return m
+
+    a_minus = {}
+    for b in pol["A"]["budgets"]:
+        a_minus["B%d" % b] = _stats(matrix("A", b) - rule_vec(first, b), stats,
+                                    dict(A_mean=float(matrix("A", b).mean()),
+                                         downwind_mean=float(rule_vec(first, b).mean())))
+    safety = {}
+    for b in pol["A"]["budgets"]:
+        if b == 1:
+            continue
+        cc = matrix("A", b, "close_calls") - rule_vec(first, b, "close_calls")
+        lo, hi = bl.two_level_bootstrap(cc, n=stats["bootstrap_resamples"], seed=stats["seed"])
+        lost_a = sum(r["units_lost"] for r in agents if r["policy"] == "A" and r["budget"] == b)
+        lost_d = sum(r["units_lost"] for r in rules if r["policy"] == first and r["budget"] == b)
+        per_seed = lost_a / float(len(seeds))
+        safety["B%d" % b] = dict(close_call_diff_mean=float(cc.mean()), close_call_diff_ci95=[lo, hi],
+                                 units_lost_A_per_seed=per_seed, units_lost_downwind=lost_d,
+                                 non_inferior=bool(hi <= cfg["safety"]["close_call_margin"]
+                                                   and per_seed <= lost_d))
+    b1 = hy.budget_one_check(agents, rules, "A")
+    invalid = int(sum(r["invalid"] for r in agents if r["policy"] == "A"))
+    gb = int(cfg["gate_D6"]["budget"])
+    technical = bool(prep["fires_loaded"] == prep["fires_total"] == cfg["data"]["fires"]
+                     and b1["ok"] and invalid == 0)
+    performance = bool(a_minus["B%d" % gb]["mean"] >= cfg["gate_D6"]["min_mean_difference"])
+    safe = bool(safety["B%d" % gb]["non_inferior"])
+    gate = dict(technical=technical, performance=performance, safety=safe,
+                passes=technical and performance and safe, fires_loaded=prep["fires_loaded"],
+                fires_total=prep["fires_total"], accepted_fires=prep["accepted_fires"],
+                invalid_actions_A=invalid, budget=gb)
+    descriptive = {}
+    for b in pol["v3"]["budgets"]:
+        descriptive["v3_minus_downwind_B%d" % b] = _stats(matrix("v3", b) - rule_vec(first, b), stats)
+        descriptive["A_minus_v3_B%d" % b] = _stats(matrix("A", b) - matrix("v3", b), stats)
+    means = {}
+    for name in cfg["rules"]:
+        budgets = pol["downwind"]["budgets"] if name == first else pol["sectors"]["budgets"]
+        for b in budgets:
+            means["%s_B%d" % (name, b)] = float(rule_vec(name, b).mean())
+    for label in ("A", "v3"):
+        for b in pol[label]["budgets"]:
+            means["%s_B%d" % (label, b)] = float(matrix(label, b).mean())
+    best = max((n for n in cfg["rules"]), key=lambda n: means.get("%s_B%d" % (n, gb), -np.inf))
+    behaviour = {}
+    ref_actions = {(r["case"], r["budget"]): r["actions"] for r in rules if r["policy"] == first}
+    for b in pol["A"]["budgets"]:
+        rs = [r for r in agents if r["policy"] == "A" and r["budget"] == b]
+        behaviour["A_B%d" % b] = dict(
+            second_action_as_downwind_share=float(np.mean(
+                [r["actions"][1] == ref_actions[(r["case"], b)][1] for r in rs])),
+            mean_lines=float(np.mean([r["lines"] for r in rs])),
+            fire_out_early=int(sum(r["fire_out_early"] for r in rs)))
+    urban_out = dict(variants=0)
+    if urban:
+        cases_u = sorted({r["case"] for r in urban if r["policy"] == first})
+        urban_out = dict(variants=len(cases_u), fires=len({bl.fire_of(c) for c in cases_u}),
+                         priority_loss={}, saved={})
+        for name in sorted({r["policy"] for r in urban}):
+            rs = [r for r in urban if r["policy"] == name]
+            urban_out["priority_loss"][name] = float(np.mean([r["priority_loss"] for r in rs]))
+            urban_out["saved"][name] = float(np.mean([r["saved"] for r in rs]))
+    return dict(gate_D6=gate, A_minus_downwind=a_minus, safety=safety, budget_one_check=b1,
+                descriptive=descriptive, means=means, best_rule_B2=best, behaviour=behaviour,
+                urban=urban_out)
+
+
+# --------------------------------------------------------------- run (rl-venv)
+
+def _resolve(local_root, path):
+    p = Path(path)
+    return p if p.is_absolute() else Path(local_root) / p
+
+
+def run(args, cfg, digest):
+    out = Path(args.out)
+    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    pkl = out / PICKLE
+    if manifest["config_sha256"] != digest:
+        raise SystemExit("the prepared set belongs to another config")
+    if sha256_file(pkl) != manifest["pickle_sha256"]:
+        raise SystemExit("%s differs from the committed manifest" % pkl)
+    if not manifest["enough_fires"]:
+        raise SystemExit("fewer than %d fires pass the floor; ADR-083 addendum first" % cfg["min_fires"])
+    cfg = json.loads(json.dumps(cfg))
+    for group in ("v3_models", "P_models"):
+        for rec in cfg[group].values():
+            rec["path"] = str(_resolve(args.local_root, rec["path"]))
+    started = time.time()
+    plan = job_plan(cfg, urban=manifest["urban_variants"] > 0)
+    with ProcessPoolExecutor(args.workers, initializer=_lower_priority) as pool:
+        done = run_jobs(pool, plan, str(pkl), cfg, out / "jobs", args.workers,
+                        log=lambda m: print(m, flush=True))
+    rows = collect(done)
+    prep = dict(fires_loaded=manifest["fires_loaded"], fires_total=manifest["fires_total"],
+                accepted_fires=manifest["accepted_fires"])
+    report = dict(
+        schema_version="task-052-real-train/1.0", task=rc.TASK, adr=cfg["adr"],
+        config=Path(args.config).as_posix(), config_sha256=digest, code_commit=_commit(),
+        data="98 real FEDS TRAIN fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); "
+             "spread by the project CA; no VALIDATION or TEST data",
+        prepared=dict(prep, cases=manifest["cases"], urban_variants=manifest["urban_variants"],
+                      set_fingerprint=manifest["set_fingerprint"],
+                      fires_below_floor=manifest["fires_below_floor"]),
+        analysis=analyse(cfg, rows, prep),
+        environment=dict(platform=platform.platform(), python=platform.python_version(),
+                         workers=args.workers),
+        cpu_seconds_all_jobs=round(sum(d["seconds"] for d in done.values()), 1),
+        wall_seconds_this_invocation=round(time.time() - started, 1))
+    path = Path(args.report or REPORT)
+    path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "rows.json").write_text(json.dumps(rows) + "\n", encoding="utf-8")
+    g = report["analysis"]["gate_D6"]
+    print("report:", path)
+    print("gate D6: technical %s, performance %s, safety %s -> %s"
+          % (g["technical"], g["performance"], g["safety"], "PASSES" if g["passes"] else "CLOSED"))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("command", choices=("prepare", "run"))
+    parser.add_argument("--config", required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--local-root", default=str(ROOT))
+    parser.add_argument("--manifest", default=str(MANIFEST))
+    parser.add_argument("--report")
+    parser.add_argument("--workers", type=int, default=3)
+    args = parser.parse_args(argv)
+    if args.workers > 3:
+        raise SystemExit("at most 3 workers plus the coordinator")
+    cfg_path = Path(args.config)
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    check_config(cfg)
+    digest = sha256_file(cfg_path)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = out / "config.sha256"
+    if stamp.exists() and stamp.read_text().strip() != digest:
+        raise SystemExit("output directory belongs to a different config")
+    stamp.write_text(digest + "\n")
+    (prepare if args.command == "prepare" else run)(args, cfg, digest)
+
+
+if __name__ == "__main__":
+    main()

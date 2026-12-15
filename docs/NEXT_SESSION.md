@@ -1,8 +1,31 @@
 ---
 type: Handoff
-title: "Naredni korak — završna faza: odluke D1–D7, pa faza 4 (2026-12-15)"
+title: "Naredni korak — faza 4: priprema i ocjena na stvarnim TRAIN požarima (2026-12-15)"
 ---
 # Naredni korak
+
+## 2026-12-15 (večer) — ADR-083 prihvaćen, kod i testovi gotovi; korisnik pokreće fazu 4
+
+Korisnik je prihvatio D1–D7. ADR-083 je prihvaćen, config zamrznut (sha256 `527968ab…`), 26 testova
+napisano prije koda i prolaze; kod: `src/wildfire_rl/real_cases.py`, `scripts/run_task052_real_train.py`.
+Koraci iz korisnikovog terminala, jedan po jedan (PowerShell):
+
+```powershell
+# 0) kopija ulaza (jednom): FEDS rasteri i maske + gridMET TRAIN vrijeme u glavni .local
+Copy-Item -Recurse "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-056-ca-vs-simfire\.local\feds-simfire-cases" "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\feds-simfire-cases"
+New-Item -ItemType Directory -Force "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet"
+Copy-Item "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-056-ca-vs-simfire\.local\gridmet\feds-episode-weather-train-v1.json" "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet\"
+cd "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning"
+# 1) priprema u .venv (rasterio, pyproj): 98 požara, 2 varijante, no-op vatre, filter, urbana zona (~10-20 min)
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.venv\Scripts\python.exe" scripts\run_task052_real_train.py prepare --config configs\frozen\task-052-real-train-v1.json --out "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052\run-1" --local-root "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation" *> "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052-prepare.log"
+# 2) ocjena u rl-venv, bez treninga, 3 radnika (~2-4 h) -> reports/synthetic/task-052-real-train-v1.json
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\rl-venv\Scripts\python.exe" scripts\run_task052_real_train.py run --config configs\frozen\task-052-real-train-v1.json --out "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052\run-1" --local-root "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation" --workers 3 *> "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052-run.log"
+```
+
+Poslije koraka 1: commit `reports/synthetic/task-052-real-train-manifest.json`. Ako ispiše `STOP`
+(manje od 20 požara prolazi filter), ništa dalje ne pokrećemo: odluka ide u dopunu ADR-083. Prekinut
+korak 2 se nastavlja istom komandom. Poslije koraka 2: dopuna ADR-083 (rezultat i kapija D6),
+razvojni izvještaj, pa ADR-084 (VALIDATION).
 
 ## 2026-12-15 (kasnije) — završna faza pripremljena; prvo odluke D1–D7
 

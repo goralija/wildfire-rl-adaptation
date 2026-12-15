@@ -15,6 +15,15 @@ sources:
 ---
 # Trenutno stanje — 2026-12-15
 
+## 2026-12-15 (večer) — faza 4: ADR-083 prihvaćen, kod i testovi spremni (ništa nije pokrenuto)
+
+- Korisnik je prihvatio D1–D7; ADR-083 je prihvaćen, config `configs/frozen/task-052-real-train-v1.json`
+  (sha256 `527968ab…`) zamrznut prije ijedne politike na stvarnom požaru.
+- Kod: `real_cases.py` (cijeli raster 256×256, vjetar 0,10, 2 varijante, filter 500, urbana zona 91),
+  `scripts/run_task052_real_train.py` (`prepare`, `run`, kapija D6); 26 novih testova prolazi.
+- Provjera učitavanja (bez simulacije): 98/98 TRAIN požara na 256×256, 60 h, 0 ćelija izvan mape.
+- Sljedeće: korisnik pokreće `prepare` i `run` ([komande](NEXT_SESSION.md)).
+
 ## 2026-12-15 (kasnije) — PR #35 spojen; završna faza pripremljena (ništa nije pokrenuto)
 
 - PR #35 (TASK-007, H2 potvrđena) je spojen u `main`; izvještaj i poster vode s postignutim.

@@ -71,12 +71,12 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 
 | # | Korak | Ko | Vrijeme |
 | --- | --- | --- | --- |
-| 4.1 | Odluke D1–D7, ADR-083 prihvaćen, zamrznuti config | korisnik + agent | ~30 min |
-| 4.2 | Testovi prije koda: adapter `EpisodeSpec` → `LineCase` (vrijeme 60 h, vjetar 0,10, oblik mape), `dispatch` na 256×256 (cijeli raster), B=1 provjera hibrida, odbijanje TEST-a | agent | ~2 h |
-| 4.3 | Kod: `src/wildfire_rl/real_cases.py` (adapter), `scripts/run_task052_real_train.py` (`prepare` u `.venv`, `run` u `rl-venv`, analiza) | agent | ~3 h |
+| 4.1 | ✓ Odluke D1–D7, ADR-083 prihvaćen, zamrznuti config (2026-12-15) | korisnik + agent | gotovo |
+| 4.2 | Testovi prije koda: adapter `EpisodeSpec` → `LineCase` (vrijeme 60 h, vjetar 0,10, oblik mape), `dispatch` na 256×256 (cijeli raster), B=1 provjera hibrida, odbijanje TEST-a — ✓ 26 testova | agent | gotovo |
+| 4.3 | Kod: `src/wildfire_rl/real_cases.py` (adapter), `scripts/run_task052_real_train.py` (`prepare` u `.venv`, `run` u `rl-venv`, analiza) — ✓ | agent | gotovo |
 | 4.4 | Kopija ulaza u glavni `.local` (jednom, ~460 MB) | korisnik | ~2 min |
 | 4.5 | `prepare`: 98 požara × 2 varijante → `real-train.pkl` + manifest s hashovima i listom izbačenih | korisnik (`.venv`) | ~10–20 min |
-| 4.6 | `run`: hibrid A, v3, P i pravila na B=1, 2, 4 | korisnik (`rl-venv`, 3 radnika) | ~1–2 h |
+| 4.6 | `run`: hibrid A i `downwind` na B=1, 2, 4; v3, 8 pravila i urbani podskup (P, `toward_zone`) na B=2 | korisnik (`rl-venv`, 3 radnika) | ~2–4 h |
 | 4.7 | Razvojni izvještaj + dopuna ADR-083: rezultat, B=1 provjera, kapija D6 | agent | ~2 h |
 
 **Rizici i šta radimo:**
@@ -120,7 +120,7 @@ za drugu politiku i drugi simulator.
 | Dan | Agent | Korisnikov terminal |
 | --- | --- | --- |
 | 1 (veče) | odluke D1–D7 → ADR-083 i config → testovi → kod | 4.4 kopija ulaza, 4.5 `prepare` |
-| 2 | provjera pripreme, analiza | 4.6 `run` (~1–2 h); zatim razvojni izvještaj i kapija |
+| 2 | provjera pripreme, analiza | 4.6 `run` (~2–4 h); zatim razvojni izvještaj i kapija |
 | 3 | ADR-084, priprema VALIDATION | 5.2 preuzimanje, 5.3 jedno pokretanje |
 | 4 | ADR-085, TEST kohorta i otvaranje | 6.4 preuzimanje i jedno pokretanje |
 | 5 | izvještaj, poster, Google dokument, merge | backup `.local` |

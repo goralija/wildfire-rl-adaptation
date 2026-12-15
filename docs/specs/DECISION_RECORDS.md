@@ -2830,38 +2830,69 @@ izgubljena jedinica (P, K i V).
    (MaskablePPO, 10.112 odluka dotreninga). Zaključak o H1 (ADR-077–080) se ne mijenja. T3 je
    iskorišten; seedovi 78000+ ostaju slobodni. Sljedeće po dogovoru: faza 4 (stvarni TRAIN).
 
-## ADR-083 — Faza 4: hibrid A na stvarnim FEDS TRAIN požarima (TASK-052) — PRIJEDLOG (2026-12-15)
+## ADR-083 — Faza 4: hibrid A na stvarnim FEDS TRAIN požarima (TASK-052) (2026-12-15)
 
-**Status:** prijedlog. Nema koda i nema simulacije. Odluke D1–D7 bira korisnik/tim prije koda;
-zatim se plan zamrzava u `configs/frozen/task-052-real-train-v1.json`. Program cijele završne faze:
-[FINAL_PHASE_PLAN](../research/FINAL_PHASE_PLAN.md). Grana `f/task-052-real-fires`.
+**Status:** prihvaćeno kao plan 2026-12-15, **prije** ijedne politike na stvarnom požaru. Korisnik je
+prihvatio odluke D1–D7 (2026-12-15). Plan je zamrznut u `configs/frozen/task-052-real-train-v1.json`
+(sha256 `527968abf8e4d242b48588d49fed96dcaee246d8b630bb8ef6162b2e1928cc89`) i više se ne mijenja; svaka izmjena ide u dopunu ovog ADR-a prije rezultata.
+Program cijele završne faze: [FINAL_PHASE_PLAN](../research/FINAL_PHASE_PLAN.md). Grana
+`f/task-052-real-fires`, PR #36.
 
-**Razlog za fazu 4 (D1, ADR-078 traži zapis jer prag ADR-079 nije prođen):** protokol predviđa
-stvarne podatke; uslov 2 timske definicije „gotovo" (2026-12-06) traži provjeru bar na stvarnim
-TRAIN početcima; tim je 2026-12-15 odlučio da projekat zatvori stvarnim podacima.
+**Razlog za fazu 4 (D1, ADR-078 traži zapis jer prag ADR-079 nije prođen):** uslov 2 timske definicije
+„gotovo" (2026-12-06) traži provjeru na stvarnim TRAIN početcima, a protokol predviđa stvarne podatke.
+Faza 4 se opravdava tim uslovom, ne pragom ADR-079.
 
 **Pitanje:** radi li politika naučena na sintetičkim požarima tehnički ispravno na stvarnim
 početcima (FEDS obod i front, LANDFIRE gorivo i teren, gridMET vrijeme), i kako se hibrid A odnosi
 prema `downwind` na 98 stvarnih TRAIN požara? Širenje vatre je i dalje naš CA simulator.
 
-**Provjera izvodljivosti (2026-12-15, samo učitavanje, bez simulacije):** `load_real_episode_specs`
-učitava 98/98 TRAIN požara (isječak 128×128, ćelije 180 m, 60 h vremena); početna vatra medijan
-193 ćelije (12–5.373); 3 požara izlaze iz isječka; urbano gorivo 91 u isječku kod 60/98 požara.
-Rasteri su 256×256 (180 m) za svih 98 požara; na cijelom rasteru nijedna početna vatra ne dodiruje
-rub (medijan 116 ćelija do ruba, 1 požar bliže od 20).
+**Provjera izvodljivosti (2026-12-15, samo učitavanje, bez simulacije):** rasteri su 256×256 (180 m)
+za svih 98 požara. Novi kod (`real_cases.load_real_line_cases`, cijeli raster, vjetar 0,10) učitava
+98/98 požara: mapa 256×256, 60 h vremena, nijedna ćelija početne vatre izvan mape (medijan 116 ćelija
+do ruba, 1 požar bliže od 20). Kod 35 požara dio fronta leži na negorivoj ćeliji (CA je ne pali);
+to se bilježi po požaru u manifestu. Urbano gorivo 91 je u isječku 128×128 bilo kod 60/98 požara; na
+cijelom rasteru se broji pri pripremi.
 
-**Prijedlog plana (D2–D7):**
-- **Politike (D2):** primarno hibrid A (10 v3 modela, ADR-079) i `downwind`; opisno v3 sam, 8
-  sektorskih pravila i P (ADR-082) sa stvarnim gorivom 91 kao zonom (samo požari sa zonom).
-- **Okruženje:** `DispatchLineEnv` S2 (buldožeri, standoff 7, trend obilježja) na **cijelom rasteru 256×256 (D7, ista veličina kao trening v3)**
-  umjesto isječka 128×128, B = 1, 2, 4. Bez treninga.
-- **Vjetar (D3):** faktor 0,10 (kao trening i ADR-031), umjesto starog 0,3 iz `synthetic_real_cases`.
-- **Filter (D4):** ≥ 500 no-op ćelija (kao trening); svi ostali požari opisno; ako prođe manje od 20,
-  odluka se zapisuje prije ikakvog poređenja.
-- **Varijante (D5):** 2 po požaru, sol `TASK052-train`.
-- **Mjere:** spašeni udio (kao ADR-079), sigurnost; gubitak stvarnog goriva 91 opisno.
-- **Provjere:** B=1 identitet hibrida i `downwind`; TEST se odbija u kodu.
-- **Kapija za VALIDATION (D6):** tehničke provjere prolaze **i** hibrid A − `downwind` na B=2 ≥ 0 pp
-  (prosjek na TRAIN-u) **i** sigurnost nije lošija. TRAIN je razvojni skup, pa se rezultat
-  prijavljuje opisno (prosjek, interval, pobjede), bez Holm odluke.
-- **Računanje:** priprema u `.venv` (rasterio) ~10–20 min, ocjena u `rl-venv` ~1–2 h, 3 radnika.
+**Plan (D2–D7, zamrznut):**
+1. **Podaci:** samo 98 TRAIN požara iz `data/manifests/feds-episode-cohort-v1.json` (sha256 u configu),
+   gridMET `feds-episode-weather-train-v1.json` (sha256 u configu), rasteri i maske provjereni
+   checksumom (`feds_simfire_setup`). VALIDATION i TEST se ne otvaraju; kod odbija sve osim TRAIN.
+2. **Mapa (D7):** cijeli raster 256×256 (ista veličina kao trening v3), bez isječka 128×128.
+3. **Vjetar (D3):** midflame = 0,10 × gridMET vjetar na 10 m (kao trening i ADR-031).
+4. **Varijante (D5):** 2 CA sjemena po požaru (`spread_variant`, sol `TASK052-train`).
+5. **Filter (D4):** varijanta se ocjenjuje ako no-op vatra za 60 h izgori ≥ 500 novih ćelija; požar
+   ako bar jedna varijanta prođe. Požari ispod praga se navode s rastom; ništa se ne izbacuje poslije
+   rezultata. Ako prođe manje od 20 požara, `run` odbija pokretanje, a sljedeći korak se odlučuje u
+   dopuni ovog ADR-a prije ikakvog poređenja.
+6. **Okruženje:** `DispatchLineEnv` S2 (buldožeri, standoff 7, trend obilježja, 82 vrijednosti),
+   odluke u 0/12/24/36 h. **Bez treninga na stvarnim požarima.**
+7. **Politike (D2):** primarno hibrid A (10 v3 modela iz ADR-079, isti sha256) i `downwind` na B=1, 2, 4;
+   opisno v3 sam i 8 sektorskih pravila na B=2; na urbanom podskupu (gorivo 91 izvan početne vatre,
+   ≥ 20 ćelija zone izgori u no-op) P iz ADR-082 (10 modela, sha256 u configu), `toward_zone` i
+   `downwind` u `PriorityLineEnv` s težinom 10, na B=2, samo opisno.
+8. **Mjera:** spašeni udio (`saved_fraction`) s no-op referencom istog sjemena; jedinica je požar
+   (prosjek varijanti, pa 10 sjemena).
+9. **Kapija za VALIDATION (D6):** prolazi samo ako vrijedi sve troje:
+   - *tehnički:* svih 98 TRAIN požara učitano, B=1 identitet hibrida A i `downwind` prolazi, A nema
+     nedozvoljenih akcija (opservacije su konačne; okruženje to provjerava);
+   - *učinak:* prosjek po požarima (A − `downwind`) na B=2 ≥ 0;
+   - *sigurnost:* na B=2 gornja 95% granica razlike bliskih susreta ≤ 0,25 i izgubljene jedinice po
+     sjemenu ne više od `downwind` (pravilo ADR-079).
+   Prolaz otvara pisanje plana za VALIDATION (ADR-084); ne pokreće VALIDATION.
+10. **Statistika:** TRAIN je razvojni skup, pa je sve opisno: prosjek, medijan, 95% interval
+    (bootstrap sjeme × požar), sign-flip p, bolji/gori/isti požari, min i max po sjemenu; bez Holma.
+11. **Računanje:** `prepare` u `.venv` (rasterio, pyproj; učitavanje i no-op vatre, ~10–20 min), `run` u
+    `rl-venv` (~11–12 hiljada epizoda, ~2–4 h na 3 radnika), iz korisnikovog terminala; posao koji je
+    završen se ne ponavlja (nastavak istom komandom).
+12. **Ograničenja:** stvarni početni uslovi, gorivo, teren i vrijeme, ali širenje je CA sa zamrznutom
+    kalibracijom ADR-031; nije dokaz o stvarnom gašenju. TRAIN požari su ranije korišteni (ADR-031/032),
+    pa su razvojni skup. v3 agenti nisu vidjeli stvarne mješavine goriva, urbano gorivo ni stvarne oblike
+    početne vatre.
+
+**Kod i testovi (2026-12-15, prije pokretanja):** `src/wildfire_rl/real_cases.py` (`line_case`,
+`load_real_line_cases`, `urban_zone`, `build_real_set`), `synthetic_real_cases.build_real_episode`
+dobija opcije `crop_size` i `wind_adjustment` (stari podrazumijevani 128 i 0,3 ostaju), skripta
+`scripts/run_task052_real_train.py` (`prepare`, `run`, `check_config`, `job_plan`, `analyse`).
+26 testova u `tests/test_real_cases.py` napisano je prije koda (konstante, mapa i vjetar, odbijanje
+TEST-a, varijante i filter, urbana zona, kapija D6 na redovima s poznatim efektom, config, cijeli
+runner); testovi s torchom i lokalnim podacima su u `tests/ci_expected_skips.txt`.
