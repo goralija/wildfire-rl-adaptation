@@ -8,7 +8,7 @@ title: Naredni zadaci
 
 | ID | Stanje | Sljedeće |
 | --- | --- | --- |
-| TASK-052 (faza 4) | ADR-083 prihvaćen, config zamrznut, kod i 26 testova gotovi | korisnik: kopija ulaza, `prepare` (`.venv`), `run` (`rl-venv`, ~2–4 h) |
+| TASK-052 (faza 4) | ADR-083 prihvaćen, config zamrznut, kod i 26 testova gotovi | priprema gotova (46 požara, 81 varijanta); korisnik: `run` (`rl-venv`, ~1 h) |
 | VALIDATION (faza 5) | čeka kapiju D6 | ADR-084, preuzimanje 20 požara, jedno pokretanje |
 | TEST 2024 (faza 6) | čeka fazu 5 | ADR-085, kohorta 2024, otvaranje u kodu, jedno pokretanje |
 | Završetak | čeka | izvještaj, poster, Google dokument, merge, backup `.local` |

@@ -2896,3 +2896,14 @@ dobija opcije `crop_size` i `wind_adjustment` (stari podrazumijevani 128 i 0,3 o
 26 testova u `tests/test_real_cases.py` napisano je prije koda (konstante, mapa i vjetar, odbijanje
 TEST-a, varijante i filter, urbana zona, kapija D6 na redovima s poznatim efektom, config, cijeli
 runner); testovi s torchom i lokalnim podacima su u `tests/ci_expected_skips.txt`.
+
+**Dopuna — priprema (2026-12-15, korisnikov terminal, `prepare` u `.venv`, 77 s; nijedna politika nije
+pokrenuta):** 98/98 TRAIN požara učitano i provjereno. Filter ≥ 500 no-op ćelija prolazi **46 požara**
+(81 varijanta: 35 požara s obje, 11 s jednom); 52 požara su ispod praga (18 ispod 100 ćelija, 34 između
+100 i 499) i navedeni su u manifestu s rastom. 46 ≥ 20, pa se ocjena pokreće po planu, bez izmjene.
+Rast no-op vatre (sve varijante): medijan 378 ćelija, 25–75 % 103–900, najviše 7.190; 1 varijanta
+dodiruje rub mape. Urbano gorivo 91 postoji kod 87 požara, ali u no-op vatri gori kod 14; urbani
+podskup (≥ 20 izgorjelih ćelija zone) ima **3 požara / 6 varijanti** (Camp, Woolsey, Viewpoint), pa
+je P na urbanoj zoni samo ilustracija. Manifest `reports/synthetic/task-052-real-train-manifest.json`
+(sha256 `869fdefc…`, kod `d3e66f5`, config `527968ab…`); `real-train.pkl` 579 MB. Procjena ocjene:
+~4.200 epizoda, ~1 h na 3 radnika.
