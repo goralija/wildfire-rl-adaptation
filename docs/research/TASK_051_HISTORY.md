@@ -292,6 +292,16 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - **Lekcija:** kad cilj eksplicitno nosi signal (težina u nagradi + informacija u opažanju), RL ga
   uči; i ovdje je jednostavno pravilo koje direktno cilja taj signal jače.
 
+## 17. TASK-052 — faza 4, stvarni FEDS TRAIN požari (ADR-083, 2026-12-15/16)
+
+- Plan (D1–D7) zamrznut prije mjerenja: cijeli raster 256×256, vjetar 0,10, 2 varijante, filter 500
+  ćelija, kapija D6. 26 testova prije koda.
+- Priprema: 98/98 požara učitano; filter prolazi 46 požara (81 varijanta); urbani podskup 3 požara.
+- Ocjena (52 min): kapija D6 prolazi. A − `downwind` na B=2 +0,07 pp [−0,48; +0,71]; B=1 identitet
+  tačan; 0 nedozvoljenih akcija, 0 izgubljenih jedinica; sigurnost jednaka. Spašeni udio je mali za
+  sve politike (~2 %), pa su razlike male.
+- Sljedeće: ADR-084 (plan za VALIDATION 2023), uz odluku korisnika.
+
 ## Bugovi, prekidi i infrastruktura
 
 | Događaj | Uzrok | Posljedica i rješenje |

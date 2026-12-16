@@ -1,8 +1,15 @@
 ---
 type: Handoff
-title: "Naredni korak — faza 4: priprema i ocjena na stvarnim TRAIN požarima (2026-12-15)"
+title: "Naredni korak — faza 5: plan za VALIDATION 2023 (ADR-084) (2026-12-16)"
 ---
 # Naredni korak
+
+## 2026-12-16 — faza 4 gotova, kapija D6 prolazi; sljedeće ADR-084 (VALIDATION)
+
+Rezultat je u dopuni ADR-083 i `reports/synthetic/task-052-real-train-v1.json`. Sljedeće, uz odluku
+korisnika: ADR-084 (preregistracija VALIDATION 2023: iste politike, mjere i statistika; prag i test
+prije podataka), zatim preuzimanje VALIDATION ulaza (20 požara, LANDFIRE, FEDS maske, gridMET 2023),
+`prepare` i **jedno** pokretanje. TEST 2024 ostaje zatvoren.
 
 ## 2026-12-15 (večer) — ADR-083 prihvaćen, kod i testovi gotovi; korisnik pokreće fazu 4
 

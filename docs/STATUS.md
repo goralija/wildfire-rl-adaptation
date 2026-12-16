@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-15
+title: Trenutno stanje — 2026-12-16
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,16 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-15
+# Trenutno stanje — 2026-12-16
+
+## 2026-12-16 — faza 4 završena (ADR-083): kapija za VALIDATION prolazi
+
+- Stvarni FEDS TRAIN: 98/98 požara učitano; filter ≥ 500 ćelija prolazi 46 požara (81 varijanta).
+- Hibrid A − `downwind` na B=2: **+0,07 pp** [−0,48; +0,71] (16 bolje, 10 gore, 20 isto); B=1 identitet
+  tačan na svih 81 varijanti; 0 nedozvoljenih akcija; 0 izgubljenih jedinica; sigurnost jednaka.
+- Kapija D6 (tehnički + A ≥ `downwind` + sigurnost) **prolazi**. Spašeni udio je mali za sve politike
+  (~2 % na B=2), pa su razlike male; ovo je razvojni rezultat, ne potvrda.
+- Sljedeće: ADR-084 (plan za VALIDATION 2023, jednom), uz odluku korisnika.
 
 ## 2026-12-15 (večer) — faza 4: ADR-083 prihvaćen, kod i testovi spremni (ništa nije pokrenuto)
 

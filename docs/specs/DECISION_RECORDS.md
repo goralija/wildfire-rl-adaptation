@@ -2907,3 +2907,24 @@ podskup (≥ 20 izgorjelih ćelija zone) ima **3 požara / 6 varijanti** (Camp, 
 je P na urbanoj zoni samo ilustracija. Manifest `reports/synthetic/task-052-real-train-manifest.json`
 (sha256 `869fdefc…`, kod `d3e66f5`, config `527968ab…`); `real-train.pkl` 579 MB. Procjena ocjene:
 ~4.200 epizoda, ~1 h na 3 radnika.
+
+**Dopuna — rezultat (2026-12-16, korisnikov terminal, `run` u `rl-venv`, 3 radnika, 52 min, 63 posla;
+izvještaj `reports/synthetic/task-052-real-train-v1.json`, sha256 `6040b319…`). Kapija D6 PROLAZI:**
+- *Tehnički:* 98/98 požara učitano; B=1 identitet hibrida A i `downwind` tačan na svih 81 varijanti
+  (0 razlika); 0 nedozvoljenih akcija; 0 izgubljenih jedinica.
+- *Učinak:* A − `downwind` na B=2 = **+0,07 pp** (95% [−0,48; +0,71], sign-flip p 0,83; bolji na 16,
+  gori na 10, isti na 20 od 46 požara; po sjemenu −0,42 do +0,57 pp). Prag D6 (≥ 0) je ispunjen; razlika
+  nije statistički različita od nule. B=4: +0,13 pp [−0,49; +0,87], bolji na 23, gori na 10.
+- *Sigurnost:* razlika bliskih susreta na B=2 0,00 [−0,03; +0,03] ≤ 0,25; izgubljenih jedinica 0 i 0.
+- *Opisno (B=2):* spašeni udio je mali za sve politike: `downwind` 1,99 %, A 2,05 %, v3 sam 2,03 %,
+  najbolje sektorsko pravilo `sector0` 2,48 %, ostala 0,77–1,72 %. Kod oko polovine epizoda linija ne
+  spasi ništa (medijan 0; `downwind` B=2: 52 % epizoda s nulom, 12 % iznad 5 %, najviše 36,8 %). A drugu
+  jedinicu šalje kao `downwind` u 21 % slučajeva. v3 − `downwind` +0,05 pp [−0,77; +0,90].
+- *Urbani podskup (3 požara, 6 varijanti, ilustracija):* gubitak zone P 98,3 %, `downwind` 99,8 %,
+  `toward_zone` 100 %; na tim velikim požarima linije gotovo ne mijenjaju urbanu štetu.
+- *Tumačenje:* politika naučena na sintetičkim požarima radi tehnički ispravno na stvarnim početnim
+  uslovima i nije lošija od pravila, uz istu sigurnost. Na stvarnim TRAIN požarima u našem CA (vjetar
+  0,10) linije buldožera spase malo, pa su razlike između politika male. Ovo je razvojni rezultat
+  (TRAIN), ne potvrda. Prolaz kapije otvara pisanje plana za VALIDATION (ADR-084); VALIDATION se ne
+  pokreće bez tog plana i odluke korisnika.
+

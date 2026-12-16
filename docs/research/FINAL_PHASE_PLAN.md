@@ -74,10 +74,10 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 | 4.1 | ✓ Odluke D1–D7, ADR-083 prihvaćen, zamrznuti config (2026-12-15) | korisnik + agent | gotovo |
 | 4.2 | Testovi prije koda: adapter `EpisodeSpec` → `LineCase` (vrijeme 60 h, vjetar 0,10, oblik mape), `dispatch` na 256×256 (cijeli raster), B=1 provjera hibrida, odbijanje TEST-a — ✓ 26 testova | agent | gotovo |
 | 4.3 | Kod: `src/wildfire_rl/real_cases.py` (adapter), `scripts/run_task052_real_train.py` (`prepare` u `.venv`, `run` u `rl-venv`, analiza) — ✓ | agent | gotovo |
-| 4.4 | Kopija ulaza u glavni `.local` (jednom, ~460 MB) | korisnik | ~2 min |
-| 4.5 | `prepare`: 98 požara × 2 varijante → `real-train.pkl` + manifest s hashovima i listom izbačenih | korisnik (`.venv`) | ~10–20 min |
-| 4.6 | `run`: hibrid A i `downwind` na B=1, 2, 4; v3, 8 pravila i urbani podskup (P, `toward_zone`) na B=2 | korisnik (`rl-venv`, 3 radnika) | ~2–4 h |
-| 4.7 | Razvojni izvještaj + dopuna ADR-083: rezultat, B=1 provjera, kapija D6 | agent | ~2 h |
+| 4.4 | ✓ Kopija ulaza u glavni `.local` | korisnik | gotovo |
+| 4.5 | ✓ `prepare`: 98/98 učitano, 46 požara (81 varijanta) prolazi filter | korisnik (`.venv`) | 77 s |
+| 4.6 | `run`: hibrid A i `downwind` na B=1, 2, 4; v3, 8 pravila i urbani podskup (P, `toward_zone`) na B=2 | korisnik (`rl-venv`, 3 radnika) | ✓ 52 min |
+| 4.7 | ✓ Dopuna ADR-083: kapija D6 prolazi (A − `downwind` B=2 +0,07 pp, B=1 tačno, sigurnost jednaka) | agent | gotovo |
 
 **Rizici i šta radimo:**
 - **Malo požara prođe filter od 500 ćelija** (vjetar 0,10 i stvarno gorivo mogu dati sporiji rast): broj se zapisuje; ako ih je manje od 20, odlučujemo prije ikakvog poređenja (ADR dopuna).
