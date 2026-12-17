@@ -3100,3 +3100,15 @@ kandidata; pet stanja i jedan zapis po FEDS požaru daju **tačno 20 VALIDATION 
 false`). FPA servis povremeno vraća HTTP 500 (i uvijek na `resultOffset` + `orderByFields`); graditelj
 zato čita jednu stranu uz provjeru broja zapisa i ponavlja isti upit (upit i pravila su isti).
 Kapija je prošla, pa se 2024. smije otvoriti po koracima 2–6.
+
+**Dopuna — kohorta TEST 2024 (2026-12-17, korisnikov terminal, `.venv`; prije LANDFIRE i gridMET ulaza
+i prije ijedne politike):** FEDS 2024 slojevi preuzeti, MD5 se slaže (obod `d5508cd4…`, 354.233.904 B;
+front `24eeea4f…`, 94.044.592 B). FPA-FOD filter za 2024 daje **109** zapisa; FEDS spoj: **40**
+jedinstvenih, 69 bez kandidata, 0 dvosmislenih; svih 40 ima pet 12-satnih stanja; 0 duplikata. Kohorta
+ima **40 TEST požara** (OR 15, AZ 7, ID 6, NV 3, CA 2, UT 2, WA 2, CO 2, NM 1; početna stanja od
+2024-04-22 do 2024-12-15, pa treba samo gridMET 2024). Manifest
+`data/manifests/feds-episode-cohort-test2024-v1.json` sha256
+`1aa371fb2e7dc45135d303563656bffc4614a6d201a04e1f30cc97cbab48396d`; izvještaj
+`reports/real-fire-data/test2024-cohort-build-v1.json` (sha256 `2d5d1fb1…`, popis svih 109 zapisa sa
+statusom spoja). Pravila, filter i broj se poslije ovoga ne mijenjaju. Sljedeće: provjera mape, LANDFIRE
+LF2023 + LF2020, gridMET 2024, uzorkovanje vremena.

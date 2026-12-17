@@ -1,0 +1,1161 @@
+{
+  "adr": "ADR-085",
+  "candidate_frame": {
+    "release": "FPA_FOD_20260615 (7th edition, 6th update)",
+    "screened_candidate_count": 109,
+    "selection_filter": {
+      "minimum_reported_fire_size_acres": 5000,
+      "requires": "known discovery date, latitude/longitude, MTBS ID",
+      "western_states": [
+        "CA",
+        "OR",
+        "WA",
+        "ID",
+        "NV",
+        "AZ",
+        "UT",
+        "CO",
+        "NM",
+        "MT"
+      ]
+    },
+    "source": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_FireOccurrenceCurrentEdition_01/MapServer/0",
+    "where": "fire_year = 2024 AND fire_size >= 5000 AND state IN ('CA','OR','WA','ID','NV','AZ','UT','CO','NM','MT') AND mtbs_id IS NOT NULL AND discovery_date IS NOT NULL AND latitude IS NOT NULL AND longitude IS NOT NULL"
+  },
+  "cap": null,
+  "case_count": 40,
+  "case_counts_by_split": {
+    "test": 40
+  },
+  "cases": [
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-04-22T12:00:00",
+        "initial_state_time": "2024-04-22T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-04-22T12:00:00",
+          "2024-04-23T00:00:00",
+          "2024-04-23T12:00:00",
+          "2024-04-24T00:00:00",
+          "2024-04-24T12:00:00"
+        ],
+        "source_fire_id": "39545",
+        "start_point_distance_m": 1673.8
+      },
+      "event": {
+        "discovery_date": "2024-04-20",
+        "fod_id": 401401509,
+        "fpa_unique_fire_id": "INF-2024-ORFWF-240107",
+        "latitude": 43.023367,
+        "longitude": -121.4422,
+        "name": "LITTLE YAMSAY",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401401509-little-yamsay",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-05-18T12:00:00",
+        "initial_state_time": "2024-05-18T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-05-18T12:00:00",
+          "2024-05-19T00:00:00",
+          "2024-05-19T12:00:00",
+          "2024-05-20T00:00:00",
+          "2024-05-20T12:00:00"
+        ],
+        "source_fire_id": "45516",
+        "start_point_distance_m": 851.1
+      },
+      "event": {
+        "discovery_date": "2024-05-18",
+        "fod_id": 401404363,
+        "fpa_unique_fire_id": "INF-2024-AZTNF-000559",
+        "latitude": 33.82421041,
+        "longitude": -111.7863993,
+        "name": "WILDCAT",
+        "state": "AZ",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401404363-wildcat",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-06-18T00:00:00",
+        "initial_state_time": "2024-06-18T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-06-18T00:00:00",
+          "2024-06-18T12:00:00",
+          "2024-06-19T00:00:00",
+          "2024-06-19T12:00:00",
+          "2024-06-20T00:00:00"
+        ],
+        "source_fire_id": "52111",
+        "start_point_distance_m": 1623.3
+      },
+      "event": {
+        "discovery_date": "2024-06-17",
+        "fod_id": 401407393,
+        "fpa_unique_fire_id": "INF-2024-NMMEA-000385",
+        "latitude": 33.24295,
+        "longitude": -105.70833,
+        "name": "SALT",
+        "state": "NM",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401407393-salt",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-06-26T12:00:00",
+        "initial_state_time": "2024-06-26T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-06-26T12:00:00",
+          "2024-06-27T00:00:00",
+          "2024-06-27T12:00:00",
+          "2024-06-28T00:00:00",
+          "2024-06-28T12:00:00"
+        ],
+        "source_fire_id": "54115",
+        "start_point_distance_m": 201.8
+      },
+      "event": {
+        "discovery_date": "2024-06-26",
+        "fod_id": 401408778,
+        "fpa_unique_fire_id": "INF-2024-ORVAD-240091",
+        "latitude": 43.8598,
+        "longitude": -117.501583,
+        "name": "LITTLE VALLEY",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401408778-little-valley",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-06T00:00:00",
+        "initial_state_time": "2024-07-06T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-06T00:00:00",
+          "2024-07-06T12:00:00",
+          "2024-07-07T00:00:00",
+          "2024-07-07T12:00:00",
+          "2024-07-08T00:00:00"
+        ],
+        "source_fire_id": "55900",
+        "start_point_distance_m": 0.0
+      },
+      "event": {
+        "discovery_date": "2024-07-05",
+        "fod_id": 401410600,
+        "fpa_unique_fire_id": "INF-2024-CALPF-001542",
+        "latitude": 34.786833,
+        "longitude": -120.052,
+        "name": "LAKE",
+        "state": "CA",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401410600-lake",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-07T12:00:00",
+        "initial_state_time": "2024-07-07T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-07T12:00:00",
+          "2024-07-08T00:00:00",
+          "2024-07-08T12:00:00",
+          "2024-07-09T00:00:00",
+          "2024-07-09T12:00:00"
+        ],
+        "source_fire_id": "56164",
+        "start_point_distance_m": 2940.3
+      },
+      "event": {
+        "discovery_date": "2024-07-07",
+        "fod_id": 401410966,
+        "fpa_unique_fire_id": "INF-2024-NVWID-020325",
+        "latitude": 41.900833,
+        "longitude": -118.5513,
+        "name": "WILDER",
+        "state": "NV",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401410966-wilder",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-07T12:00:00",
+        "initial_state_time": "2024-07-07T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-07T12:00:00",
+          "2024-07-08T00:00:00",
+          "2024-07-08T12:00:00",
+          "2024-07-09T00:00:00",
+          "2024-07-09T12:00:00"
+        ],
+        "source_fire_id": "56159",
+        "start_point_distance_m": 2170.9
+      },
+      "event": {
+        "discovery_date": "2024-07-07",
+        "fod_id": 401410982,
+        "fpa_unique_fire_id": "INF-2024-UTCPD-000347",
+        "latitude": 37.298259,
+        "longitude": -112.305237,
+        "name": "DEER SPRINGS",
+        "state": "UT",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401410982-deer-springs",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-16T12:00:00",
+        "initial_state_time": "2024-07-17T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-17T00:00:00",
+          "2024-07-17T12:00:00",
+          "2024-07-18T00:00:00",
+          "2024-07-18T12:00:00",
+          "2024-07-19T00:00:00"
+        ],
+        "source_fire_id": "56817",
+        "start_point_distance_m": 1249.8
+      },
+      "event": {
+        "discovery_date": "2024-07-15",
+        "fod_id": 401412431,
+        "fpa_unique_fire_id": "INF-2024-WASES-020209",
+        "latitude": 46.03007,
+        "longitude": -117.32747,
+        "name": "COUGAR CREEK",
+        "state": "WA",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401412431-cougar-creek",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-17T12:00:00",
+        "initial_state_time": "2024-07-18T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-18T00:00:00",
+          "2024-07-18T12:00:00",
+          "2024-07-19T00:00:00",
+          "2024-07-19T12:00:00",
+          "2024-07-20T00:00:00"
+        ],
+        "source_fire_id": "57123",
+        "start_point_distance_m": 0.0
+      },
+      "event": {
+        "discovery_date": "2024-07-17",
+        "fod_id": 401412670,
+        "fpa_unique_fire_id": "INF-2024-ORVAD-240141",
+        "latitude": 44.547644,
+        "longitude": -117.477149,
+        "name": "DURKEE",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401412670-durkee",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-18T00:00:00",
+        "initial_state_time": "2024-07-18T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-18T00:00:00",
+          "2024-07-18T12:00:00",
+          "2024-07-19T00:00:00",
+          "2024-07-19T12:00:00",
+          "2024-07-20T00:00:00"
+        ],
+        "source_fire_id": "57200",
+        "start_point_distance_m": 0.0
+      },
+      "event": {
+        "discovery_date": "2024-07-17",
+        "fod_id": 401412777,
+        "fpa_unique_fire_id": "INF-2024-OR973S-000224",
+        "latitude": 45.452117,
+        "longitude": -118.925467,
+        "name": "JACK CANYON MUTUAL AID",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401412777-jack-canyon-mutual-aid",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-20T00:00:00",
+        "initial_state_time": "2024-07-20T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-20T12:00:00",
+          "2024-07-21T00:00:00",
+          "2024-07-21T12:00:00",
+          "2024-07-22T00:00:00",
+          "2024-07-22T12:00:00"
+        ],
+        "source_fire_id": "57769",
+        "start_point_distance_m": 2965.5
+      },
+      "event": {
+        "discovery_date": "2024-07-19",
+        "fod_id": 401413310,
+        "fpa_unique_fire_id": "INF-2024-AZA3S-241249",
+        "latitude": 32.871171,
+        "longitude": -110.973213,
+        "name": "ROMERO",
+        "state": "AZ",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401413310-romero",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-22T00:00:00",
+        "initial_state_time": "2024-07-22T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-22T00:00:00",
+          "2024-07-22T12:00:00",
+          "2024-07-23T00:00:00",
+          "2024-07-23T12:00:00",
+          "2024-07-24T00:00:00"
+        ],
+        "source_fire_id": "58051",
+        "start_point_distance_m": 1447.3
+      },
+      "event": {
+        "discovery_date": "2024-07-21",
+        "fod_id": 401413620,
+        "fpa_unique_fire_id": "INF-2024-OR953S-024122",
+        "latitude": 44.726833,
+        "longitude": -119.381111,
+        "name": "COURTROCK",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401413620-courtrock",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-22T12:00:00",
+        "initial_state_time": "2024-07-23T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-23T12:00:00",
+          "2024-07-24T00:00:00",
+          "2024-07-24T12:00:00",
+          "2024-07-25T00:00:00",
+          "2024-07-25T12:00:00"
+        ],
+        "source_fire_id": "58186",
+        "start_point_distance_m": 2928.2
+      },
+      "event": {
+        "discovery_date": "2024-07-22",
+        "fod_id": 401413792,
+        "fpa_unique_fire_id": "INF-2024-WAWFS-000470",
+        "latitude": 45.90395,
+        "longitude": -120.239,
+        "name": "BIG HORN",
+        "state": "WA",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401413792-big-horn",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-23T00:00:00",
+        "initial_state_time": "2024-07-23T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-23T00:00:00",
+          "2024-07-23T12:00:00",
+          "2024-07-24T00:00:00",
+          "2024-07-24T12:00:00",
+          "2024-07-25T00:00:00"
+        ],
+        "source_fire_id": "58254",
+        "start_point_distance_m": 601.4
+      },
+      "event": {
+        "discovery_date": "2024-07-22",
+        "fod_id": 401413822,
+        "fpa_unique_fire_id": "INF-2024-ORVAD-240159",
+        "latitude": 44.6209,
+        "longitude": -117.40077,
+        "name": "THOMPSON",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401413822-thompson",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-23T00:00:00",
+        "initial_state_time": "2024-07-23T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-23T00:00:00",
+          "2024-07-23T12:00:00",
+          "2024-07-24T00:00:00",
+          "2024-07-24T12:00:00",
+          "2024-07-25T00:00:00"
+        ],
+        "source_fire_id": "58253",
+        "start_point_distance_m": 1752.4
+      },
+      "event": {
+        "discovery_date": "2024-07-22",
+        "fod_id": 401413880,
+        "fpa_unique_fire_id": "INF-2024-ORVAD-240161",
+        "latitude": 44.725451,
+        "longitude": -117.092099,
+        "name": "COYOTE",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401413880-coyote",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-29T12:00:00",
+        "initial_state_time": "2024-07-29T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-29T12:00:00",
+          "2024-07-30T00:00:00",
+          "2024-07-30T12:00:00",
+          "2024-07-31T00:00:00",
+          "2024-07-31T12:00:00"
+        ],
+        "source_fire_id": "58526",
+        "start_point_distance_m": 0.0
+      },
+      "event": {
+        "discovery_date": "2024-07-29",
+        "fod_id": 401415169,
+        "fpa_unique_fire_id": "INF-2024-COARF-000683",
+        "latitude": 40.428533,
+        "longitude": -105.2487,
+        "name": "ALEXANDER MOUNTAIN",
+        "state": "CO",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401415169-alexander-mountain",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-30T00:00:00",
+        "initial_state_time": "2024-07-30T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-30T00:00:00",
+          "2024-07-30T12:00:00",
+          "2024-07-31T00:00:00",
+          "2024-07-31T12:00:00",
+          "2024-08-01T00:00:00"
+        ],
+        "source_fire_id": "58741",
+        "start_point_distance_m": 2462.6
+      },
+      "event": {
+        "discovery_date": "2024-07-29",
+        "fod_id": 401415287,
+        "fpa_unique_fire_id": "INF-2024-NVHTF-040163",
+        "latitude": 38.887,
+        "longitude": -115.443833,
+        "name": "BROOM CANYON",
+        "state": "NV",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401415287-broom-canyon",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-08-01T12:00:00",
+        "initial_state_time": "2024-08-01T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-08-01T12:00:00",
+          "2024-08-02T00:00:00",
+          "2024-08-02T12:00:00",
+          "2024-08-03T00:00:00",
+          "2024-08-03T12:00:00"
+        ],
+        "source_fire_id": "59432",
+        "start_point_distance_m": 1323.7
+      },
+      "event": {
+        "discovery_date": "2024-08-01",
+        "fod_id": 401415733,
+        "fpa_unique_fire_id": "INF-2024-COMRX-000086",
+        "latitude": 38.310467,
+        "longitude": -108.456283,
+        "name": "BUCKTAIL",
+        "state": "CO",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401415733-bucktail",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-08-04T00:00:00",
+        "initial_state_time": "2024-08-04T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-08-04T00:00:00",
+          "2024-08-04T12:00:00",
+          "2024-08-05T00:00:00",
+          "2024-08-05T12:00:00",
+          "2024-08-06T00:00:00"
+        ],
+        "source_fire_id": "59934",
+        "start_point_distance_m": 1237.1
+      },
+      "event": {
+        "discovery_date": "2024-08-03",
+        "fod_id": 401416060,
+        "fpa_unique_fire_id": "INF-2024-AZPHD-001108",
+        "latitude": 34.180743,
+        "longitude": -112.078335,
+        "name": "SKELETON",
+        "state": "AZ",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401416060-skeleton",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-08-05T00:00:00",
+        "initial_state_time": "2024-08-05T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-08-05T00:00:00",
+          "2024-08-05T12:00:00",
+          "2024-08-06T00:00:00",
+          "2024-08-06T12:00:00",
+          "2024-08-07T00:00:00"
+        ],
+        "source_fire_id": "60090",
+        "start_point_distance_m": 1820.4
+      },
+      "event": {
+        "discovery_date": "2024-08-04",
+        "fod_id": 401416373,
+        "fpa_unique_fire_id": "INF-2024-ORPRD-000604",
+        "latitude": 44.657306,
+        "longitude": -121.224369,
+        "name": "0604 ELK LANE",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401416373-0604-elk-lane",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-08-05T12:00:00",
+        "initial_state_time": "2024-08-06T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-08-06T00:00:00",
+          "2024-08-06T12:00:00",
+          "2024-08-07T00:00:00",
+          "2024-08-07T12:00:00",
+          "2024-08-08T00:00:00"
+        ],
+        "source_fire_id": "60230",
+        "start_point_distance_m": 2647.6
+      },
+      "event": {
+        "discovery_date": "2024-08-05",
+        "fod_id": 401416435,
+        "fpa_unique_fire_id": "INF-2024-ORWWF-000431",
+        "latitude": 44.8775,
+        "longitude": -117.254967,
+        "name": "TOWN GULCH",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401416435-town-gulch",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-08-06T00:00:00",
+        "initial_state_time": "2024-08-06T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-08-06T00:00:00",
+          "2024-08-06T12:00:00",
+          "2024-08-07T00:00:00",
+          "2024-08-07T12:00:00",
+          "2024-08-08T00:00:00"
+        ],
+        "source_fire_id": "60335",
+        "start_point_distance_m": 1144.6
+      },
+      "event": {
+        "discovery_date": "2024-08-05",
+        "fod_id": 401416625,
+        "fpa_unique_fire_id": "INF-2024-IDBOD-000917",
+        "latitude": 44.15945,
+        "longitude": -116.511238,
+        "name": "PADDOCK",
+        "state": "ID",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401416625-paddock",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-02T00:00:00",
+        "initial_state_time": "2024-09-02T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-02T00:00:00",
+          "2024-09-02T12:00:00",
+          "2024-09-03T00:00:00",
+          "2024-09-03T12:00:00",
+          "2024-09-04T00:00:00"
+        ],
+        "source_fire_id": "67262",
+        "start_point_distance_m": 1078.1
+      },
+      "event": {
+        "discovery_date": "2024-09-01",
+        "fod_id": 401421392,
+        "fpa_unique_fire_id": "INF-2024-AZTNF-001634",
+        "latitude": 33.235233,
+        "longitude": -111.126867,
+        "name": "WOOD",
+        "state": "AZ",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401421392-wood",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-02T12:00:00",
+        "initial_state_time": "2024-09-03T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-03T00:00:00",
+          "2024-09-03T12:00:00",
+          "2024-09-04T00:00:00",
+          "2024-09-04T12:00:00",
+          "2024-09-05T00:00:00"
+        ],
+        "source_fire_id": "67416",
+        "start_point_distance_m": 2177.7
+      },
+      "event": {
+        "discovery_date": "2024-09-02",
+        "fod_id": 401421403,
+        "fpa_unique_fire_id": "INF-2024-ORVAD-240271",
+        "latitude": 43.744205,
+        "longitude": -117.961611,
+        "name": "JONES",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401421403-jones",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-03T00:00:00",
+        "initial_state_time": "2024-09-03T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-03T00:00:00",
+          "2024-09-03T12:00:00",
+          "2024-09-04T00:00:00",
+          "2024-09-04T12:00:00",
+          "2024-09-05T00:00:00"
+        ],
+        "source_fire_id": "67477",
+        "start_point_distance_m": 1361.0
+      },
+      "event": {
+        "discovery_date": "2024-09-02",
+        "fod_id": 401421411,
+        "fpa_unique_fire_id": "INF-2024-IDBOD-005732",
+        "latitude": 44.486176,
+        "longitude": -117.188927,
+        "name": "MINERAL",
+        "state": "ID",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401421411-mineral",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-02T12:00:00",
+        "initial_state_time": "2024-09-03T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-03T00:00:00",
+          "2024-09-03T12:00:00",
+          "2024-09-04T00:00:00",
+          "2024-09-04T12:00:00",
+          "2024-09-05T00:00:00"
+        ],
+        "source_fire_id": "67422",
+        "start_point_distance_m": 2037.1
+      },
+      "event": {
+        "discovery_date": "2024-09-02",
+        "fod_id": 401421436,
+        "fpa_unique_fire_id": "INF-2024-ORPRD-000761",
+        "latitude": 44.240833,
+        "longitude": -119.559833,
+        "name": "RAIL RIDGE",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401421436-rail-ridge",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-03T00:00:00",
+        "initial_state_time": "2024-09-03T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-03T00:00:00",
+          "2024-09-03T12:00:00",
+          "2024-09-04T00:00:00",
+          "2024-09-04T12:00:00",
+          "2024-09-05T00:00:00"
+        ],
+        "source_fire_id": "67489",
+        "start_point_distance_m": 2262.0
+      },
+      "event": {
+        "discovery_date": "2024-09-02",
+        "fod_id": 401421528,
+        "fpa_unique_fire_id": "INF-2024-ORBUD-002587",
+        "latitude": 43.572833,
+        "longitude": -119.270133,
+        "name": "SAGE HEN",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401421528-sage-hen",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-03T00:00:00",
+        "initial_state_time": "2024-09-03T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-03T00:00:00",
+          "2024-09-03T12:00:00",
+          "2024-09-04T00:00:00",
+          "2024-09-04T12:00:00",
+          "2024-09-05T00:00:00"
+        ],
+        "source_fire_id": "67490",
+        "start_point_distance_m": 0.0
+      },
+      "event": {
+        "discovery_date": "2024-09-02",
+        "fod_id": 401421542,
+        "fpa_unique_fire_id": "INF-2024-IDBOD-001078",
+        "latitude": 43.08127,
+        "longitude": -115.197177,
+        "name": "BERRY",
+        "state": "ID",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401421542-berry",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-07T00:00:00",
+        "initial_state_time": "2024-09-07T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-07T12:00:00",
+          "2024-09-08T00:00:00",
+          "2024-09-08T12:00:00",
+          "2024-09-09T00:00:00",
+          "2024-09-09T12:00:00"
+        ],
+        "source_fire_id": "68410",
+        "start_point_distance_m": 2661.3
+      },
+      "event": {
+        "discovery_date": "2024-09-06",
+        "fod_id": 401422100,
+        "fpa_unique_fire_id": "INF-2024-ORDEF-000851",
+        "latitude": 43.637322,
+        "longitude": -120.972091,
+        "name": "FIRESTONE",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401422100-firestone",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-07T12:00:00",
+        "initial_state_time": "2024-09-07T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-07T12:00:00",
+          "2024-09-08T00:00:00",
+          "2024-09-08T12:00:00",
+          "2024-09-09T00:00:00",
+          "2024-09-09T12:00:00"
+        ],
+        "source_fire_id": "68593",
+        "start_point_distance_m": 2762.0
+      },
+      "event": {
+        "discovery_date": "2024-09-07",
+        "fod_id": 401422109,
+        "fpa_unique_fire_id": "INF-2024-ORFWF-240332",
+        "latitude": 42.976667,
+        "longitude": -121.293167,
+        "name": "BUCK CREEK",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401422109-buck-creek",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-08T00:00:00",
+        "initial_state_time": "2024-09-08T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-08T12:00:00",
+          "2024-09-09T00:00:00",
+          "2024-09-09T12:00:00",
+          "2024-09-10T00:00:00",
+          "2024-09-10T12:00:00"
+        ],
+        "source_fire_id": "68687",
+        "start_point_distance_m": 2069.4
+      },
+      "event": {
+        "discovery_date": "2024-09-07",
+        "fod_id": 401422166,
+        "fpa_unique_fire_id": "INF-2024-NVTMFX-031010",
+        "latitude": 39.305,
+        "longitude": -119.8275,
+        "name": "DAVIS",
+        "state": "NV",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401422166-davis",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-09T00:00:00",
+        "initial_state_time": "2024-09-09T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-09T00:00:00",
+          "2024-09-09T12:00:00",
+          "2024-09-10T00:00:00",
+          "2024-09-10T12:00:00",
+          "2024-09-11T00:00:00"
+        ],
+        "source_fire_id": "68934",
+        "start_point_distance_m": 1494.7
+      },
+      "event": {
+        "discovery_date": "2024-09-08",
+        "fod_id": 401422303,
+        "fpa_unique_fire_id": "INF-2024-CAANF-243334",
+        "latitude": 34.2305,
+        "longitude": -117.758,
+        "name": "BRIDGE",
+        "state": "CA",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401422303-bridge",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-09T00:00:00",
+        "initial_state_time": "2024-09-09T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-09T00:00:00",
+          "2024-09-09T12:00:00",
+          "2024-09-10T00:00:00",
+          "2024-09-10T12:00:00",
+          "2024-09-11T00:00:00"
+        ],
+        "source_fire_id": "68920",
+        "start_point_distance_m": 2655.2
+      },
+      "event": {
+        "discovery_date": "2024-09-08",
+        "fod_id": 401422420,
+        "fpa_unique_fire_id": "INF-2024-IDPAF-005791",
+        "latitude": 45.1215,
+        "longitude": -115.380667,
+        "name": "LOGAN",
+        "state": "ID",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401422420-logan",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-11T00:00:00",
+        "initial_state_time": "2024-09-11T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-11T00:00:00",
+          "2024-09-11T12:00:00",
+          "2024-09-12T00:00:00",
+          "2024-09-12T12:00:00",
+          "2024-09-13T00:00:00"
+        ],
+        "source_fire_id": "69886",
+        "start_point_distance_m": 1674.2
+      },
+      "event": {
+        "discovery_date": "2024-09-10",
+        "fod_id": 401422654,
+        "fpa_unique_fire_id": "INF-2024-AZTNF-001687",
+        "latitude": 33.43905,
+        "longitude": -111.441367,
+        "name": "SIPHON",
+        "state": "AZ",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401422654-siphon",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-10T12:00:00",
+        "initial_state_time": "2024-09-10T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-10T12:00:00",
+          "2024-09-11T00:00:00",
+          "2024-09-11T12:00:00",
+          "2024-09-12T00:00:00",
+          "2024-09-12T12:00:00"
+        ],
+        "source_fire_id": "69799",
+        "start_point_distance_m": 1627.3
+      },
+      "event": {
+        "discovery_date": "2024-09-10",
+        "fod_id": 401422688,
+        "fpa_unique_fire_id": "INF-2024-AZTNF-001688",
+        "latitude": 33.963917,
+        "longitude": -112.042139,
+        "name": "POINT",
+        "state": "AZ",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401422688-point",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-09-28T12:00:00",
+        "initial_state_time": "2024-09-28T12:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-09-28T12:00:00",
+          "2024-09-29T00:00:00",
+          "2024-09-29T12:00:00",
+          "2024-09-30T00:00:00",
+          "2024-09-30T12:00:00"
+        ],
+        "source_fire_id": "73437",
+        "start_point_distance_m": 902.6
+      },
+      "event": {
+        "discovery_date": "2024-09-28",
+        "fod_id": 401424721,
+        "fpa_unique_fire_id": "INF-2024-UTUWF-200810",
+        "latitude": 40.469467,
+        "longitude": -111.0757,
+        "name": "YELLOW LAKE",
+        "state": "UT",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401424721-yellow-lake",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-10-01T00:00:00",
+        "initial_state_time": "2024-10-01T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-10-01T00:00:00",
+          "2024-10-01T12:00:00",
+          "2024-10-02T00:00:00",
+          "2024-10-02T12:00:00",
+          "2024-10-03T00:00:00"
+        ],
+        "source_fire_id": "73936",
+        "start_point_distance_m": 2240.1
+      },
+      "event": {
+        "discovery_date": "2024-09-30",
+        "fod_id": 401425067,
+        "fpa_unique_fire_id": "INF-2024-IDSWS-001347",
+        "latitude": 42.7036,
+        "longitude": -116.69174,
+        "name": "ROSIE",
+        "state": "ID",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401425067-rosie",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-10-04T00:00:00",
+        "initial_state_time": "2024-10-04T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-10-04T00:00:00",
+          "2024-10-04T12:00:00",
+          "2024-10-05T00:00:00",
+          "2024-10-05T12:00:00",
+          "2024-10-06T00:00:00"
+        ],
+        "source_fire_id": "74967",
+        "start_point_distance_m": 2146.4
+      },
+      "event": {
+        "discovery_date": "2024-10-04",
+        "fod_id": 401425258,
+        "fpa_unique_fire_id": "INF-2024-IDSWS-001367",
+        "latitude": 43.561091,
+        "longitude": -116.054827,
+        "name": "VALLEY",
+        "state": "ID",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401425258-valley",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-12-15T00:00:00",
+        "initial_state_time": "2024-12-15T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-12-15T00:00:00",
+          "2024-12-15T12:00:00",
+          "2024-12-16T00:00:00",
+          "2024-12-16T12:00:00",
+          "2024-12-17T00:00:00"
+        ],
+        "source_fire_id": "96202",
+        "start_point_distance_m": 1175.5
+      },
+      "event": {
+        "discovery_date": "2024-12-14",
+        "fod_id": 401431777,
+        "fpa_unique_fire_id": "INF-2024-AZTNF-001989",
+        "latitude": 34.371,
+        "longitude": -111.059,
+        "name": "HORTON",
+        "state": "AZ",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401431777-horton",
+      "split": "test"
+    },
+    {
+      "evaluation_reference": {
+        "event_start_time": "2024-07-18T00:00:00",
+        "initial_state_time": "2024-07-19T00:00:00",
+        "observed_state_times_0_to_48h": [
+          "2024-07-19T00:00:00",
+          "2024-07-19T12:00:00",
+          "2024-07-20T00:00:00",
+          "2024-07-20T12:00:00",
+          "2024-07-21T00:00:00"
+        ],
+        "source_fire_id": "57205",
+        "start_point_distance_m": 2337.7
+      },
+      "event": {
+        "discovery_date": "2024-07-18",
+        "fod_id": 401530231,
+        "fpa_unique_fire_id": "ICS209_2024_18805417_MONKEY CREEK",
+        "latitude": 45.00875,
+        "longitude": -119.186367,
+        "name": "MONKEY CREEK",
+        "state": "OR",
+        "year": 2024
+      },
+      "scenario_id": "fpa-fod-401530231-monkey-creek",
+      "split": "test"
+    }
+  ],
+  "cohort_id": "fpa-fod-western-us-feds-test-2024-v1",
+  "created_utc": "2026-12-17T11:08:35.892485+00:00",
+  "crosswalk": {
+    "feds_layers_md5": {
+      "fireline": "24eeea4f3f781bb848ce2330484b9b99",
+      "perimeter": "d5508cd4b7c6ef7e839e62d1d1e990e6"
+    },
+    "feds_start_date_window_days": {
+      "after": 2,
+      "before": 1
+    },
+    "matching_rule": "One unique FEDS fire whose t_st date is within -1/+2 days of the FPA-FOD discovery date and whose perimeter lies within the fixed 3 km radius during the first 24 hours after t_st. Each retained episode has five consecutive 12-hour FEDS states from its initial observed state through +48 hours.",
+    "spatial_search_radius_m": 3000.0
+  },
+  "deduplication": {
+    "excluded_records": [],
+    "rule": "ADR-030 section 6: one record per FEDS fire (fireID and start time); when several FPA-FOD records join the same FEDS fire, keep the one with the lowest fod_id."
+  },
+  "information_boundary": {
+    "agent_inputs": [
+      "initial FEDS perimeter and active-front state",
+      "LANDFIRE LF2023 fuel and LF2020 terrain for the episode map",
+      "declared weather inputs",
+      "standardized resource budget and current simulator state"
+    ],
+    "evaluation_only": [
+      "future FEDS state timestamps and geometries",
+      "FPA-FOD discovery point and metadata"
+    ],
+    "excluded_from_policy": [
+      "reported final area",
+      "MTBS identifier and final perimeter",
+      "FLE post-hoc outcome",
+      "LANDFIRE LF2024 (it would likely contain the 2024 fires: leakage)"
+    ]
+  },
+  "limitations": [
+    "The FPA-FOD discovery point is an incident reference point with unknown case-specific positional uncertainty, not a verified ignition coordinate.",
+    "The candidate frame is restricted to screened >=5,000-acre incidents in ten western states and is not a representative national sample.",
+    "FEDS perimeters are satellite-derived 375 m observations and are noisy references, not ground-truth fire boundaries.",
+    "Fuel is LANDFIRE LF2023 (pre-event for 2024), a different release from TRAIN (LF2016) and VALIDATION (LF2022)."
+  ],
+  "replication_gate": {
+    "passes": true,
+    "report": "reports/real-fire-data/test2024-replication-2023-v1.json"
+  },
+  "schema_version": "fpa-feds-episode-manifest/1.0",
+  "test_cases_loaded": true,
+  "test_plan_sha256": "843e73ecbbf2e11b6ed0142859274340038fc76bd0157f764836664bc9bdcd64"
+}

@@ -1,0 +1,2138 @@
+{
+  "adr": "ADR-085",
+  "cases": 40,
+  "created_utc": "2026-12-17T11:08:35.892485+00:00",
+  "duplicates_excluded": 0,
+  "feds_status_by_record": {
+    "fpa-fod-401396862-range-135": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401401509-little-yamsay": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401402772-wolf": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401404036-spruce-creek": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401404229-blue-2": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401404306-roberts": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401404363-wildcat": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401405588-corral": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401405701-adams": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401406149-bowden": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401407114-beam-road": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401407119-post": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401407393-salt": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401408778-little-valley": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401408819-soldier": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401408874-coonskin": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401409786-fisher": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401410600-lake": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401410966-wilder": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401410982-deer-springs": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401411169-mm97-i84": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411292-larch-creek": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411293-horse-gulch": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411414-falls": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411555-cow-valley": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411653-freeman": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411758-mcghee": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411812-black": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411864-hurricane": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411891-white": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401411996-mary": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401412417-hill": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401412431-cougar-creek": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401412670-durkee": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401412777-jack-canyon-mutual-aid": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401412850-swawilla-i": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401413310-romero": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401413405-fuller-lake": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401413620-courtrock": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401413757-0501-crazy-creek": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401413769-telephone": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401413792-big-horn": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401413822-thompson": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401413880-coyote": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401414003-retreat": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414116-stockade-canyon": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414120-borel": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414128-sugar": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414148-park": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414267-hole-in-the-ground": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414277-limepoint": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414374-sand": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414658-grouse": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414668-sand-stone": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414762-summit": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401414924-brushy": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401415169-alexander-mountain": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401415212-lower-granite": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401415287-broom-canyon": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401415733-bucktail": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401416060-skeleton": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401416327-bartlett": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401416373-0604-elk-lane": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401416435-town-gulch": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401416470-porcupine": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401416522-jump": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401416564-basin": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401416591-warner-peak": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401416625-paddock": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401417248-boise": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401417643-square-lake": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401418717-0672-rv": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401420006-range-77": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401420407-otr-134": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401420979-west": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421390-shoe-fly": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421392-wood": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401421396-wiley-flat": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421399-oak-canyon": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421401-syrup": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421403-jones": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401421411-mineral": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401421436-rail-ridge": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401421481-red-rock": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421528-sage-hen": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401421542-berry": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401421556-lava": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421770-commissary": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401421943-line": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401422058-service": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401422098-flat-top": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401422100-firestone": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401422109-buck-creek": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401422166-davis": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401422244-little-lava": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401422254-table": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401422303-bridge": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401422420-logan": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401422604-dry-creek": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401422654-siphon": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401422688-point": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401424721-yellow-lake": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401425067-rosie": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401425258-valley": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401425511-castle-ridge": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401431777-horton": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    },
+    "fpa-fod-401530227-snake": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401530228-boneyard": {
+      "candidate_count": 0,
+      "status": "no_candidate"
+    },
+    "fpa-fod-401530231-monkey-creek": {
+      "candidate_count": 1,
+      "status": "unique_spatiotemporal_candidate"
+    }
+  },
+  "full_48h": 40,
+  "kept_scenario_ids": [
+    "fpa-fod-401401509-little-yamsay",
+    "fpa-fod-401404363-wildcat",
+    "fpa-fod-401407393-salt",
+    "fpa-fod-401408778-little-valley",
+    "fpa-fod-401410600-lake",
+    "fpa-fod-401410966-wilder",
+    "fpa-fod-401410982-deer-springs",
+    "fpa-fod-401412431-cougar-creek",
+    "fpa-fod-401412670-durkee",
+    "fpa-fod-401412777-jack-canyon-mutual-aid",
+    "fpa-fod-401413310-romero",
+    "fpa-fod-401413620-courtrock",
+    "fpa-fod-401413792-big-horn",
+    "fpa-fod-401413822-thompson",
+    "fpa-fod-401413880-coyote",
+    "fpa-fod-401415169-alexander-mountain",
+    "fpa-fod-401415287-broom-canyon",
+    "fpa-fod-401415733-bucktail",
+    "fpa-fod-401416060-skeleton",
+    "fpa-fod-401416373-0604-elk-lane",
+    "fpa-fod-401416435-town-gulch",
+    "fpa-fod-401416625-paddock",
+    "fpa-fod-401421392-wood",
+    "fpa-fod-401421403-jones",
+    "fpa-fod-401421411-mineral",
+    "fpa-fod-401421436-rail-ridge",
+    "fpa-fod-401421528-sage-hen",
+    "fpa-fod-401421542-berry",
+    "fpa-fod-401422100-firestone",
+    "fpa-fod-401422109-buck-creek",
+    "fpa-fod-401422166-davis",
+    "fpa-fod-401422303-bridge",
+    "fpa-fod-401422420-logan",
+    "fpa-fod-401422654-siphon",
+    "fpa-fod-401422688-point",
+    "fpa-fod-401424721-yellow-lake",
+    "fpa-fod-401425067-rosie",
+    "fpa-fod-401425258-valley",
+    "fpa-fod-401431777-horton",
+    "fpa-fod-401530231-monkey-creek"
+  ],
+  "manifest_sha256": "1aa371fb2e7dc45135d303563656bffc4614a6d201a04e1f30cc97cbab48396d",
+  "replication": {
+    "created_utc": "2026-12-17T10:50:58.044236+00:00",
+    "passes": true
+  },
+  "schema_version": "test2024-cohort-build/1.0",
+  "screen": [
+    {
+      "discovery_date": "2024-02-29",
+      "discovery_time_hhmm": "1200",
+      "fod_id": 401396862,
+      "fpa_unique_fire_id": "INF-2024-COFCQ-000195",
+      "latitude": 38.6125,
+      "longitude": -104.7911111,
+      "mtbs_id_reference_only": "CO3861310479120240229",
+      "name": "RANGE 135",
+      "reported_final_area_acres_reference_only": 7000.0,
+      "scenario_id": "fpa-fod-401396862-range-135",
+      "split": "test",
+      "state": "CO",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-04-20",
+      "discovery_time_hhmm": "1718",
+      "fod_id": 401401509,
+      "fpa_unique_fire_id": "INF-2024-ORFWF-240107",
+      "latitude": 43.023367,
+      "longitude": -121.4422,
+      "mtbs_id_reference_only": "OR4302312144220240421",
+      "name": "LITTLE YAMSAY",
+      "reported_final_area_acres_reference_only": 6340.0,
+      "scenario_id": "fpa-fod-401401509-little-yamsay",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-04-29",
+      "discovery_time_hhmm": "0940",
+      "fod_id": 401402772,
+      "fpa_unique_fire_id": "INF-2024-AZCOF-000176",
+      "latitude": 34.578963,
+      "longitude": -111.35223,
+      "mtbs_id_reference_only": "AZ3457911135220240429",
+      "name": "WOLF",
+      "reported_final_area_acres_reference_only": 9896.0,
+      "scenario_id": "fpa-fod-401402772-wolf",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-05-14",
+      "discovery_time_hhmm": "1628",
+      "fod_id": 401404036,
+      "fpa_unique_fire_id": "INF-2024-COSJF-000178",
+      "latitude": 37.52295,
+      "longitude": -108.301383,
+      "mtbs_id_reference_only": "CO3752310830120240514",
+      "name": "SPRUCE CREEK",
+      "reported_final_area_acres_reference_only": 5699.0,
+      "scenario_id": "fpa-fod-401404036-spruce-creek",
+      "split": "test",
+      "state": "CO",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-05-16",
+      "discovery_time_hhmm": "1430",
+      "fod_id": 401404229,
+      "fpa_unique_fire_id": "INF-2024-NMLNF-000227",
+      "latitude": 33.428611,
+      "longitude": -105.798611,
+      "mtbs_id_reference_only": "NM3342810580020240516",
+      "name": "BLUE 2",
+      "reported_final_area_acres_reference_only": 7532.0,
+      "scenario_id": "fpa-fod-401404229-blue-2",
+      "split": "test",
+      "state": "NM",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-05-17",
+      "discovery_time_hhmm": "1332",
+      "fod_id": 401404306,
+      "fpa_unique_fire_id": "INF-2024-CASLU-007568",
+      "latitude": 35.829559,
+      "longitude": -120.811491,
+      "mtbs_id_reference_only": "CA3583012081120240517",
+      "name": "ROBERTS",
+      "reported_final_area_acres_reference_only": 7030.25,
+      "scenario_id": "fpa-fod-401404306-roberts",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-05-18",
+      "discovery_time_hhmm": "0921",
+      "fod_id": 401404363,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-000559",
+      "latitude": 33.82421041,
+      "longitude": -111.7863993,
+      "mtbs_id_reference_only": "AZ3382111178820240518",
+      "name": "WILDCAT",
+      "reported_final_area_acres_reference_only": 14402.0,
+      "scenario_id": "fpa-fod-401404363-wildcat",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-01",
+      "discovery_time_hhmm": "1438",
+      "fod_id": 401405588,
+      "fpa_unique_fire_id": "INF-2024-CASCU-004068",
+      "latitude": 37.6485,
+      "longitude": -121.519528,
+      "mtbs_id_reference_only": "CA3764912152020240601",
+      "name": "CORRAL",
+      "reported_final_area_acres_reference_only": 14168.0,
+      "scenario_id": "fpa-fod-401405588-corral",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-02",
+      "discovery_time_hhmm": "1707",
+      "fod_id": 401405701,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-000722",
+      "latitude": 33.656083,
+      "longitude": -111.612083,
+      "mtbs_id_reference_only": "AZ3365611161220240603",
+      "name": "ADAMS",
+      "reported_final_area_acres_reference_only": 5029.0,
+      "scenario_id": "fpa-fod-401405701-adams",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-06",
+      "discovery_time_hhmm": "1420",
+      "fod_id": 401406149,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240056",
+      "latitude": 42.565027,
+      "longitude": -117.711754,
+      "mtbs_id_reference_only": "OR4256511771220240606",
+      "name": "BOWDEN",
+      "reported_final_area_acres_reference_only": 5719.7,
+      "scenario_id": "fpa-fod-401406149-bowden",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-15",
+      "discovery_time_hhmm": "1222",
+      "fod_id": 401407114,
+      "fpa_unique_fire_id": "INF-2024-WASPD-000205",
+      "latitude": 46.45375,
+      "longitude": -120.15975,
+      "mtbs_id_reference_only": "WA4645412016020240615",
+      "name": "BEAM ROAD",
+      "reported_final_area_acres_reference_only": 8542.0,
+      "scenario_id": "fpa-fod-401407114-beam-road",
+      "split": "test",
+      "state": "WA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-15",
+      "discovery_time_hhmm": "1347",
+      "fod_id": 401407119,
+      "fpa_unique_fire_id": "INF-2024-CALAC-205253",
+      "latitude": 34.80285,
+      "longitude": -118.8776,
+      "mtbs_id_reference_only": "CA3480311887820240615",
+      "name": "POST",
+      "reported_final_area_acres_reference_only": 15563.0,
+      "scenario_id": "fpa-fod-401407119-post",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-17",
+      "discovery_time_hhmm": "1420",
+      "fod_id": 401407393,
+      "fpa_unique_fire_id": "INF-2024-NMMEA-000385",
+      "latitude": 33.24295,
+      "longitude": -105.70833,
+      "mtbs_id_reference_only": "NM3324310570820240617",
+      "name": "SALT",
+      "reported_final_area_acres_reference_only": 7939.0,
+      "scenario_id": "fpa-fod-401407393-salt",
+      "split": "test",
+      "state": "NM",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-26",
+      "discovery_time_hhmm": "1242",
+      "fod_id": 401408778,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240091",
+      "latitude": 43.8598,
+      "longitude": -117.501583,
+      "mtbs_id_reference_only": "OR4386011750220240626",
+      "name": "LITTLE VALLEY",
+      "reported_final_area_acres_reference_only": 17900.81,
+      "scenario_id": "fpa-fod-401408778-little-valley",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-26",
+      "discovery_time_hhmm": "1539",
+      "fod_id": 401408819,
+      "fpa_unique_fire_id": "INF-2024-IDTFD-000130",
+      "latitude": 42.63226656,
+      "longitude": -115.4649601,
+      "mtbs_id_reference_only": "ID4263211546520240626",
+      "name": "SOLDIER",
+      "reported_final_area_acres_reference_only": 5312.58,
+      "scenario_id": "fpa-fod-401408819-soldier",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-06-26",
+      "discovery_time_hhmm": "1956",
+      "fod_id": 401408874,
+      "fpa_unique_fire_id": "INF-2024-IDTFD-000131",
+      "latitude": 42.508217,
+      "longitude": -115.102345,
+      "mtbs_id_reference_only": "ID4250811510220240627",
+      "name": "COONSKIN",
+      "reported_final_area_acres_reference_only": 13074.0,
+      "scenario_id": "fpa-fod-401408874-coonskin",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-01",
+      "discovery_time_hhmm": "1825",
+      "fod_id": 401409786,
+      "fpa_unique_fire_id": "INF-2024-NMCIF-000275",
+      "latitude": 33.873917,
+      "longitude": -107.553283,
+      "mtbs_id_reference_only": "NM3387410755320240702",
+      "name": "FISHER",
+      "reported_final_area_acres_reference_only": 8130.0,
+      "scenario_id": "fpa-fod-401409786-fisher",
+      "split": "test",
+      "state": "NM",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-05",
+      "discovery_time_hhmm": "1548",
+      "fod_id": 401410600,
+      "fpa_unique_fire_id": "INF-2024-CALPF-001542",
+      "latitude": 34.786833,
+      "longitude": -120.052,
+      "mtbs_id_reference_only": "CA3478712005220240705",
+      "name": "LAKE",
+      "reported_final_area_acres_reference_only": 38664.0,
+      "scenario_id": "fpa-fod-401410600-lake",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-07",
+      "discovery_time_hhmm": "1123",
+      "fod_id": 401410966,
+      "fpa_unique_fire_id": "INF-2024-NVWID-020325",
+      "latitude": 41.900833,
+      "longitude": -118.5513,
+      "mtbs_id_reference_only": "NV4190111855220240707",
+      "name": "WILDER",
+      "reported_final_area_acres_reference_only": 17277.76,
+      "scenario_id": "fpa-fod-401410966-wilder",
+      "split": "test",
+      "state": "NV",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-07",
+      "discovery_time_hhmm": "1302",
+      "fod_id": 401410982,
+      "fpa_unique_fire_id": "INF-2024-UTCPD-000347",
+      "latitude": 37.298259,
+      "longitude": -112.305237,
+      "mtbs_id_reference_only": "UT3729811230520240707",
+      "name": "DEER SPRINGS",
+      "reported_final_area_acres_reference_only": 11765.77,
+      "scenario_id": "fpa-fod-401410982-deer-springs",
+      "split": "test",
+      "state": "UT",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-08",
+      "discovery_time_hhmm": "1520",
+      "fod_id": 401411169,
+      "fpa_unique_fire_id": "INF-2024-IDBOD-000534",
+      "latitude": 43.12447,
+      "longitude": -115.650462,
+      "mtbs_id_reference_only": "ID4312411565020240708",
+      "name": "MM97 I84",
+      "reported_final_area_acres_reference_only": 6332.9,
+      "scenario_id": "fpa-fod-401411169-mm97-i84",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-09",
+      "discovery_time_hhmm": "1232",
+      "fod_id": 401411292,
+      "fpa_unique_fire_id": "INF-2024-OR954S-000514",
+      "latitude": 45.364333,
+      "longitude": -121.244667,
+      "mtbs_id_reference_only": "OR4536412124520240709",
+      "name": "LARCH CREEK",
+      "reported_final_area_acres_reference_only": 18286.0,
+      "scenario_id": "fpa-fod-401411292-larch-creek",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-09",
+      "discovery_time_hhmm": "1332",
+      "fod_id": 401411293,
+      "fpa_unique_fire_id": "INF-2024-MTHLF-000367",
+      "latitude": 46.6887,
+      "longitude": -111.696133,
+      "mtbs_id_reference_only": "MT4668911169620240709",
+      "name": "HORSE GULCH",
+      "reported_final_area_acres_reference_only": 15166.97,
+      "scenario_id": "fpa-fod-401411293-horse-gulch",
+      "split": "test",
+      "state": "MT",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-10",
+      "discovery_time_hhmm": "0755",
+      "fod_id": 401411414,
+      "fpa_unique_fire_id": "INF-2024-ORMAF-002502",
+      "latitude": 43.84600214,
+      "longitude": -119.4084973,
+      "mtbs_id_reference_only": "OR4385311942720240710",
+      "name": "FALLS",
+      "reported_final_area_acres_reference_only": 151683.12,
+      "scenario_id": "fpa-fod-401411414-falls",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-11",
+      "discovery_time_hhmm": "0710",
+      "fod_id": 401411555,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240129",
+      "latitude": 44.35675,
+      "longitude": -117.75875,
+      "mtbs_id_reference_only": "OR4435711775920240711",
+      "name": "COW VALLEY",
+      "reported_final_area_acres_reference_only": 133489.62,
+      "scenario_id": "fpa-fod-401411555-cow-valley",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-11",
+      "discovery_time_hhmm": "1710",
+      "fod_id": 401411653,
+      "fpa_unique_fire_id": "INF-2024-AZA3S-241152",
+      "latitude": 32.790444,
+      "longitude": -110.926111,
+      "mtbs_id_reference_only": "AZ3279011092620240712",
+      "name": "FREEMAN",
+      "reported_final_area_acres_reference_only": 32568.0,
+      "scenario_id": "fpa-fod-401411653-freeman",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-12",
+      "discovery_time_hhmm": "1321",
+      "fod_id": 401411758,
+      "fpa_unique_fire_id": "INF-2024-MTLG29-000245",
+      "latitude": 45.26895,
+      "longitude": -106.534383,
+      "mtbs_id_reference_only": "MT4526910653420240712",
+      "name": "MCGHEE",
+      "reported_final_area_acres_reference_only": 19223.1,
+      "scenario_id": "fpa-fod-401411758-mcghee",
+      "split": "test",
+      "state": "MT",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-11",
+      "discovery_time_hhmm": "2123",
+      "fod_id": 401411812,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001130",
+      "latitude": 33.606167,
+      "longitude": -111.138333,
+      "mtbs_id_reference_only": "AZ3360611113820240712",
+      "name": "BLACK",
+      "reported_final_area_acres_reference_only": 11162.0,
+      "scenario_id": "fpa-fod-401411812-black",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-13",
+      "discovery_time_hhmm": "0728",
+      "fod_id": 401411864,
+      "fpa_unique_fire_id": "INF-2024-CACND-001236",
+      "latitude": 35.199333,
+      "longitude": -119.695667,
+      "mtbs_id_reference_only": "CA3519911969620240713",
+      "name": "HURRICANE",
+      "reported_final_area_acres_reference_only": 13279.4,
+      "scenario_id": "fpa-fod-401411864-hurricane",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-13",
+      "discovery_time_hhmm": "1109",
+      "fod_id": 401411891,
+      "fpa_unique_fire_id": "INF-2024-CAKRN-031252",
+      "latitude": 34.96418044,
+      "longitude": -118.5156534,
+      "mtbs_id_reference_only": "CA3496211851520240713",
+      "name": "WHITE",
+      "reported_final_area_acres_reference_only": 5563.0,
+      "scenario_id": "fpa-fod-401411891-white",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-13",
+      "discovery_time_hhmm": "1747",
+      "fod_id": 401411996,
+      "fpa_unique_fire_id": "INF-2024-IDBOD-000580",
+      "latitude": 42.223531,
+      "longitude": -116.009422,
+      "mtbs_id_reference_only": "ID4222411600920240713",
+      "name": "MARY",
+      "reported_final_area_acres_reference_only": 6226.6,
+      "scenario_id": "fpa-fod-401411996-mary",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-15",
+      "discovery_time_hhmm": "1740",
+      "fod_id": 401412417,
+      "fpa_unique_fire_id": "INF-2024-CASRF-000586",
+      "latitude": 40.7655,
+      "longitude": -123.6425,
+      "mtbs_id_reference_only": "CA4076612364320240716",
+      "name": "HILL",
+      "reported_final_area_acres_reference_only": 7224.0,
+      "scenario_id": "fpa-fod-401412417-hill",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-15",
+      "discovery_time_hhmm": "1830",
+      "fod_id": 401412431,
+      "fpa_unique_fire_id": "INF-2024-WASES-020209",
+      "latitude": 46.03007,
+      "longitude": -117.32747,
+      "mtbs_id_reference_only": "WA4603911731820240716",
+      "name": "COUGAR CREEK",
+      "reported_final_area_acres_reference_only": 24091.0,
+      "scenario_id": "fpa-fod-401412431-cougar-creek",
+      "split": "test",
+      "state": "WA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-17",
+      "discovery_time_hhmm": "0857",
+      "fod_id": 401412670,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240141",
+      "latitude": 44.547644,
+      "longitude": -117.477149,
+      "mtbs_id_reference_only": "OR4454811747720240717",
+      "name": "DURKEE",
+      "reported_final_area_acres_reference_only": 294265.56,
+      "scenario_id": "fpa-fod-401412670-durkee",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-17",
+      "discovery_time_hhmm": "1448",
+      "fod_id": 401412777,
+      "fpa_unique_fire_id": "INF-2024-OR973S-000224",
+      "latitude": 45.452117,
+      "longitude": -118.925467,
+      "mtbs_id_reference_only": "OR4545211892520240717",
+      "name": "JACK CANYON MUTUAL AID",
+      "reported_final_area_acres_reference_only": 19000.0,
+      "scenario_id": "fpa-fod-401412777-jack-canyon-mutual-aid",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-17",
+      "discovery_time_hhmm": "2130",
+      "fod_id": 401412850,
+      "fpa_unique_fire_id": "INF-2024-WACOA-240089",
+      "latitude": 47.945833,
+      "longitude": -118.778334,
+      "mtbs_id_reference_only": "WA4794611877820240718",
+      "name": "SWAWILLA I",
+      "reported_final_area_acres_reference_only": 53723.0,
+      "scenario_id": "fpa-fod-401412850-swawilla-i",
+      "split": "test",
+      "state": "WA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-19",
+      "discovery_time_hhmm": "1836",
+      "fod_id": 401413310,
+      "fpa_unique_fire_id": "INF-2024-AZA3S-241249",
+      "latitude": 32.871171,
+      "longitude": -110.973213,
+      "mtbs_id_reference_only": "AZ3287111097320240720",
+      "name": "ROMERO",
+      "reported_final_area_acres_reference_only": 7392.0,
+      "scenario_id": "fpa-fod-401413310-romero",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-17",
+      "discovery_time_hhmm": "0706",
+      "fod_id": 401413405,
+      "fpa_unique_fire_id": "INF-2024-ORUPF-240232",
+      "latitude": 43.40071,
+      "longitude": -122.480247,
+      "mtbs_id_reference_only": "OR4340112248020240717",
+      "name": "FULLER LAKE",
+      "reported_final_area_acres_reference_only": 6378.0,
+      "scenario_id": "fpa-fod-401413405-fuller-lake",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-21",
+      "discovery_time_hhmm": "1454",
+      "fod_id": 401413620,
+      "fpa_unique_fire_id": "INF-2024-OR953S-024122",
+      "latitude": 44.726833,
+      "longitude": -119.381111,
+      "mtbs_id_reference_only": "OR4472711938120240721",
+      "name": "COURTROCK",
+      "reported_final_area_acres_reference_only": 20019.0,
+      "scenario_id": "fpa-fod-401413620-courtrock",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-22",
+      "discovery_time_hhmm": "1107",
+      "fod_id": 401413757,
+      "fpa_unique_fire_id": "INF-2024-OROCF-000501",
+      "latitude": 44.357962,
+      "longitude": -120.030697,
+      "mtbs_id_reference_only": "OR4435812003120240722",
+      "name": "0501 CRAZY CREEK",
+      "reported_final_area_acres_reference_only": 86963.12,
+      "scenario_id": "fpa-fod-401413757-0501-crazy-creek",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-22",
+      "discovery_time_hhmm": "1219",
+      "fod_id": 401413769,
+      "fpa_unique_fire_id": "INF-2024-ORMAF-002523",
+      "latitude": 43.757717,
+      "longitude": -118.8617,
+      "mtbs_id_reference_only": "OR4375811886220240722",
+      "name": "TELEPHONE",
+      "reported_final_area_acres_reference_only": 54005.0,
+      "scenario_id": "fpa-fod-401413769-telephone",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-22",
+      "discovery_time_hhmm": "1307",
+      "fod_id": 401413792,
+      "fpa_unique_fire_id": "INF-2024-WAWFS-000470",
+      "latitude": 45.90395,
+      "longitude": -120.239,
+      "mtbs_id_reference_only": "WA4590412023920240722",
+      "name": "BIG HORN",
+      "reported_final_area_acres_reference_only": 51569.0,
+      "scenario_id": "fpa-fod-401413792-big-horn",
+      "split": "test",
+      "state": "WA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-22",
+      "discovery_time_hhmm": "1702",
+      "fod_id": 401413822,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240159",
+      "latitude": 44.6209,
+      "longitude": -117.40077,
+      "mtbs_id_reference_only": "OR4462111740120240723",
+      "name": "THOMPSON",
+      "reported_final_area_acres_reference_only": 31557.42,
+      "scenario_id": "fpa-fod-401413822-thompson",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-22",
+      "discovery_time_hhmm": "2317",
+      "fod_id": 401413880,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240161",
+      "latitude": 44.725451,
+      "longitude": -117.092099,
+      "mtbs_id_reference_only": "OR4472511709220240723",
+      "name": "COYOTE",
+      "reported_final_area_acres_reference_only": 22179.64,
+      "scenario_id": "fpa-fod-401413880-coyote",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-23",
+      "discovery_time_hhmm": "1546",
+      "fod_id": 401414003,
+      "fpa_unique_fire_id": "INF-2024-WASES-000477",
+      "latitude": 46.67187993,
+      "longitude": -120.9921575,
+      "mtbs_id_reference_only": "WA4667112099220240723",
+      "name": "RETREAT",
+      "reported_final_area_acres_reference_only": 45601.0,
+      "scenario_id": "fpa-fod-401414003-retreat",
+      "split": "test",
+      "state": "WA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-23",
+      "discovery_time_hhmm": "1915",
+      "fod_id": 401414116,
+      "fpa_unique_fire_id": "INF-2024-NVWID-020419",
+      "latitude": 40.778017,
+      "longitude": -119.7385,
+      "mtbs_id_reference_only": "NV4077811973920240724",
+      "name": "STOCKADE CANYON",
+      "reported_final_area_acres_reference_only": 18168.59,
+      "scenario_id": "fpa-fod-401414116-stockade-canyon",
+      "split": "test",
+      "state": "NV",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-24",
+      "discovery_time_hhmm": "1259",
+      "fod_id": 401414120,
+      "fpa_unique_fire_id": "INF-2024-CASQF-001362",
+      "latitude": 35.515133,
+      "longitude": -118.6837,
+      "mtbs_id_reference_only": "CA3551511868420240724",
+      "name": "BOREL",
+      "reported_final_area_acres_reference_only": 59288.0,
+      "scenario_id": "fpa-fod-401414120-borel",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-24",
+      "discovery_time_hhmm": "1407",
+      "fod_id": 401414128,
+      "fpa_unique_fire_id": "INF-2024-IDSWS-000668",
+      "latitude": 42.608949,
+      "longitude": -115.91045,
+      "mtbs_id_reference_only": "ID4260911591020240724",
+      "name": "SUGAR",
+      "reported_final_area_acres_reference_only": 13733.8,
+      "scenario_id": "fpa-fod-401414128-sugar",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-24",
+      "discovery_time_hhmm": "1452",
+      "fod_id": 401414148,
+      "fpa_unique_fire_id": "INF-2024-CABTU-013761",
+      "latitude": 39.818579,
+      "longitude": -121.802601,
+      "mtbs_id_reference_only": "CA3981912180320240724",
+      "name": "PARK",
+      "reported_final_area_acres_reference_only": 429603.0,
+      "scenario_id": "fpa-fod-401414148-park",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-24",
+      "discovery_time_hhmm": "1918",
+      "fod_id": 401414267,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240183",
+      "latitude": 43.197097,
+      "longitude": -117.609275,
+      "mtbs_id_reference_only": "OR4319711760920240725",
+      "name": "HOLE IN THE GROUND",
+      "reported_final_area_acres_reference_only": 98977.8,
+      "scenario_id": "fpa-fod-401414267-hole-in-the-ground",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-24",
+      "discovery_time_hhmm": "1821",
+      "fod_id": 401414277,
+      "fpa_unique_fire_id": "INF-2024-IDPAF-005464",
+      "latitude": 45.0755,
+      "longitude": -116.751,
+      "mtbs_id_reference_only": "ID4507611675120240725",
+      "name": "LIMEPOINT",
+      "reported_final_area_acres_reference_only": 33084.0,
+      "scenario_id": "fpa-fod-401414277-limepoint",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-24",
+      "discovery_time_hhmm": "2253",
+      "fod_id": 401414374,
+      "fpa_unique_fire_id": "INF-2024-ORMAF-002541",
+      "latitude": 44.039918,
+      "longitude": -119.286715,
+      "mtbs_id_reference_only": "OR4404011928720240725",
+      "name": "SAND",
+      "reported_final_area_acres_reference_only": 7577.74,
+      "scenario_id": "fpa-fod-401414374-sand",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-25",
+      "discovery_time_hhmm": "1710",
+      "fod_id": 401414658,
+      "fpa_unique_fire_id": "INF-2024-MTBDF-246327",
+      "latitude": 45.690333,
+      "longitude": -113.111167,
+      "mtbs_id_reference_only": "MT4569011311120240725",
+      "name": "GROUSE",
+      "reported_final_area_acres_reference_only": 6273.49,
+      "scenario_id": "fpa-fod-401414658-grouse",
+      "split": "test",
+      "state": "MT",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-25",
+      "discovery_time_hhmm": "1804",
+      "fod_id": 401414668,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001300",
+      "latitude": 33.75945,
+      "longitude": -111.594967,
+      "mtbs_id_reference_only": "AZ3375911159520240726",
+      "name": "SAND STONE",
+      "reported_final_area_acres_reference_only": 27390.0,
+      "scenario_id": "fpa-fod-401414668-sand-stone",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-26",
+      "discovery_time_hhmm": "1549",
+      "fod_id": 401414762,
+      "fpa_unique_fire_id": "INF-2024-AZSCA-001314",
+      "latitude": 33.433139,
+      "longitude": -110.260556,
+      "mtbs_id_reference_only": "AZ3343311026120240726",
+      "name": "SUMMIT",
+      "reported_final_area_acres_reference_only": 5909.0,
+      "scenario_id": "fpa-fod-401414762-summit",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-27",
+      "discovery_time_hhmm": "1629",
+      "fod_id": 401414924,
+      "fpa_unique_fire_id": "INF-2024-AZSCA-001335",
+      "latitude": 33.380472,
+      "longitude": -110.318194,
+      "mtbs_id_reference_only": "AZ3338011031820240727",
+      "name": "BRUSHY",
+      "reported_final_area_acres_reference_only": 8290.0,
+      "scenario_id": "fpa-fod-401414924-brushy",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-29",
+      "discovery_time_hhmm": "1100",
+      "fod_id": 401415169,
+      "fpa_unique_fire_id": "INF-2024-COARF-000683",
+      "latitude": 40.428533,
+      "longitude": -105.2487,
+      "mtbs_id_reference_only": "CO4042910524920240729",
+      "name": "ALEXANDER MOUNTAIN",
+      "reported_final_area_acres_reference_only": 9668.0,
+      "scenario_id": "fpa-fod-401415169-alexander-mountain",
+      "split": "test",
+      "state": "CO",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-29",
+      "discovery_time_hhmm": "1239",
+      "fod_id": 401415212,
+      "fpa_unique_fire_id": "INF-2024-WAWFS-001655",
+      "latitude": 46.567746,
+      "longitude": -117.54588,
+      "mtbs_id_reference_only": "WA4656811754620240729",
+      "name": "LOWER GRANITE",
+      "reported_final_area_acres_reference_only": 13445.0,
+      "scenario_id": "fpa-fod-401415212-lower-granite",
+      "split": "test",
+      "state": "WA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-29",
+      "discovery_time_hhmm": "2000",
+      "fod_id": 401415287,
+      "fpa_unique_fire_id": "INF-2024-NVHTF-040163",
+      "latitude": 38.887,
+      "longitude": -115.443833,
+      "mtbs_id_reference_only": "NV3888711544420240730",
+      "name": "BROOM CANYON",
+      "reported_final_area_acres_reference_only": 8232.0,
+      "scenario_id": "fpa-fod-401415287-broom-canyon",
+      "split": "test",
+      "state": "NV",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-01",
+      "discovery_time_hhmm": "1118",
+      "fod_id": 401415733,
+      "fpa_unique_fire_id": "INF-2024-COMRX-000086",
+      "latitude": 38.310467,
+      "longitude": -108.456283,
+      "mtbs_id_reference_only": "CO3831010845620240801",
+      "name": "BUCKTAIL",
+      "reported_final_area_acres_reference_only": 7078.0,
+      "scenario_id": "fpa-fod-401415733-bucktail",
+      "split": "test",
+      "state": "CO",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-03",
+      "discovery_time_hhmm": "1507",
+      "fod_id": 401416060,
+      "fpa_unique_fire_id": "INF-2024-AZPHD-001108",
+      "latitude": 34.180743,
+      "longitude": -112.078335,
+      "mtbs_id_reference_only": "AZ3418111207820240803",
+      "name": "SKELETON",
+      "reported_final_area_acres_reference_only": 24034.0,
+      "scenario_id": "fpa-fod-401416060-skeleton",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-04",
+      "discovery_time_hhmm": "1554",
+      "fod_id": 401416327,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001400",
+      "latitude": 33.895833,
+      "longitude": -111.65,
+      "mtbs_id_reference_only": "AZ3389611165020240804",
+      "name": "BARTLETT",
+      "reported_final_area_acres_reference_only": 6161.0,
+      "scenario_id": "fpa-fod-401416327-bartlett",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-04",
+      "discovery_time_hhmm": "1938",
+      "fod_id": 401416373,
+      "fpa_unique_fire_id": "INF-2024-ORPRD-000604",
+      "latitude": 44.657306,
+      "longitude": -121.224369,
+      "mtbs_id_reference_only": "OR4465712122420240805",
+      "name": "0604 ELK LANE",
+      "reported_final_area_acres_reference_only": 5176.0,
+      "scenario_id": "fpa-fod-401416373-0604-elk-lane",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-05",
+      "discovery_time_hhmm": "0927",
+      "fod_id": 401416435,
+      "fpa_unique_fire_id": "INF-2024-ORWWF-000431",
+      "latitude": 44.8775,
+      "longitude": -117.254967,
+      "mtbs_id_reference_only": "OR4487811725520240805",
+      "name": "TOWN GULCH",
+      "reported_final_area_acres_reference_only": 18393.46,
+      "scenario_id": "fpa-fod-401416435-town-gulch",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-05",
+      "discovery_time_hhmm": "1132",
+      "fod_id": 401416470,
+      "fpa_unique_fire_id": "INF-2024-ORBUD-002558",
+      "latitude": 43.315033,
+      "longitude": -118.45525,
+      "mtbs_id_reference_only": "OR4331511845520240805",
+      "name": "PORCUPINE",
+      "reported_final_area_acres_reference_only": 6491.71,
+      "scenario_id": "fpa-fod-401416470-porcupine",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-05",
+      "discovery_time_hhmm": "1435",
+      "fod_id": 401416522,
+      "fpa_unique_fire_id": "INF-2024-IDBOD-000885",
+      "latitude": 43.4226,
+      "longitude": -116.9291,
+      "mtbs_id_reference_only": "ID4342311692920240805",
+      "name": "JUMP",
+      "reported_final_area_acres_reference_only": 25720.0,
+      "scenario_id": "fpa-fod-401416522-jump",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-05",
+      "discovery_time_hhmm": "1702",
+      "fod_id": 401416564,
+      "fpa_unique_fire_id": "INF-2024-IDELX-000253",
+      "latitude": 42.95025,
+      "longitude": -115.26025,
+      "mtbs_id_reference_only": "ID4295011526020240805",
+      "name": "BASIN",
+      "reported_final_area_acres_reference_only": 6094.02,
+      "scenario_id": "fpa-fod-401416564-basin",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-05",
+      "discovery_time_hhmm": "1705",
+      "fod_id": 401416591,
+      "fpa_unique_fire_id": "INF-2024-ORSHR-240269",
+      "latitude": 42.427783,
+      "longitude": -119.8052,
+      "mtbs_id_reference_only": "OR4242811980520240806",
+      "name": "WARNER PEAK",
+      "reported_final_area_acres_reference_only": 65866.0,
+      "scenario_id": "fpa-fod-401416591-warner-peak",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-05",
+      "discovery_time_hhmm": "1956",
+      "fod_id": 401416625,
+      "fpa_unique_fire_id": "INF-2024-IDBOD-000917",
+      "latitude": 44.15945,
+      "longitude": -116.511238,
+      "mtbs_id_reference_only": "ID4415911651120240806",
+      "name": "PADDOCK",
+      "reported_final_area_acres_reference_only": 187185.0,
+      "scenario_id": "fpa-fod-401416625-paddock",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-09",
+      "discovery_time_hhmm": "0850",
+      "fod_id": 401417248,
+      "fpa_unique_fire_id": "INF-2024-CASRF-000729",
+      "latitude": 41.251467,
+      "longitude": -123.51795,
+      "mtbs_id_reference_only": "CA4125112351820240809",
+      "name": "BOISE",
+      "reported_final_area_acres_reference_only": 12929.0,
+      "scenario_id": "fpa-fod-401417248-boise",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-10",
+      "discovery_time_hhmm": "1934",
+      "fod_id": 401417643,
+      "fpa_unique_fire_id": "INF-2024-IDNCF-000661",
+      "latitude": 45.5985,
+      "longitude": -115.631617,
+      "mtbs_id_reference_only": "ID4559911563220240811",
+      "name": "SQUARE LAKE",
+      "reported_final_area_acres_reference_only": 5240.0,
+      "scenario_id": "fpa-fod-401417643-square-lake",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-17",
+      "discovery_time_hhmm": "2002",
+      "fod_id": 401418717,
+      "fpa_unique_fire_id": "INF-2024-ORPRD-000672",
+      "latitude": 45.744671,
+      "longitude": -120.176422,
+      "mtbs_id_reference_only": "OR4574512017620240818",
+      "name": "0672 RV",
+      "reported_final_area_acres_reference_only": 5488.4,
+      "scenario_id": "fpa-fod-401418717-0672-rv",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-22",
+      "discovery_time_hhmm": "1325",
+      "fod_id": 401420006,
+      "fpa_unique_fire_id": "INF-2024-NVNAFQ-501225",
+      "latitude": 37.235511,
+      "longitude": -116.535181,
+      "mtbs_id_reference_only": "NV3723611653520240822",
+      "name": "RANGE 77",
+      "reported_final_area_acres_reference_only": 8026.0,
+      "scenario_id": "fpa-fod-401420006-range-77",
+      "split": "test",
+      "state": "NV",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-11",
+      "discovery_time_hhmm": "2121",
+      "fod_id": 401420407,
+      "fpa_unique_fire_id": "INF-2024-IDIDNG-000998",
+      "latitude": 43.144797,
+      "longitude": -116.058154,
+      "mtbs_id_reference_only": "ID4314511605820240712",
+      "name": "OTR 134",
+      "reported_final_area_acres_reference_only": 6545.0,
+      "scenario_id": "fpa-fod-401420407-otr-134",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-08-28",
+      "discovery_time_hhmm": "1811",
+      "fod_id": 401420979,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001594",
+      "latitude": 34.423,
+      "longitude": -111.388167,
+      "mtbs_id_reference_only": "AZ3442311138820240829",
+      "name": "WEST",
+      "reported_final_area_acres_reference_only": 15074.0,
+      "scenario_id": "fpa-fod-401420979-west",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "0422",
+      "fod_id": 401421390,
+      "fpa_unique_fire_id": "INF-2024-OR953S-000766",
+      "latitude": 44.63049,
+      "longitude": -120.03841,
+      "mtbs_id_reference_only": "OR4463012003820240902",
+      "name": "SHOE FLY",
+      "reported_final_area_acres_reference_only": 26817.0,
+      "scenario_id": "fpa-fod-401421390-shoe-fly",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-01",
+      "discovery_time_hhmm": "1307",
+      "fod_id": 401421392,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001634",
+      "latitude": 33.235233,
+      "longitude": -111.126867,
+      "mtbs_id_reference_only": "AZ3323511112720240901",
+      "name": "WOOD",
+      "reported_final_area_acres_reference_only": 7211.0,
+      "scenario_id": "fpa-fod-401421392-wood",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "0803",
+      "fod_id": 401421396,
+      "fpa_unique_fire_id": "INF-2024-OROCF-000772",
+      "latitude": 44.037217,
+      "longitude": -120.304833,
+      "mtbs_id_reference_only": "OR4403712030520240902",
+      "name": "WILEY FLAT",
+      "reported_final_area_acres_reference_only": 30186.0,
+      "scenario_id": "fpa-fod-401421396-wiley-flat",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "0850",
+      "fod_id": 401421399,
+      "fpa_unique_fire_id": "INF-2024-ORPRD-000773",
+      "latitude": 45.292783,
+      "longitude": -121.048917,
+      "mtbs_id_reference_only": "OR4529312104920240902",
+      "name": "OAK CANYON",
+      "reported_final_area_acres_reference_only": 14315.86,
+      "scenario_id": "fpa-fod-401421399-oak-canyon",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "0941",
+      "fod_id": 401421401,
+      "fpa_unique_fire_id": "INF-2024-IDBOD-001059",
+      "latitude": 43.220271,
+      "longitude": -115.672065,
+      "mtbs_id_reference_only": "ID4322011567220240902",
+      "name": "SYRUP",
+      "reported_final_area_acres_reference_only": 5129.0,
+      "scenario_id": "fpa-fod-401421401-syrup",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "0600",
+      "fod_id": 401421403,
+      "fpa_unique_fire_id": "INF-2024-ORVAD-240271",
+      "latitude": 43.744205,
+      "longitude": -117.961611,
+      "mtbs_id_reference_only": "OR4374411796220240902",
+      "name": "JONES",
+      "reported_final_area_acres_reference_only": 7114.93,
+      "scenario_id": "fpa-fod-401421403-jones",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "0841",
+      "fod_id": 401421411,
+      "fpa_unique_fire_id": "INF-2024-IDBOD-005732",
+      "latitude": 44.486176,
+      "longitude": -117.188927,
+      "mtbs_id_reference_only": "ID4448611718920240902",
+      "name": "MINERAL",
+      "reported_final_area_acres_reference_only": 15441.0,
+      "scenario_id": "fpa-fod-401421411-mineral",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "0305",
+      "fod_id": 401421436,
+      "fpa_unique_fire_id": "INF-2024-ORPRD-000761",
+      "latitude": 44.240833,
+      "longitude": -119.559833,
+      "mtbs_id_reference_only": "OR4424111956020240902",
+      "name": "RAIL RIDGE",
+      "reported_final_area_acres_reference_only": 176661.0,
+      "scenario_id": "fpa-fod-401421436-rail-ridge",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "1545",
+      "fod_id": 401421481,
+      "fpa_unique_fire_id": "INF-2024-IDSCF-240202",
+      "latitude": 44.98895,
+      "longitude": -114.424633,
+      "mtbs_id_reference_only": "ID4498911442520240902",
+      "name": "RED ROCK",
+      "reported_final_area_acres_reference_only": 71321.54,
+      "scenario_id": "fpa-fod-401421481-red-rock",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "1720",
+      "fod_id": 401421528,
+      "fpa_unique_fire_id": "INF-2024-ORBUD-002587",
+      "latitude": 43.572833,
+      "longitude": -119.270133,
+      "mtbs_id_reference_only": "OR4357311927020240903",
+      "name": "SAGE HEN",
+      "reported_final_area_acres_reference_only": 6250.0,
+      "scenario_id": "fpa-fod-401421528-sage-hen",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "2206",
+      "fod_id": 401421542,
+      "fpa_unique_fire_id": "INF-2024-IDBOD-001078",
+      "latitude": 43.08127,
+      "longitude": -115.197177,
+      "mtbs_id_reference_only": "ID4308111519720240903",
+      "name": "BERRY",
+      "reported_final_area_acres_reference_only": 14194.6,
+      "scenario_id": "fpa-fod-401421542-berry",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-02",
+      "discovery_time_hhmm": "2320",
+      "fod_id": 401421556,
+      "fpa_unique_fire_id": "INF-2024-IDBOF-001080",
+      "latitude": 44.386459,
+      "longitude": -116.254458,
+      "mtbs_id_reference_only": "ID4438611625420240903",
+      "name": "LAVA",
+      "reported_final_area_acres_reference_only": 102578.9,
+      "scenario_id": "fpa-fod-401421556-lava",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-03",
+      "discovery_time_hhmm": "2241",
+      "fod_id": 401421770,
+      "fpa_unique_fire_id": "INF-2024-IDCTF-000176",
+      "latitude": 43.2902,
+      "longitude": -111.423533,
+      "mtbs_id_reference_only": "ID4329011142420240904",
+      "name": "COMMISSARY",
+      "reported_final_area_acres_reference_only": 6885.0,
+      "scenario_id": "fpa-fod-401421770-commissary",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-05",
+      "discovery_time_hhmm": "1800",
+      "fod_id": 401421943,
+      "fpa_unique_fire_id": "INF-2024-CABDF-012520",
+      "latitude": 34.121369,
+      "longitude": -117.15462,
+      "mtbs_id_reference_only": "CA3412111715520240906",
+      "name": "LINE",
+      "reported_final_area_acres_reference_only": 43978.0,
+      "scenario_id": "fpa-fod-401421943-line",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-06",
+      "discovery_time_hhmm": "1649",
+      "fod_id": 401422058,
+      "fpa_unique_fire_id": "INF-2024-OR953S-024274",
+      "latitude": 44.90148,
+      "longitude": -120.058147,
+      "mtbs_id_reference_only": "OR4490112005820240906",
+      "name": "SERVICE",
+      "reported_final_area_acres_reference_only": 23905.0,
+      "scenario_id": "fpa-fod-401422058-service",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-06",
+      "discovery_time_hhmm": "1857",
+      "fod_id": 401422098,
+      "fpa_unique_fire_id": "INF-2024-ORDEF-000845",
+      "latitude": 43.49705,
+      "longitude": -121.102133,
+      "mtbs_id_reference_only": "OR4349712110220240907",
+      "name": "FLAT TOP",
+      "reported_final_area_acres_reference_only": 36471.75,
+      "scenario_id": "fpa-fod-401422098-flat-top",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-06",
+      "discovery_time_hhmm": "1923",
+      "fod_id": 401422100,
+      "fpa_unique_fire_id": "INF-2024-ORDEF-000851",
+      "latitude": 43.637322,
+      "longitude": -120.972091,
+      "mtbs_id_reference_only": "OR4363712097220240907",
+      "name": "FIRESTONE",
+      "reported_final_area_acres_reference_only": 9481.93,
+      "scenario_id": "fpa-fod-401422100-firestone",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-07",
+      "discovery_time_hhmm": "0859",
+      "fod_id": 401422109,
+      "fpa_unique_fire_id": "INF-2024-ORFWF-240332",
+      "latitude": 42.976667,
+      "longitude": -121.293167,
+      "mtbs_id_reference_only": "OR4297712129320240907",
+      "name": "BUCK CREEK",
+      "reported_final_area_acres_reference_only": 5738.0,
+      "scenario_id": "fpa-fod-401422109-buck-creek",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-07",
+      "discovery_time_hhmm": "1419",
+      "fod_id": 401422166,
+      "fpa_unique_fire_id": "INF-2024-NVTMFX-031010",
+      "latitude": 39.305,
+      "longitude": -119.8275,
+      "mtbs_id_reference_only": "NV3930511982820240907",
+      "name": "DAVIS",
+      "reported_final_area_acres_reference_only": 5824.0,
+      "scenario_id": "fpa-fod-401422166-davis",
+      "split": "test",
+      "state": "NV",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-07",
+      "discovery_time_hhmm": "1716",
+      "fod_id": 401422244,
+      "fpa_unique_fire_id": "INF-2024-ORDEF-000899",
+      "latitude": 43.895717,
+      "longitude": -121.727467,
+      "mtbs_id_reference_only": "OR4389612172720240908",
+      "name": "LITTLE LAVA",
+      "reported_final_area_acres_reference_only": 15521.87,
+      "scenario_id": "fpa-fod-401422244-little-lava",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-08",
+      "discovery_time_hhmm": "0936",
+      "fod_id": 401422254,
+      "fpa_unique_fire_id": "INF-2024-IDSWS-001111",
+      "latitude": 42.56477491,
+      "longitude": -115.8703738,
+      "mtbs_id_reference_only": "ID4256611587120240908",
+      "name": "TABLE",
+      "reported_final_area_acres_reference_only": 17496.6,
+      "scenario_id": "fpa-fod-401422254-table",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-08",
+      "discovery_time_hhmm": "1412",
+      "fod_id": 401422303,
+      "fpa_unique_fire_id": "INF-2024-CAANF-243334",
+      "latitude": 34.2305,
+      "longitude": -117.758,
+      "mtbs_id_reference_only": "CA3423111775820240908",
+      "name": "BRIDGE",
+      "reported_final_area_acres_reference_only": 56030.0,
+      "scenario_id": "fpa-fod-401422303-bridge",
+      "split": "test",
+      "state": "CA",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-08",
+      "discovery_time_hhmm": "2307",
+      "fod_id": 401422420,
+      "fpa_unique_fire_id": "INF-2024-IDPAF-005791",
+      "latitude": 45.1215,
+      "longitude": -115.380667,
+      "mtbs_id_reference_only": "ID4512211538120240909",
+      "name": "LOGAN",
+      "reported_final_area_acres_reference_only": 15673.0,
+      "scenario_id": "fpa-fod-401422420-logan",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-09",
+      "discovery_time_hhmm": "1515",
+      "fod_id": 401422604,
+      "fpa_unique_fire_id": "INF-2024-ORPRD-000922",
+      "latitude": 45.351261,
+      "longitude": -120.015819,
+      "mtbs_id_reference_only": "OR4535112001620240909",
+      "name": "DRY CREEK",
+      "reported_final_area_acres_reference_only": 7400.0,
+      "scenario_id": "fpa-fod-401422604-dry-creek",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-10",
+      "discovery_time_hhmm": "1259",
+      "fod_id": 401422654,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001687",
+      "latitude": 33.43905,
+      "longitude": -111.441367,
+      "mtbs_id_reference_only": "AZ3343911144120240910",
+      "name": "SIPHON",
+      "reported_final_area_acres_reference_only": 15527.0,
+      "scenario_id": "fpa-fod-401422654-siphon",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-10",
+      "discovery_time_hhmm": "1400",
+      "fod_id": 401422688,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001688",
+      "latitude": 33.963917,
+      "longitude": -112.042139,
+      "mtbs_id_reference_only": "AZ3396411204220240910",
+      "name": "POINT",
+      "reported_final_area_acres_reference_only": 5154.0,
+      "scenario_id": "fpa-fod-401422688-point",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-28",
+      "discovery_time_hhmm": "1527",
+      "fod_id": 401424721,
+      "fpa_unique_fire_id": "INF-2024-UTUWF-200810",
+      "latitude": 40.469467,
+      "longitude": -111.0757,
+      "mtbs_id_reference_only": "UT4046911107620240928",
+      "name": "YELLOW LAKE",
+      "reported_final_area_acres_reference_only": 33045.0,
+      "scenario_id": "fpa-fod-401424721-yellow-lake",
+      "split": "test",
+      "state": "UT",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-09-30",
+      "discovery_time_hhmm": "1422",
+      "fod_id": 401425067,
+      "fpa_unique_fire_id": "INF-2024-IDSWS-001347",
+      "latitude": 42.7036,
+      "longitude": -116.69174,
+      "mtbs_id_reference_only": "ID4270411669220240930",
+      "name": "ROSIE",
+      "reported_final_area_acres_reference_only": 5628.2,
+      "scenario_id": "fpa-fod-401425067-rosie",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-10-04",
+      "discovery_time_hhmm": "0329",
+      "fod_id": 401425258,
+      "fpa_unique_fire_id": "INF-2024-IDSWS-001367",
+      "latitude": 43.561091,
+      "longitude": -116.054827,
+      "mtbs_id_reference_only": "ID4356111605520241004",
+      "name": "VALLEY",
+      "reported_final_area_acres_reference_only": 9905.0,
+      "scenario_id": "fpa-fod-401425258-valley",
+      "split": "test",
+      "state": "ID",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-10-06",
+      "discovery_time_hhmm": "1445",
+      "fod_id": 401425511,
+      "fpa_unique_fire_id": "INF-2024-NVEKD-010442",
+      "latitude": 41.319,
+      "longitude": -116.801384,
+      "mtbs_id_reference_only": "NV4131911680120241006",
+      "name": "CASTLE RIDGE",
+      "reported_final_area_acres_reference_only": 25884.0,
+      "scenario_id": "fpa-fod-401425511-castle-ridge",
+      "split": "test",
+      "state": "NV",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-12-14",
+      "discovery_time_hhmm": "1831",
+      "fod_id": 401431777,
+      "fpa_unique_fire_id": "INF-2024-AZTNF-001989",
+      "latitude": 34.371,
+      "longitude": -111.059,
+      "mtbs_id_reference_only": "AZ3437111105920241215",
+      "name": "HORTON",
+      "reported_final_area_acres_reference_only": 8346.0,
+      "scenario_id": "fpa-fod-401431777-horton",
+      "split": "test",
+      "state": "AZ",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-17",
+      "discovery_time_hhmm": "0000",
+      "fod_id": 401530227,
+      "fpa_unique_fire_id": "ICS209_2024_18761219_SNAKE",
+      "latitude": 45.055783,
+      "longitude": -119.010917,
+      "mtbs_id_reference_only": "OR4517711904420240718",
+      "name": "SNAKE",
+      "reported_final_area_acres_reference_only": 13557.0,
+      "scenario_id": "fpa-fod-401530227-snake",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-17",
+      "discovery_time_hhmm": "0000",
+      "fod_id": 401530228,
+      "fpa_unique_fire_id": "ICS209_2024_18761507_BONEYARD",
+      "latitude": 44.964117,
+      "longitude": -119.479383,
+      "mtbs_id_reference_only": "OR4517711904420240718",
+      "name": "BONEYARD",
+      "reported_final_area_acres_reference_only": 49716.0,
+      "scenario_id": "fpa-fod-401530228-boneyard",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    },
+    {
+      "discovery_date": "2024-07-18",
+      "discovery_time_hhmm": "1513",
+      "fod_id": 401530231,
+      "fpa_unique_fire_id": "ICS209_2024_18805417_MONKEY CREEK",
+      "latitude": 45.00875,
+      "longitude": -119.186367,
+      "mtbs_id_reference_only": "OR4517711904420240718",
+      "name": "MONKEY CREEK",
+      "reported_final_area_acres_reference_only": 115269.0,
+      "scenario_id": "fpa-fod-401530231-monkey-creek",
+      "split": "test",
+      "state": "OR",
+      "year": 2024
+    }
+  ],
+  "screen_rows": 109,
+  "selected_before_dedup": 40,
+  "status_counts": {
+    "no_candidate": 69,
+    "unique_spatiotemporal_candidate": 40
+  },
+  "test_plan_sha256": "843e73ecbbf2e11b6ed0142859274340038fc76bd0157f764836664bc9bdcd64",
+  "two_consecutive": 40
+}

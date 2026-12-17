@@ -15,6 +15,12 @@ sources:
 ---
 # Trenutno stanje — 2026-12-17
 
+## 2026-12-17 (večer, kasnije) — kapija ponovljivosti prošla; kohorta TEST 2024 ima 40 požara
+
+- Isti kod na 2023 daje tačno 56 redova okvira i 20 VALIDATION epizoda (dopuna ADR-085).
+- 2024: 109 zapisa u FPA-FOD filteru, 40 s jedinstvenim FEDS spojem i pet stanja, 0 duplikata →
+  **40 TEST požara**, manifest sha256 `1aa371fb…`. Sljedeće: mapa, LANDFIRE LF2023, gridMET 2024.
+
 ## 2026-12-17 (večer) — faza 6: ADR-085 prihvaćen (TEST 2024 jednom), brava i graditelj kohorte gotovi
 
 - Plan zamrznut **prije** ijednog podatka iz 2024: `configs/frozen/task-052-real-test-v1.json`
