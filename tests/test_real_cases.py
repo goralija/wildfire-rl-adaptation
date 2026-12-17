@@ -582,5 +582,141 @@ class LocalDataTests(unittest.TestCase):
         self.assertEqual(len(case.weather), pb.TOTAL_HOURS)
 
 
+# ----------------------------------------------------------------- ADR-085 (TEST 2024, once)
+
+TEST_CONFIG = ROOT / "configs" / "frozen" / "task-052-real-test-v1.json"
+
+
+def _test_cfg(seeds):
+    cfg = json.loads(TEST_CONFIG.read_text(encoding="utf-8"))
+    cfg.update(min_noop_growth_cells=30, training_seeds=seeds, v3_models={}, P_models={})
+    cfg["statistics"].update(sign_flip_resamples=500, bootstrap_resamples=200)
+    return cfg
+
+
+class TestSplitConstantsTests(unittest.TestCase):
+    def test_constants_match_adr085(self):
+        self.assertEqual(rc.TEST_SPLIT, "test")
+        self.assertEqual(rc.TEST_SALT, "TASK052-test")
+        self.assertNotIn(rc.TEST_SALT, rc._USED)
+        self.assertNotIn(rc.TEST_SALT, (rc.SALT, rc.VALIDATION_SALT))
+        self.assertEqual(rc.SPLITS, ("train", "validation"))
+
+    def test_test_salt_builds_and_differs(self):
+        a, _, _ = rc.build_real_set(small_line_cases()[:1], rc.TEST_SALT, (0,), min_growth=0)
+        b, _, _ = rc.build_real_set(small_line_cases()[:1], rc.VALIDATION_SALT, (0,), min_growth=0)
+        self.assertNotEqual(a[0].seed, b[0].seed)
+        self.assertIn("@TASK052-test:0", a[0].name)
+
+    def test_test_split_needs_the_unchanged_plan(self):
+        missing = Path(tempfile.gettempdir()) / "no-such-manifest.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp) / "plan.json"
+            changed.write_text(TEST_CONFIG.read_text(encoding="utf-8") + " ", encoding="utf-8")
+            for plan in (None, changed):
+                with self.assertRaises(ValueError):
+                    rc.load_real_line_cases("test", manifest_path=missing, weather_path=missing,
+                                            input_root=missing, test_plan=plan)
+
+
+class TestAnalysisTests(ValidationAnalysisTests):
+    """ADR-085 uses the ADR-084 verdicts; the fire count comes from the prepared cohort."""
+
+    def setUp(self):
+        super().setUp()
+        self.cfg = _test_cfg(self.seeds)
+
+    def analyse(self, rows, loaded=17, accepted=None, total=17):
+        prep = dict(fires_loaded=loaded, fires_total=total,
+                    accepted_fires=len(self.fires) if accepted is None else accepted)
+        return _runner().analyse(self.cfg, rows, prep)
+
+    def test_cohort_size_is_not_fixed_in_advance(self):
+        self.assertIsNone(self.cfg["data"]["fires"])
+        self.assertEqual(self.analyse(self.rows(a_effect=0.0), loaded=40, total=40)
+                         ["decision"]["verdict"], "not_worse")
+        self.assertEqual(self.analyse(self.rows(a_effect=0.0), loaded=39, total=40)
+                         ["decision"]["verdict"], "failed_check")
+        self.assertEqual(self.analyse(self.rows(a_effect=0.0), loaded=0, total=0)
+                         ["decision"]["verdict"], "failed_check")
+
+
+class TestConfigTests(unittest.TestCase):
+    def test_frozen_test_config_matches_the_module(self):
+        cfg = json.loads(TEST_CONFIG.read_text(encoding="utf-8"))
+        runner = _runner()
+        runner.check_config(cfg)
+        self.assertEqual(cfg["adr"], "ADR-085")
+        self.assertEqual(cfg["salt"], rc.TEST_SALT)
+        self.assertEqual(cfg["data"]["split"], "test")
+        self.assertEqual(cfg["data"]["year"], 2024)
+        self.assertIsNone(cfg["data"]["fires"])
+        self.assertIsNone(cfg["data"]["cohort_rules"]["cap"])
+        val = json.loads(VAL_CONFIG.read_text(encoding="utf-8"))
+        for key in ("map_size", "wind_adjustment", "variants", "min_noop_growth_cells", "min_fires",
+                    "environment", "rules", "policies", "v3_models", "P_models", "urban_zone",
+                    "safety", "first_rule", "training_seeds", "outcome", "platform"):
+            self.assertEqual(cfg[key], val[key], key)
+        for key in ("budget", "margin", "min_fires_for_test", "primary", "secondary",
+                    "small_sample", "verdicts"):
+            self.assertEqual(cfg["decision"][key], val["decision"][key], key)
+        for k in ("sign_flip_resamples", "bootstrap_resamples", "interval", "seed"):
+            self.assertEqual(cfg["statistics"][k], val["statistics"][k], k)
+        data = cfg["data"]
+        for bad in (dict(cfg, salt=rc.VALIDATION_SALT),
+                    dict(cfg, data=dict(data, split="validation")),
+                    dict(cfg, data=dict(data, fires=20)),
+                    dict(cfg, data=dict(data, year=2023)),
+                    dict(cfg, data=dict(data, fuel_release="LF2024")),
+                    dict(cfg, data=dict(data, feds_md5=dict(data["feds_md5"], perimeter_2024="0" * 32))),
+                    dict(cfg, decision=dict(cfg["decision"], margin=0.05)),
+                    dict(cfg, decision=dict(cfg["decision"], min_fires_for_test=2)),
+                    dict(cfg, gate_D6=dict(budget=2, min_mean_difference=0.0))):
+            with self.assertRaises(SystemExit):
+                runner.check_config(bad)
+
+    def test_paths_for_test(self):
+        runner = _runner()
+        paths = runner.paths_for(json.loads(TEST_CONFIG.read_text(encoding="utf-8")))
+        self.assertTrue(str(paths["manifest"]).endswith("task-052-real-test-manifest.json"))
+        self.assertTrue(str(paths["report"]).endswith("task-052-real-test-v1.json"))
+        self.assertEqual(paths["pickle"], "real-test.pkl")
+
+    def test_runner_refuses_a_changed_test_plan_before_writing(self):
+        runner = _runner()
+        with tempfile.TemporaryDirectory() as tmp:
+            changed = Path(tmp) / "plan.json"
+            changed.write_text(TEST_CONFIG.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+            out = Path(tmp) / "out"
+            with self.assertRaises((ValueError, SystemExit)):
+                runner.main(["prepare", "--config", str(changed), "--out", str(out)])
+            self.assertFalse(out.exists())
+
+    def test_scope_follows_the_map_preflight(self):
+        runner = _runner()
+        preflight = dict(test_cases_loaded=True, cases=[
+            dict(scenario_id="a", split="test", fits_grid=True),
+            dict(scenario_id="b", split="test", fits_grid=False),
+            dict(scenario_id="c", split="test", fits_grid=True)])
+        fitting, not_fitting = runner.test_scope(preflight, ["a", "b", "c"])
+        self.assertEqual(fitting, ["a", "c"])
+        self.assertEqual(not_fitting, ["b"])
+        with self.assertRaises(SystemExit):  # every cohort case needs a preflight row
+            runner.test_scope(preflight, ["a", "b", "c", "d"])
+        with self.assertRaises(SystemExit):
+            runner.test_scope(dict(preflight, test_cases_loaded=False), ["a", "b", "c"])
+
+    def test_cohort_build_report_is_checked(self):
+        runner = _runner()
+        plan_sha = runner.sha256_file(TEST_CONFIG)
+        good = dict(schema_version="test2024-cohort-build/1.0", manifest_sha256="m" * 64,
+                    test_plan_sha256=plan_sha, replication=dict(passes=True))
+        runner.check_cohort_report(good, "m" * 64, plan_sha)
+        for bad in (dict(good, manifest_sha256="x" * 64), dict(good, test_plan_sha256="y" * 64),
+                    dict(good, replication=dict(passes=False))):
+            with self.assertRaises(SystemExit):
+                runner.check_cohort_report(bad, "m" * 64, plan_sha)
+
+
 if __name__ == "__main__":
     unittest.main()

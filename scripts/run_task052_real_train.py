@@ -1,4 +1,4 @@
-"""TASK-052 runner: hybrid A and the rules on real FEDS fires, TRAIN (ADR-083) and VALIDATION (ADR-084).
+"""TASK-052 runner: hybrid A and the rules on real FEDS fires, TRAIN (ADR-083), VALIDATION (ADR-084), TEST 2024 (ADR-085).
 
   # 1) prepare in .venv (rasterio, pyproj): load, verify, build variants, floor, urban subset
   .venv/Scripts/python.exe scripts/run_task052_real_train.py prepare \
@@ -8,8 +8,10 @@
       --config configs/frozen/task-052-real-train-v1.json --out <R>/.local/task-052/run-1 --local-root <R> --workers 3
 
 <R> is the main clone (the worktree has no .local). The split comes from the frozen config:
-task-052-real-train-v1.json (TRAIN, phase 4) or task-052-real-validation-v1.json (VALIDATION, phase 5,
-scored once). TEST is never opened. Every job writes its result at once, so a stopped run resumes.
+task-052-real-train-v1.json (TRAIN, phase 4), task-052-real-validation-v1.json (VALIDATION, phase 5,
+scored once) or task-052-real-test-v1.json (TEST 2024, phase 6, scored once and last; opened only
+when that file is the frozen ADR-085 plan, see wildfire_rl.test_gate). Every job writes its result
+at once, so a stopped run resumes.
 """
 import argparse
 import hashlib
@@ -35,6 +37,7 @@ from wildfire_rl import budget_learning as bl  # noqa: E402
 from wildfire_rl import hybrid as hy  # noqa: E402
 from wildfire_rl import priority as pr  # noqa: E402
 from wildfire_rl import real_cases as rc  # noqa: E402
+from wildfire_rl import test_gate as tg  # noqa: E402
 
 REPORTS = ROOT / "reports" / "synthetic"
 ENV_OPTIONS = dict(crew="dozer", standoff=7, trend_features=True)  # S2, as ADR-079
@@ -42,7 +45,8 @@ ENV_OPTIONS = dict(crew="dozer", standoff=7, trend_features=True)  # S2, as ADR-
 
 def paths_for(cfg):
     """Committed manifest, report and the local pickle name of the config's split."""
-    tag = "train" if cfg["data"]["split"] == rc.PHASE4_SPLIT else "validation"
+    tag = {rc.PHASE4_SPLIT: "train", rc.VALIDATION_SPLIT: "validation",
+           rc.TEST_SPLIT: "test"}[cfg["data"]["split"]]
     return dict(manifest=REPORTS / ("task-052-real-%s-manifest.json" % tag),
                 report=REPORTS / ("task-052-real-%s-v1.json" % tag),
                 pickle="real-%s.pkl" % tag)
@@ -80,11 +84,14 @@ def _commit():
 
 def check_config(cfg):
     """The frozen plan must match the tested module constants (no torch needed)."""
-    validation = cfg.get("adr") == "ADR-084"
+    adr = cfg.get("adr") if cfg.get("adr") in ("ADR-084", "ADR-085") else "ADR-083"
+    test = adr == "ADR-085"
+    validation = adr in ("ADR-084", "ADR-085")  # the ADR-084 decision applies to both
+    salt = rc.TEST_SALT if test else rc.VALIDATION_SALT if validation else rc.SALT
     expected = dict(
-        task=rc.TASK, adr="ADR-084" if validation else "ADR-083", map_size=rc.MAP_SIZE,
+        task=rc.TASK, adr=adr, map_size=rc.MAP_SIZE,
         wind_adjustment=rc.WIND_ADJUSTMENT,
-        salt=rc.VALIDATION_SALT if validation else rc.SALT, variants=list(rc.VARIANTS),
+        salt=salt, variants=list(rc.VARIANTS),
         min_noop_growth_cells=rc.MIN_GROWTH_CELLS, min_fires=1 if validation else rc.MIN_FIRES,
         environment=ENV_OPTIONS, first_rule=hy.FIRST_RULE, rules=list(bl.RULES),
         training_seeds=list(range(10)))
@@ -92,19 +99,33 @@ def check_config(cfg):
         if cfg.get(key) != value:
             raise SystemExit("config %r differs from the tested module" % key)
     data = cfg["data"]
-    split, fires = (rc.VALIDATION_SPLIT, 20) if validation else (rc.PHASE4_SPLIT, 98)
-    if data.get("split") != split or data.get("fires") != fires:
-        raise SystemExit("%s uses the %d %s fires only" % (cfg["adr"], fires, split.upper()))
-    for key in ("manifest_sha256", "input_reference_sha256" if validation else "weather_sha256"):
-        if len(data.get(key) or "") != 64:
-            raise SystemExit("data needs %s" % key)
+    if test:
+        if (data.get("split") != rc.TEST_SPLIT or data.get("fires") is not None
+                or data.get("year") != tg.TEST_YEAR):
+            raise SystemExit("ADR-085 uses every 2024 TEST cohort fire (count set by the cohort)")
+        if (data.get("fuel_release") != tg.TEST_FUEL_RELEASE
+                or data.get("fuel_service") != tg.TEST_FUEL_SERVICE):
+            raise SystemExit("ADR-085 fuel is LANDFIRE LF2023 (LF2024 would leak the 2024 fires)")
+        md5 = data.get("feds_md5") or {}
+        if (md5.get("perimeter_2024") != tg.TEST_FEDS_FILE_MD5["perimeter"][tg.TEST_YEAR]
+                or md5.get("fireline_2024") != tg.TEST_FEDS_FILE_MD5["fireline"][tg.TEST_YEAR]):
+            raise SystemExit("FEDS 2024 MD5 pins differ from wildfire_rl.test_gate")
+        if (data.get("cohort_rules") or {}).get("cap", "missing") is not None:
+            raise SystemExit("the ADR-085 cohort has no cap")
+    else:
+        split, fires = (rc.VALIDATION_SPLIT, 20) if validation else (rc.PHASE4_SPLIT, 98)
+        if data.get("split") != split or data.get("fires") != fires:
+            raise SystemExit("%s uses the %d %s fires only" % (cfg["adr"], fires, split.upper()))
+        for key in ("manifest_sha256", "input_reference_sha256" if validation else "weather_sha256"):
+            if len(data.get(key) or "") != 64:
+                raise SystemExit("data needs %s" % key)
     if validation:
         dec = cfg.get("decision") or {}
         if (dec.get("budget") != 2 or dec.get("margin") != rc.NONINFERIORITY_MARGIN
                 or dec.get("min_fires_for_test") != rc.MIN_FIRES_FOR_TEST):
             raise SystemExit("decision differs from ADR-084")
         if "gate_D6" in cfg:
-            raise SystemExit("the phase-4 gate is not part of ADR-084")
+            raise SystemExit("the phase-4 gate is not part of %s" % adr)
     urban = cfg["urban_zone"]
     if (urban.get("fuel_code") != rc.URBAN_FUEL or urban.get("min_zone_noop") != rc.URBAN_MIN_ZONE_NOOP
             or urban.get("weight") != pr.PRIORITY_WEIGHT):
@@ -151,6 +172,54 @@ def compare_receipts(input_root, reference, scenario_ids):
     return out
 
 
+def test_scope(preflight, scenario_ids):
+    """ADR-085: cohort cases that fit the fixed map are evaluated; the others are listed."""
+    if preflight.get("test_cases_loaded") is not True:
+        raise SystemExit("the map preflight is not the TEST preflight")
+    rows = {r["scenario_id"]: r for r in preflight["cases"]}
+    missing = [sid for sid in scenario_ids if sid not in rows]
+    if missing:
+        raise SystemExit("no map preflight for TEST cases %s" % missing)
+    fitting = [sid for sid in scenario_ids if rows[sid]["fits_grid"]]
+    return fitting, [sid for sid in scenario_ids if not rows[sid]["fits_grid"]]
+
+
+def check_cohort_report(report, manifest_sha, plan_sha):
+    """The committed TEST cohort build report must name this manifest, this plan and a passed gate."""
+    if report.get("schema_version") != "test2024-cohort-build/1.0":
+        raise SystemExit("not a TEST cohort build report")
+    if report.get("manifest_sha256") != manifest_sha:
+        raise SystemExit("the TEST manifest differs from the cohort build report")
+    if report.get("test_plan_sha256") != plan_sha:
+        raise SystemExit("the TEST cohort was built under another plan")
+    if (report.get("replication") or {}).get("passes") is not True:
+        raise SystemExit("the 2023 replication gate did not pass")
+
+
+def _test_inputs(args, cfg, manifest_path, input_root):
+    """ADR-085 checks before loading: plan, cohort report, map preflight, LANDFIRE coverage."""
+    plan = Path(args.config)
+    plan_sha = tg.require_test_plan(plan)
+    manifest_sha = sha256_file(manifest_path)
+    check_cohort_report(json.loads(tg.COHORT_REPORT.read_text(encoding="utf-8")), manifest_sha, plan_sha)
+    from wildfire_rl.feds_simfire_setup import load_split_cases
+    ids = list(load_split_cases(rc.TEST_SPLIT, manifest_path, test_plan=plan))
+    preflight = json.loads(tg.PREFLIGHT_REPORT.read_text(encoding="utf-8"))
+    if preflight.get("episode_manifest_sha256") != manifest_sha:
+        raise SystemExit("the map preflight was made from another TEST manifest")
+    fitting, not_fitting = test_scope(preflight, ids)
+    coverage = json.loads(tg.INPUT_COVERAGE_REPORT.read_text(encoding="utf-8"))
+    if coverage.get("split") != rc.TEST_SPLIT or coverage.get("fuel_release") != tg.TEST_FUEL_RELEASE:
+        raise SystemExit("the LANDFIRE coverage report is not the LF2023 TEST report")
+    status = {r["scenario_id"]: r["status"] for r in coverage["cases"]}
+    loadable = [sid for sid in fitting if status.get(sid) == "verified"]
+    ref = dict(cases=[r for r in coverage["cases"] if r["status"] == "verified"])
+    receipts = compare_receipts(input_root, ref, loadable)
+    return dict(plan=plan, manifest_sha=manifest_sha, ids=ids, fitting=fitting,
+                not_fitting=not_fitting, loadable=loadable,
+                not_loaded=[sid for sid in fitting if sid not in loadable], receipts=receipts)
+
+
 def prepare(args, cfg, digest):
     out = Path(args.out)
     paths = paths_for(cfg)
@@ -163,23 +232,30 @@ def prepare(args, cfg, digest):
     manifest_path = ROOT / data["manifest"]
     weather_path = root / data["weather"]
     input_root = root / data["input_root"]
-    if sha256_file(manifest_path) != data["manifest_sha256"]:
+    test = split == rc.TEST_SPLIT
+    scope = _test_inputs(args, cfg, manifest_path, input_root) if test else None
+    if not test and sha256_file(manifest_path) != data["manifest_sha256"]:
         raise SystemExit("episode manifest differs from the frozen config")
     weather_sha = sha256_file(weather_path)
     if data.get("weather_sha256") and weather_sha != data["weather_sha256"]:
         raise SystemExit("gridMET file differs from the frozen config")
     from wildfire_rl.feds_simfire_setup import load_split_cases
-    ids = list(load_split_cases(split, manifest_path))
+    ids = scope["fitting"] if test else list(load_split_cases(split, manifest_path))
     total = len(ids)
-    receipts = None
-    if data.get("input_reference"):
+    receipts = scope["receipts"] if test else None
+    if data.get("input_reference") and not test:
         ref_path = ROOT / data["input_reference"]
         if sha256_file(ref_path) != data["input_reference_sha256"]:
             raise SystemExit("input reference differs from the frozen config")
         receipts = compare_receipts(input_root, json.loads(ref_path.read_text(encoding="utf-8")), ids)
     started = time.time()
-    loaded = rc.load_real_line_cases(split, manifest_path=manifest_path,
-                                     weather_path=weather_path, input_root=input_root)
+    if test:
+        loaded = rc.load_real_line_cases(split, manifest_path=manifest_path, weather_path=weather_path,
+                                         input_root=input_root, scenario_ids=scope["loadable"],
+                                         test_plan=scope["plan"])
+    else:
+        loaded = rc.load_real_line_cases(split, manifest_path=manifest_path,
+                                         weather_path=weather_path, input_root=input_root)
     base = [c for c, _ in loaded]
     meta = {c.name: m for c, m in loaded}
     cases, zones, log = rc.build_real_set(base, cfg["salt"], cfg["variants"],
@@ -204,6 +280,12 @@ def prepare(args, cfg, digest):
         case_fingerprints={c.name: hy.case_fingerprint(c) for c in cases},
         set_fingerprint=hy.set_fingerprint(cases), pickle_sha256=sha256_file(pkl),
         policies_run="none (only loading, the no-op runs and the growth floor)")
+    if test:
+        manifest.update(
+            cohort_manifest=data["manifest"], cohort_manifest_sha256=scope["manifest_sha"],
+            cohort_cases=len(scope["ids"]), cases_not_fitting_map=scope["not_fitting"],
+            cases_without_inputs=scope["not_loaded"], fuel_release=data["fuel_release"],
+            fuel_rule=data["fuel_rule"])
     text = json.dumps(manifest, indent=2, sort_keys=True, default=_json) + "\n"
     (out / "manifest.json").write_text(text, encoding="utf-8")
     Path(args.manifest or paths["manifest"]).write_text(text, encoding="utf-8")
@@ -212,12 +294,19 @@ def prepare(args, cfg, digest):
     if receipts is not None:
         print("inputs vs reference: fuel %d/%d, terrain %d/%d match"
               % (receipts["fuel_match"], total, receipts["terrain_match"], total))
+    if test:
+        print("TEST cohort: %d cases, %d fit the map (%d listed as not fitting), %d without inputs; "
+              "fuel LANDFIRE LF2023 (pre-event; LF2024 would leak the 2024 fires)"
+              % (len(scope["ids"]), total, len(scope["not_fitting"]), len(scope["not_loaded"])))
+        if len(loaded) != total:
+            print("STOP: not every fitting TEST case loaded; this is a failed technical check "
+                  "(ADR-085 item 8); report before any policy runs")
     if accepted < cfg["min_fires"]:
         print("STOP: fewer than %d fires pass the floor; decide in an %s addendum before "
               "any policy runs" % (cfg["min_fires"], cfg["adr"]))
     elif manifest["test_allowed"] is False:
         print("NOTE: fewer than %d fires pass the floor; the result will be descriptive only "
-              "(ADR-084)" % cfg["decision"]["min_fires_for_test"])
+              "(%s)" % (cfg["decision"]["min_fires_for_test"], cfg["adr"]))
 
 
 def _json(value):
@@ -426,8 +515,9 @@ def analyse(cfg, rows, prep):
     b1 = hy.budget_one_check(agents, rules, "A")
     invalid = int(sum(r["invalid"] for r in agents if r["policy"] == "A"))
     gb = int((cfg.get("gate_D6") or cfg.get("decision"))["budget"])
-    technical = bool(prep["fires_loaded"] == prep["fires_total"] == cfg["data"]["fires"]
-                     and b1["ok"] and invalid == 0)
+    expected_fires = cfg["data"]["fires"] if cfg["data"]["fires"] is not None else prep["fires_total"]
+    technical = bool(prep["fires_loaded"] == prep["fires_total"] == expected_fires
+                     and prep["fires_total"] > 0 and b1["ok"] and invalid == 0)
     safe = bool(safety["B%d" % gb]["non_inferior"])
     verdicts = {}
     if "gate_D6" in cfg:
@@ -533,8 +623,12 @@ def run(args, cfg, digest):
     report = dict(
         schema_version="task-052-real-train/1.0", task=rc.TASK, adr=cfg["adr"],
         config=Path(args.config).as_posix(), config_sha256=digest, code_commit=_commit(),
-        data="%d real FEDS %s fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); "
-             "spread by the project CA; no TEST data" % (cfg["data"]["fires"], cfg["data"]["split"].upper()),
+        data=("%d real FEDS %s fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); "
+              "spread by the project CA; %s"
+              % (manifest["fires_total"], cfg["data"]["split"].upper(),
+                 "TEST 2024 scored once under ADR-085; fuel LANDFIRE LF2023, the pre-event map "
+                 "(LF2024 would likely contain the 2024 fires: information leakage)"
+                 if cfg["data"]["split"] == rc.TEST_SPLIT else "no TEST data")),
         prepared=dict(prep, cases=manifest["cases"], urban_variants=manifest["urban_variants"],
                       set_fingerprint=manifest["set_fingerprint"],
                       fires_below_floor=manifest["fires_below_floor"]),
@@ -553,8 +647,8 @@ def run(args, cfg, digest):
               % (g["technical"], g["performance"], g["safety"], "PASSES" if g["passes"] else "CLOSED"))
     d = report["analysis"].get("decision")
     if d:
-        print("ADR-084 verdict: %s (A - downwind B2 mean %+.4f, 95%% CI [%+.4f, %+.4f], %d fires)"
-              % (d["verdict"], d["mean"], d["ci95"][0], d["ci95"][1], d["accepted_fires"]))
+        print("%s verdict: %s (A - downwind B2 mean %+.4f, 95%% CI [%+.4f, %+.4f], %d fires)"
+              % (cfg["adr"], d["verdict"], d["mean"], d["ci95"][0], d["ci95"][1], d["accepted_fires"]))
 
 
 def main(argv=None):
@@ -572,6 +666,8 @@ def main(argv=None):
     cfg_path = Path(args.config)
     cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
     check_config(cfg)
+    if cfg.get("adr") == "ADR-085":
+        tg.require_test_plan(cfg_path)  # TEST opens only under the unchanged frozen plan
     digest = sha256_file(cfg_path)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

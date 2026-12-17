@@ -45,8 +45,13 @@ DEFAULT_UNITS: List[Tuple[int, float]] = [(DOZER, 30.0), (HAND_CREW, 60.0),
                                           (HAND_CREW, 90.0), (DOZER, 120.0)]
 
 
-def _check_splits(splits: Sequence[str]) -> Tuple[str, ...]:
+def _check_splits(splits: Sequence[str], test_plan: Optional[Path] = None) -> Tuple[str, ...]:
+    """TRAIN/VALIDATION as before; TEST only alone and under the frozen ADR-085 plan."""
+    from . import test_gate
     splits = tuple(splits)
+    if splits == (test_gate.TEST_SPLIT,):
+        test_gate.require_test_plan(test_plan)
+        return splits
     if not splits or any(split not in ALLOWED_SPLITS for split in splits):
         raise ValueError("Only TRAIN or VALIDATION cases can be loaded; TEST stays closed.")
     return splits
@@ -238,28 +243,30 @@ def load_real_episode_specs(splits: Sequence[str] = ("train", "validation"),
                             scenario_ids: Optional[Sequence[str]] = None,
                             crop_size: int = CROP,
                             wind_adjustment: float = REAL_WIND_ADJUSTMENT,
+                            test_plan: Optional[Path] = None,
                             ) -> List[Tuple[EpisodeSpec, Dict[str, Any]]]:
     """Load verified real cases as ``(EpisodeSpec, metadata)``, in manifest order per split.
 
     ``scenario_ids`` restricts loading to the named cases (unknown names raise).
     """
-    splits = _check_splits(splits)
+    splits = _check_splits(splits, test_plan)
     wanted = set(scenario_ids) if scenario_ids is not None else None
     found = set()
     episodes = []
     for split in splits:
-        cases = load_split_cases(split, manifest_path)
+        cases = load_split_cases(split, manifest_path, test_plan=test_plan)
         records = load_weather_records(split, manifest_path=manifest_path,
-                                       weather_path=weather_path)
+                                       weather_path=weather_path, test_plan=test_plan)
         for scenario_id in cases:
             if wanted is not None and scenario_id not in wanted:
                 continue
             inputs = load_case_inputs(scenario_id, split=split, manifest_path=manifest_path,
                                       weather_path=weather_path, input_root=input_root,
-                                      cases=cases, weather_records=records)
+                                      cases=cases, weather_records=records,
+                                      test_plan=test_plan)
             episodes.append(build_real_episode(inputs, unit_protocol, crop_size=crop_size,
                                                wind_adjustment=wind_adjustment))
             found.add(scenario_id)
     if wanted is not None and wanted - found:
-        raise ValueError("Not TRAIN/VALIDATION manifest cases: %s" % sorted(wanted - found))
+        raise ValueError("Not manifest cases of %s: %s" % (splits, sorted(wanted - found)))
     return episodes

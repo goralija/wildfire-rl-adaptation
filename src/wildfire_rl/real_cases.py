@@ -9,7 +9,8 @@ is only descriptive.
 
 Loading needs rasterio and pyproj (the geo extra, ``.venv``); the prepared cases are a
 pickle that the RL venv reads. Phase 4 loads TRAIN (ADR-083), phase 5 VALIDATION once
-(ADR-084); TEST is refused before any file is opened (and by ``feds_simfire_setup`` again).
+(ADR-084), phase 6 TEST 2024 once (ADR-085) and only under the frozen plan; without it TEST is
+refused before any file is opened (and by ``feds_simfire_setup`` again).
 """
 from __future__ import annotations
 
@@ -41,6 +42,9 @@ SPLITS = (PHASE4_SPLIT, VALIDATION_SPLIT)
 VALIDATION_SALT = "TASK052-validation"
 NONINFERIORITY_MARGIN = 0.02
 MIN_FIRES_FOR_TEST = 5
+# ADR-085 (phase 6): TEST 2024 once, same decision as ADR-084, new spread seeds
+TEST_SPLIT = "test"
+TEST_SALT = "TASK052-test"
 
 _USED = (set(USED_SALTS) | set(hy.USED_TEST_SALTS)
          | {hy.T2.salt, hy.T3.salt, bl.TRAIN_SALT, bl.EVAL_SALT,
@@ -63,12 +67,17 @@ def line_case(spec: EpisodeSpec) -> pb.LineCase:
 def load_real_line_cases(split: str = PHASE4_SPLIT, *, manifest_path: Optional[Path] = None,
                          weather_path: Optional[Path] = None, input_root: Optional[Path] = None,
                          scenario_ids: Optional[Sequence[str]] = None,
+                         test_plan: Optional[Path] = None,
                          ) -> List[Tuple[pb.LineCase, dict]]:
     """Verified real cases of ``split`` as ``(LineCase, metadata)`` in manifest order.
 
-    TRAIN (phase 4, ADR-083) or VALIDATION (phase 5, ADR-084); TEST stays closed.
+    TRAIN (phase 4, ADR-083) or VALIDATION (phase 5, ADR-084); TEST (phase 6, ADR-085) only
+    with ``test_plan`` naming the frozen plan.
     """
-    if split not in SPLITS:
+    if split == TEST_SPLIT:
+        from . import test_gate
+        test_gate.require_test_plan(test_plan)
+    elif split not in SPLITS:
         raise ValueError("only TRAIN or VALIDATION are loaded; %r is refused" % split)
     from . import feds_simfire_setup as fs
     from .synthetic_real_cases import load_real_episode_specs
@@ -76,7 +85,8 @@ def load_real_line_cases(split: str = PHASE4_SPLIT, *, manifest_path: Optional[P
     episodes = load_real_episode_specs(
         (split,), manifest_path=Path(manifest_path or fs.MANIFEST),
         weather_path=Path(weather_path or fs.WEATHER), input_root=Path(input_root or fs.INPUT_ROOT),
-        scenario_ids=scenario_ids, crop_size=MAP_SIZE, wind_adjustment=WIND_ADJUSTMENT)
+        scenario_ids=scenario_ids, crop_size=MAP_SIZE, wind_adjustment=WIND_ADJUSTMENT,
+        test_plan=test_plan)
     return [(line_case(spec), meta) for spec, meta in episodes]
 
 

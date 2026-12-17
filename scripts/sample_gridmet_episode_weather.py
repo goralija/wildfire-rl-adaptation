@@ -36,6 +36,21 @@ except ModuleNotFoundError:
         FEDS_TIME_REFERENCE, episode_weather_midpoints, pre_start_weather_day,
         select_case_gridmet_cell,
     )
+from wildfire_rl import test_gate as tg  # noqa: E402
+
+OPEN_GRIDMET_YEARS = (2018, 2019, 2023)
+
+
+def allowed_gridmet_years(split) -> tuple:
+    """gridMET years an episode may read: the train/validation set, or the TEST 2024 years."""
+    return tuple(tg.TEST_GRIDMET_YEARS) if split == tg.TEST_SPLIT else OPEN_GRIDMET_YEARS
+
+
+def _relative(path: Path) -> str:
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
 
 
 def sha256_file(path: Path) -> str:
@@ -99,13 +114,23 @@ def _open_archive(gridmet_dir: Path, date_year: int, abbreviation: str) -> dict:
     }
 
 
-def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=None) -> dict:
+def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=None,
+                  test_plan=None, manifest_path: Path = MANIFEST) -> dict:
     import numpy as np
 
-    if manifest.get("test_cases_loaded") is not False or preflight.get("test_cases_loaded") is not False:
-        raise ValueError("Refusing to open weather for a manifest/preflight that includes test cases.")
-    if split not in (None, "train", "validation"):
-        raise ValueError("Only train or validation weather can be sampled")
+    test = split == tg.TEST_SPLIT
+    if test:
+        tg.require_test_plan(test_plan)  # ADR-085: TEST only under the frozen plan
+        if manifest.get("test_cases_loaded") is not True or preflight.get("test_cases_loaded") is not True:
+            raise ValueError("TEST weather is sampled only from the TEST manifest and its preflight.")
+        if any(case.get("split") != tg.TEST_SPLIT for case in manifest["cases"]):
+            raise ValueError("The TEST manifest contains a non-TEST case.")
+    else:
+        if manifest.get("test_cases_loaded") is not False or preflight.get("test_cases_loaded") is not False:
+            raise ValueError("Refusing to open weather for a manifest/preflight that includes test cases.")
+        if split not in (None, "train", "validation"):
+            raise ValueError("Only train or validation weather can be sampled")
+    years_allowed = allowed_gridmet_years(split)
     preflight_cases = {case["scenario_id"]: case for case in preflight["cases"]}
     open_files = {}
     records = []
@@ -128,10 +153,10 @@ def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=N
             def sample_day(segment: dict) -> dict:
                 date_label = segment["gridmet_daily_label_mst"]
                 date_year = int(date_label[:4])
-                if date_year not in (2018, 2019, 2023):
+                if date_year not in years_allowed:
                     raise ValueError(
                         f"Episode {case['scenario_id']} needs gridMET year {date_year}, "
-                        "which is outside the approved train/validation archive set."
+                        f"which is outside the approved archive set {years_allowed}."
                     )
                 data = {}
                 cells = {}
@@ -202,9 +227,9 @@ def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=N
         "schema_version": "feds-gridmet-episode-weather/1.2",
         "kind": "retrospective_daily_environment_forcing_not_weather_forecast",
         "created_utc": datetime.now(timezone.utc).isoformat(),
-        "test_cases_loaded": False,
-        "episode_manifest": "data/manifests/feds-episode-cohort-v1.json",
-        "episode_manifest_sha256": sha256_file(MANIFEST),
+        "test_cases_loaded": test,
+        "episode_manifest": _relative(manifest_path),
+        "episode_manifest_sha256": sha256_file(manifest_path),
         "source": {
             "dataset": "gridMET daily surface meteorology",
             "access": "official annual NetCDF archives",
@@ -273,8 +298,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--preflight", type=Path, default=PREFLIGHT)
     parser.add_argument("--gridmet-dir", type=Path, default=GRIDMET_DIR)
-    parser.add_argument("--split", choices=("train", "validation"), default=None,
+    parser.add_argument("--split", choices=("train", "validation", "test"), default=None,
                         help="sample only this split; other raw weather archives are never opened")
+    parser.add_argument("--test-plan", type=Path, default=None,
+                        help="the frozen ADR-085 plan; needed only for --split test")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--coverage-report", type=Path, default=DEFAULT_COVERAGE_REPORT)
     parser.add_argument("--previous-weather", type=Path, default=None,
@@ -283,7 +310,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         preflight = json.loads(args.preflight.read_text(encoding="utf-8"))
-        result = _read_weather(manifest, preflight, args.gridmet_dir, split=args.split)
+        result = _read_weather(manifest, preflight, args.gridmet_dir, split=args.split,
+                               test_plan=args.test_plan, manifest_path=args.manifest)
+        split_names = ("test",) if args.split == "test" else ("train", "validation")
         previous = None
         if args.previous_weather is not None:
             if args.previous_weather.resolve() == args.out.resolve():
@@ -310,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
                     len(case["segments"]) for case in result["cases"] if case["split"] == split
                 ),
             }
-            for split in ("train", "validation")
+            for split in split_names
         }
         cell_selection = {
             split: {
@@ -326,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
                     default=None,
                 ),
             }
-            for split in ("train", "validation")
+            for split in split_names
         }
         coverage = {
             "schema_version": "feds-gridmet-weather-coverage/1.0",
@@ -334,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
             "created_utc": result["created_utc"],
             "episode_manifest": result["episode_manifest"],
             "episode_manifest_sha256": result["episode_manifest_sha256"],
-            "test_cases_loaded": False,
+            "test_cases_loaded": result["test_cases_loaded"],
             "source": result["source"],
             "temporal_mapping": result["temporal_mapping"],
             "mapping_status": result["mapping_status"],
@@ -342,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
             "cell_selection": cell_selection,
             "sampled_value_ranges": value_ranges,
             "limitations": result["limitations"],
-            "case_level_values": "ignored local cache: .local/gridmet/feds-episode-weather-v1.json",
+            "case_level_values": "ignored local cache: " + Path(args.out).name,
             "weather_file_sha256": sha256_file(args.out),
             "pre_start_records": sum(bool(case.get("pre_start")) for case in result["cases"]),
             "cell_distance_km_by_case": {
