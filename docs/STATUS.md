@@ -21,6 +21,7 @@ sources:
   korak po korak s idejama, poređenje sa SimFire studijom, ograde.
 - [Završni poster](../reports/figures/final-poster.html) (A0, i [PDF](../reports/figures/final-poster.pdf)) i 5 novih
   grafikona `reports/figures/task052-fig0,7–10` (`scripts/plot_task052_real_fires.py`).
+- Izvještaj i posteri su postavljeni oko **glavnog pitanja iz početnog protokola** (RQ-001: prilagodba budžetima intervencija; RQ-002: prioritetna područja), ne oko „buldožera“. Grafikoni i posteri koriste jednostavne nazive; veza s internim je u tabeli „Pojmovi i nazivi“ u izvještaju.
 
 ## 2026-12-17 (kraj) — faza 6 završena (ADR-085): TEST 2024 presuda `not_worse`, A ispred svih politika
 

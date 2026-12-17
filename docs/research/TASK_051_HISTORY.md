@@ -327,6 +327,7 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
   svaki ponovljeni split-check (`build_real_episode`), inače ispravno odbije i TEST pod planom.
 - **Završno:** [završni izvještaj](FINAL_REPORT.md) za cijeli projekat i A0
   [poster](../../reports/figures/final-poster.html) s mapom koraka (fig0) i rezultatima stvarnih požara.
+- **Lekcija za prikaz:** prvi nacrt postera je kao pitanje naveo „mogu li buldožeri bolje od pravila“; glavno pitanje projekta od 2026-10-28 (README, PROTOCOL) je prilagodba **budžetima intervencija** (RQ-001) i prioritetna područja (RQ-002). Ispravljeno, a interni nazivi (v3, hibrid A, T2, `downwind`) su na posterima zamijenjeni jednostavnim.
 
 ## Bugovi, prekidi i infrastruktura
 

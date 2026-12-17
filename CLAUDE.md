@@ -7,7 +7,9 @@ title: Claude project entry point
 Follow [AGENTS.md](AGENTS.md). Read [index.md](index.md) and
 [knowledge/project-context.md](knowledge/project-context.md), then the current
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) and task-specific links.
-Current state lives in docs/STATUS.md and docs/NEXT_SESSION.md (latest: 2026-12-12,
+Latest (2026-12-17): all six ADR-078 phases are done; hybrid A is not_worse than downwind on real TRAIN, VALIDATION
+and TEST 2024 (scored once, ADR-083-085); final report docs/research/FINAL_REPORT.md and poster
+reports/figures/final-poster.html; PR #36 awaits Harun's merge. Current state lives in docs/STATUS.md and docs/NEXT_SESSION.md (latest: 2026-12-12,
 ADR-077: TASK-051 finished, no primary benefit on the 65 held-out fires; ADR-078: the team's
 plan is phases 1 (pre-register hybrid A and fine-tune B, build test set T2 with 187 fires) ->
 2a -> 2b -> 3 synthesis -> 4 real TRAIN -> 5 VALIDATION once -> 6 TEST 2024 last, each phase

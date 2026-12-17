@@ -54,6 +54,25 @@ Svi brojevi dolaze iz commitanih izvještaja; grafikoni i njihove tabele brojeva
 
 ![Put projekta](../../reports/figures/task052-fig0_project_map.svg)
 
+## Pojmovi i nazivi
+
+Posteri i grafikoni koriste jednostavne nazive; u ADR-ovima i kodu stoje interni.
+
+| Na posteru i grafikonima | Interni naziv | Značenje |
+|---|---|---|
+| budžet B | B | broj jedinica (buldožera) koje se mogu poslati: 1, 2 ili 4 |
+| pravilo „niz vjetar“ | `downwind` | jedinica uvijek ide u sektor u koji vjetar nosi vatru; najjače jednostavno pravilo |
+| najbolje fiksno pravilo | `sector0` … `sector7` | uvijek isti sektor, izabran naknadno, samo za poređenje |
+| (samo) RL agent | v3 (K1e, 60.000 odluka) | MaskablePPO agent koji odlučuje o svim jedinicama |
+| hibrid (pravilo + RL) | hibrid A | prvu jedinicu šalje pravilo „niz vjetar“, ostale RL agent |
+| hibrid + trening | dotrening B | hibrid dodatno treniran u tom obliku |
+| trening za zadani budžet | fine-tuning C2 / C2k | dodatni trening za B=1 ili B=4, naspram početnog agenta i istog treninga na B=2 |
+| ručne ekipe → podešene postavke → buldožeri → duže učenje | v1 → K1–K3 → v2 → v3 | koraci učenja na trening požarima |
+| 56 / 187 novih požara | test 1 / T2 (i T3 za zonu) | odvojeni sintetički test skupovi |
+| agent koji zna da zona vrijedi 10× / bez te informacije | P / K | RQ-002, dotrening s težinom zone ili bez nje |
+| 2018–19 (provjera), 2023 (potvrda), 2024 (završni test) | TRAIN, VALIDATION, TEST 2024 | stvarni FEDS požari |
+| pp | procentni poeni | razlika u spašenom udjelu površine naspram „ne radi ništa“ |
+
 ## 1. Pitanje
 
 - **RQ-001 (H1), glavno pitanje:** može li se unaprijed treniran MaskablePPO agent **prilagoditi
