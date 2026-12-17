@@ -2928,3 +2928,51 @@ izvještaj `reports/synthetic/task-052-real-train-v1.json`, sha256 `6040b319…`
   (TRAIN), ne potvrda. Prolaz kapije otvara pisanje plana za VALIDATION (ADR-084); VALIDATION se ne
   pokreće bez tog plana i odluke korisnika.
 
+## ADR-084 — Faza 5: VALIDATION 2023, jednom (TASK-052) (2026-12-17)
+
+**Status:** prihvaćeno kao plan 2026-12-17, **prije** preuzimanja ijednog VALIDATION ulaza i prije
+ijedne politike na VALIDATION požaru. Korisnik je izabrao pitanje („jednak ili malo bolji, uz opravdane
+razloge"), granicu 2 pp i pravilo za mali uzorak (test od 5 požara). Plan je zamrznut u
+`configs/frozen/task-052-real-validation-v1.json` (sha256 `9698725d756ba70796e1134703e118028e367845e0944747a1ac5bf5f6b36435`). VALIDATION se ocjenjuje **jednom**;
+poslije rezultata se ništa ne mijenja.
+
+**Razlog:** kapija D6 faze 4 je prošla (ADR-083, dopune); protokol (ADR-078) ocjenjuje VALIDATION
+jednom sa zaključanom politikom.
+
+**Plan:**
+1. **Sve kao faza 4** (ADR-083): isti v3 i P modeli (sha256), isti hibrid A, `downwind`, 8 pravila, v3
+   sam, urbani podskup; cijeli raster 256×256, vjetar 0,10, 2 varijante, filter ≥ 500 ćelija, S2
+   okruženje, iste mjere, statistika i pravilo sigurnosti. Bez treninga. Nova sol `TASK052-validation`.
+2. **Podaci:** 20 VALIDATION požara iz istog manifesta (sha256 `013be9a1…`). LANDFIRE gorivo i teren
+   preuzimaju se ponovo i porede s commitanim izvještajem ranije gradnje
+   (`configs/frozen/feds-validation-input-reference-v1.json`, sha256 u configu); poklapanja se bilježe.
+   Na TRAIN-u su se gorivo i teren poklopili 98/98; hash npz maske se ne ponavlja između gradnji (0/98),
+   pa se maske bilježe brojem ćelija. Vrijeme: novi gridMET fajl iz arhiva 2023
+   (`--split validation`); njegov sha256 ide u manifest i u dopunu ovog ADR-a prije ocjene.
+3. **Glavno pitanje (neinferiornost):** donja granica 95% intervala (bootstrap sjeme × požar) prosjeka
+   po požarima (A − `downwind`) spašenog udjela na B=2 je **iznad −2 pp**, tehničke provjere prolaze
+   (svih 20 požara učitano, B=1 identitet, 0 nedozvoljenih akcija) i sigurnost nije lošija (pravilo
+   ADR-079). Tada je presuda **„nije lošiji"** (jednak u granici od 2 pp).
+4. **Drugo pitanje, samo ako je prvo prošlo (fiksni redoslijed, bez dodatne korekcije):** **„bolji"**
+   ako je sign-flip p < 0,05, prosjek ≥ 0 i donja granica intervala > 0. „Malo bolji" se tvrdi samo
+   tada; inače se poboljšanje prijavljuje samo opisno.
+5. **Mali uzorak:** ako filter prođe manje od 5 požara, testa nema; rezultat je samo opisan (presuda
+   „descriptive_only"). Filter se ne mijenja.
+6. **Presude:** `better`, `not_worse`, `not_shown` (donja granica ≤ −2 pp), `failed_check` (tehnička
+   provjera ili sigurnost pala), `descriptive_only`. Svaka se prijavljuje s istom težinom.
+7. **Uvijek prijavljeno:** prosjek, medijan, interval, p, bolji/gori/isti požari, min i max po sjemenu,
+   B=1 i B=4, v3 i pravila na B=2, urbani podskup, požari ispod praga s rastom.
+8. **Ograničenja:** širenje je CA sa zamrznutom kalibracijom ADR-031, ne stvarno gašenje; 20 VALIDATION
+   požara je jednom ocijenjeno u SimFire studiji (ADR-031, drugi simulator i pitanje, nikad ove
+   politike); malo požara → široki intervali; „nije lošiji u granici 2 pp" je slabija tvrdnja od
+   „jednak".
+
+**Kod i testovi (2026-12-17, prije preuzimanja):** `real_cases` dozvoljava TRAIN i VALIDATION (TEST se
+odbija); runner čita split iz configa (`paths_for`, `compare_receipts`, presuda `_decision`); 13 novih
+testova napisano je prije koda (konstante, sol, presude na redovima s poznatim efektom, mali uzorak,
+config, referenca ulaza, poređenje hasheva). Svih 39 testova u `tests/test_real_cases.py` prolazi.
+
+**Koraci (korisnikov terminal):** preuzimanje ulaza (`data-venv`: FEDS 2023 slojevi, LANDFIRE za 20
+požara, gridMET 2023, uzorkovanje vremena), zatim `prepare` (`.venv`) → dopuna ovog ADR-a (sha256
+vremena, poklapanje ulaza, broj požara) → `run` (`rl-venv`, jednom) → dopuna s presudom.
+

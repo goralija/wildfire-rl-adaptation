@@ -8,8 +8,8 @@ synthetic test sets; nothing is removed after results. The urban zone (LANDFIRE 
 is only descriptive.
 
 Loading needs rasterio and pyproj (the geo extra, ``.venv``); the prepared cases are a
-pickle that the RL venv reads. Only TRAIN is loaded in phase 4; TEST is refused before any
-file is opened (and by ``feds_simfire_setup`` again).
+pickle that the RL venv reads. Phase 4 loads TRAIN (ADR-083), phase 5 VALIDATION once
+(ADR-084); TEST is refused before any file is opened (and by ``feds_simfire_setup`` again).
 """
 from __future__ import annotations
 
@@ -35,6 +35,12 @@ MIN_FIRES = 20
 URBAN_FUEL = 91
 URBAN_MIN_ZONE_NOOP = pr.MIN_ZONE_NOOP
 PHASE4_SPLIT = "train"
+VALIDATION_SPLIT = "validation"
+SPLITS = (PHASE4_SPLIT, VALIDATION_SPLIT)
+# ADR-084 (phase 5): new spread seeds, non-inferiority margin and the small-sample rule
+VALIDATION_SALT = "TASK052-validation"
+NONINFERIORITY_MARGIN = 0.02
+MIN_FIRES_FOR_TEST = 5
 
 _USED = (set(USED_SALTS) | set(hy.USED_TEST_SALTS)
          | {hy.T2.salt, hy.T3.salt, bl.TRAIN_SALT, bl.EVAL_SALT,
@@ -60,10 +66,10 @@ def load_real_line_cases(split: str = PHASE4_SPLIT, *, manifest_path: Optional[P
                          ) -> List[Tuple[pb.LineCase, dict]]:
     """Verified real cases of ``split`` as ``(LineCase, metadata)`` in manifest order.
 
-    Phase 4 loads TRAIN only; VALIDATION gets its own ADR (084) and TEST stays closed.
+    TRAIN (phase 4, ADR-083) or VALIDATION (phase 5, ADR-084); TEST stays closed.
     """
-    if split != PHASE4_SPLIT:
-        raise ValueError("phase 4 loads only TRAIN; %r is refused" % split)
+    if split not in SPLITS:
+        raise ValueError("only TRAIN or VALIDATION are loaded; %r is refused" % split)
     from . import feds_simfire_setup as fs
     from .synthetic_real_cases import load_real_episode_specs
 

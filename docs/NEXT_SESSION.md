@@ -1,8 +1,33 @@
 ---
 type: Handoff
-title: "Naredni korak — faza 5: plan za VALIDATION 2023 (ADR-084) (2026-12-16)"
+title: "Naredni korak — faza 5: preuzimanje VALIDATION ulaza, pa prepare i jedna ocjena (2026-12-17)"
 ---
 # Naredni korak
+
+## 2026-12-17 — ADR-084 prihvaćen; korisnik preuzima VALIDATION ulaze
+
+ADR-084 je prihvaćen (neinferiornost, granica 2 pp, pa „bolji" samo ako test to opravda; test od 5
+požara), config `task-052-real-validation-v1.json` zamrznut (sha256 `9698725d…`), kod i 13 novih testova
+gotovi. Preuzimanje iz korisnikovog terminala (`data-venv`, ~20–60 min), komanda po komanda:
+
+```powershell
+cd "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning"
+$env:PYTHONPATH = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning\src"
+# 1) FEDS 2023 slojevi (obod + front), provjereni MD5
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\fetch_feds_archive.py --year 2023 --layer perimeter
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\fetch_feds_archive.py --year 2023 --layer fireline
+# 2) LANDFIRE gorivo i teren + FEDS početne maske za 20 VALIDATION požara
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\build_feds_simfire_inputs.py --fetch-split validation --out-dir "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\feds-simfire-cases"
+# 3) gridMET 2023 (th, vs, fm100), provjerene arhive
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\fetch_gridmet_archives.py --year 2023 --out-dir "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet"
+# 4) vrijeme za 20 VALIDATION požara
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\sample_gridmet_episode_weather.py --split validation --gridmet-dir "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet" --out "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet\feds-episode-weather-validation-v1.json" --coverage-report "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet\feds-gridmet-weather-coverage-validation.json"
+```
+
+Korak 2 prepisuje `reports/real-fire-data/feds-simfire-input-validation-coverage-v1.json`; to je
+očekivano (referenca je zamrznuta kopija u `configs/frozen/`), agent ga vraća. Poslije preuzimanja:
+`prepare` (`.venv`), dopuna ADR-084 (sha256 vremena, poklapanje ulaza, broj požara), pa **jedna**
+ocjena (`rl-venv`). Tačne komande daje agent poslije provjere ulaza.
 
 ## 2026-12-16 — faza 4 gotova, kapija D6 prolazi; sljedeće ADR-084 (VALIDATION)
 

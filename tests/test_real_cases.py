@@ -145,13 +145,15 @@ class EpisodeTests(unittest.TestCase):
 class LoaderGuardTests(unittest.TestCase):
     def test_test_split_is_refused_before_any_file(self):
         missing = Path(tempfile.gettempdir()) / "no-such-manifest.json"
-        for split in ("test", "TEST", "validation"):
+        for split in ("test", "TEST", "2024", ""):
             with self.assertRaises(ValueError):
                 rc.load_real_line_cases(split, manifest_path=missing, weather_path=missing,
                                         input_root=missing)
 
-    def test_only_train_in_phase_4(self):
+    def test_train_then_validation_only(self):
         self.assertEqual(rc.PHASE4_SPLIT, "train")
+        self.assertEqual(rc.VALIDATION_SPLIT, "validation")
+        self.assertEqual(rc.SPLITS, ("train", "validation"))
 
 
 class SetTests(unittest.TestCase):
@@ -414,6 +416,149 @@ class RunnerTests(unittest.TestCase):
             self.assertTrue(out["budget_one_check"]["ok"])
             self.assertIn("passes", out["gate_D6"])
             self.assertEqual(out["urban"]["variants"], len(zones))
+
+
+VAL_CONFIG = ROOT / "configs" / "frozen" / "task-052-real-validation-v1.json"
+
+
+def _val_cfg(seeds):
+    cfg = json.loads(VAL_CONFIG.read_text(encoding="utf-8"))
+    cfg.update(min_noop_growth_cells=30, training_seeds=seeds, v3_models={}, P_models={})
+    cfg["statistics"].update(sign_flip_resamples=500, bootstrap_resamples=200)
+    return cfg
+
+
+class ValidationConstantsTests(unittest.TestCase):
+    def test_constants_match_adr084(self):
+        self.assertEqual(rc.VALIDATION_SALT, "TASK052-validation")
+        self.assertNotEqual(rc.VALIDATION_SALT, rc.SALT)
+        self.assertEqual(rc.MIN_FIRES_FOR_TEST, 5)
+        self.assertEqual(rc.NONINFERIORITY_MARGIN, 0.02)
+
+    def test_validation_salt_builds_and_differs_from_train(self):
+        a, _, _ = rc.build_real_set(small_line_cases()[:1], rc.VALIDATION_SALT, (0,), min_growth=0)
+        b, _, _ = rc.build_real_set(small_line_cases()[:1], rc.SALT, (0,), min_growth=0)
+        self.assertNotEqual(a[0].seed, b[0].seed)
+        self.assertIn("@TASK052-validation:0", a[0].name)
+
+
+class ValidationAnalysisTests(AnalysisTests):
+    """The ADR-084 verdicts on synthetic rows with a known effect."""
+
+    def setUp(self):
+        super().setUp()
+        self.cfg = _val_cfg(self.seeds)
+        self.fires = self.fires[:12]
+
+    def analyse(self, rows, loaded=20, accepted=None):
+        prep = dict(fires_loaded=loaded, fires_total=20,
+                    accepted_fires=len(self.fires) if accepted is None else accepted)
+        return _runner().analyse(self.cfg, rows, prep)
+
+    def test_clear_gain_is_better(self):
+        d = self.analyse(self.rows(a_effect=0.03))["decision"]
+        self.assertTrue(d["test_allowed"])
+        self.assertTrue(d["non_inferior"])
+        self.assertTrue(d["better"])
+        self.assertEqual(d["verdict"], "better")
+
+    def test_no_difference_is_not_worse(self):
+        d = self.analyse(self.rows(a_effect=0.0))["decision"]
+        self.assertTrue(d["non_inferior"])
+        self.assertFalse(d["better"])
+        self.assertEqual(d["verdict"], "not_worse")
+
+    def test_large_loss_is_not_shown(self):
+        d = self.analyse(self.rows(a_effect=-0.03))["decision"]
+        self.assertFalse(d["non_inferior"])
+        self.assertEqual(d["verdict"], "not_shown")
+
+    def test_few_fires_is_descriptive_only(self):
+        d = self.analyse(self.rows(a_effect=0.03), accepted=4)["decision"]
+        self.assertFalse(d["test_allowed"])
+        self.assertIsNone(d["non_inferior"])
+        self.assertEqual(d["verdict"], "descriptive_only")
+
+    def test_safety_or_technical_failure_is_failed_check(self):
+        self.assertEqual(self.analyse(self.rows(a_close=3))["decision"]["verdict"], "failed_check")
+        self.assertEqual(self.analyse(self.rows(b1_same=False))["decision"]["verdict"], "failed_check")
+        self.assertEqual(self.analyse(self.rows(), loaded=19)["decision"]["verdict"], "failed_check")
+
+    def test_no_train_gate_in_validation(self):
+        out = self.analyse(self.rows())
+        self.assertNotIn("gate_D6", out)
+        self.assertIn("A_minus_downwind", out)
+
+    # the phase-4 gate tests do not apply to the validation config
+    test_positive_effect_passes_the_gate = None
+    test_negative_effect_closes_the_gate = None
+    test_zero_effect_passes_the_performance_part = None
+    test_safety_breach_closes_the_gate = None
+    test_failed_budget_one_check_closes_the_gate = None
+    test_missing_fires_close_the_gate = None
+
+
+class ValidationConfigTests(unittest.TestCase):
+    def test_frozen_validation_config_matches_the_module(self):
+        cfg = json.loads(VAL_CONFIG.read_text(encoding="utf-8"))
+        runner = _runner()
+        runner.check_config(cfg)
+        self.assertEqual(cfg["adr"], "ADR-084")
+        self.assertEqual(cfg["data"]["split"], "validation")
+        self.assertEqual(cfg["data"]["fires"], 20)
+        self.assertEqual(cfg["decision"]["margin"], 0.02)
+        self.assertEqual(cfg["decision"]["min_fires_for_test"], 5)
+        train = json.loads(CONFIG.read_text(encoding="utf-8"))
+        for key in ("map_size", "wind_adjustment", "variants", "min_noop_growth_cells",
+                    "environment", "rules", "policies", "v3_models", "P_models", "urban_zone",
+                    "statistics", "safety", "first_rule", "training_seeds"):
+            self.assertEqual(cfg[key], train[key], key)
+        for bad in (dict(cfg, data=dict(cfg["data"], split="test")),
+                    dict(cfg, salt=rc.SALT),
+                    dict(cfg, decision=dict(cfg["decision"], margin=0.05)),
+                    dict(cfg, decision=dict(cfg["decision"], min_fires_for_test=2)),
+                    dict(cfg, wind_adjustment=0.3)):
+            with self.assertRaises(SystemExit):
+                runner.check_config(bad)
+
+    def test_input_reference_is_the_committed_coverage_report(self):
+        cfg = json.loads(VAL_CONFIG.read_text(encoding="utf-8"))
+        ref = ROOT / cfg["data"]["input_reference"]
+        import hashlib
+        self.assertEqual(hashlib.sha256(ref.read_bytes()).hexdigest(),
+                         cfg["data"]["input_reference_sha256"])
+        data = json.loads(ref.read_text(encoding="utf-8"))
+        self.assertEqual(data["split"], "validation")
+        self.assertEqual(len(data["cases"]), 20)
+
+    def test_paths_depend_on_the_split(self):
+        runner = _runner()
+        val = json.loads(VAL_CONFIG.read_text(encoding="utf-8"))
+        train = json.loads(CONFIG.read_text(encoding="utf-8"))
+        self.assertNotEqual(runner.paths_for(val), runner.paths_for(train))
+        self.assertIn("validation", str(runner.paths_for(val)["manifest"]))
+        self.assertIn("validation", runner.paths_for(val)["pickle"])
+
+
+class ReceiptTests(unittest.TestCase):
+    def test_fuel_and_terrain_hashes_are_compared(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for sid, fuel in (("a", "f" * 64), ("b", "x" * 64)):
+                (tmp / sid).mkdir()
+                (tmp / sid / "input-receipt.json").write_text(json.dumps(dict(
+                    scenario_id=sid, fuel=dict(sha256=fuel), terrain=dict(sha256="t" * 64),
+                    initial_feds_state=dict(mask_sha256="m" * 64, burn_scar_cells=3,
+                                            active_front_cells=2))), encoding="utf-8")
+            ref = dict(cases=[dict(scenario_id="a", fuel_sha256="f" * 64, terrain_sha256="t" * 64,
+                                   mask_sha256="z" * 64),
+                              dict(scenario_id="b", fuel_sha256="f" * 64, terrain_sha256="t" * 64,
+                                   mask_sha256="z" * 64)])
+            out = _runner().compare_receipts(tmp, ref, ["a", "b"])
+            self.assertEqual(out["fuel_match"], 1)
+            self.assertEqual(out["terrain_match"], 2)
+            self.assertEqual(out["mismatches"], [dict(scenario_id="b", fields=["fuel"])])
+            self.assertEqual(out["masks"]["a"], dict(burn_scar_cells=3, active_front_cells=2))
 
 
 class LocalDataTests(unittest.TestCase):

@@ -90,7 +90,7 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 
 | # | Korak | Vrijeme |
 | --- | --- | --- |
-| 5.1 | ADR-084: preregistracija (politika, mjere, statistika, prag) **prije** preuzimanja | ~1 h |
+| 5.1 | ✓ ADR-084: neinferiornost u granici 2 pp, pa „bolji" samo uz test; test od 5 požara (2026-12-17) | gotovo |
 | 5.2 | Preuzimanje ulaza za 20 VALIDATION požara (LANDFIRE, FEDS maske) i gridMET 2023, vrijeme za VALIDATION (`build_feds_simfire_inputs.py`, `fetch_gridmet_archives.py`, `sample_gridmet_episode_weather.py`) | ~30–60 min (korisnik) |
 | 5.3 | `prepare` + **jedno** pokretanje | ~30 min |
 | 5.4 | Rezultat u ADR-084, bez izmjena poslije podataka | ~1 h |

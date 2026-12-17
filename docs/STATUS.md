@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-16
+title: Trenutno stanje — 2026-12-17
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,15 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-16
+# Trenutno stanje — 2026-12-17
+
+## 2026-12-17 — faza 5: ADR-084 prihvaćen (VALIDATION jednom), kod i testovi spremni
+
+- Korisnik je izabrao: „nije lošiji od `downwind`" u granici 2 pp (B=2), a „bolji" samo ako to
+  opravda drugi test (fiksni redoslijed); test tek od 5 požara, inače samo opis.
+- Config `configs/frozen/task-052-real-validation-v1.json` (sha256 `9698725d…`) zamrznut prije
+  preuzimanja VALIDATION ulaza; runner čita split iz configa; 39 testova prolazi.
+- Sljedeće: korisnik preuzima ulaze ([komande](NEXT_SESSION.md)), pa `prepare` i jedna ocjena.
 
 ## 2026-12-16 — faza 4 završena (ADR-083): kapija za VALIDATION prolazi
 

@@ -1,4 +1,4 @@
-"""TASK-052 runner (ADR-083): hybrid A and the rules on the 98 real FEDS TRAIN fires (phase 4).
+"""TASK-052 runner: hybrid A and the rules on real FEDS fires, TRAIN (ADR-083) and VALIDATION (ADR-084).
 
   # 1) prepare in .venv (rasterio, pyproj): load, verify, build variants, floor, urban subset
   .venv/Scripts/python.exe scripts/run_task052_real_train.py prepare \
@@ -7,8 +7,9 @@
   .local/rl-venv/Scripts/python.exe scripts/run_task052_real_train.py run \
       --config configs/frozen/task-052-real-train-v1.json --out <R>/.local/task-052/run-1 --local-root <R> --workers 3
 
-<R> is the main clone (the worktree has no .local). TRAIN only; VALIDATION and TEST are not opened.
-Every job writes its result at once, so a stopped run resumes with the same command.
+<R> is the main clone (the worktree has no .local). The split comes from the frozen config:
+task-052-real-train-v1.json (TRAIN, phase 4) or task-052-real-validation-v1.json (VALIDATION, phase 5,
+scored once). TEST is never opened. Every job writes its result at once, so a stopped run resumes.
 """
 import argparse
 import hashlib
@@ -36,10 +37,15 @@ from wildfire_rl import priority as pr  # noqa: E402
 from wildfire_rl import real_cases as rc  # noqa: E402
 
 REPORTS = ROOT / "reports" / "synthetic"
-MANIFEST = REPORTS / "task-052-real-train-manifest.json"
-REPORT = REPORTS / "task-052-real-train-v1.json"
 ENV_OPTIONS = dict(crew="dozer", standoff=7, trend_features=True)  # S2, as ADR-079
-PICKLE = "real-train.pkl"
+
+
+def paths_for(cfg):
+    """Committed manifest, report and the local pickle name of the config's split."""
+    tag = "train" if cfg["data"]["split"] == rc.PHASE4_SPLIT else "validation"
+    return dict(manifest=REPORTS / ("task-052-real-%s-manifest.json" % tag),
+                report=REPORTS / ("task-052-real-%s-v1.json" % tag),
+                pickle="real-%s.pkl" % tag)
 
 
 def sha256_file(path):
@@ -74,20 +80,31 @@ def _commit():
 
 def check_config(cfg):
     """The frozen plan must match the tested module constants (no torch needed)."""
+    validation = cfg.get("adr") == "ADR-084"
     expected = dict(
-        task=rc.TASK, adr="ADR-083", map_size=rc.MAP_SIZE, wind_adjustment=rc.WIND_ADJUSTMENT,
-        salt=rc.SALT, variants=list(rc.VARIANTS), min_noop_growth_cells=rc.MIN_GROWTH_CELLS,
-        min_fires=rc.MIN_FIRES, environment=ENV_OPTIONS, first_rule=hy.FIRST_RULE,
-        rules=list(bl.RULES), training_seeds=list(range(10)))
+        task=rc.TASK, adr="ADR-084" if validation else "ADR-083", map_size=rc.MAP_SIZE,
+        wind_adjustment=rc.WIND_ADJUSTMENT,
+        salt=rc.VALIDATION_SALT if validation else rc.SALT, variants=list(rc.VARIANTS),
+        min_noop_growth_cells=rc.MIN_GROWTH_CELLS, min_fires=1 if validation else rc.MIN_FIRES,
+        environment=ENV_OPTIONS, first_rule=hy.FIRST_RULE, rules=list(bl.RULES),
+        training_seeds=list(range(10)))
     for key, value in expected.items():
         if cfg.get(key) != value:
             raise SystemExit("config %r differs from the tested module" % key)
     data = cfg["data"]
-    if data.get("split") != rc.PHASE4_SPLIT or data.get("fires") != 98:
-        raise SystemExit("phase 4 uses the 98 TRAIN fires only")
-    for key in ("manifest_sha256", "weather_sha256"):
-        if len(data.get(key, "")) != 64:
+    split, fires = (rc.VALIDATION_SPLIT, 20) if validation else (rc.PHASE4_SPLIT, 98)
+    if data.get("split") != split or data.get("fires") != fires:
+        raise SystemExit("%s uses the %d %s fires only" % (cfg["adr"], fires, split.upper()))
+    for key in ("manifest_sha256", "input_reference_sha256" if validation else "weather_sha256"):
+        if len(data.get(key) or "") != 64:
             raise SystemExit("data needs %s" % key)
+    if validation:
+        dec = cfg.get("decision") or {}
+        if (dec.get("budget") != 2 or dec.get("margin") != rc.NONINFERIORITY_MARGIN
+                or dec.get("min_fires_for_test") != rc.MIN_FIRES_FOR_TEST):
+            raise SystemExit("decision differs from ADR-084")
+        if "gate_D6" in cfg:
+            raise SystemExit("the phase-4 gate is not part of ADR-084")
     urban = cfg["urban_zone"]
     if (urban.get("fuel_code") != rc.URBAN_FUEL or urban.get("min_zone_noop") != rc.URBAN_MIN_ZONE_NOOP
             or urban.get("weight") != pr.PRIORITY_WEIGHT):
@@ -95,9 +112,10 @@ def check_config(cfg):
     budgets = {k: v["budgets"] for k, v in cfg["policies"].items()}
     if budgets != dict(A=[1, 2, 4], downwind=[1, 2, 4], v3=[2], sectors=[2], urban=[2]):
         raise SystemExit("policy budgets differ from the plan")
-    gate = cfg["gate_D6"]
-    if gate.get("min_mean_difference") != 0.0 or gate.get("budget") != 2:
-        raise SystemExit("gate_D6 differs from the plan")
+    if not validation:
+        gate = cfg["gate_D6"]
+        if gate.get("min_mean_difference") != 0.0 or gate.get("budget") != 2:
+            raise SystemExit("gate_D6 differs from the plan")
     if cfg["safety"].get("close_call_margin") != 0.25:
         raise SystemExit("safety margin differs from ADR-079")
     for group in ("v3_models", "P_models"):
@@ -110,11 +128,36 @@ def check_config(cfg):
 
 # --------------------------------------------------------------- prepare (.venv)
 
+def compare_receipts(input_root, reference, scenario_ids):
+    """LANDFIRE fuel and terrain sha256 of local receipts against a committed coverage report.
+
+    The mask npz hash is not reproducible across builds, so masks are recorded by cell counts.
+    """
+    ref = {c["scenario_id"]: c for c in reference["cases"]}
+    out = dict(fuel_match=0, terrain_match=0, mismatches=[], masks={})
+    for sid in scenario_ids:
+        rec = json.loads((Path(input_root) / sid / "input-receipt.json").read_text(encoding="utf-8"))
+        bad = []
+        for field in ("fuel", "terrain"):
+            if rec[field]["sha256"] == ref[sid][field + "_sha256"]:
+                out[field + "_match"] += 1
+            else:
+                bad.append(field)
+        if bad:
+            out["mismatches"].append(dict(scenario_id=sid, fields=bad))
+        state = rec["initial_feds_state"]
+        out["masks"][sid] = dict(burn_scar_cells=int(state["burn_scar_cells"]),
+                                 active_front_cells=int(state["active_front_cells"]))
+    return out
+
+
 def prepare(args, cfg, digest):
     out = Path(args.out)
-    pkl = out / PICKLE
+    paths = paths_for(cfg)
+    pkl = out / paths["pickle"]
+    split = cfg["data"]["split"]
     if pkl.exists():
-        raise SystemExit("%s exists; the real TRAIN set is prepared once" % pkl)
+        raise SystemExit("%s exists; the real %s set is prepared once" % (pkl, split.upper()))
     root = Path(args.local_root)
     data = cfg["data"]
     manifest_path = ROOT / data["manifest"]
@@ -122,19 +165,27 @@ def prepare(args, cfg, digest):
     input_root = root / data["input_root"]
     if sha256_file(manifest_path) != data["manifest_sha256"]:
         raise SystemExit("episode manifest differs from the frozen config")
-    if sha256_file(weather_path) != data["weather_sha256"]:
+    weather_sha = sha256_file(weather_path)
+    if data.get("weather_sha256") and weather_sha != data["weather_sha256"]:
         raise SystemExit("gridMET file differs from the frozen config")
     from wildfire_rl.feds_simfire_setup import load_split_cases
-    total = len(load_split_cases(rc.PHASE4_SPLIT, manifest_path))
+    ids = list(load_split_cases(split, manifest_path))
+    total = len(ids)
+    receipts = None
+    if data.get("input_reference"):
+        ref_path = ROOT / data["input_reference"]
+        if sha256_file(ref_path) != data["input_reference_sha256"]:
+            raise SystemExit("input reference differs from the frozen config")
+        receipts = compare_receipts(input_root, json.loads(ref_path.read_text(encoding="utf-8")), ids)
     started = time.time()
-    loaded = rc.load_real_line_cases(rc.PHASE4_SPLIT, manifest_path=manifest_path,
+    loaded = rc.load_real_line_cases(split, manifest_path=manifest_path,
                                      weather_path=weather_path, input_root=input_root)
     base = [c for c, _ in loaded]
     meta = {c.name: m for c, m in loaded}
     cases, zones, log = rc.build_real_set(base, cfg["salt"], cfg["variants"],
                                           min_growth=cfg["min_noop_growth_cells"],
                                           zone_min=cfg["urban_zone"]["min_zone_noop"])
-    tmp = out / (PICKLE + ".tmp")
+    tmp = out / (paths["pickle"] + ".tmp")
     with open(tmp, "wb") as fh:
         pickle.dump(dict(cases=cases, zones=zones), fh)
     os.replace(tmp, pkl)
@@ -143,9 +194,11 @@ def prepare(args, cfg, digest):
         schema_version="task-052-real-set/1.0", task=rc.TASK, adr=cfg["adr"],
         config=Path(args.config).as_posix(), config_sha256=digest, code_commit=_commit(),
         built_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        build_seconds=round(time.time() - started, 1), split=rc.PHASE4_SPLIT,
+        build_seconds=round(time.time() - started, 1), split=split,
         fires_total=total, fires_loaded=len(loaded), accepted_fires=accepted,
         cases=len(cases), urban_variants=len(zones), enough_fires=accepted >= cfg["min_fires"],
+        test_allowed=(accepted >= cfg["decision"]["min_fires_for_test"]) if "decision" in cfg else None,
+        weather_sha256=weather_sha, input_receipts=receipts,
         fires_below_floor=log["fires_below_floor"], excluded_variants=log["excluded_variants"],
         variants=log["variants"], urban=log["urban"], fire_metadata=meta,
         case_fingerprints={c.name: hy.case_fingerprint(c) for c in cases},
@@ -153,12 +206,18 @@ def prepare(args, cfg, digest):
         policies_run="none (only loading, the no-op runs and the growth floor)")
     text = json.dumps(manifest, indent=2, sort_keys=True, default=_json) + "\n"
     (out / "manifest.json").write_text(text, encoding="utf-8")
-    Path(args.manifest).write_text(text, encoding="utf-8")
-    print("real TRAIN: %d/%d fires loaded, %d pass the floor (%d cases), %d urban variants"
-          % (len(loaded), total, accepted, len(cases), len(zones)))
+    Path(args.manifest or paths["manifest"]).write_text(text, encoding="utf-8")
+    print("real %s: %d/%d fires loaded, %d pass the floor (%d cases), %d urban variants"
+          % (split.upper(), len(loaded), total, accepted, len(cases), len(zones)))
+    if receipts is not None:
+        print("inputs vs reference: fuel %d/%d, terrain %d/%d match"
+              % (receipts["fuel_match"], total, receipts["terrain_match"], total))
     if accepted < cfg["min_fires"]:
-        print("STOP: fewer than %d fires pass the floor; decide in an ADR-083 addendum before "
-              "any policy runs" % cfg["min_fires"])
+        print("STOP: fewer than %d fires pass the floor; decide in an %s addendum before "
+              "any policy runs" % (cfg["min_fires"], cfg["adr"]))
+    elif manifest["test_allowed"] is False:
+        print("NOTE: fewer than %d fires pass the floor; the result will be descriptive only "
+              "(ADR-084)" % cfg["decision"]["min_fires_for_test"])
 
 
 def _json(value):
@@ -366,15 +425,21 @@ def analyse(cfg, rows, prep):
                                                    and per_seed <= lost_d))
     b1 = hy.budget_one_check(agents, rules, "A")
     invalid = int(sum(r["invalid"] for r in agents if r["policy"] == "A"))
-    gb = int(cfg["gate_D6"]["budget"])
+    gb = int((cfg.get("gate_D6") or cfg.get("decision"))["budget"])
     technical = bool(prep["fires_loaded"] == prep["fires_total"] == cfg["data"]["fires"]
                      and b1["ok"] and invalid == 0)
-    performance = bool(a_minus["B%d" % gb]["mean"] >= cfg["gate_D6"]["min_mean_difference"])
     safe = bool(safety["B%d" % gb]["non_inferior"])
-    gate = dict(technical=technical, performance=performance, safety=safe,
-                passes=technical and performance and safe, fires_loaded=prep["fires_loaded"],
-                fires_total=prep["fires_total"], accepted_fires=prep["accepted_fires"],
-                invalid_actions_A=invalid, budget=gb)
+    verdicts = {}
+    if "gate_D6" in cfg:
+        performance = bool(a_minus["B%d" % gb]["mean"] >= cfg["gate_D6"]["min_mean_difference"])
+        verdicts["gate_D6"] = dict(
+            technical=technical, performance=performance, safety=safe,
+            passes=technical and performance and safe, fires_loaded=prep["fires_loaded"],
+            fires_total=prep["fires_total"], accepted_fires=prep["accepted_fires"],
+            invalid_actions_A=invalid, budget=gb)
+    if "decision" in cfg:
+        verdicts["decision"] = _decision(cfg["decision"], a_minus["B%d" % gb], technical, safe,
+                                         prep, invalid)
     descriptive = {}
     for b in pol["v3"]["budgets"]:
         descriptive["v3_minus_downwind_B%d" % b] = _stats(matrix("v3", b) - rule_vec(first, b), stats)
@@ -406,9 +471,30 @@ def analyse(cfg, rows, prep):
             rs = [r for r in urban if r["policy"] == name]
             urban_out["priority_loss"][name] = float(np.mean([r["priority_loss"] for r in rs]))
             urban_out["saved"][name] = float(np.mean([r["saved"] for r in rs]))
-    return dict(gate_D6=gate, A_minus_downwind=a_minus, safety=safety, budget_one_check=b1,
+    return dict(verdicts, A_minus_downwind=a_minus, safety=safety, budget_one_check=b1,
                 descriptive=descriptive, means=means, best_rule_B2=best, behaviour=behaviour,
                 urban=urban_out)
+
+
+def _decision(dec, main, technical, safe, prep, invalid):
+    """ADR-084: non-inferiority with margin, then (fixed sequence) superiority."""
+    test_allowed = prep["accepted_fires"] >= dec["min_fires_for_test"]
+    out = dict(budget=dec["budget"], margin=dec["margin"], test_allowed=bool(test_allowed),
+               technical=technical, safety=safe, fires_loaded=prep["fires_loaded"],
+               fires_total=prep["fires_total"], accepted_fires=prep["accepted_fires"],
+               invalid_actions_A=invalid, mean=main["mean"], ci95=main["ci95"], p=main["p"],
+               non_inferior=None, better=None)
+    if not (technical and safe):
+        out["verdict"] = "failed_check"
+    elif not test_allowed:
+        out["verdict"] = "descriptive_only"
+    else:
+        out["non_inferior"] = bool(main["ci95"][0] > -dec["margin"])
+        out["better"] = bool(out["non_inferior"] and bl.helps(main["p"], main["mean"],
+                                                               main["ci95"][0], 0.0))
+        out["verdict"] = ("better" if out["better"] else
+                          "not_worse" if out["non_inferior"] else "not_shown")
+    return out
 
 
 # --------------------------------------------------------------- run (rl-venv)
@@ -420,14 +506,18 @@ def _resolve(local_root, path):
 
 def run(args, cfg, digest):
     out = Path(args.out)
-    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    pkl = out / PICKLE
+    paths = paths_for(cfg)
+    manifest = json.loads(Path(args.manifest or paths["manifest"]).read_text(encoding="utf-8"))
+    pkl = out / paths["pickle"]
     if manifest["config_sha256"] != digest:
         raise SystemExit("the prepared set belongs to another config")
     if sha256_file(pkl) != manifest["pickle_sha256"]:
         raise SystemExit("%s differs from the committed manifest" % pkl)
     if not manifest["enough_fires"]:
-        raise SystemExit("fewer than %d fires pass the floor; ADR-083 addendum first" % cfg["min_fires"])
+        raise SystemExit("fewer than %d fires pass the floor; %s addendum first"
+                         % (cfg["min_fires"], cfg["adr"]))
+    if manifest["split"] != cfg["data"]["split"]:
+        raise SystemExit("the prepared set is another split")
     cfg = json.loads(json.dumps(cfg))
     for group in ("v3_models", "P_models"):
         for rec in cfg[group].values():
@@ -443,8 +533,8 @@ def run(args, cfg, digest):
     report = dict(
         schema_version="task-052-real-train/1.0", task=rc.TASK, adr=cfg["adr"],
         config=Path(args.config).as_posix(), config_sha256=digest, code_commit=_commit(),
-        data="98 real FEDS TRAIN fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); "
-             "spread by the project CA; no VALIDATION or TEST data",
+        data="%d real FEDS %s fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); "
+             "spread by the project CA; no TEST data" % (cfg["data"]["fires"], cfg["data"]["split"].upper()),
         prepared=dict(prep, cases=manifest["cases"], urban_variants=manifest["urban_variants"],
                       set_fingerprint=manifest["set_fingerprint"],
                       fires_below_floor=manifest["fires_below_floor"]),
@@ -453,13 +543,18 @@ def run(args, cfg, digest):
                          workers=args.workers),
         cpu_seconds_all_jobs=round(sum(d["seconds"] for d in done.values()), 1),
         wall_seconds_this_invocation=round(time.time() - started, 1))
-    path = Path(args.report or REPORT)
+    path = Path(args.report or paths["report"])
     path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (out / "rows.json").write_text(json.dumps(rows) + "\n", encoding="utf-8")
-    g = report["analysis"]["gate_D6"]
     print("report:", path)
-    print("gate D6: technical %s, performance %s, safety %s -> %s"
-          % (g["technical"], g["performance"], g["safety"], "PASSES" if g["passes"] else "CLOSED"))
+    g = report["analysis"].get("gate_D6")
+    if g:
+        print("gate D6: technical %s, performance %s, safety %s -> %s"
+              % (g["technical"], g["performance"], g["safety"], "PASSES" if g["passes"] else "CLOSED"))
+    d = report["analysis"].get("decision")
+    if d:
+        print("ADR-084 verdict: %s (A - downwind B2 mean %+.4f, 95%% CI [%+.4f, %+.4f], %d fires)"
+              % (d["verdict"], d["mean"], d["ci95"][0], d["ci95"][1], d["accepted_fires"]))
 
 
 def main(argv=None):
@@ -468,7 +563,7 @@ def main(argv=None):
     parser.add_argument("--config", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--local-root", default=str(ROOT))
-    parser.add_argument("--manifest", default=str(MANIFEST))
+    parser.add_argument("--manifest", help="default: the committed manifest of the config's split")
     parser.add_argument("--report")
     parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args(argv)
