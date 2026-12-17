@@ -4,6 +4,17 @@ title: "Naredni korak — faza 6: TEST 2024 po ADR-085 (2026-12-17)"
 ---
 # Naredni korak
 
+## 2026-12-17 (kasnije) — kohorta TEST 2024: 40 požara; sljedeće mapa, LANDFIRE LF2023, gridMET 2024
+
+Korisnikov terminal (`.venv`, iste varijable `$env:PYTHONPATH`, `$py`, `$plan` kao ispod): (1)
+`build_feds_simfire_inputs.py --preflight --manifest data\manifests\feds-episode-cohort-test2024-v1.json
+--test-plan $plan`; (2) isto s `--fetch-split test --out-dir <R>\.local\feds-simfire-cases-test2024`;
+(3) `fetch_gridmet_archives.py --year 2024 --out-dir <R>\.local\gridmet --test-plan $plan`; (4)
+`sample_gridmet_episode_weather.py --split test --test-plan $plan --manifest … --preflight
+reports\real-fire-data\feds-simfire-grid-preflight-test2024-v1.json --out
+<R>\.local\gridmet\feds-episode-weather-test2024-v1.json --coverage-report
+reports\real-fire-data\feds-gridmet-weather-test2024-coverage-v1.json`. Zatim `prepare` i jedan `run`.
+
 ## 2026-12-17 (večer) — ADR-085 prihvaćen; kapija ponovljivosti 2023, pa podaci za 2024
 
 Plan i config su zamrznuti (sha256 `843e73ec…`), brava i graditelj kohorte su commitani. Redoslijed
