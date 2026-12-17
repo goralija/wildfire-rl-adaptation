@@ -1,8 +1,15 @@
 ---
 type: Handoff
-title: "Naredni korak — faza 5: preuzimanje VALIDATION ulaza, pa prepare i jedna ocjena (2026-12-17)"
+title: "Naredni korak — faza 6: plan za TEST 2024 (ADR-085) (2026-12-17)"
 ---
 # Naredni korak
+
+## 2026-12-17 (kasnije) — VALIDATION gotov (`not_worse`); sljedeće ADR-085 (TEST 2024)
+
+Rezultat je u dopunama ADR-084. Faza 6 traži, uz odluku korisnika: ADR-085 (pitanje, granica, pravilo
+za mali uzorak prije podataka), TEST kohortu 2024 istim pravilima kao TRAIN/VALIDATION
+(`build_feds_episode_manifest.py`), FEDS 2024 slojeve, gorivo prije događaja (LF2023, dostupno na
+servisu), gridMET 2024, te otvaranje TEST-a u kodu samo za ADR-085 (danas ga svi alati odbijaju).
 
 ## 2026-12-17 — ADR-084 prihvaćen; korisnik preuzima VALIDATION ulaze
 

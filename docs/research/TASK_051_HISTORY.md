@@ -302,6 +302,14 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
   sve politike (~2 %), pa su razlike male.
 - Sljedeće: ADR-084 (plan za VALIDATION 2023), uz odluku korisnika.
 
+## 18. TASK-052 — faza 5, VALIDATION 2023 jednom (ADR-084, 2026-12-17)
+
+- Plan prije podataka: „nije lošiji" u granici 2 pp, pa „bolji" samo uz test; test od 5 požara.
+- LANDFIRE servis LF2022 je ukinut; korišteni su provjereni folderi ranije gradnje (gorivo i teren
+  20/20 po hashu, maske identične po sadržaju).
+- Filter prolazi 7 od 20 požara. Presuda `not_worse`: A − `downwind` B=2 −0,16 pp [−0,67; +0,14];
+  sigurnost jednaka; spašeni udio vrlo mali (~0,3–0,5 %).
+
 ## Bugovi, prekidi i infrastruktura
 
 | Događaj | Uzrok | Posljedica i rješenje |

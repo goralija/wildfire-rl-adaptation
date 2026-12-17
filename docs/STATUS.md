@@ -15,6 +15,13 @@ sources:
 ---
 # Trenutno stanje — 2026-12-17
 
+## 2026-12-17 (kasnije) — faza 5 završena (ADR-084): VALIDATION presuda `not_worse`
+
+- Jedna ocjena na 20 VALIDATION požara (2023); filter prolazi 7 (13 varijanti); ulazi provjereni 20/20.
+- Hibrid A − `downwind` na B=2: **−0,16 pp** [−0,67; +0,14], iznad granice −2 pp → **nije lošiji**;
+  „bolji" se ne tvrdi. B=1 identitet tačan, 0 nedozvoljenih akcija, sigurnost jednaka.
+- Spašeni udio je vrlo mali za sve politike (~0,3–0,5 %). Sljedeće: ADR-085 (TEST 2024), uz odluku.
+
 ## 2026-12-17 — faza 5: ADR-084 prihvaćen (VALIDATION jednom), kod i testovi spremni
 
 - Korisnik je izabrao: „nije lošiji od `downwind`" u granici 2 pp (B=2), a „bolji" samo ako to

@@ -2998,3 +2998,19 @@ Kod 9 požara dio fronta leži na negorivoj ćeliji (bilježi se). Manifest
 `reports/synthetic/task-052-real-validation-manifest.json` (sha256 `7a18e3ec…`, kod `65a6678`, config
 `9698725d…`). Sljedeće: **jedna** ocjena (`run`, `rl-venv`, ~10–20 min).
 
+**Dopuna — rezultat (2026-12-17, jedna ocjena, `run` u `rl-venv`, 3 radnika, 10 min; izvještaj
+`reports/synthetic/task-052-real-validation-v1.json`, sha256 `eea8e779…`). Presuda: `not_worse` —
+hibrid A nije lošiji od `downwind` u granici 2 pp.**
+- *Glavni test:* A − `downwind` na B=2 = **−0,16 pp**, 95% [−0,67; +0,14]; donja granica −0,67 pp je
+  iznad −2 pp, tehničke provjere prolaze (20/20 učitano, B=1 identitet tačan na svih 13 varijanti,
+  0 nedozvoljenih akcija) i sigurnost je jednaka (razlika bliskih susreta 0 [0; 0], 0 izgubljenih
+  jedinica). 7 požara: 2 bolja, 1 gori, 4 ista; po sjemenu −0,24 do +0,05 pp.
+- *Drugi test („bolji"):* ne prolazi (p 1,0, prosjek < 0), pa se poboljšanje ne tvrdi.
+- *Opisno:* spašeni udio je vrlo mali za sve politike: `downwind` 0,48 %, A 0,31 %, v3 sam 0,10 %,
+  `sector0` 0,50 %, ostala pravila 0–0,08 %. B=4: A − `downwind` −0,11 pp [−0,47; +0,18]. A − v3 sam
+  +0,21 pp (prvi potez po pravilu pomaže i ovdje). Urbani podskup prazan.
+- *Tumačenje:* na novim stvarnim požarima (2023) zaključana politika radi tehnički ispravno, sigurno je
+  i jednaka pravilu u unaprijed zapisanoj granici. Kao na TRAIN-u, linije u našem CA na ovim požarima
+  spase malo, pa su razlike male; uzorak je 7 požara. Ništa se poslije ovog rezultata ne mijenja.
+  Sljedeće: ADR-085 (TEST 2024, jednom, na kraju), uz odluku korisnika i tima.
+

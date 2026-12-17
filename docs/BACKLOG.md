@@ -9,7 +9,7 @@ title: Naredni zadaci
 | ID | Stanje | Sljedeće |
 | --- | --- | --- |
 | TASK-052 (faza 4) | **završeno** (ADR-083 dopune): kapija D6 prolazi; A − `downwind` B=2 +0,07 pp, sigurnost jednaka | — |
-| TASK-052 (faza 5, VALIDATION) | ADR-084 prihvaćen, config zamrznut, kod i testovi gotovi | korisnik: preuzimanje ulaza, `prepare`, jedna ocjena |
+| TASK-052 (faza 5, VALIDATION) | **završeno** (ADR-084 dopune): presuda `not_worse`, A − `downwind` B=2 −0,16 pp [−0,67; +0,14], 7 požara | ADR-085: TEST 2024 |
 | VALIDATION (faza 5) | čeka kapiju D6 | ADR-084, preuzimanje 20 požara, jedno pokretanje |
 | TEST 2024 (faza 6) | čeka fazu 5 | ADR-085, kohorta 2024, otvaranje u kodu, jedno pokretanje |
 | Završetak | čeka | izvještaj, poster, Google dokument, merge, backup `.local` |

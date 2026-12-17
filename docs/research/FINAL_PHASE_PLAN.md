@@ -91,9 +91,9 @@ ishod). **Puna verzija iz protokola:** faze 4, 5 i 6 + završetak.
 | # | Korak | Vrijeme |
 | --- | --- | --- |
 | 5.1 | ✓ ADR-084: neinferiornost u granici 2 pp, pa „bolji" samo uz test; test od 5 požara (2026-12-17) | gotovo |
-| 5.2 | Preuzimanje ulaza za 20 VALIDATION požara (LANDFIRE, FEDS maske) i gridMET 2023, vrijeme za VALIDATION (`build_feds_simfire_inputs.py`, `fetch_gridmet_archives.py`, `sample_gridmet_episode_weather.py`) | ~30–60 min (korisnik) |
-| 5.3 | `prepare` + **jedno** pokretanje | ~30 min |
-| 5.4 | Rezultat u ADR-084, bez izmjena poslije podataka | ~1 h |
+| 5.2 | ✓ Ulazi: FEDS 2023, LANDFIRE (servis LF2022 ukinut → provjerena ranija gradnja, 20/20), gridMET 2023, vrijeme | gotovo |
+| 5.3 | ✓ `prepare` (7 požara prolazi) + **jedno** pokretanje (10 min) | gotovo |
+| 5.4 | ✓ Presuda `not_worse`: A − `downwind` B=2 −0,16 pp [−0,67; +0,14] | gotovo |
 
 Ograda koja ide u izvještaj: istih 20 požara je jednom korišteno u SimFire studiji (ADR-031/032),
 za drugu politiku i drugi simulator.
