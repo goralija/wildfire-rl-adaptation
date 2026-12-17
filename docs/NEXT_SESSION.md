@@ -1,8 +1,19 @@
 ---
 type: Handoff
-title: "Naredni korak — faza 6: plan za TEST 2024 (ADR-085) (2026-12-17)"
+title: "Naredni korak — faza 6: TEST 2024 po ADR-085 (2026-12-17)"
 ---
 # Naredni korak
+
+## 2026-12-17 (večer) — ADR-085 prihvaćen; kapija ponovljivosti 2023, pa podaci za 2024
+
+Plan i config su zamrznuti (sha256 `843e73ec…`), brava i graditelj kohorte su commitani. Redoslijed
+(ADR-085, „Koraci"): (1) kapija ponovljivosti na 2023 (`build_test2024_cohort.py replicate`, čita samo
+2023); **samo ako prođe**: (2) FEDS 2024 obod i front (`fetch_feds_archive.py --test-plan …`, MD5),
+(3) kohorta 2024 (`build_test2024_cohort.py build --test-plan …`) → dopuna ADR-085 (broj požara,
+sha256 manifesta), (4) mapa (`build_feds_simfire_inputs.py --preflight`), LANDFIRE LF2023 + LF2020
+(`--fetch-split test`), gridMET 2024 i uzorkovanje vremena (`--split test`), (5) `prepare` → dopuna,
+(6) `run` **jednom** → dopuna s presudom. Svaki TEST korak traži `--test-plan
+configs/frozen/task-052-real-test-v1.json`. U izvještajima uvijek navesti zašto LF2023 (curenje).
 
 ## 2026-12-17 (kasnije) — VALIDATION gotov (`not_worse`); sljedeće ADR-085 (TEST 2024)
 

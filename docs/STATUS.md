@@ -15,6 +15,17 @@ sources:
 ---
 # Trenutno stanje — 2026-12-17
 
+## 2026-12-17 (večer) — faza 6: ADR-085 prihvaćen (TEST 2024 jednom), brava i graditelj kohorte gotovi
+
+- Plan zamrznut **prije** ijednog podatka iz 2024: `configs/frozen/task-052-real-test-v1.json`
+  (sha256 `843e73ec…`). Odluka ista kao ADR-084 (neinferiornost 2 pp na B=2, pa „bolji" fiksnim
+  redoslijedom, test tek od 5 požara). Kohorta 2024 po istim pravilima, bez gornje granice.
+- **Gorivo LF2023**: karta prije požara iz 2024; LF2024 se ne koristi jer bi vjerovatno već sadržao
+  same požare iz 2024 (curenje informacije). Ovo se navodi u svakom izvještaju o TEST-u.
+- Kod: `wildfire_rl.test_gate` otvara `test` samo uz taj config (sha256 zakucan); svaki korak lanca
+  bez njega odbija TEST. `scripts/build_test2024_cohort.py`: kapija ponovljivosti na 2023 (mora dati
+  tačno 20 VALIDATION epizoda), pa kohorta 2024. 26 + 12 novih testova napisano prije koda.
+
 ## 2026-12-17 (kasnije) — faza 5 završena (ADR-084): VALIDATION presuda `not_worse`
 
 - Jedna ocjena na 20 VALIDATION požara (2023); filter prolazi 7 (13 varijanti); ulazi provjereni 20/20.

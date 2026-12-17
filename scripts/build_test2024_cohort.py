@@ -31,7 +31,7 @@ for _path in (ROOT / "scripts", ROOT / "src"):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 
-from audit_feds_fpa_fle_crosswalk import _feds_crosswalk, _query_arcgis_all  # noqa: E402
+from audit_feds_fpa_fle_crosswalk import _feds_crosswalk, _fetch_json  # noqa: E402
 from build_feds_episode_manifest import (  # noqa: E402
     _one_record_per_feds_fire, select_full_48h_cases,
 )
@@ -92,9 +92,44 @@ def frame_row(attrs: dict, split: str) -> dict:
     }
 
 
+def _fetch_retry(url: str, params: dict, attempts: int = 6) -> dict:
+    """The FPA-FOD service answers HTTP 500 intermittently (seen 2026-12-17); retry the same query."""
+    import time
+    from urllib.error import HTTPError, URLError
+    for attempt in range(attempts):
+        try:
+            return _fetch_json(url, params)
+        except (HTTPError, URLError, TimeoutError) as exc:
+            if attempt == attempts - 1:
+                raise
+            print("FPA-FOD request failed (%s); retry %d/%d" % (exc, attempt + 1, attempts - 1),
+                  file=sys.stderr, flush=True)
+            time.sleep(3 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
 def _fetch_service(year: int) -> list[dict]:
-    rows = _query_arcgis_all(FPA_SERVICE + "/query", fpa_where(year), OUT_FIELDS)
-    return [feature["attributes"] for feature in rows]
+    """One FPA-FOD query, checked against the service's own count.
+
+    The service answers HTTP 500 when resultOffset is combined with orderByFields
+    (seen 2026-12-17), and intermittently otherwise, so the screen (well under the 2,000-record page) is read in one
+    page and refused if the service reports a truncated answer.
+    """
+    url = FPA_SERVICE + "/query"
+    count = _fetch_retry(url, {"f": "json", "where": fpa_where(year), "returnCountOnly": "true",
+                              "returnGeometry": "false"})  # without it the service answers 500
+    if count.get("error"):
+        raise RuntimeError("FPA-FOD count failed: %s" % count["error"])
+    payload = _fetch_retry(url, {"f": "json", "where": fpa_where(year), "outFields": OUT_FIELDS,
+                                "returnGeometry": "false", "orderByFields": "fod_id",
+                                "resultRecordCount": 2000})
+    if payload.get("error"):
+        raise RuntimeError("FPA-FOD query failed: %s" % payload["error"])
+    rows = [feature["attributes"] for feature in payload.get("features", [])]
+    if payload.get("exceededTransferLimit") or len(rows) != int(count["count"]):
+        raise RuntimeError("FPA-FOD answer is incomplete: %d rows, service count %s"
+                           % (len(rows), count.get("count")))
+    return rows
 
 
 def screen(year: int, *, fetch: Optional[Callable[[int], list]] = None,

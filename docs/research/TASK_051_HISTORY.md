@@ -310,6 +310,16 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - Filter prolazi 7 od 20 požara. Presuda `not_worse`: A − `downwind` B=2 −0,16 pp [−0,67; +0,14];
   sigurnost jednaka; spašeni udio vrlo mali (~0,3–0,5 %).
 
+## 19. TASK-052 — faza 6, TEST 2024 jednom (ADR-085, 2026-12-17, u toku)
+
+- Plan i config zamrznuti prije ijednog podatka iz 2024 (sha256 `843e73ec…`): odluka kao ADR-084,
+  kohorta po istim pravilima bez gornje granice, kapija ponovljivosti na 2023.
+- Gorivo LF2023 (karta prije požara); LF2024 bi vjerovatno sadržao same požare iz 2024 → curenje
+  informacije. LF2022 više ne postoji. Izdanje goriva se zato razlikuje od TRAIN i VALIDATION.
+- Brava `wildfire_rl.test_gate`: TEST se otvara samo uz zakucani sha256 plana, u svakom koraku lanca.
+- FPA-FOD servis vraća HTTP 500 povremeno, i uvijek na `resultOffset` + `orderByFields`; graditelj
+  zato čita jednu stranu, provjerava broj zapisa (`returnCountOnly`) i ponavlja isti upit do 6 puta.
+
 ## Bugovi, prekidi i infrastruktura
 
 | Događaj | Uzrok | Posljedica i rješenje |

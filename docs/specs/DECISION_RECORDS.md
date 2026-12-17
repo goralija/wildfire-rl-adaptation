@@ -3076,3 +3076,16 @@ za ADR-085) → kod → commit. Zatim iz korisnikovog terminala: (1) kapija pono
 prođe: (2) FEDS 2024 slojevi (MD5), (3) kohorta 2024 → dopuna ovog ADR-a (broj požara, sha256
 manifesta), (4) LANDFIRE LF2023 + LF2020 i gridMET 2024, uzorkovanje vremena, (5) `prepare` → dopuna,
 (6) `run` **jednom** → dopuna s presudom.
+
+**Kod i testovi (2026-12-17, prije ijednog podatka iz 2024; commit `d6a2ffc`):** `wildfire_rl.test_gate`
+drži zakucan sha256 ovog configa, MD5 FEDS 2024, LF2023 servis i gridMET godine 2023–2025;
+`require_test_plan` odbija nedostajući ili izmijenjen plan. Brava je ugrađena u FPA upit, FEDS putanje
+i preuzimanje (2024 samo iz lokalnog fajla s MD5, nikad daljinski), LANDFIRE graditelj (gorivo po
+splitu: LF2016 / LF2022 / LF2023; slučaj koji ne stane u mapu je naveden kao `does_not_fit_map`),
+gridMET preuzimanje i uzorkovanje, učitavanje (`feds_simfire_setup`, `synthetic_real_cases`,
+`real_cases`) i runner (`check_config` za ADR-085, `test_scope`, `check_cohort_report`). Izbor epizoda
+je izdvojen u `select_full_48h_cases` i dijeli ga stari manifest i novi graditelj, pa je pravilo isto.
+`tests/test_test2024_gate.py` (26) i 12 novih testova u `tests/test_real_cases.py` napisani su prije
+koda; među njima i provjera da commitani crosswalk 2023 kroz novi graditelj daje tačno 20 VALIDATION
+epizoda. Cijeli skup: 585 testova, 16 preskočenih (torch ili lokalni podaci), 1 poznati Windows pad
+(`test_feds_crosswalk`, putanja).
