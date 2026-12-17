@@ -1,6 +1,6 @@
 ---
 type: Research Note
-title: "Završni izvještaj: učenje raspoređivanja jedinica protiv požara, od simulatora do stvarnih požara 2024 (TASK-051, TASK-057, TASK-007, TASK-052; ADR-070–085)"
+title: "Završni izvještaj: prilagodba RL agenta budžetima intervencija i zaštiti prioritetnih područja, od simulatora do stvarnih požara 2024 (TASK-051, TASK-057, TASK-007, TASK-052; ADR-070–085)"
 description: "Cijeli projekat na jednom mjestu: pitanje, način rada, svaki korak s idejom koju je testirao i onim što je otvorio, sintetički rezultati (H2 potvrđena, hibrid A), stvarni FEDS požari TRAIN 2018–19, VALIDATION 2023 i TEST 2024 (jednom), poređenje sa SimFire studijom, ograde i reproducibilnost."
 status: current
 sources:
@@ -14,7 +14,7 @@ sources:
   - resource: /reports/figures/task052-real-data.json
   - resource: /reports/figures/task057-synthesis-data.json
 ---
-# Završni izvještaj
+# Završni izvještaj: prilagodba budžetima intervencija i prioritetna područja
 
 Ovaj izvještaj vodi kroz cijeli projekat, od prvog plana TASK-051 (2026-12-07) do jedne ocjene na
 požarima iz 2024 (2026-12-17). Svaki korak je zapisan kao **ideja → šta smo uradili → rezultat →
@@ -37,13 +37,18 @@ Svi brojevi dolaze iz commitanih izvještaja; grafikoni i njihove tabele brojeva
 3. **Hipoteza H2 je potvrđena** (prioritetna područja, ADR-082): agent koji zna da je zona vrijedna
    gubi **4,0 pp manje zone** na 187 novih požara, kod svih 10 agenata, bez gubitka ukupne spašene
    površine (Holm p 0,0002).
-4. **Ključna ideja projekta je strukturna:** provjera signala bez učenja pokazala je da se prva
+4. **Odgovor na glavno pitanje (RQ-001, budžeti):** budžet djeluje i naučena politika ga koristi
+   bolje od pravila (B=1 → B=4: hibrid A +5,1 pp, `downwind` +4,5 pp, 187 novih požara), ali poseban
+   fine-tuning za zadani budžet ne donosi dokazivu korist ni prema osnovnom agentu ni prema kontroli
+   iste dužine (H1 nije potvrđena, ADR-077/080). Taj jasan negativan odgovor govori gdje se učenje
+   isplati: u odlukama s informacijom i kod eksplicitnog cilja (H2).
+5. **Ključna ideja projekta je strukturna:** provjera signala bez učenja pokazala je da se prva
    odluka ne može naučiti preko pravila, a druga može. Vraćanjem prve odluke pravilu isti agenti su
    prešli s −1,65 pp na +0,89 pp na novim sintetičkim požarima, a na stvarnim požarima ostali su
    ispravni, sigurni i barem jednako dobri kao pravilo.
-5. **Sigurnost:** nijedna naučena politika ni u jednoj fazi nije izgubila jedinicu; bliski susreti
+6. **Sigurnost:** nijedna naučena politika ni u jednoj fazi nije izgubila jedinicu; bliski susreti
    su svuda unutar unaprijed zapisane granice.
-6. **Način rada je i sam rezultat:** svaki plan, mjera i prag zapisani su prije mjerenja (ADR i
+7. **Način rada je i sam rezultat:** svaki plan, mjera i prag zapisani su prije mjerenja (ADR i
    zamrznut config sa sha256), testovi su pisani prije koda, svaki test skup je gledan jednom, a
    TEST 2024 je bio zaključan u kodu dok plan nije zamrznut.
 
@@ -51,11 +56,12 @@ Svi brojevi dolaze iz commitanih izvještaja; grafikoni i njihove tabele brojeva
 
 ## 1. Pitanje
 
-- **Glavno pitanje:** može li agent učen pojačanim učenjem (MaskablePPO) rasporediti B jedinica
-  (buldožera) protiv šumskog požara bolje od jednostavnog pravila, i pomaže li dodatni trening za
-  zadani budžet B (RQ-001 / H1)?
-- **Drugo pitanje:** može li agent naučiti čuvati prioritetno područje, i koliko to košta u ukupnoj
-  šteti (RQ-002 / H2)?
+- **RQ-001 (H1), glavno pitanje:** može li se unaprijed treniran MaskablePPO agent **prilagoditi
+  različitim budžetima intervencija** B ∈ {1, 2, 4} i tako smanjiti opožarenu površinu u odnosu na
+  početni agent i jednostavna pravila, pri istim požarima i informacijama
+  ([protokol](PROTOCOL.md))? Jedinice su u simulatoru buldožeri; one su sredstvo, ne pitanje.
+- **RQ-002 (H2):** kako se mijenja kompromis ukupne štete i **zaštite prioritetnih područja**: može
+  li agent naučiti čuvati prioritetnu zonu, i koliko to košta u ukupnoj šteti?
 - **Završno pitanje (faze 4–6):** da li ono što radi u simulatoru radi i na stvarnim početcima
   požara: stvarni obod i front (FEDS), stvarno gorivo i teren (LANDFIRE), stvarno vrijeme (gridMET)?
 

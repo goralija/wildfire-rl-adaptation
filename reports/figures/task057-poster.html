@@ -40,7 +40,7 @@
 <body>
 <div class="poster">
   <header>
-    <h1>Može li RL agent rasporediti buldožere protiv požara bolje od jednostavnog pravila?</h1>
+    <h1>Može li se RL agent prilagoditi različitim budžetima intervencija i zaštititi prioritetna područja?</h1>
     <p>Sintetički CA simulator · MaskablePPO · preregistrovani testovi na novim požarima ·
        TASK-051, TASK-057 i TASK-007 (ADR-071–082) · stvarni FEDS VALIDATION i TEST 2024 nisu korišteni</p>
   </header>
@@ -62,7 +62,7 @@
     <section>
       <h2>Pitanje i metoda</h2>
       <ul>
-        <li>U 0, 12, 24 i 36 h agent šalje jednu od B ∈ {1, 2, 4} jedinica u jedan od 8 sektora ili ne radi ništa.</li>
+        <li><b>RQ-001:</b> prilagodba agenta budžetu B ∈ {1, 2, 4}; <b>RQ-002:</b> zaštita prioritetnog područja. U 0, 12, 24 i 36 h agent šalje sljedeću jedinicu u jedan od 8 sektora ili čeka.</li>
         <li>Mjera: spašeni udio naspram „ne radi ništa“; poređenje s 9 pravila, najbolje je <code>downwind</code>.</li>
         <li>Plan, mjera i prag su zapisani <b>prije</b> svakog mjerenja; test skupovi se gledaju jednom.</li>
         <li>Trening: 134 požara. Test 1: 56 požara. T2: 187 požara. 10 agenata po varijanti.</li>

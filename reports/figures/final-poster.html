@@ -2,7 +2,7 @@
 <html lang="bs">
 <head>
 <meta charset="utf-8">
-<title>Završni poster: učenje raspoređivanja jedinica protiv požara, od simulatora do stvarnih požara</title>
+<title>Završni poster: prilagodba RL agenta budžetima intervencija i zaštiti prioritetnih područja</title>
 <style>
   @page { size: 1189mm 841mm; margin: 0; }
   :root {
@@ -49,38 +49,39 @@
 <body>
 <div class="poster">
   <header>
-    <h1>Može li RL agent rasporediti buldožere protiv požara bolje od jednostavnog pravila?</h1>
-    <p>Od sintetičkog CA simulatora do stvarnih FEDS požara · MaskablePPO · plan, mjera i prag zapisani prije
-       svakog mjerenja · TRAIN 2018–19, VALIDATION 2023 i TEST 2024 gledani jednom · ADR-071–085</p>
+    <h1>Može li se RL agent prilagoditi različitim budžetima intervencija i zaštititi prioritetna područja?</h1>
+    <p>RQ-001 budžeti B ∈ {1, 2, 4} · RQ-002 prioritetna područja · prenos sa sintetičkog CA simulatora na stvarne FEDS
+       požare (TRAIN 2018–19, VALIDATION 2023, TEST 2024 jednom) · MaskablePPO · sve zapisano prije mjerenja · ADR-071–085</p>
   </header>
 
   <div class="heroes">
+    <div class="hero s1"><div class="n">+5,1 pp</div>
+      <div class="l"><b>RQ-001 budžet:</b> od B=1 do B=4 hibrid A dobija više nego pravilo (+4,5 pp); poseban fine-tuning za zadani B nije pokazan (H1)</div></div>
+    <div class="hero s1"><div class="n">H2 ✓ 4,0 pp</div>
+      <div class="l"><b>RQ-002 prioritet:</b> manje izgorjele prioritetne zone kad agent zna da je vrijedna; 187 novih požara, Holm p 0,0002, bez cijene</div></div>
+    <div class="hero s1"><div class="n">+0,89 pp</div>
+      <div class="l">hibrid A na 187 novih sintetičkih požara (B=2): prvu jedinicu šalje pravilo, dalje agent; svih 10 agenata iznad pravila</div></div>
     <div class="hero s3"><div class="n">+0,40 pp</div>
       <div class="l"><b>TEST 2024</b>, 19 stvarnih požara: hibrid A „nije lošiji“ od <code>downwind</code> i spašava najviše od svih politika (B=2)</div></div>
     <div class="hero s3"><div class="n">3 / 3</div>
-      <div class="l">preregistrovane provjere na stvarnim požarima prošle: TRAIN kapija, VALIDATION i TEST, bez ijednog treninga na stvarnim podacima</div></div>
-    <div class="hero s1"><div class="n">H2 ✓ 4,0 pp</div>
-      <div class="l">manje izgorjele prioritetne zone kad agent zna da je vrijedna; 187 novih požara, Holm p 0,0002, bez cijene</div></div>
-    <div class="hero s1"><div class="n">+0,89 pp</div>
-      <div class="l">hibrid A na 187 novih sintetičkih požara (T2, B=2): prvu jedinicu šalje pravilo, dalje agent</div></div>
-    <div class="hero"><div class="n">0</div>
-      <div class="l">izgubljenih jedinica na TEST 2024; razlika u bliskim situacijama −0,01 [−0,07; +0,03]</div></div>
+      <div class="l">provjere na stvarnim požarima prošle (TRAIN, VALIDATION, TEST), bez treninga na stvarnim podacima; 0 izgubljenih jedinica</div></div>
   </div>
 
   <div class="cols">
     <section>
-      <h2>Pitanje i put</h2>
+      <h2>Istraživačka pitanja</h2>
       <ul>
-        <li>U 0, 12, 24 i 36 h agent šalje jednu od B ∈ {1, 2, 4} jedinica u jedan od 8 sektora ili čeka.</li>
-        <li>Mjera: spašeni udio površine naspram „ne radi ništa“; poređenje s 9 fiksnih pravila, najjače je <code>downwind</code>.</li>
-        <li>Svaki korak je odgovor na prethodni: kad nešto ne radi, provjerimo <b>zašto</b> prije sljedećeg pokušaja.</li>
+        <li><b>RQ-001 (H1):</b> može li se unaprijed treniran MaskablePPO agent <b>prilagoditi budžetu intervencija</b> B ∈ {1, 2, 4} i smanjiti opožarenu površinu u odnosu na početni agent i pravila?</li>
+        <li><b>RQ-002 (H2):</b> može li agent naučiti <b>čuvati prioritetno područje</b>, i koliko to košta u ukupnoj šteti?</li>
+        <li><b>Prenos:</b> radi li najbolja politika iz simulatora i na <b>stvarnim požarima</b>, bez treninga na njima?</li>
       </ul>
+      <p>U 0, 12, 24 i 36 h agent šalje sljedeću od B jedinica u jedan od 8 sektora ili čeka. Mjera: spašeni udio naspram „ne radi ništa“; najjače pravilo je <code>downwind</code>.</p>
       <figure><img src="task052-fig0_project_map.svg" alt="Mapa projekta: sintetički koraci 1–4, stvarni požari 5–7">
         <figcaption>Mapa projekta: koraci 1–4 na sintetičkom simulatoru, 5–7 na stvarnim požarima. Svaka kapija je zapisana unaprijed.</figcaption></figure>
-      <h2>Ključna ideja: šta je uopšte naučivo? <span class="tag syn">sintetički</span></h2>
-      <figure><img src="task057-fig2_signal_check.svg" alt="Provjera signala: samo druga odluka ima naučiv dobitak">
-        <figcaption>Provjera bez učenja: prva odluka (0 h) nema naučiv dobitak, druga (12 h) ima. Otuda hibrid: prvu odluku pravilu, ostale agentu.</figcaption></figure>
-      <h2>Prioritetna zona (H2) <span class="tag syn">sintetički</span></h2>
+      <h2>RQ-001: prilagodba budžetu <span class="tag syn">sintetički</span></h2>
+      <figure><img src="task057-fig4_finetune.svg" alt="Fine-tuning za B=1 i B=4 prema osnovi i kontroli">
+        <figcaption>Fine-tuning za zadani B ne nadmašuje ni osnovni agent ni kontrolu iste dužine (H1 nije potvrđena). Budžet ipak djeluje: B=1 → B=4 daje hibridu A +5,1 pp, a pravilu +4,5 pp.</figcaption></figure>
+      <h2>RQ-002: prioritetno područje <span class="tag syn">sintetički</span></h2>
       <table>
         <tr><th>B=2, 187 požara</th><th>izgori zone</th><th>spašeno</th></tr>
         <tr><td><b>agent s težinom zone</b></td><td><b>82,9%</b></td><td>10,7%</td></tr>
@@ -88,26 +89,23 @@
         <tr><td><code>downwind</code></td><td>89,4%</td><td>10,3%</td></tr>
       </table>
       <p>Agent nauči prioritet bez gubitka ukupne površine; pravilo „prema zoni“ čuva još više zone, ali spašava manje ukupno.</p>
-      <h2>Šta dodajemo SimFire studiji</h2>
-      <p>SimFire (ADR-030–032): PPO treniran na 98 stvarnih požara ne razlikuje se od heuristike. Ovdje: <b>prenos bez treninga
-        na stvarnim podacima</b>, formalna neinferiornost umjesto „nema razlike“ i <b>netaknut TEST 2024</b>.</p>
+      <h2>Ograde</h2>
+      <p class="note">CA simulator sa zamrznutom kalibracijom, ne fizički validiran; skriptovani buldožeri, jedan učenik.
+        Malo požara po fazi (46 / 7 / 19), pa su intervali široki. FEDS obodi su satelitske procjene.
+        Prioritetna zona je sintetička; urbani podskup na TEST-u je 1 požar. Nalazi važe za odluke u simulatoru, ne za stvarno gašenje.</p>
     </section>
 
     <section>
-      <h2>Sintetički put do hibrida <span class="tag syn">sintetički</span></h2>
+      <h2>Ključna ideja: hibrid <span class="tag syn">sintetički</span></h2>
+      <figure><img src="task057-fig2_signal_check.svg" alt="Provjera signala: samo druga odluka ima naučiv dobitak">
+        <figcaption>Provjera bez učenja: prva odluka (0 h) nema naučiv dobitak, druga (12 h) ima. Otuda hibrid: prvu jedinicu šalje pravilo, ostale agent.</figcaption></figure>
       <figure><img src="task057-fig1_journey.svg" alt="Put od v1 do hibrida A">
-        <figcaption>v3 je odličan na trening požarima, ali −1,65 pp na novim. Analiza gubitaka → hibrid A s istim modelima: +0,89 pp (B=2), +0,60 pp (B=4) na 187 novih požara.</figcaption></figure>
+        <figcaption>v3 je odličan na trening požarima, ali −1,65 pp na novim. Hibrid A s istim modelima: +0,89 pp (B=2), +0,60 pp (B=4) na 187 novih požara.</figcaption></figure>
       <h2>Stvarni požari: ista pravila svaki put <span class="tag real">stvarni</span></h2>
       <figure><img src="task052-fig9_real_funnel.svg" alt="Lijevak podataka za TRAIN, VALIDATION i TEST">
         <figcaption>FPA-FOD → FEDS perimetri → pet stanja po 12 h → mapa 256×256 → LANDFIRE + gridMET → prag rasta. Pravila su ista u sve tri faze; ništa se ne izbacuje poslije rezultata.</figcaption></figure>
       <p class="note real"><b>Zašto LF2023 gorivo za 2024?</b> Gorivo snimljeno <i>poslije</i> požara bi već nosilo njegov ožiljak
         i tako „odalo“ ishod. Zato svaka faza koristi izdanje LANDFIRE-a <b>prije</b> svoje godine (2016 / 2022 / 2023).</p>
-      <p class="note real"><b>Zaključano:</b> TEST plan je zamrznut sha256 (<code>843e73ec…</code>) prije preuzimanja ijednog podatka 2024;
-        kohorta je provjerena ponavljanjem VALIDATION 2023 (56/56 redova identično).</p>
-      <h2>Ograde</h2>
-      <p class="note">CA simulator sa zamrznutom kalibracijom, ne fizički validiran; skriptovani buldožeri, jedan učenik.
-        Malo požara po fazi (46 / 7 / 19), pa su intervali široki. FEDS obodi su satelitske procjene.
-        Prioritetna zona je sintetička; urbani podskup na TEST-u je 1 požar. Nalazi važe za odluke u simulatoru, ne za stvarno gašenje.</p>
     </section>
 
     <section>
@@ -126,8 +124,11 @@
       <ul>
         <li><b>Struktura &gt; trening:</b> vratiti nenaučivu prvu odluku pravilu je zahvat koji se prenio do stvarnih požara.</li>
         <li><b>Prenosi se bez treninga na stvarnim podacima:</b> „nije lošiji“ u sve tri faze, najbolji na TEST-u.</li>
+        <li><b>RQ-001:</b> budžet djeluje i hibrid ga koristi bolje od pravila, ali poseban fine-tuning po budžetu ne dodaje ništa. <b>RQ-002:</b> prioritet je naučen (H2 ✓).</li>
         <li><b>Razlike su male</b> (desetinke pp, p 0,137): „bolji“ nije pokazan; simulator i dozer su pojednostavljeni.</li>
       </ul>
+      <p class="note real"><b>Zaključano:</b> TEST plan je zamrznut sha256 (<code>843e73ec…</code>) prije preuzimanja ijednog podatka 2024;
+        kohorta je provjerena ponavljanjem VALIDATION 2023 (56/56 redova identično).</p>
     </section>
   </div>
 
