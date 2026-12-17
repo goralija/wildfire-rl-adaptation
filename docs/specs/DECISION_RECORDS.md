@@ -3089,3 +3089,14 @@ je izdvojen u `select_full_48h_cases` i dijeli ga stari manifest i novi graditel
 koda; među njima i provjera da commitani crosswalk 2023 kroz novi graditelj daje tačno 20 VALIDATION
 epizoda. Cijeli skup: 585 testova, 16 preskočenih (torch ili lokalni podaci), 1 poznati Windows pad
 (`test_feds_crosswalk`, putanja).
+
+**Dopuna — kapija ponovljivosti prošla (2026-12-17, prije ijednog zapisa iz 2024; commit `363d929`):**
+`build_test2024_cohort.py replicate` (`.venv`, iz agentove sesije: čita samo 2023, nekoliko minuta).
+FPA-FOD upit za 2023 daje **56 redova, identičnih** zamrznutom VALIDATION okviru (0 nedostaje, 0 viška,
+0 razlika; najveća razlika koordinata 1,4e-14 stepeni). FEDS 2023 spoj: 20 jedinstvenih, 36 bez
+kandidata; pet stanja i jedan zapis po FEDS požaru daju **tačno 20 VALIDATION epizoda** iz
+`feds-episode-cohort-v1.json` (isti `scenario_id`, iste reference evaluacije; 0 duplikata). Izvještaj
+`reports/real-fire-data/test2024-replication-2023-v1.json` (sha256 `a71e4b5d…`, `records_2024_read:
+false`). FPA servis povremeno vraća HTTP 500 (i uvijek na `resultOffset` + `orderByFields`); graditelj
+zato čita jednu stranu uz provjeru broja zapisa i ponavlja isti upit (upit i pravila su isti).
+Kapija je prošla, pa se 2024. smije otvoriti po koracima 2–6.

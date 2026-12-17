@@ -1,0 +1,45 @@
+{
+  "adr": "ADR-085",
+  "cohort": {
+    "cases": 20,
+    "excluded_duplicates": [],
+    "extra": [],
+    "mismatches": [],
+    "missing": [],
+    "passes": true,
+    "reference_cases": 20
+  },
+  "created_utc": "2026-12-17T10:50:58.044236+00:00",
+  "feds_status_counts": {
+    "no_candidate": 36,
+    "unique_spatiotemporal_candidate": 20
+  },
+  "fpa_fod": {
+    "release": "FPA_FOD_20260615 (7th edition, 6th update)",
+    "service": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_FireOccurrenceCurrentEdition_01/MapServer/0",
+    "where": "fire_year = 2023 AND fire_size >= 5000 AND state IN ('CA','OR','WA','ID','NV','AZ','UT','CO','NM','MT') AND mtbs_id IS NOT NULL AND discovery_date IS NOT NULL AND latitude IS NOT NULL AND longitude IS NOT NULL"
+  },
+  "frame": {
+    "extra": [],
+    "max_coordinate_difference_deg": 1.4210854715202004e-14,
+    "mismatches": [],
+    "missing": [],
+    "passes": true,
+    "reference_rows": 56,
+    "rows": 56,
+    "service_rows": 56
+  },
+  "passes": true,
+  "records_2024_read": false,
+  "reference_cohort": {
+    "path": "data/manifests/feds-episode-cohort-v1.json",
+    "sha256": "013be9a1632abcbc29d86f4bc16af89d3c074503f5899d1e39903d76ec2c28d5"
+  },
+  "reference_frame": {
+    "path": "data/manifests/fpa-feds-candidate-frame-v1.json",
+    "sha256": "373256cdcbde4f876d064f25a5fc53e0f7b21af0a337fcbf42a011242caf0adb"
+  },
+  "rule": "ADR-085 item 4: the same code on 2023 must give the 56 VALIDATION frame rows and the 20 VALIDATION episodes exactly (coordinates within 1e-9 degrees); otherwise stop",
+  "schema_version": "test2024-replication-2023/1.0",
+  "year": 2023
+}
