@@ -170,6 +170,7 @@ def build_real_episode(inputs: Dict[str, Any],
                        unit_protocol: Sequence[Tuple[int, float]] = DEFAULT_UNITS,
                        horizon: int = HORIZON, *, crop_size: int = CROP,
                        wind_adjustment: float = REAL_WIND_ADJUSTMENT,
+                       test_plan: Optional[Path] = None,
                        ) -> Tuple[EpisodeSpec, Dict[str, Any]]:
     """Convert one verified ``load_case_inputs`` result into an EpisodeSpec and metadata.
 
@@ -177,7 +178,7 @@ def build_real_episode(inputs: Dict[str, Any],
     (ADR-083, D3/D7) uses the full 256 x 256 raster and the training wind factor 0.1.
     """
     split = inputs["split"]
-    _check_splits((split,))
+    _check_splits((split,), test_plan)
     scenario_id = inputs["scenario_id"]
     scar_tile, front_tile = inputs["scar"], inputs["front"]
     initial_tile = scar_tile | front_tile
@@ -265,7 +266,8 @@ def load_real_episode_specs(splits: Sequence[str] = ("train", "validation"),
                                       cases=cases, weather_records=records,
                                       test_plan=test_plan)
             episodes.append(build_real_episode(inputs, unit_protocol, crop_size=crop_size,
-                                               wind_adjustment=wind_adjustment))
+                                               wind_adjustment=wind_adjustment,
+                                               test_plan=test_plan))
             found.add(scenario_id)
     if wanted is not None and wanted - found:
         raise ValueError("Not manifest cases of %s: %s" % (splits, sorted(wanted - found)))

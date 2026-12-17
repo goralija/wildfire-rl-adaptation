@@ -619,6 +619,16 @@ class TestSplitConstantsTests(unittest.TestCase):
                                             input_root=missing, test_plan=plan)
 
 
+class TestEpisodeTests(unittest.TestCase):
+    @unittest.skipUnless(_has_pyproj(), "pyproj needed")
+    def test_test_inputs_build_only_with_the_plan(self):
+        inputs = fake_inputs(split="test")
+        with self.assertRaises(ValueError):
+            src.build_real_episode(inputs, crop_size=rc.MAP_SIZE)
+        spec, meta = src.build_real_episode(inputs, crop_size=rc.MAP_SIZE, test_plan=TEST_CONFIG)
+        self.assertEqual(spec.landscape.shape, (rc.MAP_SIZE, rc.MAP_SIZE))
+
+
 class TestAnalysisTests(ValidationAnalysisTests):
     """ADR-085 uses the ADR-084 verdicts; the fire count comes from the prepared cohort."""
 
