@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="572" viewBox="0 0 900 572" role="img" aria-label="Stvarni požari: spašeni udio po politici na B=2"><title>Stvarni požari: spašeni udio po politici na B=2</title>
+<rect width="100%%" height="100%%" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Koliko svaka politika spasi na stvarnim požarima (B=2)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Prosjek po požarima koji prolaze filter rasta; spašeni udio naspram „ne radi ništa“.</text>
+<circle cx="256.0" cy="80.0" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#257de0" stroke-width="2"></circle>
+<text x="268.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">hibrid A</text>
+<circle cx="360.0" cy="80.0" r="6.0" fill="#00b894" fill-opacity="1.00" stroke="#00b894" stroke-width="2"></circle>
+<text x="372.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v3 sam</text>
+<circle cx="449.0" cy="80.0" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#f47230" stroke-width="2"></circle>
+<text x="461.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">downwind</text>
+<circle cx="553.0" cy="80.0" r="6.0" fill="#8c8c8c" fill-opacity="1.00" stroke="#8c8c8c" stroke-width="2"></circle>
+<text x="565.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">najbolje fiksno pravilo</text>
+<line x1="250.0" y1="104.0" x2="250.0" y2="488.0" stroke="#8c8c8c" stroke-width="1" stroke-linecap="butt"/>
+<text x="250.0" y="506.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0,0 %</text>
+<line x1="341.7" y1="104.0" x2="341.7" y2="488.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="341.7" y="506.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0,5 %</text>
+<line x1="433.3" y1="104.0" x2="433.3" y2="488.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="433.3" y="506.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">1,0 %</text>
+<line x1="525.0" y1="104.0" x2="525.0" y2="488.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="525.0" y="506.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">1,5 %</text>
+<line x1="616.7" y1="104.0" x2="616.7" y2="488.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="616.7" y="506.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">2,0 %</text>
+<line x1="708.3" y1="104.0" x2="708.3" y2="488.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="708.3" y="506.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">2,5 %</text>
+<line x1="800.0" y1="104.0" x2="800.0" y2="488.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="800.0" y="506.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">3,0 %</text>
+<text x="236.0" y="160.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">TRAIN 2018–19</text>
+<text x="236.0" y="178.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">46 požara</text>
+<rect x="250.0" y="110.0" width="376.4" height="20.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>TRAIN 2018–19: hibrid A 2,05 %</title></rect>
+<text x="634.4" y="125.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">2,05 %</text>
+<rect x="250.0" y="136.0" width="372.9" height="20.0" rx="4" fill="#00b894" fill-opacity="1.00"><title>TRAIN 2018–19: v3 sam 2,03 %</title></rect>
+<text x="630.9" y="151.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">2,03 %</text>
+<rect x="250.0" y="162.0" width="364.5" height="20.0" rx="4" fill="#f47230" fill-opacity="1.00"><title>TRAIN 2018–19: downwind 1,99 %</title></rect>
+<text x="622.5" y="177.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">1,99 %</text>
+<rect x="250.0" y="188.0" width="454.8" height="20.0" rx="4" fill="#8c8c8c" fill-opacity="1.00"><title>TRAIN 2018–19: najbolje fiksno pravilo (sector0) 2,48 %</title></rect>
+<text x="712.8" y="203.0" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">2,48 %  ← najviše</text>
+<text x="236.0" y="294.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">VALIDATION 2023</text>
+<text x="236.0" y="312.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">7 požara</text>
+<rect x="250.0" y="244.0" width="57.5" height="20.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>VALIDATION 2023: hibrid A 0,31 %</title></rect>
+<text x="315.5" y="259.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0,31 %</text>
+<rect x="250.0" y="270.0" width="19.1" height="20.0" rx="4" fill="#00b894" fill-opacity="1.00"><title>VALIDATION 2023: v3 sam 0,10 %</title></rect>
+<text x="277.1" y="285.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0,10 %</text>
+<rect x="250.0" y="296.0" width="87.5" height="20.0" rx="4" fill="#f47230" fill-opacity="1.00"><title>VALIDATION 2023: downwind 0,48 %</title></rect>
+<text x="345.5" y="311.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0,48 %</text>
+<rect x="250.0" y="322.0" width="91.3" height="20.0" rx="4" fill="#8c8c8c" fill-opacity="1.00"><title>VALIDATION 2023: najbolje fiksno pravilo (sector0) 0,50 %</title></rect>
+<text x="349.3" y="337.0" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0,50 %  ← najviše</text>
+<text x="236.0" y="428.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">TEST 2024</text>
+<text x="236.0" y="446.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">19 požara</text>
+<rect x="250.0" y="378.0" width="372.8" height="20.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>TEST 2024: hibrid A 2,03 %</title></rect>
+<text x="630.8" y="393.0" font-size="12" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">2,03 %  ← najviše</text>
+<rect x="250.0" y="404.0" width="303.3" height="20.0" rx="4" fill="#00b894" fill-opacity="1.00"><title>TEST 2024: v3 sam 1,65 %</title></rect>
+<text x="561.3" y="419.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">1,65 %</text>
+<rect x="250.0" y="430.0" width="299.0" height="20.0" rx="4" fill="#f47230" fill-opacity="1.00"><title>TEST 2024: downwind 1,63 %</title></rect>
+<text x="557.0" y="445.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">1,63 %</text>
+<rect x="250.0" y="456.0" width="318.9" height="20.0" rx="4" fill="#8c8c8c" fill-opacity="1.00"><title>TEST 2024: najbolje fiksno pravilo (sector2) 1,74 %</title></rect>
+<text x="576.9" y="471.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">1,74 %</text>
+<text x="24.0" y="548.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Najbolje fiksno pravilo je izabrano poslije, posebno za svaku fazu (TRAIN i VALIDATION sector0, TEST sector2), samo za poređenje.</text>
+</svg>

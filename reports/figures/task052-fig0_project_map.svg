@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Mapa projekta: od simulatora do stvarnih požara"><title>Mapa projekta: od simulatora do stvarnih požara</title>
+<rect width="100%%" height="100%%" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Put projekta: svaki korak je testirao jednu ideju i odredio sljedeći</text>
+<text x="24.0" y="58.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Gore: sintetički simulator (preregistrovani testovi na novim požarima). Dole: isti hibrid A, bez treninga, na stvarnim FEDS požarima.</text>
+<rect x="24.0" y="90.0" width="270.0" height="170.0" rx="12" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<rect x="24.0" y="90.0" width="8.0" height="170.0" rx="4" fill="#666666" fill-opacity="1.00"></rect>
+<text x="46.0" y="120.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">1. Provjera signala</text>
+<text x="46.0" y="140.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ADR-074</text>
+<text x="46.0" y="166.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" font-style="italic" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Šta se uopšte može naučiti iz opažanja?</text>
+<text x="46.0" y="202.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Prva odluka (0 h): ništa.</text>
+<text x="46.0" y="218.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Druga (12 h): +2–3 pp.</text>
+<line x1="297.0" y1="175.0" x2="313.0" y2="175.0" stroke="#666666" stroke-width="2" stroke-linecap="butt"/>
+<rect x="316.0" y="90.0" width="270.0" height="170.0" rx="12" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<rect x="316.0" y="90.0" width="8.0" height="170.0" rx="4" fill="#ec4647" fill-opacity="1.00"></rect>
+<text x="338.0" y="120.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">2. v3 agent sam</text>
+<text x="338.0" y="140.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ADR-076/077</text>
+<text x="338.0" y="166.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" font-style="italic" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Može li PPO nadmašiti pravilo downwind?</text>
+<text x="338.0" y="202.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Trening +1,7 pp, novi požari</text>
+<text x="338.0" y="218.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">−1,65 pp: ne prenosi se.</text>
+<line x1="589.0" y1="175.0" x2="605.0" y2="175.0" stroke="#666666" stroke-width="2" stroke-linecap="butt"/>
+<rect x="608.0" y="90.0" width="270.0" height="170.0" rx="12" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<rect x="608.0" y="90.0" width="8.0" height="170.0" rx="4" fill="#2370cd" fill-opacity="1.00"></rect>
+<text x="630.0" y="120.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">3. Hibrid A</text>
+<text x="630.0" y="140.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ADR-079</text>
+<text x="630.0" y="166.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" font-style="italic" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Prvu odluku pravilu, ostale agentu.</text>
+<text x="630.0" y="202.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">187 novih požara: +0,89 pp,</text>
+<text x="630.0" y="218.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">svih 10 agenata iznad pravila.</text>
+<line x1="881.0" y1="175.0" x2="897.0" y2="175.0" stroke="#666666" stroke-width="2" stroke-linecap="butt"/>
+<rect x="900.0" y="90.0" width="270.0" height="170.0" rx="12" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<rect x="900.0" y="90.0" width="8.0" height="170.0" rx="4" fill="#2370cd" fill-opacity="1.00"></rect>
+<text x="922.0" y="120.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">4. Prioritetna zona (H2)</text>
+<text x="922.0" y="140.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ADR-082</text>
+<text x="922.0" y="166.0" font-size="12" fill="#191919" text-anchor="start" font-weight="normal" font-style="italic" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Može li agent naučiti čuvati zonu?</text>
+<text x="922.0" y="202.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Da: 4,0 pp manje izgorjele zone,</text>
+<text x="922.0" y="218.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">bez cijene. H2 potvrđena.</text>
+<line x1="743.0" y1="264.0" x2="743.0" y2="310.0" stroke="#666666" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="butt"/>
+<text x="751.0" y="292.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">hibrid A ide na stvarne požare, zaključan</text>
+<rect x="24.0" y="320.0" width="370.0" height="150.0" rx="12" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<rect x="24.0" y="320.0" width="8.0" height="150.0" rx="4" fill="#2370cd" fill-opacity="1.00"></rect>
+<text x="46.0" y="350.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">5. TRAIN 2018–19</text>
+<text x="46.0" y="370.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ADR-083 · 46 požara u ocjeni</text>
+<text x="46.0" y="400.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">A − downwind: +0,07 pp [−0,48; +0,71]</text>
+<text x="46.0" y="422.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">presuda: kapija prolazi</text>
+<text x="46.0" y="444.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">bolji / lošiji požari: 16 / 10</text>
+<rect x="419.0" y="320.0" width="370.0" height="150.0" rx="12" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<rect x="419.0" y="320.0" width="8.0" height="150.0" rx="4" fill="#2370cd" fill-opacity="1.00"></rect>
+<text x="441.0" y="350.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">6. VALIDATION 2023</text>
+<text x="441.0" y="370.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ADR-084 · 7 požara u ocjeni</text>
+<text x="441.0" y="400.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">A − downwind: −0,16 pp [−0,67; +0,14]</text>
+<text x="441.0" y="422.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">presuda: nije lošiji</text>
+<text x="441.0" y="444.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">bolji / lošiji požari: 2 / 1</text>
+<rect x="814.0" y="320.0" width="370.0" height="150.0" rx="12" fill="#f4f4f4" fill-opacity="1.00"></rect>
+<rect x="814.0" y="320.0" width="8.0" height="150.0" rx="4" fill="#2370cd" fill-opacity="1.00"></rect>
+<text x="836.0" y="350.0" font-size="16" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">7. TEST 2024</text>
+<text x="836.0" y="370.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ADR-085 · 19 požara u ocjeni</text>
+<text x="836.0" y="400.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">A − downwind: +0,40 pp [−0,11; +0,98]</text>
+<text x="836.0" y="422.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">presuda: nije lošiji</text>
+<text x="836.0" y="444.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">A spašava najviše od svih politika</text>
+<text x="24.0" y="505.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Svaki plan, mjera i prag zapisani su prije mjerenja (ADR + zamrznut config); svaki test skup je ocijenjen jednom. Širenje vatre je CA simulator projekta.</text>
+</svg>
