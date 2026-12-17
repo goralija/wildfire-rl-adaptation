@@ -15,6 +15,19 @@ sha256 manifesta), (4) mapa (`build_feds_simfire_inputs.py --preflight`), LANDFI
 (6) `run` **jednom** → dopuna s presudom. Svaki TEST korak traži `--test-plan
 configs/frozen/task-052-real-test-v1.json`. U izvještajima uvijek navesti zašto LF2023 (curenje).
 
+Kapija ponovljivosti je **prošla** (dopuna ADR-085, `b8e204a`). Sljedeće iz korisnikovog terminala
+(`.venv`), pa stop dok se broj požara i sha256 manifesta ne upišu u dopunu ADR-085:
+
+```powershell
+cd "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning"
+$env:PYTHONPATH = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning\src"
+$py = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.venv\Scripts\python.exe"
+$plan = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning\configs\frozen\task-052-real-test-v1.json"
+& $py scripts\fetch_feds_archive.py --year 2024 --layer perimeter --test-plan $plan
+& $py scripts\fetch_feds_archive.py --year 2024 --layer fireline --test-plan $plan
+& $py scripts\build_test2024_cohort.py build --test-plan $plan
+```
+
 ## 2026-12-17 (kasnije) — VALIDATION gotov (`not_worse`); sljedeće ADR-085 (TEST 2024)
 
 Rezultat je u dopunama ADR-084. Faza 6 traži, uz odluku korisnika: ADR-085 (pitanje, granica, pravilo
