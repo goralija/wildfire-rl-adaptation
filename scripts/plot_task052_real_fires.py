@@ -82,7 +82,7 @@ VERDICTS = dict(not_worse="nije lošiji", better="bolji", not_shown="nije pokaza
 
 
 def verdict_bs(v):
-    return VERDICTS.get(v, v)
+    return {"kapija prolazi": "prošao provjeru"}.get(v, VERDICTS.get(v, v))
 
 
 def pp2(x):
@@ -97,8 +97,8 @@ def pct(x):
 
 def fig_tests(d, path):
     """Forest plot: A - downwind at B=2 (and B=4) per phase, with the non-inferiority margin."""
-    svg = Svg(900, 470, "Stvarni požari: hibrid A − downwind po fazi, 95% interval, granica −2 pp")
-    svg.text(24, 30, "Stvarni požari: hibrid A − downwind (pp, 95% interval)", 18, INK, weight="bold")
+    svg = Svg(900, 470, "Stvarni požari: hibrid minus pravilo niz vjetar po fazi, 95% interval, granica −2 pp")
+    svg.text(24, 30, "Stvarni požari: hibrid (pravilo + RL) minus pravilo „niz vjetar“ (pp)", 18, INK, weight="bold")
     svg.text(24, 52, "Presuda „nije lošiji“ traži donju granicu intervala iznad −2 pp (crtkano), zapisano prije "
                      "podataka.", 13, INK2)
     x0, x1, top, bot = 250, 860, 100, 400
@@ -112,8 +112,8 @@ def fig_tests(d, path):
         v += 0.5
     svg.line(xmap(-2.0), top, xmap(-2.0), bot, BAD, 1.5, "6 4")
     svg.text(xmap(-2.0) + 6, top + 12, "granica −2 pp", 12, BAD)
-    svg.text(xmap(0) + 6, top + 12, "= downwind", 12, INK2)
-    svg.text((x0 + x1) / 2, bot + 40, "hibrid A − downwind, spašeni udio (pp)", 12, INK2, "middle")
+    svg.text(xmap(0) + 6, top + 12, "= kao pravilo niz vjetar", 12, INK2)
+    svg.text((x0 + x1) / 2, bot + 40, "razlika u spašenoj površini, procentni poeni (desno = hibrid bolji)", 12, INK2, "middle")
     legend(svg, x0, 84, [("B = 2 (glavni test)", S1), ("B = 4 (opisno)", S3)])
     row = (bot - top) / len(d["phases"])
     for i, ph in enumerate(d["phases"]):
@@ -131,14 +131,15 @@ def fig_tests(d, path):
                                                       pp2(t["ci95"][1])))
             if j == 0:
                 svg.text(xmap(100 * t["ci95"][1]) + 10, y + 4, pp2(t["mean"]) + " pp", 13, INK, "start", "bold")
-    svg.text(24, 455, "Interval: dvonivojski bootstrap (10 agenata × požar). Svaka faza je ocijenjena jednom; "
-                      "politike nisu trenirane na stvarnim požarima.", 12, INK2)
+    svg.text(24, 462, "Tačka = prosjek, linija = 95% interval (10 agenata × požari). Svaka faza je ocijenjena jednom; "
+                      "hibrid nikad nije treniran na stvarnim požarima.", 12, INK2)
     svg.save(path)
 
 
 def fig_saved(d, path):
     """Grouped bars: saved fraction at B=2 per policy and phase, with value labels."""
-    series = [("A", "hibrid A", S1), ("v3", "v3 sam", S3), ("downwind", "downwind", S2),
+    series = [("A", "hibrid (pravilo + RL)", S1), ("v3", "samo RL agent", S3),
+              ("downwind", "pravilo niz vjetar", S2),
               ("best_rule", "najbolje fiksno pravilo", REF)]
     bar, gap_in, gap_out = 20, 6, 30
     group = len(series) * (bar + gap_in) + gap_out
@@ -146,12 +147,12 @@ def fig_saved(d, path):
     h = top + group * len(d["phases"]) + 60
     svg = Svg(900, h, "Stvarni požari: spašeni udio po politici na B=2")
     svg.text(24, 30, "Koliko svaka politika spasi na stvarnim požarima (B=2)", 18, INK, weight="bold")
-    svg.text(24, 52, "Prosjek po požarima koji prolaze filter rasta; spašeni udio naspram „ne radi ništa“.",
+    svg.text(24, 52, "Prosjek po požarima koji bez intervencije dovoljno rastu; spašeno naspram „ne radi ništa“.",
              13, INK2)
     x0, x1 = 250, 800
     hi = 3.0
     xmap = lambda v: x0 + v / hi * (x1 - x0)  # noqa: E731
-    legend(svg, x0, 84, [(lab, c) for _, lab, c in series])
+    legend(svg, 24, 84, [(lab, c) for _, lab, c in series])
     bot = top + group * len(d["phases"]) - gap_out + 6
     v = 0.0
     while v <= hi + 1e-9:
@@ -171,15 +172,15 @@ def fig_saved(d, path):
                      tip="%s: %s %s" % (ph["label"], name, pct(val)))
             svg.text(xmap(100 * val) + 8, y + 15, pct(val) + ("  ← najviše" if val == best else ""), 12,
                      INK, "start", "bold" if val == best else "normal")
-    svg.text(24, h - 24, "Najbolje fiksno pravilo je izabrano poslije, posebno za svaku fazu (TRAIN i VALIDATION "
-                         "sector0, TEST sector2), samo za poređenje.", 12, INK2)
+    svg.text(24, h - 24, "Najbolje fiksno pravilo = uvijek isti sektor (TRAIN i VALIDATION: sektor 0, TEST: sektor 2), "
+                         "izabrano naknadno, samo za poređenje.", 12, INK2)
     svg.save(path)
 
 
 def fig_funnel(d, path):
     """From FPA-FOD records to evaluated fires, per phase (same rules each time)."""
-    stages = ["FPA-FOD ≥ 5.000 akri", "jedinstven FEDS spoj,\n5 stanja do 48 h",
-              "jedan zapis po\nFEDS požaru", "staje u mapu\n256×256", "prolazi filter\nrasta (ocjena)"]
+    stages = ["veliki požari\n(≥ ~2.000 ha)", "satelitski obod\nprvih 48 h",
+              "bez duplikata", "staje u mapu\n46 × 46 km", "dovoljno raste\n(ocjenjuje se)"]
     svg = Svg(900, 400, "Od zapisa o požaru do ocjene, ista pravila u svakoj fazi")
     svg.text(24, 30, "Od zapisa o požaru do ocjene: ista pravila u svakoj fazi", 18, INK, weight="bold")
     svg.text(24, 52, "Broj požara poslije svakog koraka; pravila su zapisana prije podataka i nisu mijenjana.",
@@ -198,8 +199,8 @@ def fig_funnel(d, path):
             fill = S1 if k == len(stages) - 1 else "#a9c9f0"
             svg.rect(cx - w / 2, y, w, 34, fill, rx=4, tip="%s: %s → %d" % (ph["label"], st_clean(stages[k]), n))
             svg.text(cx, y + 23, str(n), 14, "#ffffff" if k == len(stages) - 1 else INK, "middle", "bold")
-    svg.text(24, 385, "TEST: Monkey Creek ne staje u mapu (naveden, ne ocjenjuje se). Filter rasta: bez linija "
-                      "vatra mora zahvatiti ≥ 500 novih ćelija u 60 h.", 12, INK2)
+    svg.text(24, 385, "Izvori: FPA-FOD (zapisi o požarima), FEDS (satelitski obod). Dovoljno raste = bez intervencije ≥ 500 "
+                      "novih ćelija u 60 h. 2024: jedan požar ne staje u mapu.", 12, INK2)
     svg.save(path)
 
 
@@ -208,8 +209,8 @@ def st_clean(s):
 
 
 def fig_wins(d, path):
-    svg = Svg(900, 300, "Stvarni požari: na koliko požara je hibrid A bolji od downwind (B=2)")
-    svg.text(24, 30, "Na koliko stvarnih požara je hibrid A bolji od downwind? (B=2)", 18, INK, weight="bold")
+    svg = Svg(900, 300, "Stvarni požari: na koliko požara je hibrid bolji od pravila niz vjetar (B=2)")
+    svg.text(24, 30, "Na koliko stvarnih požara je hibrid bolji od pravila „niz vjetar“? (B=2)", 18, INK, weight="bold")
     svg.text(24, 52, "Opisno (ne odlučuje). Požar se broji kao isti ako je razlika tačno nula.", 13, INK2)
     x0, x1 = 250, 820
     legend(svg, x0, 84, [("bolji", GOOD), ("isti", MID), ("lošiji", BAD)])
@@ -230,23 +231,27 @@ def fig_wins(d, path):
     svg.save(path)
 
 
+DESC = dict(train="požari 2018–19, provjera", validation="požari 2023, potvrda",
+            test="požari 2024, završni test")
+
+
 def fig_map(d, path):
     """The whole project as a chain: each step, the idea it tested and what it gave."""
     steps = [
-        ("1", "Provjera signala", "ADR-074", "Šta se uopšte može naučiti iz opažanja?",
-         "Prva odluka (0 h): ništa.\nDruga (12 h): +2–3 pp.", INK2),
-        ("2", "v3 agent sam", "ADR-076/077", "Može li PPO nadmašiti pravilo downwind?",
-         "Trening +1,7 pp, novi požari\n%s pp: ne prenosi se." % pp2(d["synthetic"]["v3_test1_B2"]), BAD),
-        ("3", "Hibrid A", "ADR-079", "Prvu odluku pravilu, ostale agentu.",
+        ("1", "Šta se može naučiti?", "provjera bez treninga", "Ima li u podacima išta bolje od pravila?",
+         "Prva odluka (0 h): ne.\nDruga (12 h): da, +2–3 pp.", INK2),
+        ("2", "RL agent i budžet (H1)", "RL agent odlučuje sve", "Bolji od pravila? Pomaže li trening po B?",
+         "Novi požari: %s pp.\nTrening po budžetu ne pomaže." % pp2(d["synthetic"]["v3_test1_B2"]), BAD),
+        ("3", "Hibrid: pravilo + RL", "prva jedinica: pravilo, dalje: RL", "Podijeliti posao po onome što se uči.",
          "187 novih požara: %s pp,\nsvih 10 agenata iznad pravila." % pp2(d["synthetic"]["A_T2_B2"]), GOOD),
-        ("4", "Prioritetna zona (H2)", "ADR-082", "Može li agent naučiti čuvati zonu?",
+        ("4", "Prioritetna zona (H2)", "zona vrijedi 10× više", "Može li agent naučiti čuvati zonu?",
          "Da: 4,0 pp manje izgorjele zone,\nbez cijene. H2 potvrđena.", GOOD),
     ]
     real = [(ph["label"], ph["adr"], ph) for ph in d["phases"]]
     svg = Svg(1200, 520, "Mapa projekta: od simulatora do stvarnih požara")
     svg.text(24, 34, "Put projekta: svaki korak je testirao jednu ideju i odredio sljedeći", 20, INK, weight="bold")
-    svg.text(24, 58, "Gore: sintetički simulator (preregistrovani testovi na novim požarima). Dole: isti hibrid A, "
-                     "bez treninga, na stvarnim FEDS požarima.", 13, INK2)
+    svg.text(24, 58, "Gore: izmišljeni (sintetički) požari u simulatoru. Dole: isti hibrid, bez ikakvog dodatnog "
+                     "treninga, na stvarnim požarima iz SAD-a.", 13, INK2)
     w, h, gap, y = 270, 170, 22, 90
     for i, (n, title, adr, idea, result, accent) in enumerate(steps):
         x = 24 + i * (w + gap)
@@ -259,7 +264,7 @@ def fig_map(d, path):
         if i < len(steps) - 1:
             svg.line(x + w + 3, y + h / 2, x + w + gap - 3, y + h / 2, INK2, 2)
     svg.line(24 + 2 * (w + gap) + w / 2, y + h + 4, 24 + 2 * (w + gap) + w / 2, y + h + 50, INK2, 2, "5 4")
-    svg.text(24 + 2 * (w + gap) + w / 2 + 8, y + h + 32, "hibrid A ide na stvarne požare, zaključan",
+    svg.text(24 + 2 * (w + gap) + w / 2 + 8, y + h + 32, "hibrid ide na stvarne požare, nepromijenjen",
              12, INK2)
     y2 = y + h + 60
     w2 = 370
@@ -270,14 +275,14 @@ def fig_map(d, path):
         svg.rect(x, y2, w2, 150, "#f4f4f4", rx=12)
         svg.rect(x, y2, 8, 150, GOOD if t["ci95"][0] > -d["margin"] else BAD, rx=4)
         svg.text(x + 22, y2 + 30, "%d. %s" % (5 + i, label), 16, INK, weight="bold")
-        svg.text(x + 22, y2 + 50, "%s · %d požara u ocjeni" % (adr, ph["fires"]), 12, INK2)
-        svg.text(x + 22, y2 + 80, "A − downwind: %s pp [%s; %s]" % (pp2(t["mean"]), pp2(t["ci95"][0]),
+        svg.text(x + 22, y2 + 50, "%s · %d požara" % (DESC[ph["key"]], ph["fires"]), 12, INK2)
+        svg.text(x + 22, y2 + 80, "hibrid − niz vjetar: %s pp [%s; %s]" % (pp2(t["mean"]), pp2(t["ci95"][0]),
                                                                   pp2(t["ci95"][1])), 13, INK, weight="bold")
         svg.text(x + 22, y2 + 102, "presuda: %s" % verdict_bs(ph["verdict"]), 13, INK)
-        svg.text(x + 22, y2 + 124, ("A spašava najviše od svih politika" if good else
+        svg.text(x + 22, y2 + 124, ("hibrid spašava najviše od svih" if good else
                                     "bolji / lošiji požari: %d / %d" % (t["better"], t["worse"])), 12, INK2)
-    svg.text(24, 505, "Svaki plan, mjera i prag zapisani su prije mjerenja (ADR + zamrznut config); svaki test "
-                      "skup je ocijenjen jednom. Širenje vatre je CA simulator projekta.", 12, INK2)
+    svg.text(24, 505, "Svaki plan, mjera i prag zapisani su prije mjerenja; svaki skup požara je ocijenjen jednom. "
+                      "pp = procentni poeni spašene površine.", 12, INK2)
     svg.save(path)
 
 

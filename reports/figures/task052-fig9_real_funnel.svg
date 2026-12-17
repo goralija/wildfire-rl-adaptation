@@ -2,47 +2,47 @@
 <rect width="100%%" height="100%%" fill="#ffffff"/>
 <text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Od zapisa o požaru do ocjene: ista pravila u svakoj fazi</text>
 <text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Broj požara poslije svakog koraka; pravila su zapisana prije podataka i nisu mijenjana.</text>
-<text x="311.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">FPA-FOD ≥ 5.000 akri</text>
-<text x="433.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">jedinstven FEDS spoj,</text>
-<text x="433.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">5 stanja do 48 h</text>
-<text x="555.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">jedan zapis po</text>
-<text x="555.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">FEDS požaru</text>
+<text x="311.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">veliki požari</text>
+<text x="311.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">(≥ ~2.000 ha)</text>
+<text x="433.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">satelitski obod</text>
+<text x="433.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prvih 48 h</text>
+<text x="555.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">bez duplikata</text>
 <text x="677.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">staje u mapu</text>
-<text x="677.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">256×256</text>
-<text x="799.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prolazi filter</text>
-<text x="799.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">rasta (ocjena)</text>
+<text x="677.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">46 × 46 km</text>
+<text x="799.0" y="100.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">dovoljno raste</text>
+<text x="799.0" y="115.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">(ocjenjuje se)</text>
 <text x="236.0" y="172.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">TRAIN 2018–19</text>
-<rect x="258.0" y="150.0" width="106.0" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: FPA-FOD ≥ 5.000 akri → 208</title></rect>
+<rect x="258.0" y="150.0" width="106.0" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: veliki požari (≥ ~2.000 ha) → 208</title></rect>
 <text x="311.0" y="173.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">208</text>
-<rect x="407.8" y="150.0" width="50.5" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: jedinstven FEDS spoj, 5 stanja do 48 h → 99</title></rect>
+<rect x="407.8" y="150.0" width="50.5" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: satelitski obod prvih 48 h → 99</title></rect>
 <text x="433.0" y="173.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">99</text>
-<rect x="530.0" y="150.0" width="49.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: jedan zapis po FEDS požaru → 98</title></rect>
+<rect x="530.0" y="150.0" width="49.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: bez duplikata → 98</title></rect>
 <text x="555.0" y="173.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">98</text>
-<rect x="652.0" y="150.0" width="49.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: staje u mapu 256×256 → 98</title></rect>
+<rect x="652.0" y="150.0" width="49.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TRAIN 2018–19: staje u mapu 46 × 46 km → 98</title></rect>
 <text x="677.0" y="173.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">98</text>
-<rect x="787.3" y="150.0" width="23.4" height="34.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>TRAIN 2018–19: prolazi filter rasta (ocjena) → 46</title></rect>
+<rect x="787.3" y="150.0" width="23.4" height="34.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>TRAIN 2018–19: dovoljno raste (ocjenjuje se) → 46</title></rect>
 <text x="799.0" y="173.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">46</text>
 <text x="236.0" y="252.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">VALIDATION 2023</text>
-<rect x="258.0" y="230.0" width="106.0" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: FPA-FOD ≥ 5.000 akri → 56</title></rect>
+<rect x="258.0" y="230.0" width="106.0" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: veliki požari (≥ ~2.000 ha) → 56</title></rect>
 <text x="311.0" y="253.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">56</text>
-<rect x="414.1" y="230.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: jedinstven FEDS spoj, 5 stanja do 48 h → 20</title></rect>
+<rect x="414.1" y="230.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: satelitski obod prvih 48 h → 20</title></rect>
 <text x="433.0" y="253.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">20</text>
-<rect x="536.1" y="230.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: jedan zapis po FEDS požaru → 20</title></rect>
+<rect x="536.1" y="230.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: bez duplikata → 20</title></rect>
 <text x="555.0" y="253.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">20</text>
-<rect x="658.1" y="230.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: staje u mapu 256×256 → 20</title></rect>
+<rect x="658.1" y="230.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>VALIDATION 2023: staje u mapu 46 × 46 km → 20</title></rect>
 <text x="677.0" y="253.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">20</text>
-<rect x="790.0" y="230.0" width="18.0" height="34.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>VALIDATION 2023: prolazi filter rasta (ocjena) → 7</title></rect>
+<rect x="790.0" y="230.0" width="18.0" height="34.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>VALIDATION 2023: dovoljno raste (ocjenjuje se) → 7</title></rect>
 <text x="799.0" y="253.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">7</text>
 <text x="236.0" y="332.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">TEST 2024</text>
-<rect x="258.0" y="310.0" width="106.0" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: FPA-FOD ≥ 5.000 akri → 109</title></rect>
+<rect x="258.0" y="310.0" width="106.0" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: veliki požari (≥ ~2.000 ha) → 109</title></rect>
 <text x="311.0" y="333.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">109</text>
-<rect x="413.6" y="310.0" width="38.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: jedinstven FEDS spoj, 5 stanja do 48 h → 40</title></rect>
+<rect x="413.6" y="310.0" width="38.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: satelitski obod prvih 48 h → 40</title></rect>
 <text x="433.0" y="333.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">40</text>
-<rect x="535.6" y="310.0" width="38.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: jedan zapis po FEDS požaru → 40</title></rect>
+<rect x="535.6" y="310.0" width="38.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: bez duplikata → 40</title></rect>
 <text x="555.0" y="333.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">40</text>
-<rect x="658.0" y="310.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: staje u mapu 256×256 → 39</title></rect>
+<rect x="658.0" y="310.0" width="37.9" height="34.0" rx="4" fill="#a9c9f0" fill-opacity="1.00"><title>TEST 2024: staje u mapu 46 × 46 km → 39</title></rect>
 <text x="677.0" y="333.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">39</text>
-<rect x="789.8" y="310.0" width="18.5" height="34.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>TEST 2024: prolazi filter rasta (ocjena) → 19</title></rect>
+<rect x="789.8" y="310.0" width="18.5" height="34.0" rx="4" fill="#257de0" fill-opacity="1.00"><title>TEST 2024: dovoljno raste (ocjenjuje se) → 19</title></rect>
 <text x="799.0" y="333.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">19</text>
-<text x="24.0" y="385.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">TEST: Monkey Creek ne staje u mapu (naveden, ne ocjenjuje se). Filter rasta: bez linija vatra mora zahvatiti ≥ 500 novih ćelija u 60 h.</text>
+<text x="24.0" y="385.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Izvori: FPA-FOD (zapisi o požarima), FEDS (satelitski obod). Dovoljno raste = bez intervencije ≥ 500 novih ćelija u 60 h. 2024: jedan požar ne staje u mapu.</text>
 </svg>

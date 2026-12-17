@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="Razlika po požaru prema tome koliko downwind spasi, B=2"><title>Razlika po požaru prema tome koliko downwind spasi, B=2</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="Razlika po požaru prema tome koliko spasi pravilo niz vjetar, B=2"><title>Razlika po požaru prema tome koliko spasi pravilo niz vjetar, B=2</title>
 <rect width="100%%" height="100%%" fill="#ffffff"/>
-<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Gdje se gubi: razlika po požaru prema uspjehu downwind (B=2)</text>
+<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Gdje RL agent gubi: razlika po požaru prema pravilu „niz vjetar“ (B=2)</text>
 <text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Svaka tačka je jedan novi požar (prosjek varijanti i 10 agenata).</text>
 <line x1="80.0" y1="360.0" x2="460.0" y2="360.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
 <text x="72.0" y="364.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-40</text>
@@ -19,8 +19,8 @@
 <text x="270.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">40%</text>
 <text x="365.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">60%</text>
 <text x="460.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">80%</text>
-<text x="270.0" y="80.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">v3 agent sam (test 1)</text>
-<text x="270.0" y="398.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">downwind spasi (%)</text>
+<text x="270.0" y="80.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">samo RL agent (56 novih požara)</text>
+<text x="270.0" y="398.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">koliko spasi pravilo niz vjetar (%)</text>
 <circle cx="88.5" cy="154.0" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.8%, razlika +1.96 pp</title></circle>
 <circle cx="351.4" cy="360.0" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 57.1%, razlika -42.35 pp</title></circle>
 <circle cx="164.5" cy="113.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 17.8%, razlika +10.28 pp</title></circle>
@@ -94,8 +94,8 @@
 <text x="690.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">40%</text>
 <text x="785.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">60%</text>
 <text x="880.0" y="378.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">80%</text>
-<text x="690.0" y="80.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">hibrid A (T2)</text>
-<text x="690.0" y="398.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">downwind spasi (%)</text>
+<text x="690.0" y="80.0" font-size="14" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">hibrid (187 novih požara)</text>
+<text x="690.0" y="398.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">koliko spasi pravilo niz vjetar (%)</text>
 <circle cx="499.6" cy="161.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind -0.1%, razlika +0.35 pp</title></circle>
 <circle cx="507.3" cy="150.1" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 1.5%, razlika +2.76 pp</title></circle>
 <circle cx="529.0" cy="149.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 6.1%, razlika +2.88 pp</title></circle>
@@ -283,5 +283,5 @@
 <circle cx="566.4" cy="114.9" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 14.0%, razlika +9.92 pp</title></circle>
 <circle cx="500.3" cy="164.9" r="4.0" fill="#ec4647" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 0.1%, razlika -0.26 pp</title></circle>
 <circle cx="538.4" cy="124.5" r="4.0" fill="#257de0" fill-opacity="0.75" stroke="#ffffff" stroke-width="2"><title>downwind 8.1%, razlika +7.97 pp</title></circle>
-<text x="24.0" y="415.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Plava = politika bolja, crvena = lošija; y u pp, isti raspon u oba panela. Tačke ispod −40 pp su na donjoj ivici (2 lijevo: do −42; 3 desno: do −51).</text>
+<text x="24.0" y="415.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Plava = bolja od pravila, crvena = lošija; y u pp. Tačke ispod −40 pp su na donjoj ivici (2 lijevo: do −42; 3 desno: do −51).</text>
 </svg>
