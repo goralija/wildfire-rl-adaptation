@@ -383,6 +383,29 @@ class GridmetTests(unittest.TestCase):
         self.assertEqual(mod.allowed_gridmet_years("validation"), (2018, 2019, 2023))
         self.assertEqual(mod.allowed_gridmet_years("test"), (2023, 2024, 2025))
 
+    def test_sampler_lists_test_cases_that_do_not_fit_the_map(self):
+        try:
+            import numpy  # noqa: F401
+        except ImportError:
+            self.skipTest("NumPy needed for sampling")
+        mod = _load("sample_gridmet_episode_weather", "scripts/sample_gridmet_episode_weather.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "m.json"
+            manifest = {"test_cases_loaded": True, "cases": [
+                {"scenario_id": "big", "split": "test", "event": {"year": 2024},
+                 "evaluation_reference": {"initial_state_time": "2024-07-01T00:00:00",
+                                          "source_fire_id": "1"}}]}
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            preflight = {"test_cases_loaded": True, "cases": [{"scenario_id": "big", "fits_grid": False}]}
+            out = mod._read_weather(manifest, preflight, Path(tmp), split="test",
+                                    test_plan=TEST_CONFIG, manifest_path=path)
+            self.assertEqual(out["cases"], [])
+            self.assertEqual(out["cases_not_fitting_map"], ["big"])
+            self.assertIs(out["test_cases_loaded"], True)
+            with self.assertRaises(ValueError):  # outside TEST a non-fitting case still stops
+                mod._read_weather({"test_cases_loaded": False, "cases": [dict(manifest["cases"][0], split="train")]},
+                                  dict(preflight, test_cases_loaded=False), Path(tmp), split="train")
+
 
 class SetupTests(unittest.TestCase):
     def setUp(self):

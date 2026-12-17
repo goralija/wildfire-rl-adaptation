@@ -133,12 +133,17 @@ def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=N
     preflight_cases = {case["scenario_id"]: case for case in preflight["cases"]}
     open_files = {}
     records = []
+    not_fitting = []
     try:
         for case in manifest["cases"]:
             if split is not None and case["split"] != split:
                 continue
             year = int(case["event"]["year"])
             preflight_case = preflight_cases.get(case["scenario_id"])
+            if test and preflight_case is not None and preflight_case["fits_grid"] is False:
+                # ADR-085 item 3: listed with the reason, not evaluated, so no weather
+                not_fitting.append(case["scenario_id"])
+                continue
             if preflight_case is None or not preflight_case["fits_grid"]:
                 raise ValueError(f"Missing or failed geometry preflight for {case['scenario_id']}.")
             centroid = preflight_case["initial_perimeter_centroid_wgs84"]
@@ -252,6 +257,7 @@ def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=N
         },
         "mapping_status": "raw_values_only_no_wind_adjustment_factor_selected",
         "cases": records,
+        **({"cases_not_fitting_map": not_fitting} if test else {}),
         "limitations": [
             "gridMET is daily and approximately 4 km; each 12-hour interval uses one sampled daily cell.",
             "10 m wind and NFDRS 100-hour fuel moisture are proxies, not measured SimFire midflame wind or FBFM13 fine-fuel moisture.",
@@ -379,6 +385,8 @@ def main(argv: list[str] | None = None) -> int:
             },
             "distinct_cells_all_splits": len({cell_key(case["segments"][0]) for case in result["cases"]}),
         }
+        if "cases_not_fitting_map" in result:
+            coverage["cases_not_fitting_map"] = result["cases_not_fitting_map"]
         if previous is not None:
             coverage["comparison_with_previous_file"] = previous
         args.coverage_report.parent.mkdir(parents=True, exist_ok=True)
