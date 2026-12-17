@@ -15,6 +15,13 @@ sources:
 ---
 # Trenutno stanje — 2026-12-17
 
+## 2026-12-17 (kraj) — faza 6 završena (ADR-085): TEST 2024 presuda `not_worse`, A ispred svih politika
+
+- Jedna ocjena na 39 TEST požara iz 2024 (od 40 u kohorti; Monkey Creek ne staje u mapu); filter prolazi 19.
+- Hibrid A − `downwind` na B=2: **+0,40 pp** [−0,11; +0,98] → **nije lošiji**; 10 boljih, 4 gora, 5 istih.
+  „Bolji" se formalno ne tvrdi (p 0,14). Spašeni udio: A 2,03 %, najbolje pravilo 1,74 %, `downwind` 1,63 %.
+- Tehnički ispravno i sigurno. Gorivo LF2023 (pre-event; LF2024 bi curio). Plan ADR-078 je izvršen do kraja.
+
 ## 2026-12-17 (večer, kasnije) — kapija ponovljivosti prošla; kohorta TEST 2024 ima 40 požara
 
 - Isti kod na 2023 daje tačno 56 redova okvira i 20 VALIDATION epizoda (dopuna ADR-085).

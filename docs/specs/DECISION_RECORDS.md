@@ -3132,3 +3132,22 @@ podskup: 2 varijante (1 požar). Manifest `reports/synthetic/task-052-real-test-
 `build_real_episode` nije dobio plan (brava je ispravno odbila); ispravka `78244d9` samo prosljeđuje plan
 i ne mijenja nijedan broj. Manifest bilježi `f97cf9d` kao HEAD jer je ispravka tada još bila
 necommitana. Sljedeće: **jedna** ocjena (`run`, `rl-venv`).
+
+**Dopuna — rezultat (2026-12-17, jedna ocjena, `run` u `rl-venv`, 3 radnika, 22 min; izvještaj
+`reports/synthetic/task-052-real-test-v1.json`, sha256 `3ca7d64e…`, kod `b2ea12c`, config `843e73ec…`).
+Presuda: `not_worse` — hibrid A nije lošiji od `downwind` u granici 2 pp; na TEST-u je u prosjeku
+ispred svih politika.**
+- *Glavni test:* A − `downwind` na B=2 = **+0,40 pp**, 95% [−0,11; +0,98]; donja granica je daleko
+  iznad −2 pp, tehničke provjere prolaze (39/39 učitano, B=1 identitet tačan na svih 34 varijante,
+  0 nedozvoljenih akcija), sigurnost nije lošija (razlika bliskih susreta −0,01 [−0,07; +0,03],
+  0 izgubljenih jedinica). 19 požara: **10 boljih, 4 gora, 5 istih**; po sjemenu −0,19 do +0,77 pp.
+- *Drugi test („bolji"):* p = 0,14 i donja granica < 0, pa se „bolji" formalno ne tvrdi.
+- *Opisno:* spašeni udio na B=2: **A 2,03 %**, `downwind` 1,63 %, v3 sam 1,65 %, najbolje pravilo
+  `sector2` 1,74 %, ostala 0,10–1,74 %. B=4: A − `downwind` +0,47 pp [−0,05; +1,10] (12/4/3).
+  A − v3 sam +0,38 pp. Urbani podskup (1 požar, 2 varijante): gubitak zone P 98,2 %, `toward_zone`
+  98,5 %, `downwind` 100 %.
+- *Tumačenje:* na 2024, koju projekat nikad prije nije otvorio, zaključana politika bez treninga na
+  stvarnim požarima radi tehnički ispravno, sigurno je i nije lošija od pravila; smjer razlike je u
+  njenu korist (10 od 14 požara s razlikom), ali uzorak od 19 požara ne dozvoljava tvrdnju „bolja".
+  Gorivo je LF2023 (prije događaja; LF2024 bi vjerovatno sadržao same požare iz 2024 — curenje).
+  Ništa se poslije ovog rezultata ne mijenja; drugog TEST runa nema.

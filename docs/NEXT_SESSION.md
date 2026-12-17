@@ -4,6 +4,12 @@ title: "Naredni korak — faza 6: TEST 2024 po ADR-085 (2026-12-17)"
 ---
 # Naredni korak
 
+## 2026-12-17 (kraj) — svih 6 faza završeno; sljedeće izvještaj i merge (Harun)
+
+TEST 2024 je ocijenjen jednom (ADR-085 dopune, `not_worse`, A +0,40 pp na B=2). Ostaje: odjeljak
+„Stvarni požari" u završnom izvještaju (TRAIN/VALIDATION/TEST tabela, poređenje sa SimFire studijom,
+zašto LF2023), poster, Google doc, backup `.local`, PR #36 iz drafta → review; merge samo uz Harunov OK.
+
 ## 2026-12-17 (kasnije) — kohorta TEST 2024: 40 požara; sljedeće mapa, LANDFIRE LF2023, gridMET 2024
 
 Korisnikov terminal (`.venv`, iste varijable `$env:PYTHONPATH`, `$py`, `$plan` kao ispod): (1)

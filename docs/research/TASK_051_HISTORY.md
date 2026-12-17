@@ -310,7 +310,7 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - Filter prolazi 7 od 20 požara. Presuda `not_worse`: A − `downwind` B=2 −0,16 pp [−0,67; +0,14];
   sigurnost jednaka; spašeni udio vrlo mali (~0,3–0,5 %).
 
-## 19. TASK-052 — faza 6, TEST 2024 jednom (ADR-085, 2026-12-17, u toku)
+## 19. TASK-052 — faza 6, TEST 2024 jednom (ADR-085, 2026-12-17)
 
 - Plan i config zamrznuti prije ijednog podatka iz 2024 (sha256 `843e73ec…`): odluka kao ADR-084,
   kohorta po istim pravilima bez gornje granice, kapija ponovljivosti na 2023.
@@ -319,6 +319,12 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - Brava `wildfire_rl.test_gate`: TEST se otvara samo uz zakucani sha256 plana, u svakom koraku lanca.
 - FPA-FOD servis vraća HTTP 500 povremeno, i uvijek na `resultOffset` + `orderByFields`; graditelj
   zato čita jednu stranu, provjerava broj zapisa (`returnCountOnly`) i ponavlja isti upit do 6 puta.
+- Kapija ponovljivosti 2023 prošla (56 redova, 20 epizoda tačno). Kohorta 2024: 109 → 40 požara; 39
+  staje u mapu; 19 prolazi filter.
+- Rezultat: `not_worse`; A − `downwind` B=2 +0,40 pp [−0,11; +0,98], 10 boljih / 4 gora / 5 istih;
+  A 2,03 % spašenog naspram najboljeg pravila 1,74 %. „Bolji" se ne tvrdi (p 0,14).
+- Lekcija: `.venv` nema `requests` (LANDFIRE preuzimanje ide iz `data-venv`); brava mora proći kroz
+  svaki ponovljeni split-check (`build_real_episode`), inače ispravno odbije i TEST pod planom.
 
 ## Bugovi, prekidi i infrastruktura
 
