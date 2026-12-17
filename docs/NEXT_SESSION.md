@@ -4,6 +4,11 @@ title: "Naredni korak — faza 6: TEST 2024 po ADR-085 (2026-12-17)"
 ---
 # Naredni korak
 
+## 2026-12-17 (završno) — izvještaj i poster gotovi; ostaje merge (Harun)
+
+Urađeno: `docs/research/FINAL_REPORT.md`, `reports/figures/final-poster.html|pdf`, grafikoni task052-fig0/7–10.
+Ostaje po želji korisnika: Google doc, backup `.local`, PR #36 iz drafta u review; merge samo uz Harunov OK.
+
 ## 2026-12-17 (kraj) — svih 6 faza završeno; sljedeće izvještaj i merge (Harun)
 
 TEST 2024 je ocijenjen jednom (ADR-085 dopune, `not_worse`, A +0,40 pp na B=2). Ostaje: odjeljak

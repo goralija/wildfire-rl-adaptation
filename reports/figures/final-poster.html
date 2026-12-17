@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<title>Završni poster: učenje raspoređivanja jedinica protiv požara, od simulatora do stvarnih požara</title>
+<style>
+  @page { size: 1189mm 841mm; margin: 0; }
+  :root {
+    --surface-1: #ffffff; --surface-2: #f4f4f4;
+    --text-primary: #191919; --text-secondary: #666666;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894;
+    --good: #2370cd; --bad: #ec4647;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--surface-1); color: var(--text-primary);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .poster { width: 1189mm; height: 841mm; padding: 20mm 24mm; display: grid; overflow: hidden;
+            grid-template-rows: auto auto 1fr auto; gap: 10mm; }
+  header h1 { font-size: 72px; margin: 0 0 10px; line-height: 1.1; }
+  header p { font-size: 30px; margin: 0; color: var(--text-secondary); }
+  .heroes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9mm; }
+  .hero { background: var(--surface-2); border-radius: 16px; padding: 20px 26px; }
+  .hero .n { font-size: 70px; font-weight: 700; line-height: 1; }
+  .hero .l { font-size: 25px; color: var(--text-secondary); margin-top: 10px; line-height: 1.3; }
+  .hero.s1 { border-left: 10px solid var(--s1); }
+  .hero.s3 { border-left: 10px solid var(--s3); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 13mm; min-height: 0; }
+  section h2 { font-size: 40px; margin: 0 0 10px; border-bottom: 3px solid var(--text-primary);
+               padding-bottom: 6px; }
+  section h2 .tag { font-size: 26px; font-weight: 600; color: #fff; border-radius: 8px;
+                    padding: 2px 12px; vertical-align: middle; margin-left: 8px; }
+  .tag.syn { background: var(--s1); } .tag.real { background: var(--s3); }
+  section p, section li { font-size: 28px; line-height: 1.38; margin: 4px 0 10px; }
+  section ul, section ol { padding-left: 30px; margin: 4px 0 12px; }
+  figure { margin: 0 0 12px; }
+  figure img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 23px; color: var(--text-secondary); margin-top: 4px; line-height: 1.3; }
+  table { border-collapse: collapse; width: 100%; font-size: 26px; margin: 6px 0 12px; }
+  th, td { border-bottom: 1px solid #d6d6d6; padding: 5px 8px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  footer { font-size: 20px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+  .note { background: var(--surface-2); border-left: 8px solid var(--text-secondary);
+          padding: 10px 16px; font-size: 26px; line-height: 1.35; margin: 6px 0 12px; }
+  .note.real { border-left-color: var(--s3); }
+  code { font-size: 0.92em; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <header>
+    <h1>Može li RL agent rasporediti buldožere protiv požara bolje od jednostavnog pravila?</h1>
+    <p>Od sintetičkog CA simulatora do stvarnih FEDS požara · MaskablePPO · plan, mjera i prag zapisani prije
+       svakog mjerenja · TRAIN 2018–19, VALIDATION 2023 i TEST 2024 gledani jednom · ADR-071–085</p>
+  </header>
+
+  <div class="heroes">
+    <div class="hero s3"><div class="n">+0,40 pp</div>
+      <div class="l"><b>TEST 2024</b>, 19 stvarnih požara: hibrid A „nije lošiji“ od <code>downwind</code> i spašava najviše od svih politika (B=2)</div></div>
+    <div class="hero s3"><div class="n">3 / 3</div>
+      <div class="l">preregistrovane provjere na stvarnim požarima prošle: TRAIN kapija, VALIDATION i TEST, bez ijednog treninga na stvarnim podacima</div></div>
+    <div class="hero s1"><div class="n">H2 ✓ 4,0 pp</div>
+      <div class="l">manje izgorjele prioritetne zone kad agent zna da je vrijedna; 187 novih požara, Holm p 0,0002, bez cijene</div></div>
+    <div class="hero s1"><div class="n">+0,89 pp</div>
+      <div class="l">hibrid A na 187 novih sintetičkih požara (T2, B=2): prvu jedinicu šalje pravilo, dalje agent</div></div>
+    <div class="hero"><div class="n">0</div>
+      <div class="l">izgubljenih jedinica na TEST 2024; razlika u bliskim situacijama −0,01 [−0,07; +0,03]</div></div>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h2>Pitanje i put</h2>
+      <ul>
+        <li>U 0, 12, 24 i 36 h agent šalje jednu od B ∈ {1, 2, 4} jedinica u jedan od 8 sektora ili čeka.</li>
+        <li>Mjera: spašeni udio površine naspram „ne radi ništa“; poređenje s 9 fiksnih pravila, najjače je <code>downwind</code>.</li>
+        <li>Svaki korak je odgovor na prethodni: kad nešto ne radi, provjerimo <b>zašto</b> prije sljedećeg pokušaja.</li>
+      </ul>
+      <figure><img src="task052-fig0_project_map.svg" alt="Mapa projekta: sintetički koraci 1–4, stvarni požari 5–7">
+        <figcaption>Mapa projekta: koraci 1–4 na sintetičkom simulatoru, 5–7 na stvarnim požarima. Svaka kapija je zapisana unaprijed.</figcaption></figure>
+      <h2>Ključna ideja: šta je uopšte naučivo? <span class="tag syn">sintetički</span></h2>
+      <figure><img src="task057-fig2_signal_check.svg" alt="Provjera signala: samo druga odluka ima naučiv dobitak">
+        <figcaption>Provjera bez učenja: prva odluka (0 h) nema naučiv dobitak, druga (12 h) ima. Otuda hibrid: prvu odluku pravilu, ostale agentu.</figcaption></figure>
+      <h2>Prioritetna zona (H2) <span class="tag syn">sintetički</span></h2>
+      <table>
+        <tr><th>B=2, 187 požara</th><th>izgori zone</th><th>spašeno</th></tr>
+        <tr><td><b>agent s težinom zone</b></td><td><b>82,9%</b></td><td>10,7%</td></tr>
+        <tr><td>agent bez težine</td><td>86,9%</td><td>10,8%</td></tr>
+        <tr><td><code>downwind</code></td><td>89,4%</td><td>10,3%</td></tr>
+      </table>
+      <p>Agent nauči prioritet bez gubitka ukupne površine; pravilo „prema zoni“ čuva još više zone, ali spašava manje ukupno.</p>
+      <h2>Šta dodajemo SimFire studiji</h2>
+      <p>SimFire (ADR-030–032): PPO treniran na 98 stvarnih požara ne razlikuje se od heuristike. Ovdje: <b>prenos bez treninga
+        na stvarnim podacima</b>, formalna neinferiornost umjesto „nema razlike“ i <b>netaknut TEST 2024</b>.</p>
+    </section>
+
+    <section>
+      <h2>Sintetički put do hibrida <span class="tag syn">sintetički</span></h2>
+      <figure><img src="task057-fig1_journey.svg" alt="Put od v1 do hibrida A">
+        <figcaption>v3 je odličan na trening požarima, ali −1,65 pp na novim. Analiza gubitaka → hibrid A s istim modelima: +0,89 pp (B=2), +0,60 pp (B=4) na 187 novih požara.</figcaption></figure>
+      <h2>Stvarni požari: ista pravila svaki put <span class="tag real">stvarni</span></h2>
+      <figure><img src="task052-fig9_real_funnel.svg" alt="Lijevak podataka za TRAIN, VALIDATION i TEST">
+        <figcaption>FPA-FOD → FEDS perimetri → pet stanja po 12 h → mapa 256×256 → LANDFIRE + gridMET → prag rasta. Pravila su ista u sve tri faze; ništa se ne izbacuje poslije rezultata.</figcaption></figure>
+      <p class="note real"><b>Zašto LF2023 gorivo za 2024?</b> Gorivo snimljeno <i>poslije</i> požara bi već nosilo njegov ožiljak
+        i tako „odalo“ ishod. Zato svaka faza koristi izdanje LANDFIRE-a <b>prije</b> svoje godine (2016 / 2022 / 2023).</p>
+      <p class="note real"><b>Zaključano:</b> TEST plan je zamrznut sha256 (<code>843e73ec…</code>) prije preuzimanja ijednog podatka 2024;
+        kohorta je provjerena ponavljanjem VALIDATION 2023 (56/56 redova identično).</p>
+      <h2>Ograde</h2>
+      <p class="note">CA simulator sa zamrznutom kalibracijom, ne fizički validiran; skriptovani buldožeri, jedan učenik.
+        Malo požara po fazi (46 / 7 / 19), pa su intervali široki. FEDS obodi su satelitske procjene.
+        Prioritetna zona je sintetička; urbani podskup na TEST-u je 1 požar. Nalazi važe za odluke u simulatoru, ne za stvarno gašenje.</p>
+    </section>
+
+    <section>
+      <h2>Rezultat na stvarnim požarima <span class="tag real">stvarni</span></h2>
+      <figure><img src="task052-fig7_real_tests.svg" alt="Razlika hibrida A i downwind s intervalima i granicom −2 pp">
+        <figcaption>A − <code>downwind</code>, B=2, 95% interval. Sva tri intervala su iznad granice −2 pp → „nije lošiji“ svaki put.</figcaption></figure>
+      <table>
+        <tr><th>B=2</th><th>požara</th><th>A − downwind</th><th>bolji/isti/lošiji</th></tr>
+        <tr><td>TRAIN 2018–19</td><td>46</td><td>+0,07 pp</td><td>16 / 20 / 10</td></tr>
+        <tr><td>VALIDATION 2023</td><td>7</td><td>−0,16 pp</td><td>2 / 4 / 1</td></tr>
+        <tr><td><b>TEST 2024</b></td><td><b>19</b></td><td><b>+0,40 pp</b></td><td><b>10 / 5 / 4</b></td></tr>
+      </table>
+      <figure><img src="task052-fig8_real_saved.svg" alt="Spašeni udio po politici i fazi">
+        <figcaption>Na TEST-u A spašava najviše (2,03%). Na TRAIN-u i VALIDATION-u je pravilo <code>sector0</code> bilo bolje: iskren kontekst.</figcaption></figure>
+      <h2>Zaključak</h2>
+      <ul>
+        <li><b>Struktura &gt; trening:</b> vratiti nenaučivu prvu odluku pravilu je zahvat koji se prenio do stvarnih požara.</li>
+        <li><b>Prenosi se bez treninga na stvarnim podacima:</b> „nije lošiji“ u sve tri faze, najbolji na TEST-u.</li>
+        <li><b>Razlike su male</b> (desetinke pp, p 0,137): „bolji“ nije pokazan; simulator i dozer su pojednostavljeni.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <span>wildfire-rl-adaptation · izvještaj: docs/research/FINAL_REPORT.md · odluke: ADR-071–085 · TEST 2024 ocijenjen jednom</span>
+    <span>Brojevi: reports/synthetic/*.json · grafikoni: scripts/plot_task052_real_fires.py, plot_task057_synthesis.py · 2026-12-17</span>
+  </footer>
+</div>
+</body>
+</html>

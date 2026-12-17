@@ -325,6 +325,8 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
   A 2,03 % spašenog naspram najboljeg pravila 1,74 %. „Bolji" se ne tvrdi (p 0,14).
 - Lekcija: `.venv` nema `requests` (LANDFIRE preuzimanje ide iz `data-venv`); brava mora proći kroz
   svaki ponovljeni split-check (`build_real_episode`), inače ispravno odbije i TEST pod planom.
+- **Završno:** [završni izvještaj](FINAL_REPORT.md) za cijeli projekat i A0
+  [poster](../../reports/figures/final-poster.html) s mapom koraka (fig0) i rezultatima stvarnih požara.
 
 ## Bugovi, prekidi i infrastruktura
 

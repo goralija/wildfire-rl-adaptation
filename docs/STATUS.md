@@ -15,6 +15,13 @@ sources:
 ---
 # Trenutno stanje — 2026-12-17
 
+## 2026-12-17 (završno) — završni izvještaj i poster
+
+- [Završni izvještaj](research/FINAL_REPORT.md): cijeli projekat, sintetički dio + stvarni TRAIN / VALIDATION / TEST 2024,
+  korak po korak s idejama, poređenje sa SimFire studijom, ograde.
+- [Završni poster](../reports/figures/final-poster.html) (A0, i [PDF](../reports/figures/final-poster.pdf)) i 5 novih
+  grafikona `reports/figures/task052-fig0,7–10` (`scripts/plot_task052_real_fires.py`).
+
 ## 2026-12-17 (kraj) — faza 6 završena (ADR-085): TEST 2024 presuda `not_worse`, A ispred svih politika
 
 - Jedna ocjena na 39 TEST požara iz 2024 (od 40 u kohorti; Monkey Creek ne staje u mapu); filter prolazi 19.
