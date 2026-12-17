@@ -116,8 +116,6 @@ def _open_archive(gridmet_dir: Path, date_year: int, abbreviation: str) -> dict:
 
 def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=None,
                   test_plan=None, manifest_path: Path = MANIFEST) -> dict:
-    import numpy as np
-
     test = split == tg.TEST_SPLIT
     if test:
         tg.require_test_plan(test_plan)  # ADR-085: TEST only under the frozen plan
@@ -131,6 +129,7 @@ def _read_weather(manifest: dict, preflight: dict, gridmet_dir: Path, *, split=N
         if split not in (None, "train", "validation"):
             raise ValueError("Only train or validation weather can be sampled")
     years_allowed = allowed_gridmet_years(split)
+    import numpy as np  # after the split checks, so the lock works without NumPy
     preflight_cases = {case["scenario_id"]: case for case in preflight["cases"]}
     open_files = {}
     records = []
