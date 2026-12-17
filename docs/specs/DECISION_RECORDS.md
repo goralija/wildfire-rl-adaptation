@@ -3119,3 +3119,16 @@ LF2023 + LF2020, gridMET 2024, uzorkovanje vremena.
 (tačka 3) navodi se i ne ocjenjuje; mapa se ne siječe niti povećava. Izvještaj
 `reports/real-fire-data/feds-simfire-grid-preflight-test2024-v1.json` (sha256 `447469ba…`, manifest
 `1aa371fb…`). Tehnička provjera se odnosi na 39 požara koji staju.
+
+**Dopuna — ulazi i priprema (2026-12-17; nijedna politika nije pokrenuta):** LANDFIRE LF2023 gorivo i
+LF2020 teren provjereni za **39/39** požara koji staju u mapu (`feds-simfire-input-test-coverage-v1.json`,
+sha256 `9adb2acb…`; Monkey Creek `does_not_fit_map`). gridMET 2024 arhive: th `e17044c7…`, vs
+`b341fef1…`, fm100 `64603153…`; vremenski fajl `feds-episode-weather-test2024-v1.json` sha256
+`131c89345dccbc8c8069908ddd70a9f4105ce4311918243e1a865ee68193accc` (39 požara, 156 segmenata).
+`prepare` (`.venv`, 34 s): **39/39 učitano**, gorivo i teren 39/39 prema izvještaju pokrivenosti,
+filter ≥ 500 ćelija prolazi **19 požara** (34 varijante); 19 ≥ 5, pa se **test radi**. Urbani
+podskup: 2 varijante (1 požar). Manifest `reports/synthetic/task-052-real-test-manifest.json` (sha256
+`0887f858…`, config `843e73ec…`). Prvi pokušaj `prepare` je pao prije ikakvog rezultata, jer
+`build_real_episode` nije dobio plan (brava je ispravno odbila); ispravka `78244d9` samo prosljeđuje plan
+i ne mijenja nijedan broj. Manifest bilježi `f97cf9d` kao HEAD jer je ispravka tada još bila
+necommitana. Sljedeće: **jedna** ocjena (`run`, `rl-venv`).
