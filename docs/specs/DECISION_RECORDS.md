@@ -2976,3 +2976,14 @@ config, referenca ulaza, poređenje hasheva). Svih 39 testova u `tests/test_real
 požara, gridMET 2023, uzorkovanje vremena), zatim `prepare` (`.venv`) → dopuna ovog ADR-a (sha256
 vremena, poklapanje ulaza, broj požara) → `run` (`rl-venv`, jednom) → dopuna s presudom.
 
+**Dopuna — ulazi (2026-12-17, prije `prepare` i prije ijedne politike):** FEDS 2023 slojevi su
+preuzeti i MD5 se slaže (obod `ad32170e…`, front `f3be707e…`). Ponovno preuzimanje LANDFIRE goriva za
+20 požara iz 2023. nije uspjelo: servis `Landfire_LF2022` je ukinut (HTTP 404 za svih 20; u katalogu
+LANDFIRE-a folder LF2022 više ne postoji). LF2023 se ne koristi, jer vjerovatno već sadrži posljedice
+samih požara iz 2023 (curenje informacije). Umjesto toga korišteni su originalni VALIDATION folderi
+ranije gradnje (Harun, 2026-11-03, LF2022 gorivo, LF2020 teren). Provjera: gorivo i teren se po sha256
+poklapaju sa zamrznutom referencom kod **20/20** požara, a početne FEDS maske su **po sadržaju
+identične** maskama koje je ovaj računar upravo izgradio iz FEDS 2023 (20/20). Plan se ne mijenja; samo
+je izvor fajlova ranija, provjerena gradnja. Naši djelimični folderi (samo maske) su u
+`.local/backups/validation-masks-local-build-2026-12-17/`.
+
