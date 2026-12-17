@@ -1,0 +1,1325 @@
+{
+  "accepted_fires": 7,
+  "adr": "ADR-084",
+  "build_seconds": 20.1,
+  "built_utc": "2026-12-17T01:14:41Z",
+  "case_fingerprints": {
+    "fpa-fod-401315590-flat@TASK052-validation:0": "042144079ea36196c0265ead07f3989ac47f953e700b1a345a43eaf1a2dda13c",
+    "fpa-fod-401315590-flat@TASK052-validation:1": "f666edc1f00e68c3bed6b8883cb89300a83be18e3bc903c1d6fc60fdc5fd1f5f",
+    "fpa-fod-401315922-red-point-tank@TASK052-validation:0": "b2731fd41c5e28ce081d6eb60f008a6e6f98b5b9cd39d9fbac8e1793cd059180",
+    "fpa-fod-401315922-red-point-tank@TASK052-validation:1": "74b0cc9cab0799c672ebdca6bef2259b1b5408cfaa9c1302663b44505028ad41",
+    "fpa-fod-401316520-newell-road@TASK052-validation:0": "3c419ec7dd1d051f13f965d11166523e86b1be4ab7fcf484883805782d9f796e",
+    "fpa-fod-401316520-newell-road@TASK052-validation:1": "a51590a8a33a92b99d305addb3aa0ed9fa2ec51ea3b5a398b0cc1ec66db6b2da",
+    "fpa-fod-401317023-elkhorn@TASK052-validation:1": "6cb0fc6b0862b7439da912ab08d6a54842202b87c1d2919a974624500445a179",
+    "fpa-fod-401318133-niarada@TASK052-validation:0": "fc9f272b1ff5c83204ed2a5ec7fa0530699dc9ef32ecd2d479edad232e0273ed",
+    "fpa-fod-401318133-niarada@TASK052-validation:1": "56f71b61a2512345b09cc6253830762e5d9548e39bcbe14976fd0c7b7418e676",
+    "fpa-fod-401320960-elliot@TASK052-validation:0": "0186e5eeb7af4abf9ccf1011dc6c52447f685de3abe5db2da7661f186d3bd9f0",
+    "fpa-fod-401320960-elliot@TASK052-validation:1": "ca23278f08d61dbdf09b712072339879f4a8a103fda7bec92a84a50e3edf2c1f",
+    "fpa-fod-401321600-river-road-east@TASK052-validation:0": "5dcdbef485871583438abf6719feb5d29c91814e7b1bb324bed55a6cb8f613b6",
+    "fpa-fod-401321600-river-road-east@TASK052-validation:1": "3c461b24a6cd88368bb2b0926bbfcc742b44c958dcd2b746e1e2a9e51b2419d8"
+  },
+  "cases": 13,
+  "code_commit": "65a66788950db66f1321a6fac3fd968848a67fa1",
+  "config": "configs/frozen/task-052-real-validation-v1.json",
+  "config_sha256": "9698725d756ba70796e1134703e118028e367845e0944747a1ac5bf5f6b36435",
+  "enough_fires": true,
+  "excluded_variants": [
+    {
+      "case": "fpa-fod-401312856-beehive@TASK052-validation:0",
+      "noop_new_cells": 212
+    },
+    {
+      "case": "fpa-fod-401312856-beehive@TASK052-validation:1",
+      "noop_new_cells": 252
+    },
+    {
+      "case": "fpa-fod-401313289-brushy@TASK052-validation:0",
+      "noop_new_cells": 126
+    },
+    {
+      "case": "fpa-fod-401313289-brushy@TASK052-validation:1",
+      "noop_new_cells": 114
+    },
+    {
+      "case": "fpa-fod-401315078-divide@TASK052-validation:0",
+      "noop_new_cells": 95
+    },
+    {
+      "case": "fpa-fod-401315078-divide@TASK052-validation:1",
+      "noop_new_cells": 168
+    },
+    {
+      "case": "fpa-fod-401316132-hayden@TASK052-validation:0",
+      "noop_new_cells": 97
+    },
+    {
+      "case": "fpa-fod-401316132-hayden@TASK052-validation:1",
+      "noop_new_cells": 90
+    },
+    {
+      "case": "fpa-fod-401316438-bowles-creek@TASK052-validation:0",
+      "noop_new_cells": 62
+    },
+    {
+      "case": "fpa-fod-401316438-bowles-creek@TASK052-validation:1",
+      "noop_new_cells": 35
+    },
+    {
+      "case": "fpa-fod-401316682-diamond@TASK052-validation:0",
+      "noop_new_cells": 346
+    },
+    {
+      "case": "fpa-fod-401316682-diamond@TASK052-validation:1",
+      "noop_new_cells": 255
+    },
+    {
+      "case": "fpa-fod-401316696-turkey@TASK052-validation:0",
+      "noop_new_cells": 355
+    },
+    {
+      "case": "fpa-fod-401316696-turkey@TASK052-validation:1",
+      "noop_new_cells": 135
+    },
+    {
+      "case": "fpa-fod-401317023-elkhorn@TASK052-validation:0",
+      "noop_new_cells": 439
+    },
+    {
+      "case": "fpa-fod-401317799-gold-hill@TASK052-validation:0",
+      "noop_new_cells": 115
+    },
+    {
+      "case": "fpa-fod-401317799-gold-hill@TASK052-validation:1",
+      "noop_new_cells": 150
+    },
+    {
+      "case": "fpa-fod-401318129-middle-ridge@TASK052-validation:0",
+      "noop_new_cells": 133
+    },
+    {
+      "case": "fpa-fod-401318129-middle-ridge@TASK052-validation:1",
+      "noop_new_cells": 161
+    },
+    {
+      "case": "fpa-fod-401318180-treadway@TASK052-validation:0",
+      "noop_new_cells": 289
+    },
+    {
+      "case": "fpa-fod-401318180-treadway@TASK052-validation:1",
+      "noop_new_cells": 251
+    },
+    {
+      "case": "fpa-fod-401318190-east-fork@TASK052-validation:0",
+      "noop_new_cells": 83
+    },
+    {
+      "case": "fpa-fod-401318190-east-fork@TASK052-validation:1",
+      "noop_new_cells": 102
+    },
+    {
+      "case": "fpa-fod-401321046-head@TASK052-validation:0",
+      "noop_new_cells": 129
+    },
+    {
+      "case": "fpa-fod-401321046-head@TASK052-validation:1",
+      "noop_new_cells": 128
+    },
+    {
+      "case": "fpa-fod-401321698-ant@TASK052-validation:0",
+      "noop_new_cells": 213
+    },
+    {
+      "case": "fpa-fod-401321698-ant@TASK052-validation:1",
+      "noop_new_cells": 199
+    }
+  ],
+  "fire_metadata": {
+    "fpa-fod-401312856-beehive": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "1": 9394,
+        "2": 12185,
+        "5": 27269,
+        "6": 3,
+        "8": 14335,
+        "9": 9,
+        "91": 2082,
+        "93": 81,
+        "98": 11,
+        "99": 167
+      },
+      "initial_burned_cells": 42,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 30,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 42,
+      "input_receipt_sha256": "d8cd8fa4e2d39d4e3965074cf14345f65092633a8b121ec4020906026231275f",
+      "latitude": 31.473039070931193,
+      "longitude": -111.14042412432629,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401312856-beehive",
+      "seed": 1767142454,
+      "split": "validation",
+      "start_time_utc": "2023-07-01T08:54:33.701790+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401313289-brushy": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 10951,
+        "4": 3,
+        "5": 10917,
+        "6": 551,
+        "8": 42616,
+        "91": 3,
+        "93": 478,
+        "99": 17
+      },
+      "initial_burned_cells": 397,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 92,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 397,
+      "input_receipt_sha256": "933ca16a7a3c1c1878dbe2963f595b940f4957348b3fef28079208e914ade9ef",
+      "latitude": 31.504305052504698,
+      "longitude": -108.67225497242566,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401313289-brushy",
+      "seed": 173319019,
+      "split": "validation",
+      "start_time_utc": "2023-07-04T08:44:41.341193+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401315078-divide": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 44972,
+        "4": 116,
+        "5": 5667,
+        "6": 245,
+        "8": 7366,
+        "9": 4658,
+        "10": 372,
+        "91": 8,
+        "98": 15,
+        "99": 2117
+      },
+      "initial_burned_cells": 12,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 12,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 12,
+      "input_receipt_sha256": "9b103a393d5655bc0555d12ba835cd8729a3f50539184b7edb92ccb3d4acb238",
+      "latitude": 33.554263929205305,
+      "longitude": -108.39868240945884,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401315078-divide",
+      "seed": 1349242270,
+      "split": "validation",
+      "start_time_utc": "2023-07-15T08:43:35.683778+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401315590-flat": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 2,
+      "fuel_code_histogram": {
+        "2": 876,
+        "4": 3083,
+        "5": 12021,
+        "8": 3489,
+        "9": 19131,
+        "10": 26525,
+        "91": 137,
+        "98": 251,
+        "99": 23
+      },
+      "initial_burned_cells": 1286,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 168,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 1286,
+      "input_receipt_sha256": "fc2936981cfeb5095e6c5ce09186b841480c6b09685fbdcccfce3123acc43b50",
+      "latitude": 42.502080260184954,
+      "longitude": -123.97684217284682,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401315590-flat",
+      "seed": 636837536,
+      "split": "validation",
+      "start_time_utc": "2023-07-16T21:45:54.442121+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401315922-red-point-tank": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 2,
+      "fuel_code_histogram": {
+        "2": 10853,
+        "4": 213,
+        "5": 43329,
+        "6": 878,
+        "8": 7258,
+        "9": 1283,
+        "10": 1,
+        "91": 37,
+        "93": 88,
+        "98": 16,
+        "99": 1580
+      },
+      "initial_burned_cells": 388,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 114,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 388,
+      "input_receipt_sha256": "69f3efa3004a06cb49d6a94397a542c9faf25a8b194e731cca1dfea8cfd31211",
+      "latitude": 33.215606053352815,
+      "longitude": -109.73844139533333,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401315922-red-point-tank",
+      "seed": 1679796561,
+      "split": "validation",
+      "start_time_utc": "2023-07-18T08:48:57.225935+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401316132-hayden": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 5239,
+        "5": 40662,
+        "6": 10,
+        "8": 3161,
+        "10": 7920,
+        "91": 60,
+        "93": 1751,
+        "98": 48,
+        "99": 6685
+      },
+      "initial_burned_cells": 69,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 34,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 69,
+      "input_receipt_sha256": "67b17e0590107058633fc776706f7643e877866a383d0d75074d21dbf4ebf218",
+      "latitude": 44.70739483202663,
+      "longitude": -113.71221801003661,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401316132-hayden",
+      "seed": 2047739536,
+      "split": "validation",
+      "start_time_utc": "2023-07-19T21:04:50.932322+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401316438-bowles-creek": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 3598,
+        "5": 23768,
+        "8": 9760,
+        "9": 4623,
+        "10": 23504,
+        "91": 29,
+        "93": 108,
+        "98": 39,
+        "99": 107
+      },
+      "initial_burned_cells": 18,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 16,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 18,
+      "input_receipt_sha256": "64b1725bf2a7c6709c80e69149ada65780babcd6d572cfddee82882d4a0aa7b2",
+      "latitude": 46.1955689846509,
+      "longitude": -113.77277507883284,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401316438-bowles-creek",
+      "seed": 816453482,
+      "split": "validation",
+      "start_time_utc": "2023-07-21T09:05:05.466019+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401316520-newell-road": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 39,
+      "fuel_code_histogram": {
+        "2": 27048,
+        "5": 21017,
+        "8": 1659,
+        "9": 2825,
+        "10": 216,
+        "91": 231,
+        "93": 8649,
+        "98": 2498,
+        "99": 1393
+      },
+      "initial_burned_cells": 4174,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 390,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 4174,
+      "input_receipt_sha256": "28ef42bd558efbcb55453865062d66eceb3025f22a558e45129682d324f5cde2",
+      "latitude": 45.83091807061727,
+      "longitude": -120.27658807644201,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401316520-newell-road",
+      "seed": 1159568991,
+      "split": "validation",
+      "start_time_utc": "2023-07-22T09:31:06.381138+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401316682-diamond": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 1,
+      "fuel_code_histogram": {
+        "2": 1674,
+        "4": 67,
+        "5": 56516,
+        "6": 158,
+        "8": 4642,
+        "9": 443,
+        "10": 2,
+        "91": 276,
+        "93": 1,
+        "98": 535,
+        "99": 1222
+      },
+      "initial_burned_cells": 76,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 39,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 76,
+      "input_receipt_sha256": "8c631a5fcdbcaea18a05a272c838bd86f762b5ab63edd83a3bbe28fb624a00e3",
+      "latitude": 33.83218313836154,
+      "longitude": -111.4885211641052,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401316682-diamond",
+      "seed": 772444401,
+      "split": "validation",
+      "start_time_utc": "2023-07-23T08:55:57.245079+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401316696-turkey": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 15423,
+        "4": 39,
+        "5": 35782,
+        "6": 867,
+        "8": 8106,
+        "9": 3115,
+        "10": 67,
+        "12": 11,
+        "91": 201,
+        "93": 19,
+        "98": 10,
+        "99": 1896
+      },
+      "initial_burned_cells": 14,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 14,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 14,
+      "input_receipt_sha256": "5dca4fb39ce3de0b75c3a29a8d31e532b8846502376fa9cc3525e2dce6de2ceb",
+      "latitude": 33.01292922702559,
+      "longitude": -108.4266280029262,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401316696-turkey",
+      "seed": 1455151031,
+      "split": "validation",
+      "start_time_utc": "2023-07-25T20:43:42.390721+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401317023-elkhorn": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 4380,
+        "4": 14,
+        "5": 21288,
+        "8": 7151,
+        "9": 17143,
+        "10": 14699,
+        "98": 118,
+        "99": 743
+      },
+      "initial_burned_cells": 185,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 60,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 185,
+      "input_receipt_sha256": "3f147a1cc6d7420b633708ec54e3cebe2d7abb704a0d48d4bd2d32891a465738",
+      "latitude": 45.50929510471692,
+      "longitude": -115.27235112899301,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401317023-elkhorn",
+      "seed": 848789410,
+      "split": "validation",
+      "start_time_utc": "2023-07-25T09:11:05.364271+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401317799-gold-hill": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 7,
+      "fuel_code_histogram": {
+        "2": 3205,
+        "4": 22,
+        "5": 27343,
+        "8": 20776,
+        "9": 881,
+        "10": 9,
+        "91": 10,
+        "98": 105,
+        "99": 13185
+      },
+      "initial_burned_cells": 428,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 96,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 428,
+      "input_receipt_sha256": "acef73e7ae014da548cd13362796011f6d6293d327679e2252bce7e10a9cefe3",
+      "latitude": 36.07937949307216,
+      "longitude": -111.71118063008286,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401317799-gold-hill",
+      "seed": 951591758,
+      "split": "validation",
+      "start_time_utc": "2023-07-28T08:56:50.683351+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401318129-middle-ridge": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 13,
+      "fuel_code_histogram": {
+        "2": 27552,
+        "5": 19177,
+        "8": 1113,
+        "9": 2444,
+        "10": 23,
+        "91": 673,
+        "93": 12321,
+        "98": 2230,
+        "99": 3
+      },
+      "initial_burned_cells": 94,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 43,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 94,
+      "input_receipt_sha256": "1818aca644880b84c7dc67612b4c68899318521462c80feca9b38d41560eef8f",
+      "latitude": 47.52470752765885,
+      "longitude": -114.3647189251481,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401318129-middle-ridge",
+      "seed": 1482372819,
+      "split": "validation",
+      "start_time_utc": "2023-07-30T09:07:27.532542+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401318133-niarada": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 10699,
+        "4": 7,
+        "5": 27547,
+        "8": 3845,
+        "9": 17325,
+        "10": 844,
+        "91": 217,
+        "93": 2565,
+        "98": 2463,
+        "99": 24
+      },
+      "initial_burned_cells": 909,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 259,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 909,
+      "input_receipt_sha256": "f73bafd76328876f093b5bb692d4e19ec5fd33415f5e30a1d0f681b2e9e6051f",
+      "latitude": 47.84259393072978,
+      "longitude": -114.50312476546794,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401318133-niarada",
+      "seed": 1643417516,
+      "split": "validation",
+      "start_time_utc": "2023-07-31T09:08:00.749944+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401318180-treadway": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 5,
+      "fuel_code_histogram": {
+        "2": 21061,
+        "4": 33,
+        "5": 38096,
+        "6": 55,
+        "8": 1922,
+        "9": 61,
+        "91": 252,
+        "93": 2057,
+        "98": 4,
+        "99": 1995
+      },
+      "initial_burned_cells": 438,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 95,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 438,
+      "input_receipt_sha256": "5e2d10f48b45e027ceb39427f60d436c906bea9046f4641868b059398696bfa9",
+      "latitude": 33.06107326705227,
+      "longitude": -109.73223444078995,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401318180-treadway",
+      "seed": 992761523,
+      "split": "validation",
+      "start_time_utc": "2023-07-30T20:48:55.736266+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401318190-east-fork": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 794,
+        "4": 6,
+        "5": 14113,
+        "8": 2939,
+        "9": 41039,
+        "10": 5955,
+        "91": 98,
+        "93": 9,
+        "98": 504,
+        "99": 79
+      },
+      "initial_burned_cells": 18,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 16,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 18,
+      "input_receipt_sha256": "1bf9c7cf0a5b31525ce7e254061d8494f29b40611c6bdeac702a261bb2737052",
+      "latitude": 48.53656754585359,
+      "longitude": -114.81026298523055,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401318190-east-fork",
+      "seed": 474119191,
+      "split": "validation",
+      "start_time_utc": "2023-07-31T09:09:14.463116+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401320960-elliot": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 325,
+        "4": 286,
+        "5": 7317,
+        "8": 3248,
+        "9": 16797,
+        "10": 37155,
+        "91": 124,
+        "98": 161,
+        "99": 123
+      },
+      "initial_burned_cells": 188,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 116,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 188,
+      "input_receipt_sha256": "846ddc2d67b23f132e1ee33f9bfc3c1300c7a4f16786ff99186d3ef7be31d4d6",
+      "latitude": 41.5654350347862,
+      "longitude": -123.55446603852468,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401320960-elliot",
+      "seed": 1844733186,
+      "split": "validation",
+      "start_time_utc": "2023-08-16T21:44:13.071849+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401321046-head": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 0,
+      "fuel_code_histogram": {
+        "2": 1796,
+        "4": 3077,
+        "5": 16528,
+        "8": 10027,
+        "9": 5396,
+        "10": 26955,
+        "91": 765,
+        "93": 734,
+        "98": 61,
+        "99": 197
+      },
+      "initial_burned_cells": 833,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 61,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 833,
+      "input_receipt_sha256": "c53fc9e9a0928b68adbbcfb790c798c6bac24ee903a3d5a3d21ff9bc2ae768b2",
+      "latitude": 41.78163444702137,
+      "longitude": -122.96080556280735,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401321046-head",
+      "seed": 1719124675,
+      "split": "validation",
+      "start_time_utc": "2023-08-17T09:41:50.593335+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401321600-river-road-east": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 2,
+      "fuel_code_histogram": {
+        "2": 11074,
+        "4": 13,
+        "5": 19345,
+        "8": 2149,
+        "9": 28312,
+        "10": 2727,
+        "91": 247,
+        "93": 837,
+        "98": 798,
+        "99": 34
+      },
+      "initial_burned_cells": 404,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 88,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 404,
+      "input_receipt_sha256": "0f3c7b289fe584555c9d618bd67c3ee43e192f2922923470418c8d476955b77b",
+      "latitude": 47.386803728388884,
+      "longitude": -114.75786474223379,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401321600-river-road-east",
+      "seed": 737743150,
+      "split": "validation",
+      "start_time_utc": "2023-08-18T21:09:01.887538+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    },
+    "fpa-fod-401321698-ant": {
+      "crop_offset_col": 0,
+      "crop_offset_row": 0,
+      "crop_size": 256,
+      "elevation_nodata_cells_crop": 0,
+      "elevation_nodata_cells_tile": 0,
+      "front_on_nonburnable_cells": 28,
+      "fuel_code_histogram": {
+        "2": 32896,
+        "5": 25979,
+        "8": 514,
+        "9": 726,
+        "91": 35,
+        "93": 4787,
+        "98": 598,
+        "99": 1
+      },
+      "initial_burned_cells": 338,
+      "initial_cells_outside_crop": 0,
+      "initial_front_cells": 82,
+      "initial_outside_crop_flag": false,
+      "initial_scar_cells": 338,
+      "input_receipt_sha256": "fd63a56229d18b554931c4fb6b7675f5fe2cfb610845c5a602a5de8bf703829a",
+      "latitude": 44.34152912798213,
+      "longitude": -116.58447372211965,
+      "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
+      "scenario_id": "fpa-fod-401321698-ant",
+      "seed": 2003432015,
+      "split": "validation",
+      "start_time_utc": "2023-08-19T09:16:20.273693+00:00",
+      "unknown_fuel_codes_crop": {},
+      "unknown_fuel_codes_tile": {},
+      "wind_adjustment": 0.1
+    }
+  },
+  "fires_below_floor": [
+    "fpa-fod-401312856-beehive",
+    "fpa-fod-401313289-brushy",
+    "fpa-fod-401315078-divide",
+    "fpa-fod-401316132-hayden",
+    "fpa-fod-401316438-bowles-creek",
+    "fpa-fod-401316682-diamond",
+    "fpa-fod-401316696-turkey",
+    "fpa-fod-401317799-gold-hill",
+    "fpa-fod-401318129-middle-ridge",
+    "fpa-fod-401318180-treadway",
+    "fpa-fod-401318190-east-fork",
+    "fpa-fod-401321046-head",
+    "fpa-fod-401321698-ant"
+  ],
+  "fires_loaded": 20,
+  "fires_total": 20,
+  "input_receipts": {
+    "fuel_match": 20,
+    "masks": {
+      "fpa-fod-401312856-beehive": {
+        "active_front_cells": 30,
+        "burn_scar_cells": 42
+      },
+      "fpa-fod-401313289-brushy": {
+        "active_front_cells": 92,
+        "burn_scar_cells": 397
+      },
+      "fpa-fod-401315078-divide": {
+        "active_front_cells": 12,
+        "burn_scar_cells": 12
+      },
+      "fpa-fod-401315590-flat": {
+        "active_front_cells": 168,
+        "burn_scar_cells": 1286
+      },
+      "fpa-fod-401315922-red-point-tank": {
+        "active_front_cells": 114,
+        "burn_scar_cells": 388
+      },
+      "fpa-fod-401316132-hayden": {
+        "active_front_cells": 34,
+        "burn_scar_cells": 69
+      },
+      "fpa-fod-401316438-bowles-creek": {
+        "active_front_cells": 16,
+        "burn_scar_cells": 18
+      },
+      "fpa-fod-401316520-newell-road": {
+        "active_front_cells": 390,
+        "burn_scar_cells": 4174
+      },
+      "fpa-fod-401316682-diamond": {
+        "active_front_cells": 39,
+        "burn_scar_cells": 76
+      },
+      "fpa-fod-401316696-turkey": {
+        "active_front_cells": 14,
+        "burn_scar_cells": 14
+      },
+      "fpa-fod-401317023-elkhorn": {
+        "active_front_cells": 60,
+        "burn_scar_cells": 185
+      },
+      "fpa-fod-401317799-gold-hill": {
+        "active_front_cells": 96,
+        "burn_scar_cells": 428
+      },
+      "fpa-fod-401318129-middle-ridge": {
+        "active_front_cells": 43,
+        "burn_scar_cells": 94
+      },
+      "fpa-fod-401318133-niarada": {
+        "active_front_cells": 259,
+        "burn_scar_cells": 909
+      },
+      "fpa-fod-401318180-treadway": {
+        "active_front_cells": 95,
+        "burn_scar_cells": 438
+      },
+      "fpa-fod-401318190-east-fork": {
+        "active_front_cells": 16,
+        "burn_scar_cells": 18
+      },
+      "fpa-fod-401320960-elliot": {
+        "active_front_cells": 116,
+        "burn_scar_cells": 188
+      },
+      "fpa-fod-401321046-head": {
+        "active_front_cells": 61,
+        "burn_scar_cells": 833
+      },
+      "fpa-fod-401321600-river-road-east": {
+        "active_front_cells": 88,
+        "burn_scar_cells": 404
+      },
+      "fpa-fod-401321698-ant": {
+        "active_front_cells": 82,
+        "burn_scar_cells": 338
+      }
+    },
+    "mismatches": [],
+    "terrain_match": 20
+  },
+  "pickle_sha256": "ea36d25c8d8a36b19178f6ef4529da601972d319b92c1a1c03aaeff93df05e86",
+  "policies_run": "none (only loading, the no-op runs and the growth floor)",
+  "schema_version": "task-052-real-set/1.0",
+  "set_fingerprint": "8386f94001aed28c70ed3cdae99b894c203abdc74842fa8428aa64b5ef6f289c",
+  "split": "validation",
+  "task": "TASK-052",
+  "test_allowed": true,
+  "urban": {},
+  "urban_variants": 0,
+  "variants": [
+    {
+      "case": "fpa-fod-401312856-beehive@TASK052-validation:0",
+      "fire": "fpa-fod-401312856-beehive",
+      "noop_edge": false,
+      "noop_new_cells": 212,
+      "seed": 870372356,
+      "urban_cells": 2082,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401312856-beehive@TASK052-validation:1",
+      "fire": "fpa-fod-401312856-beehive",
+      "noop_edge": false,
+      "noop_new_cells": 252,
+      "seed": 447317137,
+      "urban_cells": 2082,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401313289-brushy@TASK052-validation:0",
+      "fire": "fpa-fod-401313289-brushy",
+      "noop_edge": false,
+      "noop_new_cells": 126,
+      "seed": 1627490030,
+      "urban_cells": 3,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401313289-brushy@TASK052-validation:1",
+      "fire": "fpa-fod-401313289-brushy",
+      "noop_edge": false,
+      "noop_new_cells": 114,
+      "seed": 193816372,
+      "urban_cells": 3,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401315078-divide@TASK052-validation:0",
+      "fire": "fpa-fod-401315078-divide",
+      "noop_edge": false,
+      "noop_new_cells": 95,
+      "seed": 155154602,
+      "urban_cells": 8,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401315078-divide@TASK052-validation:1",
+      "fire": "fpa-fod-401315078-divide",
+      "noop_edge": false,
+      "noop_new_cells": 168,
+      "seed": 820628574,
+      "urban_cells": 8,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401315590-flat@TASK052-validation:0",
+      "fire": "fpa-fod-401315590-flat",
+      "noop_edge": false,
+      "noop_new_cells": 1093,
+      "seed": 956626841,
+      "urban_cells": 137,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401315590-flat@TASK052-validation:1",
+      "fire": "fpa-fod-401315590-flat",
+      "noop_edge": false,
+      "noop_new_cells": 800,
+      "seed": 1512993811,
+      "urban_cells": 137,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401315922-red-point-tank@TASK052-validation:0",
+      "fire": "fpa-fod-401315922-red-point-tank",
+      "noop_edge": false,
+      "noop_new_cells": 993,
+      "seed": 1301768352,
+      "urban_cells": 37,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401315922-red-point-tank@TASK052-validation:1",
+      "fire": "fpa-fod-401315922-red-point-tank",
+      "noop_edge": false,
+      "noop_new_cells": 674,
+      "seed": 726586382,
+      "urban_cells": 37,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316132-hayden@TASK052-validation:0",
+      "fire": "fpa-fod-401316132-hayden",
+      "noop_edge": false,
+      "noop_new_cells": 97,
+      "seed": 2087016744,
+      "urban_cells": 60,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316132-hayden@TASK052-validation:1",
+      "fire": "fpa-fod-401316132-hayden",
+      "noop_edge": false,
+      "noop_new_cells": 90,
+      "seed": 611837179,
+      "urban_cells": 60,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316438-bowles-creek@TASK052-validation:0",
+      "fire": "fpa-fod-401316438-bowles-creek",
+      "noop_edge": false,
+      "noop_new_cells": 62,
+      "seed": 321946602,
+      "urban_cells": 29,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316438-bowles-creek@TASK052-validation:1",
+      "fire": "fpa-fod-401316438-bowles-creek",
+      "noop_edge": false,
+      "noop_new_cells": 35,
+      "seed": 1730686362,
+      "urban_cells": 29,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316520-newell-road@TASK052-validation:0",
+      "fire": "fpa-fod-401316520-newell-road",
+      "noop_edge": false,
+      "noop_new_cells": 1649,
+      "seed": 1668265980,
+      "urban_cells": 227,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316520-newell-road@TASK052-validation:1",
+      "fire": "fpa-fod-401316520-newell-road",
+      "noop_edge": false,
+      "noop_new_cells": 1879,
+      "seed": 317601310,
+      "urban_cells": 227,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316682-diamond@TASK052-validation:0",
+      "fire": "fpa-fod-401316682-diamond",
+      "noop_edge": false,
+      "noop_new_cells": 346,
+      "seed": 671315747,
+      "urban_cells": 276,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316682-diamond@TASK052-validation:1",
+      "fire": "fpa-fod-401316682-diamond",
+      "noop_edge": false,
+      "noop_new_cells": 255,
+      "seed": 1629266430,
+      "urban_cells": 276,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316696-turkey@TASK052-validation:0",
+      "fire": "fpa-fod-401316696-turkey",
+      "noop_edge": false,
+      "noop_new_cells": 355,
+      "seed": 2047447008,
+      "urban_cells": 201,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401316696-turkey@TASK052-validation:1",
+      "fire": "fpa-fod-401316696-turkey",
+      "noop_edge": false,
+      "noop_new_cells": 135,
+      "seed": 51848208,
+      "urban_cells": 201,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401317023-elkhorn@TASK052-validation:0",
+      "fire": "fpa-fod-401317023-elkhorn",
+      "noop_edge": false,
+      "noop_new_cells": 439,
+      "seed": 3668648,
+      "urban_cells": 0,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401317023-elkhorn@TASK052-validation:1",
+      "fire": "fpa-fod-401317023-elkhorn",
+      "noop_edge": false,
+      "noop_new_cells": 619,
+      "seed": 814251932,
+      "urban_cells": 0,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401317799-gold-hill@TASK052-validation:0",
+      "fire": "fpa-fod-401317799-gold-hill",
+      "noop_edge": false,
+      "noop_new_cells": 115,
+      "seed": 257940184,
+      "urban_cells": 10,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401317799-gold-hill@TASK052-validation:1",
+      "fire": "fpa-fod-401317799-gold-hill",
+      "noop_edge": false,
+      "noop_new_cells": 150,
+      "seed": 885676143,
+      "urban_cells": 10,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318129-middle-ridge@TASK052-validation:0",
+      "fire": "fpa-fod-401318129-middle-ridge",
+      "noop_edge": false,
+      "noop_new_cells": 133,
+      "seed": 1064728524,
+      "urban_cells": 673,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318129-middle-ridge@TASK052-validation:1",
+      "fire": "fpa-fod-401318129-middle-ridge",
+      "noop_edge": false,
+      "noop_new_cells": 161,
+      "seed": 2012138555,
+      "urban_cells": 673,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318133-niarada@TASK052-validation:0",
+      "fire": "fpa-fod-401318133-niarada",
+      "noop_edge": false,
+      "noop_new_cells": 1388,
+      "seed": 323479368,
+      "urban_cells": 217,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318133-niarada@TASK052-validation:1",
+      "fire": "fpa-fod-401318133-niarada",
+      "noop_edge": false,
+      "noop_new_cells": 1285,
+      "seed": 1430158785,
+      "urban_cells": 217,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318180-treadway@TASK052-validation:0",
+      "fire": "fpa-fod-401318180-treadway",
+      "noop_edge": false,
+      "noop_new_cells": 289,
+      "seed": 1290590278,
+      "urban_cells": 252,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318180-treadway@TASK052-validation:1",
+      "fire": "fpa-fod-401318180-treadway",
+      "noop_edge": false,
+      "noop_new_cells": 251,
+      "seed": 136128102,
+      "urban_cells": 252,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318190-east-fork@TASK052-validation:0",
+      "fire": "fpa-fod-401318190-east-fork",
+      "noop_edge": false,
+      "noop_new_cells": 83,
+      "seed": 1096229955,
+      "urban_cells": 98,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401318190-east-fork@TASK052-validation:1",
+      "fire": "fpa-fod-401318190-east-fork",
+      "noop_edge": false,
+      "noop_new_cells": 102,
+      "seed": 537515651,
+      "urban_cells": 98,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401320960-elliot@TASK052-validation:0",
+      "fire": "fpa-fod-401320960-elliot",
+      "noop_edge": false,
+      "noop_new_cells": 1081,
+      "seed": 943060369,
+      "urban_cells": 124,
+      "urban_noop_cells": 4
+    },
+    {
+      "case": "fpa-fod-401320960-elliot@TASK052-validation:1",
+      "fire": "fpa-fod-401320960-elliot",
+      "noop_edge": false,
+      "noop_new_cells": 1004,
+      "seed": 857778831,
+      "urban_cells": 124,
+      "urban_noop_cells": 2
+    },
+    {
+      "case": "fpa-fod-401321046-head@TASK052-validation:0",
+      "fire": "fpa-fod-401321046-head",
+      "noop_edge": false,
+      "noop_new_cells": 129,
+      "seed": 959620455,
+      "urban_cells": 762,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401321046-head@TASK052-validation:1",
+      "fire": "fpa-fod-401321046-head",
+      "noop_edge": false,
+      "noop_new_cells": 128,
+      "seed": 1736232713,
+      "urban_cells": 762,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401321600-river-road-east@TASK052-validation:0",
+      "fire": "fpa-fod-401321600-river-road-east",
+      "noop_edge": false,
+      "noop_new_cells": 686,
+      "seed": 52346690,
+      "urban_cells": 246,
+      "urban_noop_cells": 7
+    },
+    {
+      "case": "fpa-fod-401321600-river-road-east@TASK052-validation:1",
+      "fire": "fpa-fod-401321600-river-road-east",
+      "noop_edge": false,
+      "noop_new_cells": 514,
+      "seed": 96017860,
+      "urban_cells": 246,
+      "urban_noop_cells": 1
+    },
+    {
+      "case": "fpa-fod-401321698-ant@TASK052-validation:0",
+      "fire": "fpa-fod-401321698-ant",
+      "noop_edge": false,
+      "noop_new_cells": 213,
+      "seed": 1761585871,
+      "urban_cells": 35,
+      "urban_noop_cells": 0
+    },
+    {
+      "case": "fpa-fod-401321698-ant@TASK052-validation:1",
+      "fire": "fpa-fod-401321698-ant",
+      "noop_edge": false,
+      "noop_new_cells": 199,
+      "seed": 2059554364,
+      "urban_cells": 35,
+      "urban_noop_cells": 0
+    }
+  ],
+  "weather_sha256": "b8f166199a10d9310680394d1b67e0515f0896757a61edf39ca098331ea5326a"
+}

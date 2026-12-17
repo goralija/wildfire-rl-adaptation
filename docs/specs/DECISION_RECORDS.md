@@ -2987,3 +2987,14 @@ identične** maskama koje je ovaj računar upravo izgradio iz FEDS 2023 (20/20).
 je izvor fajlova ranija, provjerena gradnja. Naši djelimični folderi (samo maske) su u
 `.local/backups/validation-masks-local-build-2026-12-17/`.
 
+**Dopuna — priprema (2026-12-17, `prepare` u `.venv`, 20 s; nijedna politika nije pokrenuta):**
+20/20 VALIDATION požara učitano; gorivo i teren se poklapaju s referencom 20/20. gridMET 2023
+arhive imaju iste sha256 kao ranija gradnja (`38ec9385…`, `7ca76850…`, `55bedefb…`); vremenski fajl
+`feds-episode-weather-validation-v1.json` ima sha256 `b8f166199a10d9310680394d1b67e0515f0896757a61edf39ca098331ea5326a`
+(20 požara, 80 segmenata). Filter ≥ 500 ćelija prolazi **7 požara** (13 varijanti); 13 požara je ispod
+praga (rast no-op vatre: medijan 232, 25–75 % 128–677, najviše 1.879 ćelija), navedeni su u manifestu.
+7 ≥ 5, pa se **test radi** po planu. Urbani podskup je prazan (0 varijanti), pa urbanih poslova nema.
+Kod 9 požara dio fronta leži na negorivoj ćeliji (bilježi se). Manifest
+`reports/synthetic/task-052-real-validation-manifest.json` (sha256 `7a18e3ec…`, kod `65a6678`, config
+`9698725d…`). Sljedeće: **jedna** ocjena (`run`, `rl-venv`, ~10–20 min).
+
