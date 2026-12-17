@@ -3112,3 +3112,10 @@ ima **40 TEST požara** (OR 15, AZ 7, ID 6, NV 3, CA 2, UT 2, WA 2, CO 2, NM 1; 
 `reports/real-fire-data/test2024-cohort-build-v1.json` (sha256 `2d5d1fb1…`, popis svih 109 zapisa sa
 statusom spoja). Pravila, filter i broj se poslije ovoga ne mijenjaju. Sljedeće: provjera mape, LANDFIRE
 LF2023 + LF2020, gridMET 2024, uzorkovanje vremena.
+
+**Dopuna — provjera mape (2026-12-17, korisnikov terminal; prije ulaza i politika):** od 40 TEST požara
+**39** staje u mapu 256×256 × 180 m. `fpa-fod-401530231-monkey-creek` ne staje: početni obod
+(~2.949 ha, front ~31 km) prelazi istočnu ivicu mape za ~1,0 km. Po pravilu zapisanom prije podataka
+(tačka 3) navodi se i ne ocjenjuje; mapa se ne siječe niti povećava. Izvještaj
+`reports/real-fire-data/feds-simfire-grid-preflight-test2024-v1.json` (sha256 `447469ba…`, manifest
+`1aa371fb…`). Tehnička provjera se odnosi na 39 požara koji staju.

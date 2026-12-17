@@ -1,0 +1,1590 @@
+{
+  "all_cases_fit": false,
+  "by_split": {
+    "test": {
+      "episode_count": 40,
+      "fits_fixed_map_count": 39
+    }
+  },
+  "cases": [
+    {
+      "active_front_bounds_m": [
+        628690.5784030277,
+        4764153.088739909,
+        629176.9972109264,
+        4764912.280743545
+      ],
+      "active_front_length_km": 2.3549427918484835,
+      "bounds_m": [
+        605893.788018002,
+        4741492.684891811,
+        651973.788018002,
+        4787572.684891811
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32610",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 22.04535851277348,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 43.02253916651629,
+        "longitude": -121.41758813671089
+      },
+      "initial_state_time": "2024-04-22T12:00:00",
+      "perimeter_bounds_m": [
+        628690.5784030277,
+        4764153.088739909,
+        629176.9972109264,
+        4764912.280743545
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401401509-little-yamsay",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "39545",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        427941.7674529724,
+        3741942.8844490917,
+        431067.9628532282,
+        3745538.1499748477
+      ],
+      "active_front_length_km": 11.267104592734112,
+      "bounds_m": [
+        406458.51578198397,
+        3720679.959822834,
+        452538.51578198397,
+        3766759.959822834
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 776.171288533795,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 33.83137081485255,
+        "longitude": -111.76192321208318
+      },
+      "initial_state_time": "2024-05-18T12:00:00",
+      "perimeter_bounds_m": [
+        427941.7674529724,
+        3741942.8844490917,
+        431067.9628532282,
+        3745538.1499748477
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401404363-wildcat",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "45516",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        435159.9489151456,
+        3676334.8991789804,
+        446197.2532254631,
+        3683628.349591195
+      ],
+      "active_front_length_km": 27.873889675991965,
+      "bounds_m": [
+        417436.89407629694,
+        3657164.5724491123,
+        463516.89407629694,
+        3703244.5724491123
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32613",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 2923.039541178867,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 33.25920035467894,
+        "longitude": -105.63905416141536
+      },
+      "initial_state_time": "2024-06-18T00:00:00",
+      "perimeter_bounds_m": [
+        435159.9489151456,
+        3676334.8991789804,
+        446197.2532254631,
+        3683628.349591195
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401407393-salt",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "52111",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        459777.15230857645,
+        4854579.555693709,
+        462944.4202568584,
+        4858788.39329561
+      ],
+      "active_front_length_km": 10.67698439277802,
+      "bounds_m": [
+        438504.24459233775,
+        4833656.643454642,
+        484584.24459233775,
+        4879736.643454642
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 754.8838030687476,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 43.86235735965359,
+        "longitude": -117.47854787228644
+      },
+      "initial_state_time": "2024-06-26T12:00:00",
+      "perimeter_bounds_m": [
+        459777.15230857645,
+        4854579.555693709,
+        462944.4202568584,
+        4858788.39329561
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401408778-little-valley",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "54115",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        764955.4012371453,
+        3848665.8899135995,
+        778604.5633391297,
+        3857397.990927187
+      ],
+      "active_front_length_km": 35.81610608157282,
+      "bounds_m": [
+        748108.3842554092,
+        3830010.5493505085,
+        794188.3842554092,
+        3876090.5493505085
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32610",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 5715.681095975613,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 34.78362650448707,
+        "longitude": -120.03680991923413
+      },
+      "initial_state_time": "2024-07-06T00:00:00",
+      "perimeter_bounds_m": [
+        764955.4012371453,
+        3848665.8899135995,
+        778604.5633391297,
+        3857397.990927187
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401410600-lake",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "55900",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        374268.68061613746,
+        4633584.993484387,
+        380303.85502178175,
+        4640826.453538911
+      ],
+      "active_front_length_km": 20.71373969550729,
+      "bounds_m": [
+        354145.33010815363,
+        4613703.411355071,
+        400225.33010815363,
+        4659783.411355071
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 2676.937100773164,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 41.873079319729506,
+        "longitude": -118.47999772512921
+      },
+      "initial_state_time": "2024-07-07T12:00:00",
+      "perimeter_bounds_m": [
+        374268.68061613746,
+        4633584.993484387,
+        380303.85502178175,
+        4640826.453538911
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401410966-wilder",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "56164",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        386417.0897856485,
+        4124255.807139958,
+        389239.31021735945,
+        4128414.0885010995
+      ],
+      "active_front_length_km": 10.628784480915915,
+      "bounds_m": [
+        364806.1029821791,
+        4103399.190069107,
+        410886.1029821791,
+        4149479.190069107
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 654.4277525558718,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 37.27778947731828,
+        "longitude": -112.26508464269781
+      },
+      "initial_state_time": "2024-07-07T12:00:00",
+      "perimeter_bounds_m": [
+        386417.0897856485,
+        4124255.807139958,
+        389239.31021735945,
+        4128414.0885010995
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401410982-deer-springs",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "56159",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        474081.17230869713,
+        5098110.70706472,
+        478387.8262298732,
+        5101877.660020146
+      ],
+      "active_front_length_km": 10.175671972668482,
+      "bounds_m": [
+        453730.2401634705,
+        5077066.421606301,
+        499810.2401634705,
+        5123146.421606301
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 1358.9543320306527,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 46.05413771129157,
+        "longitude": -117.30029390294315
+      },
+      "initial_state_time": "2024-07-17T00:00:00",
+      "perimeter_bounds_m": [
+        474081.17230869713,
+        5098110.70706472,
+        479525.6455765711,
+        5101877.660020146
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401412431-cougar-creek",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "56817",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        460813.27439020923,
+        4931721.444477829,
+        464533.89862543484,
+        4936969.800623118
+      ],
+      "active_front_length_km": 12.101352046878084,
+      "bounds_m": [
+        440132.1805241797,
+        4911252.875553122,
+        486212.1805241797,
+        4957332.875553122
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 1440.776684681018,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.56103017649745,
+        "longitude": -117.46374006144384
+      },
+      "initial_state_time": "2024-07-18T00:00:00",
+      "perimeter_bounds_m": [
+        460813.27439020923,
+        4931721.444477829,
+        467093.0140826446,
+        4936969.800623118
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401412670-durkee",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "57123",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        348271.64488575765,
+        5034032.715436839,
+        356760.4300953129,
+        5037200.108976726
+      ],
+      "active_front_length_km": 17.85848500712659,
+      "bounds_m": [
+        328388.7026022978,
+        5012511.229342053,
+        374468.7026022978,
+        5058591.229342053
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 562.8374095728275,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 45.45768030725372,
+        "longitude": -118.90025080304558
+      },
+      "initial_state_time": "2024-07-18T00:00:00",
+      "perimeter_bounds_m": [
+        348271.64488575765,
+        5034032.715436839,
+        356760.4300953129,
+        5037200.108976726
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401412777-jack-canyon-mutual-aid",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "57200",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        504717.9133117068,
+        3630918.1408023173,
+        518825.73603198887,
+        3635752.77128798
+      ],
+      "active_front_length_km": 27.904688994555663,
+      "bounds_m": [
+        487147.99148696807,
+        3610355.904174728,
+        533227.991486968,
+        3656435.904174728
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 2965.617428560056,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 32.83856662064218,
+        "longitude": -110.89113719493733
+      },
+      "initial_state_time": "2024-07-20T12:00:00",
+      "perimeter_bounds_m": [
+        504714.8556708622,
+        3630918.1408023173,
+        518825.73603198887,
+        3635752.77128798
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401413310-romero",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "57769",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        312424.6738674636,
+        4953547.757121971,
+        315235.77392505924,
+        4957960.811198134
+      ],
+      "active_front_length_km": 7.510772894975075,
+      "bounds_m": [
+        290288.21222049167,
+        4932880.6999194035,
+        336368.21222049167,
+        4978960.6999194035
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 144.9642346461824,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.73233622881429,
+        "longitude": -119.35751386663229
+      },
+      "initial_state_time": "2024-07-22T00:00:00",
+      "perimeter_bounds_m": [
+        312424.6738674636,
+        4953547.757121971,
+        315235.77392505924,
+        4957960.811198134
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401413620-courtrock",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "58051",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        715652.572420789,
+        5083670.380037751,
+        724367.9355675756,
+        5092297.1917579565
+      ],
+      "active_front_length_km": 21.0198441884032,
+      "bounds_m": [
+        696007.9524062781,
+        5065361.456105949,
+        742087.9524062781,
+        5111441.456105949
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32610",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 2274.692890658159,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 45.91426278474788,
+        "longitude": -120.175428429315
+      },
+      "initial_state_time": "2024-07-23T12:00:00",
+      "perimeter_bounds_m": [
+        715652.572420789,
+        5083639.775386631,
+        728192.1390721248,
+        5092297.1917579565
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401413792-big-horn",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "58186",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        468793.35042181594,
+        4935597.536917602,
+        480255.9437350648,
+        4946444.157023383
+      ],
+      "active_front_length_km": 47.8054726886213,
+      "bounds_m": [
+        451947.75272816967,
+        4917653.657053519,
+        498027.75272816967,
+        4963733.657053519
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 5156.331699451491,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.6191600143007,
+        "longitude": -117.31527116255295
+      },
+      "initial_state_time": "2024-07-23T00:00:00",
+      "perimeter_bounds_m": [
+        468793.35042181594,
+        4935597.536917602,
+        480255.9437350648,
+        4946444.157023383
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401413822-thompson",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "58254",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        494336.6995648495,
+        4950267.442308042,
+        498249.774236989,
+        4954105.289825348
+      ],
+      "active_front_length_km": 11.98172651049418,
+      "bounds_m": [
+        473511.11026683584,
+        4929289.321205154,
+        519591.11026683584,
+        4975369.321205154
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 868.6709655130036,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.72433629428083,
+        "longitude": -117.04355082029997
+      },
+      "initial_state_time": "2024-07-23T00:00:00",
+      "perimeter_bounds_m": [
+        494336.6995648495,
+        4950267.442308042,
+        498249.774236989,
+        4954105.289825348
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401413880-coyote",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "58253",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        478982.34497522726,
+        4474395.053680943,
+        480747.894790287,
+        4476623.688388613
+      ],
+      "active_front_length_km": 6.223212376444665,
+      "bounds_m": [
+        456799.0476892618,
+        4452423.943050226,
+        502879.0476892618,
+        4498503.943050226
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32613",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 279.9379716282329,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 40.429567862766014,
+        "longitude": -105.23768416050991
+      },
+      "initial_state_time": "2024-07-29T12:00:00",
+      "perimeter_bounds_m": [
+        478982.34497522726,
+        4474395.053680943,
+        480747.894790287,
+        4476623.688388613
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401415169-alexander-mountain",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "58526",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        637699.821294489,
+        4304881.626516963,
+        638732.8370219185,
+        4305798.198725837
+      ],
+      "active_front_length_km": 3.005143421463423,
+      "bounds_m": [
+        615147.2210034428,
+        4282341.357751263,
+        661227.2210034428,
+        4328421.357751263
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 60.99358678700939,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 38.88644165417219,
+        "longitude": -115.40674030389353
+      },
+      "initial_state_time": "2024-07-30T00:00:00",
+      "perimeter_bounds_m": [
+        637699.821294489,
+        4304881.626516963,
+        638732.8370219185,
+        4305798.198725837
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401415287-broom-canyon",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "58741",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        723687.7144654734,
+        4242089.928715483,
+        730050.5776390804,
+        4245828.691515851
+      ],
+      "active_front_length_km": 13.988346209889238,
+      "bounds_m": [
+        703805.1635979554,
+        4220874.188674957,
+        749885.1635979554,
+        4266954.188674957
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 608.7775924890432,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 38.314663398903704,
+        "longitude": -108.4053438857906
+      },
+      "initial_state_time": "2024-08-01T12:00:00",
+      "perimeter_bounds_m": [
+        723687.7144654734,
+        4242089.928715483,
+        730050.5776390804,
+        4245828.691515851
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401415733-bucktail",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "59432",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        400946.5026209263,
+        3780920.6659659375,
+        404642.6322397997,
+        3782065.942449218
+      ],
+      "active_front_length_km": 6.267559684203654,
+      "bounds_m": [
+        379350.98546894325,
+        3758466.9658428333,
+        425430.98546894325,
+        3804546.9658428333
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 130.73224491442036,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 34.16995274788593,
+        "longitude": -112.05906277938132
+      },
+      "initial_state_time": "2024-08-04T00:00:00",
+      "perimeter_bounds_m": [
+        400946.5026209263,
+        3780920.6659659375,
+        404642.6322397997,
+        3782065.942449218
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401416060-skeleton",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "59934",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        642629.279805965,
+        4943409.313303024,
+        646185.9033175621,
+        4948890.830460012
+      ],
+      "active_front_length_km": 13.673772790287833,
+      "bounds_m": [
+        621218.5341964585,
+        4923215.453961118,
+        667298.5341964585,
+        4969295.453961118
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32610",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 1243.0302284850188,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.65517010939835,
+        "longitude": -121.18054763777454
+      },
+      "initial_state_time": "2024-08-05T00:00:00",
+      "perimeter_bounds_m": [
+        642629.279805965,
+        4943409.313303024,
+        646185.9033175621,
+        4948890.830460012
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401416373-0604-elk-lane",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "60090",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        482259.21153454046,
+        4968779.534808419,
+        484806.85653310246,
+        4971571.684209611
+      ],
+      "active_front_length_km": 8.320968352811668,
+      "bounds_m": [
+        460474.70797405957,
+        4947235.134046759,
+        506554.70797405957,
+        4993315.134046759
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 375.98620842586354,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.88570625402422,
+        "longitude": -117.20874901272596
+      },
+      "initial_state_time": "2024-08-06T00:00:00",
+      "perimeter_bounds_m": [
+        482259.21153454046,
+        4968779.534808419,
+        484806.85653310246,
+        4971571.684209611
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401416435-town-gulch",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "60230",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        541586.7272616802,
+        4888258.185855007,
+        544157.9278997435,
+        4891605.145208753
+      ],
+      "active_front_length_km": 9.172658295521892,
+      "bounds_m": [
+        519781.74888335424,
+        4866919.926200319,
+        565861.7488833542,
+        4912999.926200319
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 506.9710676222475,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.161589567957115,
+        "longitude": -116.46443512208535
+      },
+      "initial_state_time": "2024-08-06T00:00:00",
+      "perimeter_bounds_m": [
+        541586.7272616802,
+        4888258.185855007,
+        544157.9278997435,
+        4891605.145208753
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401416625-paddock",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "60335",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        489008.14953350136,
+        3674457.478051054,
+        491527.51960713515,
+        3677553.722679086
+      ],
+      "active_front_length_km": 8.638675896318047,
+      "bounds_m": [
+        467171.8616061403,
+        3653616.2952834126,
+        513251.8616061403,
+        3699696.2952834126
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 337.37989285927193,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 33.228792587483774,
+        "longitude": -111.10505224378262
+      },
+      "initial_state_time": "2024-09-02T00:00:00",
+      "perimeter_bounds_m": [
+        489008.14953350136,
+        3674457.478051054,
+        491527.51960713515,
+        3677553.722679086
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401421392-wood",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "67262",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        424581.1985138091,
+        4841127.238760708,
+        431365.41351161356,
+        4848911.761279108
+      ],
+      "active_front_length_km": 23.004758422853392,
+      "bounds_m": [
+        405202.76687840547,
+        4823081.1379719805,
+        451282.76687840547,
+        4869161.1379719805
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 1262.48949626262,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 43.76466261952249,
+        "longitude": -117.89149963985996
+      },
+      "initial_state_time": "2024-09-03T00:00:00",
+      "perimeter_bounds_m": [
+        424581.1985138091,
+        4841127.238760708,
+        431365.41351161356,
+        4848911.761279108
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401421403-jones",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "67416",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        486339.46869655105,
+        4918484.954091396,
+        495562.23031529534,
+        4930167.0264661955
+      ],
+      "active_front_length_km": 30.15348182944599,
+      "bounds_m": [
+        467576.09049321356,
+        4901417.155800197,
+        513656.09049321356,
+        4947497.155800197
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 5993.527599310601,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.47336276050798,
+        "longitude": -117.1179862300114
+      },
+      "initial_state_time": "2024-09-03T00:00:00",
+      "perimeter_bounds_m": [
+        486339.46869655105,
+        4918484.954091396,
+        495562.23031529534,
+        4930167.0264661955
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401421411-mineral",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "67477",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        288314.28413318394,
+        4888718.603958287,
+        310692.28773739154,
+        4911412.762824096
+      ],
+      "active_front_length_km": 90.25348980477062,
+      "bounds_m": [
+        275338.0672645533,
+        4872601.206904472,
+        321418.0672645533,
+        4918681.206904472
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 7693.7640324479835,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.18613258156673,
+        "longitude": -119.52267661948207
+      },
+      "initial_state_time": "2024-09-03T00:00:00",
+      "perimeter_bounds_m": [
+        288314.28413318394,
+        4888718.603958287,
+        310692.28773739154,
+        4911412.762824096
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401421436-rail-ridge",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "67422",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        319137.9479215309,
+        4825241.425012203,
+        324086.4575347865,
+        4829079.991222238
+      ],
+      "active_front_length_km": 14.067025446171192,
+      "bounds_m": [
+        298544.3517349978,
+        4804185.777655425,
+        344624.3517349978,
+        4850265.777655425
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 1047.1956507525595,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 43.57664627209888,
+        "longitude": -119.20967282627976
+      },
+      "initial_state_time": "2024-09-03T00:00:00",
+      "perimeter_bounds_m": [
+        319137.9479215309,
+        4825241.425012203,
+        324086.4575347865,
+        4829079.991222238
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401421528-sage-hen",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "67489",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        646528.0192903175,
+        4769448.258692538,
+        652877.2907608276,
+        4774665.436843955
+      ],
+      "active_front_length_km": 15.425662936634946,
+      "bounds_m": [
+        626974.3912410269,
+        4749635.915336148,
+        673054.3912410269,
+        4795715.915336148
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 821.4870863897473,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 43.09196231390974,
+        "longitude": -115.15679164631814
+      },
+      "initial_state_time": "2024-09-03T00:00:00",
+      "perimeter_bounds_m": [
+        646528.0192903175,
+        4769448.258692538,
+        652877.2907608276,
+        4774665.436843955
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401421542-berry",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "67490",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        655885.9384307605,
+        4819117.520548745,
+        669743.8451106305,
+        4838819.726802246
+      ],
+      "active_front_length_km": 19.341819774036942,
+      "bounds_m": [
+        641272.5878837925,
+        4808167.496793734,
+        687352.5878837925,
+        4854247.496793734
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32610",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 1768.344647384216,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 43.61571748100587,
+        "longitude": -120.96367160915759
+      },
+      "initial_state_time": "2024-09-07T12:00:00",
+      "perimeter_bounds_m": [
+        655885.9384307605,
+        4819117.520548745,
+        669743.8451106305,
+        4838819.726802246
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401422100-firestone",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "68410",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        641061.5541327574,
+        4760207.213856766,
+        644442.0596927282,
+        4762572.069835965
+      ],
+      "active_front_length_km": 8.898970840540233,
+      "bounds_m": [
+        619842.5091953919,
+        4738375.861778333,
+        665922.5091953919,
+        4784455.861778333
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32610",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 504.1852954609886,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 42.99199059050845,
+        "longitude": -121.2472672887594
+      },
+      "initial_state_time": "2024-09-07T12:00:00",
+      "perimeter_bounds_m": [
+        641061.5541327574,
+        4760207.213856766,
+        644442.0596927282,
+        4762572.069835965
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401422109-buck-creek",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "68593",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        257965.07905817148,
+        4355544.204895851,
+        261031.89149447714,
+        4358782.202918592
+      ],
+      "active_front_length_km": 8.660672871561367,
+      "bounds_m": [
+        236563.95016159574,
+        4334107.37812281,
+        282643.9501615957,
+        4380187.37812281
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 744.4924080130837,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 39.330355305058205,
+        "longitude": -119.78899803312902
+      },
+      "initial_state_time": "2024-09-08T12:00:00",
+      "perimeter_bounds_m": [
+        257965.07905817148,
+        4355544.204895851,
+        261292.78662463493,
+        4358782.202918592
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401422166-davis",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "68687",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        431558.53941827384,
+        3784994.3791482295,
+        434619.6473908822,
+        3788671.3942595287
+      ],
+      "active_front_length_km": 10.061292755866443,
+      "bounds_m": [
+        410203.8731029723,
+        3763819.1499833055,
+        456283.8731029723,
+        3809899.1499833055
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 767.3102254977598,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 34.220650437946794,
+        "longitude": -117.7247491841014
+      },
+      "initial_state_time": "2024-09-09T00:00:00",
+      "perimeter_bounds_m": [
+        431558.53941827384,
+        3784994.3791482295,
+        434619.6473908822,
+        3788671.3942595287
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401422303-bridge",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "68934",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        627696.2025359322,
+        4993200.614643332,
+        631160.7240940065,
+        4999093.417207603
+      ],
+      "active_front_length_km": 5.863406765003231,
+      "bounds_m": [
+        606931.9922279164,
+        4974317.701940073,
+        653011.9922279164,
+        5020397.701940073
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 133.0108411195073,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 45.11773589092247,
+        "longitude": -115.34754105164708
+      },
+      "initial_state_time": "2024-09-09T00:00:00",
+      "perimeter_bounds_m": [
+        627696.2025359322,
+        4993200.614643332,
+        631160.7240940065,
+        4999093.417207603
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401422420-logan",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "68920",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        460093.18193105963,
+        3697230.336836114,
+        464050.8153447435,
+        3699337.0245115887
+      ],
+      "active_front_length_km": 9.41947180028879,
+      "bounds_m": [
+        439081.55634794437,
+        3675303.875203652,
+        485161.55634794437,
+        3721383.875203652
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 410.82039251222653,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 33.42378769762692,
+        "longitude": -111.40743967345493
+      },
+      "initial_state_time": "2024-09-11T00:00:00",
+      "perimeter_bounds_m": [
+        460093.18193105963,
+        3697230.336836114,
+        464050.8153447435,
+        3699337.0245115887
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401422654-siphon",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "69886",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        404910.87506112806,
+        3756432.3720934265,
+        406696.3187441901,
+        3757837.325921788
+      ],
+      "active_front_length_km": 5.352656386880195,
+      "bounds_m": [
+        382888.6335277474,
+        3734097.2603133395,
+        428968.6335277474,
+        3780177.2603133395
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 182.8210338500562,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 33.950526579592776,
+        "longitude": -112.01805334976848
+      },
+      "initial_state_time": "2024-09-10T12:00:00",
+      "perimeter_bounds_m": [
+        404910.87506112806,
+        3756432.3720934265,
+        406696.3187441901,
+        3757837.325921788
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401422688-point",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "69799",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        495675.199265465,
+        4479657.1614087485,
+        496050.4460325487,
+        4480031.234942565
+      ],
+      "active_front_length_km": 1.1771676007851026,
+      "bounds_m": [
+        472822.8226453432,
+        4456804.198181267,
+        518902.8226453432,
+        4502884.198181267
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 11.018209080282304,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 40.469264042389334,
+        "longitude": -111.04880328539429
+      },
+      "initial_state_time": "2024-09-28T12:00:00",
+      "perimeter_bounds_m": [
+        495675.199265465,
+        4479657.1614087485,
+        496050.4460325487,
+        4480031.234942565
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401424721-yellow-lake",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "73437",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        527701.477352343,
+        4726954.59778287,
+        529793.9935768215,
+        4730462.832558183
+      ],
+      "active_front_length_km": 9.053092681783694,
+      "bounds_m": [
+        505638.3595733321,
+        4705532.172754724,
+        551718.3595733321,
+        4751612.172754724
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 509.99432194745214,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 42.70910951664411,
+        "longitude": -116.64980198832434
+      },
+      "initial_state_time": "2024-10-01T00:00:00",
+      "perimeter_bounds_m": [
+        527701.477352343,
+        4726954.59778287,
+        529793.9935768215,
+        4730462.832558183
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401425067-rosie",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "73936",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        578478.5900515022,
+        4823185.703015963,
+        580071.6733329232,
+        4825204.098412643
+      ],
+      "active_front_length_km": 5.577718200796738,
+      "bounds_m": [
+        556198.4626872581,
+        4801166.482181447,
+        602278.4626872581,
+        4847246.482181447
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 192.13655144980146,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 43.56660856717274,
+        "longitude": -116.01878682860846
+      },
+      "initial_state_time": "2024-10-04T00:00:00",
+      "perimeter_bounds_m": [
+        578478.5900515022,
+        4823185.703015963,
+        580071.6733329232,
+        4825204.098412643
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401425258-valley",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "74967",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        496447.0566908332,
+        3801979.0177765726,
+        497549.57096592296,
+        3802956.371728467
+      ],
+      "active_front_length_km": 3.267330749467229,
+      "bounds_m": [
+        473934.581038669,
+        3779344.9239001605,
+        520014.581038669,
+        3825424.9239001605
+      ],
+      "fits_grid": true,
+      "grid_crs": "EPSG:32612",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 70.49185588562699,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 34.36280650345649,
+        "longitude": -111.0329016635019
+      },
+      "initial_state_time": "2024-12-15T00:00:00",
+      "perimeter_bounds_m": [
+        496447.0566908332,
+        3801979.0177765726,
+        497549.57096592296,
+        3802956.371728467
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401431777-horton",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "96202",
+      "split": "test",
+      "year": 2024
+    },
+    {
+      "active_front_bounds_m": [
+        309046.0188488951,
+        4977187.684246197,
+        348892.28969246685,
+        4992792.63126218
+      ],
+      "active_front_length_km": 30.857973224004898,
+      "bounds_m": [
+        302174.2169133129,
+        4961206.979322624,
+        348254.2169133129,
+        5007286.979322624
+      ],
+      "fits_grid": false,
+      "grid_crs": "EPSG:32611",
+      "grid_shape": [
+        256,
+        256
+      ],
+      "initial_perimeter_area_ha": 2949.0650739548555,
+      "initial_perimeter_centroid_wgs84": {
+        "latitude": 44.99014243450981,
+        "longitude": -119.21728204924497
+      },
+      "initial_state_time": "2024-07-19T00:00:00",
+      "perimeter_bounds_m": [
+        308942.59743753145,
+        4977187.684246197,
+        349270.6899028864,
+        4992792.63126218
+      ],
+      "resolution_m": 180.0,
+      "scenario_id": "fpa-fod-401530231-monkey-creek",
+      "source_crs": "PROJCS[\"NAD27 / US National Atlas Equal Area\",GEOGCS[\"NAD27\",DATUM[\"North_American_Datum_1927\",SPHEROID[\"Clarke 1866\",6378206.4,294.978698213898,AUTHORITY[\"EPSG\",\"7008\"]],AUTHORITY[\"EPSG\",\"6267\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4267\"]],PROJECTION[\"Lambert_Azimuthal_Equal_Area\"],PARAMETER[\"latitude_of_center\",45],PARAMETER[\"longitude_of_center\",-100],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"9311\"]]",
+      "source_fire_id": "57205",
+      "split": "test",
+      "year": 2024
+    }
+  ],
+  "created_utc": "2026-12-17T11:17:57.407546+00:00",
+  "episode_manifest": "data/manifests/feds-episode-cohort-test2024-v1.json",
+  "episode_manifest_sha256": "1aa371fb2e7dc45135d303563656bffc4614a6d201a04e1f30cc97cbab48396d",
+  "grid_contract": {
+    "center": "centroid of the exact-time initial FEDS perimeter, projected to local UTM",
+    "columns": 256,
+    "rasterization": "whole initial perimeter as historical scar; exact-time FEDS active line as active cells; all_touched=true",
+    "resolution_m": 180,
+    "rows": 256,
+    "side_length_m": 46080
+  },
+  "kind": "input_geometry_preflight_not_simulation_or_physical_validation",
+  "limitations": [
+    "FEDS perimeter and active line are satellite-derived estimates, not ground truth.",
+    "This only checks source geometry coverage and fixed-map extent; it does not test fire spread or suppression.",
+    "The active FEDS line is an observed satellite-estimated front, not a crew-built suppression line."
+  ],
+  "schema_version": "feds-simfire-grid-preflight/1.0",
+  "test_cases_loaded": true
+}
