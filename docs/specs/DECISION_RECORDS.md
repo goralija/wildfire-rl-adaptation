@@ -3014,3 +3014,65 @@ hibrid A nije lošiji od `downwind` u granici 2 pp.**
   spase malo, pa su razlike male; uzorak je 7 požara. Ništa se poslije ovog rezultata ne mijenja.
   Sljedeće: ADR-085 (TEST 2024, jednom, na kraju), uz odluku korisnika i tima.
 
+
+## ADR-085 — Faza 6: TEST 2024, jednom i posljednji (TASK-052) (2026-12-17)
+
+**Status:** prihvaćeno kao plan 2026-12-17, **prije** ijednog zapisa o požaru iz 2024, FEDS 2024 sloja,
+LANDFIRE ulaza ili gridMET vrijednosti za 2024. Korisnik je izabrao: pitanje, granicu i pravilo za mali
+uzorak **isto kao VALIDATION** (ADR-084); gorivo **LF2023**, uz zahtjev da se u izvještajima jasno kaže
+zašto (da ne bi curile informacije); kohortu **po istim pravilima, bez gornje granice, uz provjeru** da
+isti kod na 2023. tačno ponavlja VALIDATION kohortu. Plan je zamrznut u
+`configs/frozen/task-052-real-test-v1.json` (sha256 `843e73ecbbf2e11b6ed0142859274340038fc76bd0157f764836664bc9bdcd64`).
+TEST se ocjenjuje **jednom**, posljednji; poslije rezultata se ništa ne mijenja i nema drugog TEST runa.
+
+**Razlog:** VALIDATION je dao presudu `not_worse` (ADR-084, dopune); protokol (ADR-078) na kraju
+ocjenjuje TEST 2024 jednom, sa zaključanom politikom.
+
+**Plan:**
+1. **Sve kao faze 4 i 5:** isti v3 i P modeli (sha256), hibrid A, `downwind`, 8 pravila, v3 sam,
+   urbani podskup; cijeli raster 256×256, vjetar 0,10, 2 varijante, filter ≥ 500 ćelija, S2 okruženje,
+   iste mjere, statistika i pravilo sigurnosti. Bez treninga. Nova sol `TASK052-test`.
+2. **Odluka (isto kao ADR-084):** neinferiornost: donja granica 95% intervala (bootstrap sjeme × požar)
+   prosjeka po požarima (A − `downwind`) spašenog udjela na B=2 iznad **−2 pp**, tehničke provjere
+   prolaze i sigurnost nije lošija → `not_worse`. Samo tada (fiksni redoslijed): `better` ako je
+   sign-flip p < 0,05, prosjek ≥ 0 i donja granica > 0. Ako filter prođe **manje od 5 požara**, testa
+   nema → `descriptive_only`. Ostale presude: `not_shown`, `failed_check`. Sve s istom težinom.
+3. **Kohorta 2024 — ista pravila, bez gornje granice:** FPA-FOD (isti servis i izdanje
+   FPA_FOD_20260615): godina 2024, ≥ 5.000 akri, 10 zapadnih država, MTBS ID, poznat datum i lokacija →
+   spoj s FEDS 2024 (jedan jedini FEDS požar, `t_st` −1/+2 dana od otkrića, obod unutar 3 km u prvih
+   24 h; nepromijenjena funkcija `_feds_crosswalk`) → pet uzastopnih 12-satnih stanja do +48 h →
+   jedan zapis po FEDS požaru (najmanji `fod_id`). Svaki takav požar ulazi; broj se ne zna unaprijed i
+   bilježi se u izvještaju kohorte i dopuni prije ulaza. Slučaj čije početno stanje ne stane u mapu
+   256×256 × 180 m navodi se s razlogom i ne ocjenjuje (pravilo zapisano sada, prije podataka).
+4. **Kapija ponovljivosti (prije ijednog zapisa iz 2024):** isti kod na 2023. mora dati (a) tačno 56
+   redova VALIDATION okvira (isti `fod_id`, isti nazivi, države, datumi, ID-evi i MTBS ID; koordinate do
+   1e-9 stepeni, jer ih servis vraća s drugim zaokruživanjem — provjereno 2026-12-17 na metapodacima:
+   21 od 56 se razlikuje tek u 15. decimali) i (b) tačno 20 VALIDATION epizoda iz
+   `feds-episode-cohort-v1.json` (isti `scenario_id` skup i iste reference evaluacije). Ako ne →
+   stop i izvještaj korisniku; 2024. se ne otvara.
+5. **Gorivo LF2023 — zašto (mora stajati u svakom izvještaju o TEST-u):** LANDFIRE LF2023 opisuje
+   pejzaž do kraja 2023, dakle **prije** požara iz 2024. LF2024 se **ne koristi**, jer bi vjerovatno već
+   sadržao same požare iz 2024 (izgorjele površine ponovo mapirane kao poremećeno gorivo), pa bi
+   politika „vidjela" ishod po kojem se ocjenjuje — curenje informacije. LF2022 (VALIDATION) više ne
+   postoji na servisu. Zato se izdanje goriva razlikuje od TRAIN (LF2016) i VALIDATION (LF2022); to je
+   ograničenje, ne izbor napravljen po rezultatima. Teren: LF2020, kao ranije.
+6. **FEDS 2024:** isto Zenodo izdanje (zapis 22921773) kao 2018/2019/2023; MD5 zakucani unaprijed:
+   obod `d5508cd4b7c6ef7e839e62d1d1e990e6`, front `24eeea4f3f781bb848ce2330484b9b99`.
+7. **Brava:** TEST je u kodu otvoren **samo** uz ovaj zamrznuti config (sha256 zakucan u
+   `wildfire_rl.test_gate`); bez njega svaki korak (kohorta, FEDS, LANDFIRE, gridMET, učitavanje, runner)
+   odbija `test`. TRAIN i VALIDATION fajlovi se ne mijenjaju; TEST ulazi idu u odvojene foldere
+   (`.local/feds-simfire-cases-test2024`, `.local/gridmet/feds-episode-weather-test2024-v1.json`).
+8. **Tehničke provjere:** svaki slučaj kohorte koji stane u mapu se učita i navede; B=1 identitet A
+   prema `downwind`; 0 nedozvoljenih akcija. Slučaj čiji se ulazi ne mogu preuzeti je pala tehnička
+   provjera, ne tiho izbacivanje.
+9. **Uvijek prijavljeno:** kao ADR-084, plus opis kohorte (broj u FPA-FOD filteru, status FEDS spoja po
+   zapisu, broj s pet stanja, duplikati, slučajevi koji ne staju u mapu).
+10. **Ograničenja:** širenje je CA sa zamrznutom kalibracijom ADR-031, ne stvarno gašenje; drugo izdanje
+    goriva (tačka 5); veličina kohorte nije poznata unaprijed, pa intervali mogu biti široki; „nije
+    lošiji u granici 2 pp" je slabija tvrdnja od „jednak".
+
+**Koraci:** testovi prije koda (brava, kapija ponovljivosti, graditelj kohorte, LF2023 za 2024, runner
+za ADR-085) → kod → commit. Zatim iz korisnikovog terminala: (1) kapija ponovljivosti na 2023; samo ako
+prođe: (2) FEDS 2024 slojevi (MD5), (3) kohorta 2024 → dopuna ovog ADR-a (broj požara, sha256
+manifesta), (4) LANDFIRE LF2023 + LF2020 i gridMET 2024, uzorkovanje vremena, (5) `prepare` → dopuna,
+(6) `run` **jednom** → dopuna s presudom.

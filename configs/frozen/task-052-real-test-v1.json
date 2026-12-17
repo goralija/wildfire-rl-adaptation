@@ -1,0 +1,275 @@
+{
+  "schema_version": "task-052-real-test-plan/1.0",
+  "task": "TASK-052",
+  "adr": "ADR-085",
+  "status": "frozen 2026-12-17 after the user chose the question, margin and small-sample rule (as VALIDATION), the fuel release (LF2023) and the cohort rule (same rules, no cap, plus a 2023 replication gate), before any 2024 fire record, FEDS 2024 layer, LANDFIRE 2024 input or gridMET 2024 value was read",
+  "question": "On all real FEDS fires of 2024 that pass the unchanged cohort rules, scored once, is hybrid A not worse than downwind by more than 2 percentage points of saved fraction at B=2 (with equal safety), and, only if so, is it better?",
+  "data": {
+    "split": "test",
+    "year": 2024,
+    "fires": null,
+    "fires_rule": "every 2024 case of the TEST cohort; the count is not known before the cohort is built and is recorded in the cohort report, the prepare manifest and an ADR-085 addendum; there is no cap and no case is removed after results",
+    "manifest": "data/manifests/feds-episode-cohort-test2024-v1.json",
+    "manifest_sha256": null,
+    "manifest_rule": "built by scripts/build_test2024_cohort.py only after the 2023 replication gate passed; its sha256 is recorded in reports/real-fire-data/test2024-cohort-build-v1.json and in an ADR-085 addendum before LANDFIRE or gridMET inputs are fetched",
+    "cohort_rules": {
+      "fpa_fod_service": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_FireOccurrenceCurrentEdition_01/MapServer/0",
+      "fpa_fod_release": "FPA_FOD_20260615 (7th edition, 6th update)",
+      "screen": "fire_year = 2024, fire_size >= 5000 acres, state in CA OR WA ID NV AZ UT CO NM MT, MTBS ID present, discovery date, latitude and longitude present (the frame filter of fpa-feds-candidate-frame-v1)",
+      "discovery_date": "service discovery_date (epoch ms) read as a UTC calendar date; discovery_time kept as HHMM",
+      "feds_join": "one unique FEDS fire whose t_st date is within -1/+2 days of the FPA-FOD discovery date and whose perimeter lies within 3 km of the FPA-FOD point during the first 24 hours after t_st (audit_feds_fpa_fle_crosswalk._feds_crosswalk, unchanged)",
+      "states": "five consecutive 12-hour FEDS states from the initial observed state through +48 h",
+      "deduplication": "ADR-030 section 6: one record per FEDS fire (fireID, t_st), the lowest fod_id kept",
+      "map": "the initial FEDS perimeter and front must fit the fixed 256x256 x 180 m grid (build_feds_simfire_inputs preflight); a case that does not fit is listed with the reason and not evaluated",
+      "cap": null
+    },
+    "replication_gate": {
+      "rule": "before any 2024 record is read, the same builder code applied to 2023 must reproduce the frozen candidate frame and cohort exactly: the FPA-FOD 2023 screen equals the 56 VALIDATION frame rows (same fod_id set; name, state, dates, ids and MTBS id equal; coordinates within 1e-9 degrees, the service returns them with a different float rounding), and the FEDS 2023 join, the five-state rule and the deduplication give exactly the 20 VALIDATION episodes of feds-episode-cohort-v1.json (same scenario_id set and identical evaluation references); if not, stop and report, no 2024 query",
+      "reference_frame": "data/manifests/fpa-feds-candidate-frame-v1.json",
+      "reference_frame_sha256": "373256cdcbde4f876d064f25a5fc53e0f7b21af0a337fcbf42a011242caf0adb",
+      "reference_cohort": "data/manifests/feds-episode-cohort-v1.json",
+      "reference_cohort_sha256": "013be9a1632abcbc29d86f4bc16af89d3c074503f5899d1e39903d76ec2c28d5",
+      "report": "reports/real-fire-data/test2024-replication-2023-v1.json"
+    },
+    "feds_md5": {
+      "record": "https://zenodo.org/records/22921773",
+      "perimeter_2024": "d5508cd4b7c6ef7e839e62d1d1e990e6",
+      "fireline_2024": "24eeea4f3f781bb848ce2330484b9b99",
+      "note": "same Zenodo release as the 2018/2019/2023 layers (the 2023 MD5 in the record equals the pinned ones)"
+    },
+    "fuel_release": "LF2023",
+    "fuel_service": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2023/LF2023_FBFM13_CONUS/ImageServer/exportImage",
+    "fuel_rule": "LANDFIRE LF2023 FBFM13 is the pre-event fuel map for 2024 fires: it describes the landscape up to the end of 2023. LF2024 is not used because it would likely already contain the 2024 fires themselves (burned areas re-mapped as disturbed fuel), so the policy would see the outcome it is scored on (information leakage). LF2022, used for VALIDATION, no longer exists on the LANDFIRE service. The fuel release therefore differs from TRAIN (LF2016) and VALIDATION (LF2022); this is a limitation, not a choice made from results",
+    "terrain": "LANDFIRE LF2020 Elevation CONUS, as TRAIN and VALIDATION",
+    "input_root": ".local/feds-simfire-cases-test2024",
+    "input_rule": "every cohort case that fits the map gets LANDFIRE LF2023 fuel and LF2020 terrain; sha256 per case is recorded in reports/real-fire-data/feds-simfire-input-test-coverage-v1.json; a case whose inputs cannot be fetched is a failed technical check, not a silent removal",
+    "weather": ".local/gridmet/feds-episode-weather-test2024-v1.json",
+    "weather_sha256": null,
+    "weather_rule": "produced by scripts/sample_gridmet_episode_weather.py --split test from checksum-verified gridMET archives (2024, and 2023 or 2025 only if an episode needs them); its sha256 is recorded in the prepare manifest and an ADR-085 addendum before any policy runs",
+    "note": "paths relative to the main clone; TRAIN and VALIDATION files are not changed"
+  },
+  "map_size": 256,
+  "wind_adjustment": 0.1,
+  "map_rule": "D7: the full 256x256 raster at 180 m (the v3 training map size); the old 128x128 crop is not used",
+  "wind_rule": "D3: midflame = 0.10 x gridMET 10 m wind, as in training and ADR-031 (not the old 0.3 of synthetic_real_cases)",
+  "weather_rule": "60 hourly steps (48 h + 12 h tail) from the gridMET 12 h segments from the FEDS start overpass (synthetic_real_cases.weather_from_segments); local hour from the map centre",
+  "salt": "TASK052-test",
+  "variants": [
+    0,
+    1
+  ],
+  "variant_rule": "two deterministic CA spread seeds per fire (budget_response.spread_variant, salt TASK052-test, new); fuel, terrain, start and weather identical",
+  "min_noop_growth_cells": 500,
+  "min_fires": 1,
+  "filter_rule": "as phases 4 and 5: a variant is evaluated if its no-op run burns >= 500 new cells in 60 h; a fire if at least one variant does. Nothing is removed after results. The floor does not change",
+  "urban_zone": {
+    "fuel_code": 91,
+    "min_zone_noop": 20,
+    "weight": 10,
+    "rule": "descriptive only: the zone is every burnable LANDFIRE fuel-91 (urban) cell outside the initial fire; a variant is in the urban subset if >= 20 zone cells burn in its no-op run"
+  },
+  "environment": {
+    "crew": "dozer",
+    "standoff": 7,
+    "trend_features": true
+  },
+  "platform": "wildfire_rl.dispatch_control.DispatchLineEnv dispatch-line-v3 (82 values), decisions at 0/12/24/36 h, Discrete(9), unchanged; no training on real fires",
+  "first_rule": "downwind",
+  "rules": [
+    "sector0",
+    "sector1",
+    "sector2",
+    "sector3",
+    "sector4",
+    "sector5",
+    "sector6",
+    "sector7",
+    "downwind"
+  ],
+  "policies": {
+    "A": {
+      "budgets": [
+        1,
+        2,
+        4
+      ],
+      "what": "hybrid A (ADR-079): downwind at 0 h, the v3 model from 12 h on; 10 v3 models"
+    },
+    "downwind": {
+      "budgets": [
+        1,
+        2,
+        4
+      ],
+      "what": "the rule"
+    },
+    "v3": {
+      "budgets": [
+        2
+      ],
+      "what": "the v3 model at every decision (descriptive)"
+    },
+    "sectors": {
+      "budgets": [
+        2
+      ],
+      "what": "the 8 fixed-sector rules (descriptive)"
+    },
+    "urban": {
+      "budgets": [
+        2
+      ],
+      "what": "on the urban subset: P (ADR-082, v3p with the fuel-91 zone), toward_zone and downwind in PriorityLineEnv with weight 10 (descriptive)"
+    }
+  },
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "v3_models": {
+    "0": {
+      "path": ".local/task-051/run-3/checkpoints/seed0-base.zip",
+      "sha256": "ee078908521c33255d371118ce8ec64f380c6823c66c508355907dbbfa0d6f3b"
+    },
+    "1": {
+      "path": ".local/task-051/run-3/checkpoints/seed1-base.zip",
+      "sha256": "d188f1618427496b10e6b74c330954c3fc177c9452239c37c3da483a6a1ef7fc"
+    },
+    "2": {
+      "path": ".local/task-051/run-3/checkpoints/seed2-base.zip",
+      "sha256": "796d7e5e1d7c59009fdcdf266e03ff1b05749d39536a8a8aa25c639b477d9e2e"
+    },
+    "3": {
+      "path": ".local/task-051/run-3/checkpoints/seed3-base.zip",
+      "sha256": "85888405fb10eb0b8909d230d965f7d0e2ef03a5e00261d46336c9e2c1829d56"
+    },
+    "4": {
+      "path": ".local/task-051/run-3/checkpoints/seed4-base.zip",
+      "sha256": "e1ce3b54cf9daac7cb1442397c30c3cc9b002786e9b1f50a1f8f6621a6b2cd6b"
+    },
+    "5": {
+      "path": ".local/task-051/run-3/checkpoints/seed5-base.zip",
+      "sha256": "062487816adcf2096bb2a8549db46c0c5873d04744cc04e75f4a9cd4c84660da"
+    },
+    "6": {
+      "path": ".local/task-051/run-3/checkpoints/seed6-base.zip",
+      "sha256": "86d8edfb5fdb9c5f442c05ea6b8bb46b6f3fe3918a1d9d05857465694997d4e6"
+    },
+    "7": {
+      "path": ".local/task-051/run-3/checkpoints/seed7-base.zip",
+      "sha256": "adb7883da4b901ae21e352c3e730dabd4b719c0d7a2f52e78ebe5a8db421e032"
+    },
+    "8": {
+      "path": ".local/task-051/run-3/checkpoints/seed8-base.zip",
+      "sha256": "c67308868d9f0740e0f89a265c3b0494eb03807e0011495002d8e316827bd298"
+    },
+    "9": {
+      "path": ".local/task-051/run-3/checkpoints/seed9-base.zip",
+      "sha256": "ebab30e046e19d0a87f0e5b84beb0df6b78738359727e76390b80c1989dbd03a"
+    }
+  },
+  "P_models": {
+    "0": {
+      "path": ".local/task-007/run-1/checkpoints/seed0-P.zip",
+      "sha256": "be2c300a9101a27629de1ced3aa2bc394812820f71eaeee1e53a6d4ec3edd6ee"
+    },
+    "1": {
+      "path": ".local/task-007/run-1/checkpoints/seed1-P.zip",
+      "sha256": "6e1f242037835e911440f8f8a2d93788352011f32d4163d9de65a193529298bc"
+    },
+    "2": {
+      "path": ".local/task-007/run-1/checkpoints/seed2-P.zip",
+      "sha256": "6b65eb009ebffd70450b91ec15a77e8ad290f1f78430c27f87b85a1eaf703243"
+    },
+    "3": {
+      "path": ".local/task-007/run-1/checkpoints/seed3-P.zip",
+      "sha256": "072ec7c5d34727457ce6f033ea7bac7aa45f4d44581469105d16fb96e1e38934"
+    },
+    "4": {
+      "path": ".local/task-007/run-1/checkpoints/seed4-P.zip",
+      "sha256": "5790d139e4ccb16febad65eb91da023093edb618929b1fec93eab05af58eb3dc"
+    },
+    "5": {
+      "path": ".local/task-007/run-1/checkpoints/seed5-P.zip",
+      "sha256": "d0cc5e0cb80df76558637e352cefefb68f1f97e57deea7e91eed4ca5dd2e3b04"
+    },
+    "6": {
+      "path": ".local/task-007/run-1/checkpoints/seed6-P.zip",
+      "sha256": "6adc75f0e6c71be8e954e9a5fe14451ae11c6b10e4bcd7babce9118943f4e2d8"
+    },
+    "7": {
+      "path": ".local/task-007/run-1/checkpoints/seed7-P.zip",
+      "sha256": "cf6a1480b241d9308d6cb54d6b20dc571f1e6cb5e91724f4a598404eecf3a4d9"
+    },
+    "8": {
+      "path": ".local/task-007/run-1/checkpoints/seed8-P.zip",
+      "sha256": "47fa1c99470dd784276ee186651dd7f47928216a9d9ed5b4b9c88e66780bec83"
+    },
+    "9": {
+      "path": ".local/task-007/run-1/checkpoints/seed9-P.zip",
+      "sha256": "906f60953e957d6048e09f71c034d4202f3599db310c526baadf2376f43f44ec"
+    }
+  },
+  "outcome": "charged saved fraction (info saved_fraction) with the same-seed no-op reference; unit is the real fire: mean over its evaluated variants, then over the 10 seeds",
+  "statistics": {
+    "test": "two-sided paired sign-flip on per-fire mean differences (used only for the fixed-sequence 'better' step of the decision)",
+    "sign_flip_resamples": 10000,
+    "interval": "two-level bootstrap (training seed x fire) of the grand mean, 95%",
+    "bootstrap_resamples": 10000,
+    "seed": 0
+  },
+  "safety": {
+    "close_call_margin": 0.25
+  },
+  "always_reported": [
+    "A - downwind at B=1, 2, 4: mean, median, CI, sign-flip p, fires better/worse/equal, seed min/max",
+    "v3 - downwind and every rule at B=2",
+    "urban subset: zone loss and saved for P, toward_zone, downwind",
+    "fires below the floor with their growth; fires whose no-op run reaches the map edge; fire-out-early episodes",
+    "the cohort: FPA-FOD screen count, FEDS join status per record, five-state count, duplicates, cases that do not fit the map"
+  ],
+  "compute_estimate": "inputs: FEDS 2024 layers (~450 MB), LANDFIRE for every cohort case, gridMET 2024 (~220 MB): 20-60 min of downloads; replication check about 5-15 min; prepare about 1 min; evaluation 10-60 min on 3 workers depending on the cohort size",
+  "resources": {
+    "workers": 3,
+    "priority": "Windows BELOW_NORMAL",
+    "threads": 1,
+    "paid_compute": false
+  },
+  "closed": [
+    "training on real fires",
+    "any change after the TEST result",
+    "a second TEST run",
+    "merge"
+  ],
+  "limitations": [
+    "real starts, fuel, terrain and weather, but spread is the CA simulator with the frozen ADR-031 calibration; not evidence about real suppression",
+    "TEST 2024 has never been opened by this project; it is scored once, and nothing changes after the result",
+    "the fuel release (LF2023) differs from TRAIN (LF2016) and VALIDATION (LF2022), chosen to avoid leakage from LF2024 and because LF2022 is gone",
+    "the cohort size is not known in advance; few fires may pass the floor, so intervals can be wide; non-inferiority with a 2 pp margin is a weaker claim than equality"
+  ],
+  "reason": "VALIDATION verdict not_worse (ADR-084 addenda); the protocol (ADR-078) scores TEST 2024 once, last, with the locked policy",
+  "decision": {
+    "budget": 2,
+    "margin": 0.02,
+    "min_fires_for_test": 5,
+    "primary": "non-inferiority: the lower bound of the 95% two-level bootstrap interval of mean per-fire (A - downwind) saved fraction at B=2 is above -0.02, the technical checks pass and safety is non-inferior (ADR-079 rule)",
+    "secondary": "only if non-inferior (fixed sequence, no further correction): 'better' if the two-sided sign-flip p < 0.05, the mean >= 0 and the interval lower bound > 0",
+    "small_sample": "if fewer than 5 fires pass the floor, no test is made: the result is reported descriptively and the verdict is 'descriptive_only'",
+    "verdicts": [
+      "better",
+      "not_worse",
+      "not_shown",
+      "failed_check",
+      "descriptive_only"
+    ],
+    "technical": "every TEST cohort case that fits the map loads and is listed; the B=1 identity check of A against downwind passes; A makes no invalid action"
+  }
+}
