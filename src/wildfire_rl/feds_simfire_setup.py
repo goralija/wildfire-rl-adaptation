@@ -2,8 +2,9 @@
 
 The no-op runner, the budgeted Gymnasium environment and the paired benchmark all
 build the same simulator state from the same verified inputs through this module.
-TEST cases are never accepted. VALIDATION cases are accepted only when the caller
-asks for them explicitly, after TRAIN parameters have been frozen.
+TEST cases are accepted only under the frozen ADR-085 plan (``test_plan``, checked by
+``wildfire_rl.test_gate``), from a TEST-only manifest. VALIDATION cases are accepted only
+when the caller asks for them explicitly, after TRAIN parameters have been frozen.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from typing import Any, Dict, List, Optional
 from .gridmet_weather import FEDS_TIME_REFERENCE, gridmet_proxy_to_simfire
 from .simfire_initial_state import compose_initial_fire_map, update_cumulative_burned
 from .simfire_timebase import updates_for_duration
+from . import test_gate
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -134,12 +136,16 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_split_cases(split: str, manifest_path: Path = MANIFEST) -> Dict[str, dict]:
-    """Return manifest cases for one allowed split, refusing any TEST content."""
-    if split not in ALLOWED_SPLITS:
-        raise ValueError("Only TRAIN or VALIDATION cases can be loaded; TEST stays closed.")
+def load_split_cases(split: str, manifest_path: Path = MANIFEST, *,
+                     test_plan: Optional[Path] = None) -> Dict[str, dict]:
+    """Return manifest cases for one split; TEST only under the ADR-085 plan, from a TEST-only manifest."""
+    test_gate.check_split(split, test_plan)
     manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
-    if manifest.get("test_cases_loaded") is not False:
+    if split == test_gate.TEST_SPLIT:
+        if manifest.get("test_cases_loaded") is not True or any(
+                case.get("split") != test_gate.TEST_SPLIT for case in manifest["cases"]):
+            raise ValueError("TEST cases come only from the TEST-only ADR-085 manifest")
+    elif manifest.get("test_cases_loaded") is not False:
         raise ValueError("Refusing an episode manifest that includes TEST cases")
     cases = {case["scenario_id"]: case for case in manifest["cases"] if case.get("split") == split}
     if not cases:
@@ -205,12 +211,12 @@ def load_weather_records(
     *,
     manifest_path: Path = MANIFEST,
     weather_path: Path = WEATHER,
+    test_plan: Optional[Path] = None,
 ) -> Dict[str, dict]:
-    if split not in ALLOWED_SPLITS:
-        raise ValueError("Only TRAIN or VALIDATION weather can be loaded; TEST stays closed.")
+    test_gate.check_split(split, test_plan)
     weather = json.loads(Path(weather_path).read_text(encoding="utf-8"))
-    if weather.get("test_cases_loaded") is not False:
-        raise ValueError("Refusing gridMET records that include TEST cases")
+    if weather.get("test_cases_loaded") is not (split == test_gate.TEST_SPLIT):
+        raise ValueError("gridMET records and the requested split disagree about TEST cases")
     if weather.get("episode_manifest_sha256") != sha256_file(manifest_path):
         raise ValueError("gridMET file was built from a different episode manifest")
     reference = weather.get("temporal_mapping", {}).get("feds_time_reference")
@@ -231,17 +237,19 @@ def load_case_inputs(
     input_root: Path = INPUT_ROOT,
     cases: Optional[Dict[str, dict]] = None,
     weather_records: Optional[Dict[str, dict]] = None,
+    test_plan: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Load checksum-verified rasters, start masks and raw forcing for one case."""
     import numpy as np
     import rasterio
 
-    cases = cases if cases is not None else load_split_cases(split, manifest_path)
+    test_gate.check_split(split, test_plan)
+    cases = cases if cases is not None else load_split_cases(split, manifest_path, test_plan=test_plan)
     if scenario_id not in cases:
         raise ValueError("Scenario %s is not a manifest %s case" % (scenario_id, split.upper()))
     case = cases[scenario_id]
     records = weather_records if weather_records is not None else load_weather_records(
-        split, manifest_path=manifest_path, weather_path=weather_path
+        split, manifest_path=manifest_path, weather_path=weather_path, test_plan=test_plan
     )
     weather = records.get(scenario_id)
     expected_time = case["evaluation_reference"]["initial_state_time"]
@@ -254,7 +262,7 @@ def load_case_inputs(
     receipt_path = case_dir / "input-receipt.json"
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     if (receipt.get("scenario_id") != scenario_id or receipt.get("split") != split
-            or receipt.get("test_cases_loaded") is not False
+            or receipt.get("test_cases_loaded") is not (split == test_gate.TEST_SPLIT)
             or receipt.get("initial_state_time") != expected_time):
         raise ValueError("LANDFIRE/FEDS input receipt is not the requested %s start" % split.upper())
     paths = (

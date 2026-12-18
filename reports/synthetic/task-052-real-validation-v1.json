@@ -1,0 +1,228 @@
+{
+  "adr": "ADR-084",
+  "analysis": {
+    "A_minus_downwind": {
+      "B1": {
+        "A_mean": 0.0023699842161321897,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "downwind_mean": 0.00236998421613219,
+        "fires": 7,
+        "mean": 0.0,
+        "mean_without_largest": 0.0,
+        "median": 0.0,
+        "negative": 0,
+        "p": 1.0,
+        "positive": 0,
+        "seed_max": 0.0,
+        "seed_min": 0.0,
+        "sign_test_p": 1.0,
+        "win_share": 0.0,
+        "zero": 7
+      },
+      "B2": {
+        "A_mean": 0.003135829015646752,
+        "ci95": [
+          -0.006732578327612704,
+          0.0014294377544832363
+        ],
+        "downwind_mean": 0.004770788808688994,
+        "fires": 7,
+        "mean": -0.0016349597930422424,
+        "mean_without_largest": 0.0005801878925355119,
+        "median": 0.0,
+        "negative": 1,
+        "p": 1.0,
+        "positive": 2,
+        "seed_max": 0.00047647925149441213,
+        "seed_min": -0.0024008045925568043,
+        "sign_test_p": 1.0,
+        "win_share": 0.2857142857142857,
+        "zero": 4
+      },
+      "B4": {
+        "A_mean": 0.0037271920459708333,
+        "ci95": [
+          -0.00474283536937748,
+          0.001832030278477272
+        ],
+        "downwind_mean": 0.0048452472958230046,
+        "fires": 7,
+        "mean": -0.0011180552498521721,
+        "mean_without_largest": -8.74842433435959e-05,
+        "median": 0.0,
+        "negative": 2,
+        "p": 0.49155084491550843,
+        "positive": 2,
+        "seed_max": 0.0019476985953679814,
+        "seed_min": -0.002475263079690815,
+        "sign_test_p": 1.0,
+        "win_share": 0.2857142857142857,
+        "zero": 3
+      }
+    },
+    "behaviour": {
+      "A_B1": {
+        "fire_out_early": 0,
+        "mean_lines": 1.0,
+        "second_action_as_downwind_share": 1.0
+      },
+      "A_B2": {
+        "fire_out_early": 0,
+        "mean_lines": 2.0,
+        "second_action_as_downwind_share": 0.1076923076923077
+      },
+      "A_B4": {
+        "fire_out_early": 0,
+        "mean_lines": 4.0,
+        "second_action_as_downwind_share": 0.08461538461538462
+      }
+    },
+    "best_rule_B2": "sector0",
+    "budget_one_check": {
+      "identical_cases_required": 13,
+      "mismatches": [],
+      "n_mismatches": 0,
+      "ok": true,
+      "rule_no_dispatch_at_0h": 0
+    },
+    "decision": {
+      "accepted_fires": 7,
+      "better": false,
+      "budget": 2,
+      "ci95": [
+        -0.006732578327612704,
+        0.0014294377544832363
+      ],
+      "fires_loaded": 20,
+      "fires_total": 20,
+      "invalid_actions_A": 0,
+      "margin": 0.02,
+      "mean": -0.0016349597930422424,
+      "non_inferior": true,
+      "p": 1.0,
+      "safety": true,
+      "technical": true,
+      "test_allowed": true,
+      "verdict": "not_worse"
+    },
+    "descriptive": {
+      "A_minus_v3_B2": {
+        "ci95": [
+          -0.0002774996676027187,
+          0.005206642359780966
+        ],
+        "fires": 7,
+        "mean": 0.002096407587521753,
+        "mean_without_largest": 0.0008488814213425908,
+        "median": 0.0,
+        "negative": 2,
+        "p": 0.4998500149985001,
+        "positive": 2,
+        "seed_max": 0.003888257528263296,
+        "seed_min": 0.0013615811762548494,
+        "sign_test_p": 1.0,
+        "win_share": 0.2857142857142857,
+        "zero": 3
+      },
+      "v3_minus_downwind_B2": {
+        "ci95": [
+          -0.010143490625686096,
+          0.0003085347058699592
+        ],
+        "fires": 7,
+        "mean": -0.0037313673805639954,
+        "mean_without_largest": -0.0008466558596601586,
+        "median": 0.0,
+        "negative": 2,
+        "p": 0.4998500149985001,
+        "positive": 2,
+        "seed_max": -0.0008851019247604374,
+        "seed_min": -0.004451369370938511,
+        "sign_test_p": 1.0,
+        "win_share": 0.2857142857142857,
+        "zero": 3
+      }
+    },
+    "means": {
+      "A_B1": 0.0023699842161321897,
+      "A_B2": 0.003135829015646752,
+      "A_B4": 0.0037271920459708333,
+      "downwind_B1": 0.00236998421613219,
+      "downwind_B2": 0.004770788808688994,
+      "downwind_B4": 0.0048452472958230046,
+      "sector0_B2": 0.004979035372620689,
+      "sector1_B2": 0.0008218045147786806,
+      "sector2_B2": 0.00046157396722824835,
+      "sector3_B2": 0.0,
+      "sector4_B2": 0.0,
+      "sector5_B2": 0.0,
+      "sector6_B2": 0.0005350813095966602,
+      "sector7_B2": 0.0007982969664715274,
+      "v3_B2": 0.0010394214281249988
+    },
+    "safety": {
+      "B2": {
+        "close_call_diff_ci95": [
+          0.0,
+          0.0
+        ],
+        "close_call_diff_mean": 0.0,
+        "non_inferior": true,
+        "units_lost_A_per_seed": 0.0,
+        "units_lost_downwind": 0
+      },
+      "B4": {
+        "close_call_diff_ci95": [
+          0.0,
+          0.17142857142857143
+        ],
+        "close_call_diff_mean": 0.05,
+        "non_inferior": true,
+        "units_lost_A_per_seed": 0.0,
+        "units_lost_downwind": 0
+      }
+    },
+    "urban": {
+      "variants": 0
+    }
+  },
+  "code_commit": "a083fc731af9532f0bf035c085a959b1c158f0a2",
+  "config": "configs/frozen/task-052-real-validation-v1.json",
+  "config_sha256": "9698725d756ba70796e1134703e118028e367845e0944747a1ac5bf5f6b36435",
+  "cpu_seconds_all_jobs": 1777.0,
+  "data": "20 real FEDS VALIDATION fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); spread by the project CA; no TEST data",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "workers": 3
+  },
+  "prepared": {
+    "accepted_fires": 7,
+    "cases": 13,
+    "fires_below_floor": [
+      "fpa-fod-401312856-beehive",
+      "fpa-fod-401313289-brushy",
+      "fpa-fod-401315078-divide",
+      "fpa-fod-401316132-hayden",
+      "fpa-fod-401316438-bowles-creek",
+      "fpa-fod-401316682-diamond",
+      "fpa-fod-401316696-turkey",
+      "fpa-fod-401317799-gold-hill",
+      "fpa-fod-401318129-middle-ridge",
+      "fpa-fod-401318180-treadway",
+      "fpa-fod-401318190-east-fork",
+      "fpa-fod-401321046-head",
+      "fpa-fod-401321698-ant"
+    ],
+    "fires_loaded": 20,
+    "fires_total": 20,
+    "set_fingerprint": "8386f94001aed28c70ed3cdae99b894c203abdc74842fa8428aa64b5ef6f289c",
+    "urban_variants": 0
+  },
+  "schema_version": "task-052-real-train/1.0",
+  "task": "TASK-052",
+  "wall_seconds_this_invocation": 603.4
+}

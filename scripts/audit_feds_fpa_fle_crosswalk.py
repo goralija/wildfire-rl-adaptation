@@ -65,14 +65,26 @@ def _md5_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _feds_file_path(year: int, layer: str = "perimeter") -> str:
-    """Prefer a checksum-verified local archive; otherwise use remote byte ranges."""
-    if layer not in FEDS_FILE_MD5:
+def _feds_file_path(
+    year: int, layer: str = "perimeter", *, md5_pins: dict[str, dict[int, str]] | None = None
+) -> str:
+    """Prefer a checksum-verified local archive; otherwise use remote byte ranges.
+
+    ``md5_pins`` replaces the default pins; the TEST 2024 pins come only from
+    ``wildfire_rl.test_gate.feds_md5_pins`` under the frozen ADR-085 plan. A year that
+    is not in the default pins is read only from a verified local file, never remotely.
+    """
+    pins = FEDS_FILE_MD5 if md5_pins is None else md5_pins
+    if layer not in pins:
         raise ValueError(f"Unsupported FEDS layer: {layer}")
     filename = f"feds_{year}_lf_{layer}.fgb"
     local_path = FEDS_LOCAL_CACHE / filename
+    if year not in FEDS_FILE_MD5.get(layer, {}) and not local_path.is_file():
+        raise ValueError(
+            f"FEDS {layer} {year} is read only from a checksum-verified local file: {local_path}."
+        )
     if local_path.is_file():
-        expected_md5 = FEDS_FILE_MD5[layer].get(year)
+        expected_md5 = pins[layer].get(year)
         if expected_md5 is None:
             raise ValueError(f"No pinned checksum is recorded for local FEDS {layer} year {year}.")
         actual_md5 = _md5_file(local_path)
@@ -413,13 +425,18 @@ def _feds_case_candidates(
     )
 
 
-def _feds_crosswalk(cases: list[dict[str, Any]], radius_m: float) -> list[dict[str, Any]]:
+def _feds_crosswalk(
+    cases: list[dict[str, Any]],
+    radius_m: float,
+    *,
+    md5_pins: dict[str, dict[int, str]] | None = None,
+) -> list[dict[str, Any]]:
     import fiona
     from pyproj import Transformer
 
     results: dict[str, dict[str, Any]] = {}
     for year in sorted({int(case["year"]) for case in cases}):
-        path = _feds_file_path(year)
+        path = _feds_file_path(year) if md5_pins is None else _feds_file_path(year, md5_pins=md5_pins)
         year_cases = [case for case in cases if int(case["year"]) == year]
         with fiona.open(path) as collection:
             target_crs = collection.crs_wkt or collection.crs or FEDS_EPSG_FALLBACK

@@ -20,6 +20,9 @@ sources:
 ---
 # Završni izvještaj: sintetički dio
 
+> **Cijeli projekat, uključujući stvarne požare (TRAIN, VALIDATION i TEST 2024), je u
+> [završnom izvještaju](FINAL_REPORT.md).** Ovaj dokument je detaljni sintetički dio.
+
 Ovaj izvještaj sažima sav rad od plana TASK-051 (2026-12-07) do rezultata TASK-007 (2026-12-15).
 Kanonske odluke su ADR-071 do ADR-082 u [DECISION_RECORDS](../specs/DECISION_RECORDS.md), a
 hronologija s tokom odluka je u [historiji](TASK_051_HISTORY.md). Svi brojevi dolaze iz
@@ -233,19 +236,12 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
   jedna težina (10) i jedan učenik. Stvarni požari imaju malo urbanog goriva, pa se rezultat ne
   prenosi direktno na zaštitu naselja.
 
-## 9. Sljedeći koraci (odluka tima)
+## 9. Šta je slijedilo (faze 4–6)
 
-- **Faza 4 (stvarni FEDS TRAIN požari):** po ADR-078 ide samo ako A ili B prođe prag, ili ako tim
-  izričito odluči s razlogom. Prag nije prođen, pa je to odluka tima.
-- **Mogući razlozi za fazu 4:**
-  - dosljedan opisni dobitak hibrida;
-  - pitanje profesora o stvarnim podacima;
-  - provjera da li `downwind` ostaje jak i na stvarnim početcima.
-- **Ako nema razloga:** projekat se zaključuje ovim sintetičkim nalazom.
-- **Ostale ideje** (nisu testirane, svaka traži novi preregistrovani plan, ocjena na T3):
-  - učenik koji koristi tablice svih akcija za drugu odluku (provjera signala je tu dala +2 pp);
-  - bogatije opažanje.
-- **TASK-007 (RQ-002 / H2):** urađeno 2026-12-15, vidi odjeljak 10 i ADR-082.
+Tim je odlučio (ADR-083, D1) da hibrid A, zaključan i bez ikakvog treninga, ide na stvarne FEDS
+požare. Prošao je sve tri provjere: kapiju na TRAIN-u 2018–19, VALIDATION 2023 („nije lošiji“) i
+TEST 2024 („nije lošiji“, +0,40 pp, najviše spašeno od svih politika). Sve je u
+[završnom izvještaju](FINAL_REPORT.md), odjeljak 5.
 
 ## 10. Prioritetna područja: hipoteza H2 potvrđena (TASK-007, ADR-081, ADR-082)
 

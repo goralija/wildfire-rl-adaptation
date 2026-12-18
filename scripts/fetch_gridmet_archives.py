@@ -17,6 +17,19 @@ BASE_URL = "https://www.northwestknowledge.net/metdata/data/{variable}_{year}.nc
 DEFAULT_CACHE = Path(__file__).resolve().parents[1] / ".local/gridmet"
 
 
+def allowed_years(test_plan=None) -> tuple[int, ...]:
+    """The train/validation years; the TEST 2024 years only under the frozen ADR-085 plan."""
+    if test_plan is None:
+        return ALLOWED_YEARS
+    try:
+        from wildfire_rl import test_gate as tg
+    except ModuleNotFoundError:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+        from wildfire_rl import test_gate as tg
+    tg.require_test_plan(test_plan)
+    return tuple(sorted(set(ALLOWED_YEARS) | set(tg.TEST_GRIDMET_YEARS)))
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -66,9 +79,11 @@ def validate_gridmet_archive(path: Path, year: int, abbreviation: str) -> str:
     return native_name
 
 
-def fetch_archive(year: int, variable: str, output_dir: Path) -> tuple[Path, str]:
-    if year not in ALLOWED_YEARS:
-        raise ValueError(f"Year {year} is outside the approved train/validation years {ALLOWED_YEARS}.")
+def fetch_archive(year: int, variable: str, output_dir: Path, *, test_plan=None) -> tuple[Path, str]:
+    years = allowed_years(test_plan)
+    if year not in years:
+        raise ValueError(f"Year {year} is outside the approved years {years}; "
+                         "TEST years need the ADR-085 plan.")
     if variable not in ALLOWED_VARIABLES:
         raise ValueError(f"Unsupported gridMET variable {variable!r}; expected {ALLOWED_VARIABLES}.")
 
@@ -130,14 +145,16 @@ def fetch_archive(year: int, variable: str, output_dir: Path) -> tuple[Path, str
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--year", type=int, choices=ALLOWED_YEARS, nargs="+", required=True)
+    parser.add_argument("--year", type=int, nargs="+", required=True)
     parser.add_argument("--variable", choices=ALLOWED_VARIABLES, nargs="+", default=ALLOWED_VARIABLES)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_CACHE)
+    parser.add_argument("--test-plan", type=Path, default=None,
+                        help="the frozen ADR-085 plan; needed only for the TEST years")
     args = parser.parse_args(argv)
     try:
         for year in args.year:
             for variable in args.variable:
-                path, checksum = fetch_archive(year, variable, args.out_dir)
+                path, checksum = fetch_archive(year, variable, args.out_dir, test_plan=args.test_plan)
                 print(f"verified {path.name}: {path.stat().st_size} bytes; sha256={checksum}")
     except Exception as exc:
         print(f"gridMET fetch failed: {type(exc).__name__}: {exc}", file=sys.stderr)

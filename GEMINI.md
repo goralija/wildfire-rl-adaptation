@@ -21,6 +21,8 @@ priority areas; ADR-081 plan, ADR-082 result, PR #35): on T3 (187 fires) the age
 weight loses ~4 pp less of the zone than the unweighted control at B=2 and B=4 (Holm p 0.0002, H2 supported),
 with no measurable cost in total damage; the simple rule toward_zone protects the zone ~12 pp more. Simulator
 and synthetic zone only. Next (team decision): phase 4 (real TRAIN), then VALIDATION and TEST 2024 as planned.
+2026-12-15: final phase prepared on branch f/task-052-real-fires (docs/research/FINAL_PHASE_PLAN.md,
+ADR-083 proposal, nothing run); decisions D1-D7 come before any code.
 No run is active.
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 See NEXT_SESSION.md

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-label="Provjera signala: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila"><title>Provjera signala: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-label="Šta se može naučiti: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila"><title>Šta se može naučiti: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila</title>
 <rect width="100%%" height="100%%" fill="#ffffff"/>
-<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Provjera signala (bez učenja): šta se uopšte može naučiti?</text>
-<text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Dobitak izbora iz opažanja nad najboljim fiksnim pravilom, trening požari, 95% interval po požarima (ADR-074).</text>
+<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Šta se uopšte može naučiti? Provjera prije treninga</text>
+<text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Koliko više spasi izbor sektora prema onome što agent vidi, nego najbolje fiksno pravilo (95% interval).</text>
 <line x1="80.0" y1="360.0" x2="880.0" y2="360.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
 <text x="72.0" y="364.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-3</text>
 <line x1="80.0" y1="332.6" x2="880.0" y2="332.6" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
@@ -24,12 +24,12 @@
 <text x="72.0" y="117.7" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+6</text>
 <line x1="80.0" y1="250.5" x2="880.0" y2="250.5" stroke="#666666" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="butt"/>
 <circle cx="86.0" cy="80.0" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#257de0" stroke-width="2"></circle>
-<text x="98.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">kNN</text>
-<circle cx="152.5" cy="80.0" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#f47230" stroke-width="2"></circle>
-<text x="164.5" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ridge</text>
+<text x="98.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">metoda najbližih susjeda</text>
+<circle cx="310.0" cy="80.0" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#f47230" stroke-width="2"></circle>
+<text x="322.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">linearni model</text>
 <text x="346.7" y="244.5" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prag 1 pp</text>
 <text x="146.7" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prva (0 h)</text>
-<text x="213.3" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">S0 ručne, 4</text>
+<text x="213.3" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">ručne ekipe</text>
 <line x1="132.7" y1="304.7" x2="132.7" y2="202.9" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="132.7" cy="261.7" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S0 prva (0 h) knn: +0.59 pp</title></circle>
 <line x1="160.7" y1="340.0" x2="160.7" y2="225.2" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
@@ -40,7 +40,7 @@
 <line x1="294.0" y1="313.9" x2="294.0" y2="273.9" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="294.0" cy="292.1" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S0 druga (12 h) ridge: -0.52 pp</title></circle>
 <text x="413.3" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prva (0 h)</text>
-<text x="480.0" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">S1 buldožer, 4</text>
+<text x="480.0" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">buldožeri, odmak 4</text>
 <line x1="399.3" y1="334.1" x2="399.3" y2="132.7" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="399.3" cy="235.0" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S1 prva (0 h) knn: +1.57 pp</title></circle>
 <line x1="427.3" y1="341.3" x2="427.3" y2="191.4" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
@@ -51,7 +51,7 @@
 <line x1="560.7" y1="267.7" x2="560.7" y2="117.9" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="560.7" cy="199.1" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S1 druga (12 h) ridge: +2.88 pp</title></circle>
 <text x="680.0" y="380.0" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">prva (0 h)</text>
-<text x="746.7" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">S2 buldožer, 7</text>
+<text x="746.7" y="400.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">buldožeri, odmak 7</text>
 <line x1="666.0" y1="334.6" x2="666.0" y2="190.9" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="666.0" cy="260.2" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S2 prva (0 h) knn: +0.65 pp</title></circle>
 <line x1="694.0" y1="322.6" x2="694.0" y2="213.2" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
@@ -61,5 +61,5 @@
 <circle cx="799.3" cy="195.7" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S2 druga (12 h) knn: +3.00 pp</title></circle>
 <line x1="827.3" y1="252.5" x2="827.3" y2="191.1" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="827.3" cy="223.8" r="6.0" fill="#f47230" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>S2 druga (12 h) ridge: +1.98 pp</title></circle>
-<text x="24.0" y="425.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Samo druga odluka (12 h) s buldožerima ima naučiv dobitak; prva (0 h) nigdje. Odatle ideja hibrida.</text>
+<text x="24.0" y="425.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Odmak = koliko ćelija ispred vatre se gradi linija. Samo druga odluka (12 h) s buldožerima ima dobitak; prva (0 h) nigdje → hibrid.</text>
 </svg>

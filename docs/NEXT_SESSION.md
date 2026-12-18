@@ -1,8 +1,127 @@
 ---
 type: Handoff
-title: "Naredni korak — faza 4: stvarni TRAIN požari (2026-12-15)"
+title: "Naredni korak — faza 6: TEST 2024 po ADR-085 (2026-12-17)"
 ---
 # Naredni korak
+
+## 2026-12-17 (završno) — izvještaj i poster gotovi; ostaje merge (Harun)
+
+Urađeno: `docs/research/FINAL_REPORT.md`, `reports/figures/final-poster.html|pdf`, grafikoni task052-fig0/7–10.
+Ostaje po želji korisnika: Google doc, backup `.local`, PR #36 iz drafta u review; merge samo uz Harunov OK.
+
+## 2026-12-17 (kraj) — svih 6 faza završeno; sljedeće izvještaj i merge (Harun)
+
+TEST 2024 je ocijenjen jednom (ADR-085 dopune, `not_worse`, A +0,40 pp na B=2). Ostaje: odjeljak
+„Stvarni požari" u završnom izvještaju (TRAIN/VALIDATION/TEST tabela, poređenje sa SimFire studijom,
+zašto LF2023), poster, Google doc, backup `.local`, PR #36 iz drafta → review; merge samo uz Harunov OK.
+
+## 2026-12-17 (kasnije) — kohorta TEST 2024: 40 požara; sljedeće mapa, LANDFIRE LF2023, gridMET 2024
+
+Korisnikov terminal (`.venv`, iste varijable `$env:PYTHONPATH`, `$py`, `$plan` kao ispod): (1)
+`build_feds_simfire_inputs.py --preflight --manifest data\manifests\feds-episode-cohort-test2024-v1.json
+--test-plan $plan`; (2) isto s `--fetch-split test --out-dir <R>\.local\feds-simfire-cases-test2024`;
+(3) `fetch_gridmet_archives.py --year 2024 --out-dir <R>\.local\gridmet --test-plan $plan`; (4)
+`sample_gridmet_episode_weather.py --split test --test-plan $plan --manifest … --preflight
+reports\real-fire-data\feds-simfire-grid-preflight-test2024-v1.json --out
+<R>\.local\gridmet\feds-episode-weather-test2024-v1.json --coverage-report
+reports\real-fire-data\feds-gridmet-weather-test2024-coverage-v1.json`. Zatim `prepare` i jedan `run`.
+
+## 2026-12-17 (večer) — ADR-085 prihvaćen; kapija ponovljivosti 2023, pa podaci za 2024
+
+Plan i config su zamrznuti (sha256 `843e73ec…`), brava i graditelj kohorte su commitani. Redoslijed
+(ADR-085, „Koraci"): (1) kapija ponovljivosti na 2023 (`build_test2024_cohort.py replicate`, čita samo
+2023); **samo ako prođe**: (2) FEDS 2024 obod i front (`fetch_feds_archive.py --test-plan …`, MD5),
+(3) kohorta 2024 (`build_test2024_cohort.py build --test-plan …`) → dopuna ADR-085 (broj požara,
+sha256 manifesta), (4) mapa (`build_feds_simfire_inputs.py --preflight`), LANDFIRE LF2023 + LF2020
+(`--fetch-split test`), gridMET 2024 i uzorkovanje vremena (`--split test`), (5) `prepare` → dopuna,
+(6) `run` **jednom** → dopuna s presudom. Svaki TEST korak traži `--test-plan
+configs/frozen/task-052-real-test-v1.json`. U izvještajima uvijek navesti zašto LF2023 (curenje).
+
+Kapija ponovljivosti je **prošla** (dopuna ADR-085, `b8e204a`). Sljedeće iz korisnikovog terminala
+(`.venv`), pa stop dok se broj požara i sha256 manifesta ne upišu u dopunu ADR-085:
+
+```powershell
+cd "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning"
+$env:PYTHONPATH = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning\src"
+$py = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.venv\Scripts\python.exe"
+$plan = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning\configs\frozen\task-052-real-test-v1.json"
+& $py scripts\fetch_feds_archive.py --year 2024 --layer perimeter --test-plan $plan
+& $py scripts\fetch_feds_archive.py --year 2024 --layer fireline --test-plan $plan
+& $py scripts\build_test2024_cohort.py build --test-plan $plan
+```
+
+## 2026-12-17 (kasnije) — VALIDATION gotov (`not_worse`); sljedeće ADR-085 (TEST 2024)
+
+Rezultat je u dopunama ADR-084. Faza 6 traži, uz odluku korisnika: ADR-085 (pitanje, granica, pravilo
+za mali uzorak prije podataka), TEST kohortu 2024 istim pravilima kao TRAIN/VALIDATION
+(`build_feds_episode_manifest.py`), FEDS 2024 slojeve, gorivo prije događaja (LF2023, dostupno na
+servisu), gridMET 2024, te otvaranje TEST-a u kodu samo za ADR-085 (danas ga svi alati odbijaju).
+
+## 2026-12-17 — ADR-084 prihvaćen; korisnik preuzima VALIDATION ulaze
+
+ADR-084 je prihvaćen (neinferiornost, granica 2 pp, pa „bolji" samo ako test to opravda; test od 5
+požara), config `task-052-real-validation-v1.json` zamrznut (sha256 `9698725d…`), kod i 13 novih testova
+gotovi. Preuzimanje iz korisnikovog terminala (`data-venv`, ~20–60 min), komanda po komanda:
+
+```powershell
+cd "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning"
+$env:PYTHONPATH = "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning\src"
+# 1) FEDS 2023 slojevi (obod + front), provjereni MD5
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\fetch_feds_archive.py --year 2023 --layer perimeter
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\fetch_feds_archive.py --year 2023 --layer fireline
+# 2) LANDFIRE gorivo i teren + FEDS početne maske za 20 VALIDATION požara
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\build_feds_simfire_inputs.py --fetch-split validation --out-dir "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\feds-simfire-cases"
+# 3) gridMET 2023 (th, vs, fm100), provjerene arhive
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\fetch_gridmet_archives.py --year 2023 --out-dir "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet"
+# 4) vrijeme za 20 VALIDATION požara
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\data-venv\Scripts\python.exe" scripts\sample_gridmet_episode_weather.py --split validation --gridmet-dir "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet" --out "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet\feds-episode-weather-validation-v1.json" --coverage-report "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet\feds-gridmet-weather-coverage-validation.json"
+```
+
+Korak 2 prepisuje `reports/real-fire-data/feds-simfire-input-validation-coverage-v1.json`; to je
+očekivano (referenca je zamrznuta kopija u `configs/frozen/`), agent ga vraća. Poslije preuzimanja:
+`prepare` (`.venv`), dopuna ADR-084 (sha256 vremena, poklapanje ulaza, broj požara), pa **jedna**
+ocjena (`rl-venv`). Tačne komande daje agent poslije provjere ulaza.
+
+## 2026-12-16 — faza 4 gotova, kapija D6 prolazi; sljedeće ADR-084 (VALIDATION)
+
+Rezultat je u dopuni ADR-083 i `reports/synthetic/task-052-real-train-v1.json`. Sljedeće, uz odluku
+korisnika: ADR-084 (preregistracija VALIDATION 2023: iste politike, mjere i statistika; prag i test
+prije podataka), zatim preuzimanje VALIDATION ulaza (20 požara, LANDFIRE, FEDS maske, gridMET 2023),
+`prepare` i **jedno** pokretanje. TEST 2024 ostaje zatvoren.
+
+## 2026-12-15 (večer) — ADR-083 prihvaćen, kod i testovi gotovi; korisnik pokreće fazu 4
+
+Korisnik je prihvatio D1–D7. ADR-083 je prihvaćen, config zamrznut (sha256 `527968ab…`), 26 testova
+napisano prije koda i prolaze; kod: `src/wildfire_rl/real_cases.py`, `scripts/run_task052_real_train.py`.
+Koraci iz korisnikovog terminala, jedan po jedan (PowerShell):
+
+```powershell
+# 0) kopija ulaza (jednom): FEDS rasteri i maske + gridMET TRAIN vrijeme u glavni .local
+Copy-Item -Recurse "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-056-ca-vs-simfire\.local\feds-simfire-cases" "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\feds-simfire-cases"
+New-Item -ItemType Directory -Force "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet"
+Copy-Item "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-056-ca-vs-simfire\.local\gridmet\feds-episode-weather-train-v1.json" "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\gridmet\"
+cd "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.worktrees\task-051-budget-learning"
+# 1) priprema u .venv (rasterio, pyproj): 98 požara, 2 varijante, no-op vatre, filter, urbana zona (~10-20 min)
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.venv\Scripts\python.exe" scripts\run_task052_real_train.py prepare --config configs\frozen\task-052-real-train-v1.json --out "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052\run-1" --local-root "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation" *> "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052-prepare.log"
+# 2) ocjena u rl-venv, bez treninga, 3 radnika (~2-4 h) -> reports/synthetic/task-052-real-train-v1.json
+& "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\rl-venv\Scripts\python.exe" scripts\run_task052_real_train.py run --config configs\frozen\task-052-real-train-v1.json --out "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052\run-1" --local-root "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation" --workers 3 *> "C:\Users\Korisnik\Desktop\wildfire-rl-adaptation\.local\task-052-run.log"
+```
+
+Poslije koraka 1: commit `reports/synthetic/task-052-real-train-manifest.json`. Ako ispiše `STOP`
+(manje od 20 požara prolazi filter), ništa dalje ne pokrećemo: odluka ide u dopunu ADR-083. Prekinut
+korak 2 se nastavlja istom komandom. Poslije koraka 2: dopuna ADR-083 (rezultat i kapija D6),
+razvojni izvještaj, pa ADR-084 (VALIDATION).
+
+## 2026-12-15 (kasnije) — završna faza pripremljena; prvo odluke D1–D7
+
+Sve je u [programu završne faze](research/FINAL_PHASE_PLAN.md) i ADR-083 (prijedlog), grana
+`f/task-052-real-fires`. Redoslijed:
+1. Korisnik bira D1–D7 (razlog, politike, vjetar 0,10, filter 500, 2 varijante, kapija za VALIDATION).
+2. Agent: ADR-083 prihvaćen + zamrznuti config → testovi → `real_cases.py` i
+   `scripts/run_task052_real_train.py`.
+3. Korisnik: kopija ulaza iz `.worktrees/task-056-ca-vs-simfire/.local/` u glavni `.local`, zatim
+   `prepare` (`.venv`) i `run` (`rl-venv`, ~1–2 h). Tačne komande dolaze s kodom.
+4. Razvojni izvještaj, kapija D6, pa faza 5 (VALIDATION jednom) i faza 6 (TEST 2024).
 
 ## 2026-12-15 — TASK-007 završen; sljedeća je faza 4 (stvarni TRAIN, TASK-052)
 
@@ -11,8 +130,8 @@ sada ide faza 4, nova grana iz `main` (ili složena na `f/task-007-priority` dok
 1. **ADR-083:** razlog tima za fazu 4 (prag ADR-079 nije prođen; npr. uslov 2 definicije završetka i
    pitanje profesora), politika (hibrid A i `downwind`), mjere (spašeni udio; gubitak stvarnog
    urbanog goriva 91 samo opisno), šta opravdava VALIDATION.
-2. **Testovi pa adapter** `EpisodeSpec` → `LineCase` (`synthetic_real_cases.py`; isječak 128×128
-   naspram 256×256 za v3, provjera 82 obilježja), filter ≥ 500 ćelija.
+2. **Testovi pa adapter** `EpisodeSpec` → `LineCase` (`synthetic_real_cases.py`; cijeli raster 256×256
+   kao trening v3, D7; provjera 82 obilježja), filter ≥ 500 ćelija.
 3. Pokretanje na 98 TRAIN požara iz korisnikovog terminala (~1–2 h, bez treninga), razvojni izvještaj.
 4. VALIDATION (jednom, preregistrovano) i TEST 2024 (na kraju) po [planu](research/ROADMAP_AFTER_TASK051.md).
 
@@ -39,7 +158,7 @@ sekundarno), izvještaj i poster; zatim faza 4 (stvarni TRAIN).
 Sintetički dio je u `main` (izvještaj, grafikoni, poster, ADR-071–080). Prije novog rada tim
 odlučuje, a svaka odluka ide u novi ADR i novu granu iz `main`:
 1. **Faza 4 (TASK-052, stvarni TRAIN) da ili ne, s razlogom.** Ako da: ADR, adapter
-   `EpisodeSpec` → `LineCase` (isječak 128×128 naspram mape 256×256 za v3), filter ≥ 500 ćelija,
+   `EpisodeSpec` → `LineCase` (cijeli raster 256×256 kao trening v3, D7), filter ≥ 500 ćelija,
    pokretanje hibrida A i `downwind` na 98 TRAIN požara (~1–2 h računanja, bez treninga). Zatim
    faze 5 i 6 po [planu](research/ROADMAP_AFTER_TASK051.md).
 2. **TASK-007 (RQ-002 / H2):** preregistrovani eksperiment na T3 (seedovi od 77000) ili ADR

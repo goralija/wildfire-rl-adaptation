@@ -1,0 +1,231 @@
+{
+  "schema_version": "task-052-real-train-plan/1.0",
+  "task": "TASK-052",
+  "adr": "ADR-083",
+  "status": "frozen 2026-12-15 after the user accepted decisions D1-D7, before any policy ran on a real fire; no number from real fires was seen when it was written",
+  "question": "Does the policy learned on synthetic fires run correctly on real FEDS TRAIN starts (FEDS burn scar and front, LANDFIRE fuel and terrain, gridMET weather), and how does hybrid A compare with downwind on the 98 real TRAIN fires? Spread is still the project's CA simulator.",
+  "reason_D1": "condition 2 of the team definition of done (2026-12-06) requires a check on real TRAIN starts; the protocol plans real data; the ADR-079 threshold was not met, so phase 4 is justified by this condition and not by that threshold",
+  "data": {
+    "split": "train",
+    "fires": 98,
+    "manifest": "data/manifests/feds-episode-cohort-v1.json",
+    "manifest_sha256": "013be9a1632abcbc29d86f4bc16af89d3c074503f5899d1e39903d76ec2c28d5",
+    "weather": ".local/gridmet/feds-episode-weather-train-v1.json",
+    "weather_sha256": "bc1c2cf17b6e69cdbe7aa89354ee871e024ee0d94105441b9dc07613bbc87149",
+    "input_root": ".local/feds-simfire-cases",
+    "note": "paths relative to the main clone; rasters and masks are checksum-verified by feds_simfire_setup.load_case_inputs; VALIDATION and TEST are not loaded"
+  },
+  "map_size": 256,
+  "wind_adjustment": 0.1,
+  "map_rule": "D7: the full 256x256 raster at 180 m (the v3 training map size); the old 128x128 crop is not used",
+  "wind_rule": "D3: midflame = 0.10 x gridMET 10 m wind, as in training and ADR-031 (not the old 0.3 of synthetic_real_cases)",
+  "weather_rule": "60 hourly steps (48 h + 12 h tail) from the gridMET 12 h segments from the FEDS start overpass (synthetic_real_cases.weather_from_segments); local hour from the map centre",
+  "salt": "TASK052-train",
+  "variants": [
+    0,
+    1
+  ],
+  "variant_rule": "D5: two deterministic CA spread seeds per fire (budget_response.spread_variant, salt TASK052-train); fuel, terrain, start and weather identical",
+  "min_noop_growth_cells": 500,
+  "min_fires": 20,
+  "filter_rule": "D4: a variant is evaluated if its no-op run burns >= 500 new cells in 60 h (the training floor); a fire is evaluated if at least one variant is. Every fire below the floor is listed with its growth; nothing is removed after results. If fewer than 20 fires pass, the run stops before any policy is run and the next step is decided in an ADR addendum",
+  "urban_zone": {
+    "fuel_code": 91,
+    "min_zone_noop": 20,
+    "weight": 10,
+    "rule": "descriptive only: the zone is every burnable LANDFIRE fuel-91 (urban) cell outside the initial fire; a variant is in the urban subset if >= 20 zone cells burn in its no-op run"
+  },
+  "environment": {
+    "crew": "dozer",
+    "standoff": 7,
+    "trend_features": true
+  },
+  "platform": "wildfire_rl.dispatch_control.DispatchLineEnv dispatch-line-v3 (82 values), decisions at 0/12/24/36 h, Discrete(9), unchanged; no training on real fires",
+  "first_rule": "downwind",
+  "rules": [
+    "sector0",
+    "sector1",
+    "sector2",
+    "sector3",
+    "sector4",
+    "sector5",
+    "sector6",
+    "sector7",
+    "downwind"
+  ],
+  "policies": {
+    "A": {
+      "budgets": [
+        1,
+        2,
+        4
+      ],
+      "what": "hybrid A (ADR-079): downwind at 0 h, the v3 model from 12 h on; 10 v3 models"
+    },
+    "downwind": {
+      "budgets": [
+        1,
+        2,
+        4
+      ],
+      "what": "the rule"
+    },
+    "v3": {
+      "budgets": [
+        2
+      ],
+      "what": "the v3 model at every decision (descriptive)"
+    },
+    "sectors": {
+      "budgets": [
+        2
+      ],
+      "what": "the 8 fixed-sector rules (descriptive)"
+    },
+    "urban": {
+      "budgets": [
+        2
+      ],
+      "what": "on the urban subset: P (ADR-082, v3p with the fuel-91 zone), toward_zone and downwind in PriorityLineEnv with weight 10 (descriptive)"
+    }
+  },
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "v3_models": {
+    "0": {
+      "path": ".local/task-051/run-3/checkpoints/seed0-base.zip",
+      "sha256": "ee078908521c33255d371118ce8ec64f380c6823c66c508355907dbbfa0d6f3b"
+    },
+    "1": {
+      "path": ".local/task-051/run-3/checkpoints/seed1-base.zip",
+      "sha256": "d188f1618427496b10e6b74c330954c3fc177c9452239c37c3da483a6a1ef7fc"
+    },
+    "2": {
+      "path": ".local/task-051/run-3/checkpoints/seed2-base.zip",
+      "sha256": "796d7e5e1d7c59009fdcdf266e03ff1b05749d39536a8a8aa25c639b477d9e2e"
+    },
+    "3": {
+      "path": ".local/task-051/run-3/checkpoints/seed3-base.zip",
+      "sha256": "85888405fb10eb0b8909d230d965f7d0e2ef03a5e00261d46336c9e2c1829d56"
+    },
+    "4": {
+      "path": ".local/task-051/run-3/checkpoints/seed4-base.zip",
+      "sha256": "e1ce3b54cf9daac7cb1442397c30c3cc9b002786e9b1f50a1f8f6621a6b2cd6b"
+    },
+    "5": {
+      "path": ".local/task-051/run-3/checkpoints/seed5-base.zip",
+      "sha256": "062487816adcf2096bb2a8549db46c0c5873d04744cc04e75f4a9cd4c84660da"
+    },
+    "6": {
+      "path": ".local/task-051/run-3/checkpoints/seed6-base.zip",
+      "sha256": "86d8edfb5fdb9c5f442c05ea6b8bb46b6f3fe3918a1d9d05857465694997d4e6"
+    },
+    "7": {
+      "path": ".local/task-051/run-3/checkpoints/seed7-base.zip",
+      "sha256": "adb7883da4b901ae21e352c3e730dabd4b719c0d7a2f52e78ebe5a8db421e032"
+    },
+    "8": {
+      "path": ".local/task-051/run-3/checkpoints/seed8-base.zip",
+      "sha256": "c67308868d9f0740e0f89a265c3b0494eb03807e0011495002d8e316827bd298"
+    },
+    "9": {
+      "path": ".local/task-051/run-3/checkpoints/seed9-base.zip",
+      "sha256": "ebab30e046e19d0a87f0e5b84beb0df6b78738359727e76390b80c1989dbd03a"
+    }
+  },
+  "P_models": {
+    "0": {
+      "path": ".local/task-007/run-1/checkpoints/seed0-P.zip",
+      "sha256": "be2c300a9101a27629de1ced3aa2bc394812820f71eaeee1e53a6d4ec3edd6ee"
+    },
+    "1": {
+      "path": ".local/task-007/run-1/checkpoints/seed1-P.zip",
+      "sha256": "6e1f242037835e911440f8f8a2d93788352011f32d4163d9de65a193529298bc"
+    },
+    "2": {
+      "path": ".local/task-007/run-1/checkpoints/seed2-P.zip",
+      "sha256": "6b65eb009ebffd70450b91ec15a77e8ad290f1f78430c27f87b85a1eaf703243"
+    },
+    "3": {
+      "path": ".local/task-007/run-1/checkpoints/seed3-P.zip",
+      "sha256": "072ec7c5d34727457ce6f033ea7bac7aa45f4d44581469105d16fb96e1e38934"
+    },
+    "4": {
+      "path": ".local/task-007/run-1/checkpoints/seed4-P.zip",
+      "sha256": "5790d139e4ccb16febad65eb91da023093edb618929b1fec93eab05af58eb3dc"
+    },
+    "5": {
+      "path": ".local/task-007/run-1/checkpoints/seed5-P.zip",
+      "sha256": "d0cc5e0cb80df76558637e352cefefb68f1f97e57deea7e91eed4ca5dd2e3b04"
+    },
+    "6": {
+      "path": ".local/task-007/run-1/checkpoints/seed6-P.zip",
+      "sha256": "6adc75f0e6c71be8e954e9a5fe14451ae11c6b10e4bcd7babce9118943f4e2d8"
+    },
+    "7": {
+      "path": ".local/task-007/run-1/checkpoints/seed7-P.zip",
+      "sha256": "cf6a1480b241d9308d6cb54d6b20dc571f1e6cb5e91724f4a598404eecf3a4d9"
+    },
+    "8": {
+      "path": ".local/task-007/run-1/checkpoints/seed8-P.zip",
+      "sha256": "47fa1c99470dd784276ee186651dd7f47928216a9d9ed5b4b9c88e66780bec83"
+    },
+    "9": {
+      "path": ".local/task-007/run-1/checkpoints/seed9-P.zip",
+      "sha256": "906f60953e957d6048e09f71c034d4202f3599db310c526baadf2376f43f44ec"
+    }
+  },
+  "outcome": "charged saved fraction (info saved_fraction) with the same-seed no-op reference; unit is the real fire: mean over its evaluated variants, then over the 10 seeds",
+  "gate_D6": {
+    "technical": "all 98 TRAIN fires load and are listed; the B=1 identity check of A against downwind passes; A makes no invalid action; observations are finite (the environment asserts it)",
+    "performance": "mean over fires of (A - downwind) saved fraction at B=2 >= 0",
+    "safety": "at B=2: upper 95% bound of (A - downwind) close calls per episode <= 0.25 and lost units per seed not above downwind (the ADR-079 rule)",
+    "decision": "the gate passes only if all three hold; it opens the VALIDATION plan (ADR-084), it does not run VALIDATION",
+    "min_mean_difference": 0.0,
+    "budget": 2
+  },
+  "statistics": {
+    "test": "two-sided paired sign-flip on per-fire mean differences (descriptive, no Holm: TRAIN is a development set)",
+    "sign_flip_resamples": 10000,
+    "interval": "two-level bootstrap (training seed x fire) of the grand mean, 95%",
+    "bootstrap_resamples": 10000,
+    "seed": 0
+  },
+  "safety": {
+    "close_call_margin": 0.25
+  },
+  "always_reported": [
+    "A - downwind at B=1, 2, 4: mean, median, CI, sign-flip p, fires better/worse/equal, seed min/max",
+    "v3 - downwind and every rule at B=2",
+    "urban subset: zone loss and saved for P, toward_zone, downwind",
+    "fires below the floor with their growth; fires whose no-op run reaches the map edge; fire-out-early episodes"
+  ],
+  "compute_estimate": "prepare about 10-20 min in .venv (98 fires x 2 variants no-op runs); evaluation about 11,000-12,000 episodes at about 2-3 s on 3 workers: about 2-4 h in rl-venv, from the user's terminal",
+  "resources": {
+    "workers": 3,
+    "priority": "Windows BELOW_NORMAL",
+    "threads": 1,
+    "paid_compute": false
+  },
+  "closed": [
+    "VALIDATION (ADR-084 first)",
+    "TEST 2024 (ADR-085, last)",
+    "training on real fires",
+    "merge"
+  ],
+  "limitations": [
+    "real starts, fuel, terrain and weather, but spread is the CA simulator with the frozen ADR-031 calibration; not evidence about real suppression",
+    "TRAIN fires were used for the SimFire gate (ADR-031/032) and the calibration-gap diagnostic, so they are a development set",
+    "the v3 agents were trained on procedural landscapes; real fuel mixes, urban fuel and initial shapes are new to them"
+  ]
+}

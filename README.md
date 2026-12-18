@@ -8,6 +8,8 @@ Istražujemo može li prilagodba unaprijed treniranog RL agenta **različitim bu
 intervencija** smanjiti opožarenu površinu u odnosu na početni agent i heuristike,
 uz posebno ispitivanje zaštite prioritetnih područja.
 
+**Stanje (2026-12-17):** svih 6 faza ADR-078 je završeno. Na stvarnim FEDS požarima hibrid A (zaključan, bez treninga na stvarnim podacima) je „nije lošiji“ od `downwind` na TRAIN 2018–19, VALIDATION 2023 i TEST 2024 (ocijenjen jednom; +0,40 pp na B=2, najviše spašeno od svih politika; ADR-083–085). Odgovor na glavno pitanje (RQ-001): budžet djeluje i hibrid ga koristi bolje od pravila, ali poseban trening po budžetu ne pomaže (H1 nije potvrđena); RQ-002: H2 potvrđena. Sve je u [završnom izvještaju](docs/research/FINAL_REPORT.md); [završni poster](reports/figures/final-poster.html) i grafikoni su u `reports/figures/`. Merge PR #36 čeka Haruna.
+
 **Stanje (2026-12-13):** faze 1, 2a i 2b plana su završene (ADR-079/080, TASK-057). Na novom test
 skupu T2 (187 sintetičkih požara) hibrid u kojem prvu jedinicu šalje `downwind`, a dalje odlučuje
 v3 agent, je +0,89 pp (B=2) i +0,60 pp (B=4) iznad `downwind`. Dotrening B daje +0,64 / +0,19 pp.

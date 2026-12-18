@@ -292,6 +292,43 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - **Lekcija:** kad cilj eksplicitno nosi signal (težina u nagradi + informacija u opažanju), RL ga
   uči; i ovdje je jednostavno pravilo koje direktno cilja taj signal jače.
 
+## 17. TASK-052 — faza 4, stvarni FEDS TRAIN požari (ADR-083, 2026-12-15/16)
+
+- Plan (D1–D7) zamrznut prije mjerenja: cijeli raster 256×256, vjetar 0,10, 2 varijante, filter 500
+  ćelija, kapija D6. 26 testova prije koda.
+- Priprema: 98/98 požara učitano; filter prolazi 46 požara (81 varijanta); urbani podskup 3 požara.
+- Ocjena (52 min): kapija D6 prolazi. A − `downwind` na B=2 +0,07 pp [−0,48; +0,71]; B=1 identitet
+  tačan; 0 nedozvoljenih akcija, 0 izgubljenih jedinica; sigurnost jednaka. Spašeni udio je mali za
+  sve politike (~2 %), pa su razlike male.
+- Sljedeće: ADR-084 (plan za VALIDATION 2023), uz odluku korisnika.
+
+## 18. TASK-052 — faza 5, VALIDATION 2023 jednom (ADR-084, 2026-12-17)
+
+- Plan prije podataka: „nije lošiji" u granici 2 pp, pa „bolji" samo uz test; test od 5 požara.
+- LANDFIRE servis LF2022 je ukinut; korišteni su provjereni folderi ranije gradnje (gorivo i teren
+  20/20 po hashu, maske identične po sadržaju).
+- Filter prolazi 7 od 20 požara. Presuda `not_worse`: A − `downwind` B=2 −0,16 pp [−0,67; +0,14];
+  sigurnost jednaka; spašeni udio vrlo mali (~0,3–0,5 %).
+
+## 19. TASK-052 — faza 6, TEST 2024 jednom (ADR-085, 2026-12-17)
+
+- Plan i config zamrznuti prije ijednog podatka iz 2024 (sha256 `843e73ec…`): odluka kao ADR-084,
+  kohorta po istim pravilima bez gornje granice, kapija ponovljivosti na 2023.
+- Gorivo LF2023 (karta prije požara); LF2024 bi vjerovatno sadržao same požare iz 2024 → curenje
+  informacije. LF2022 više ne postoji. Izdanje goriva se zato razlikuje od TRAIN i VALIDATION.
+- Brava `wildfire_rl.test_gate`: TEST se otvara samo uz zakucani sha256 plana, u svakom koraku lanca.
+- FPA-FOD servis vraća HTTP 500 povremeno, i uvijek na `resultOffset` + `orderByFields`; graditelj
+  zato čita jednu stranu, provjerava broj zapisa (`returnCountOnly`) i ponavlja isti upit do 6 puta.
+- Kapija ponovljivosti 2023 prošla (56 redova, 20 epizoda tačno). Kohorta 2024: 109 → 40 požara; 39
+  staje u mapu; 19 prolazi filter.
+- Rezultat: `not_worse`; A − `downwind` B=2 +0,40 pp [−0,11; +0,98], 10 boljih / 4 gora / 5 istih;
+  A 2,03 % spašenog naspram najboljeg pravila 1,74 %. „Bolji" se ne tvrdi (p 0,14).
+- Lekcija: `.venv` nema `requests` (LANDFIRE preuzimanje ide iz `data-venv`); brava mora proći kroz
+  svaki ponovljeni split-check (`build_real_episode`), inače ispravno odbije i TEST pod planom.
+- **Završno:** [završni izvještaj](FINAL_REPORT.md) za cijeli projekat i A0
+  [poster](../../reports/figures/final-poster.html) s mapom koraka (fig0) i rezultatima stvarnih požara.
+- **Lekcija za prikaz:** prvi nacrt postera je kao pitanje naveo „mogu li buldožeri bolje od pravila“; glavno pitanje projekta od 2026-10-28 (README, PROTOCOL) je prilagodba **budžetima intervencija** (RQ-001) i prioritetna područja (RQ-002). Ispravljeno, a interni nazivi (v3, hibrid A, T2, `downwind`) su na posterima zamijenjeni jednostavnim.
+
 ## Bugovi, prekidi i infrastruktura
 
 | Događaj | Uzrok | Posljedica i rješenje |

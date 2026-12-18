@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-15
+title: Trenutno stanje — 2026-12-17
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,79 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-15
+# Trenutno stanje — 2026-12-17
+
+## 2026-12-17 (završno) — završni izvještaj i poster
+
+- [Završni izvještaj](research/FINAL_REPORT.md): cijeli projekat, sintetički dio + stvarni TRAIN / VALIDATION / TEST 2024,
+  korak po korak s idejama, poređenje sa SimFire studijom, ograde.
+- [Završni poster](../reports/figures/final-poster.html) (A0, i [PDF](../reports/figures/final-poster.pdf)) i 5 novih
+  grafikona `reports/figures/task052-fig0,7–10` (`scripts/plot_task052_real_fires.py`).
+- Izvještaj i posteri su postavljeni oko **glavnog pitanja iz početnog protokola** (RQ-001: prilagodba budžetima intervencija; RQ-002: prioritetna područja), ne oko „buldožera“. Grafikoni i posteri koriste jednostavne nazive; veza s internim je u tabeli „Pojmovi i nazivi“ u izvještaju.
+
+## 2026-12-17 (kraj) — faza 6 završena (ADR-085): TEST 2024 presuda `not_worse`, A ispred svih politika
+
+- Jedna ocjena na 39 TEST požara iz 2024 (od 40 u kohorti; Monkey Creek ne staje u mapu); filter prolazi 19.
+- Hibrid A − `downwind` na B=2: **+0,40 pp** [−0,11; +0,98] → **nije lošiji**; 10 boljih, 4 gora, 5 istih.
+  „Bolji" se formalno ne tvrdi (p 0,14). Spašeni udio: A 2,03 %, najbolje pravilo 1,74 %, `downwind` 1,63 %.
+- Tehnički ispravno i sigurno. Gorivo LF2023 (pre-event; LF2024 bi curio). Plan ADR-078 je izvršen do kraja.
+
+## 2026-12-17 (večer, kasnije) — kapija ponovljivosti prošla; kohorta TEST 2024 ima 40 požara
+
+- Isti kod na 2023 daje tačno 56 redova okvira i 20 VALIDATION epizoda (dopuna ADR-085).
+- 2024: 109 zapisa u FPA-FOD filteru, 40 s jedinstvenim FEDS spojem i pet stanja, 0 duplikata →
+  **40 TEST požara**, manifest sha256 `1aa371fb…`. Sljedeće: mapa, LANDFIRE LF2023, gridMET 2024.
+
+## 2026-12-17 (večer) — faza 6: ADR-085 prihvaćen (TEST 2024 jednom), brava i graditelj kohorte gotovi
+
+- Plan zamrznut **prije** ijednog podatka iz 2024: `configs/frozen/task-052-real-test-v1.json`
+  (sha256 `843e73ec…`). Odluka ista kao ADR-084 (neinferiornost 2 pp na B=2, pa „bolji" fiksnim
+  redoslijedom, test tek od 5 požara). Kohorta 2024 po istim pravilima, bez gornje granice.
+- **Gorivo LF2023**: karta prije požara iz 2024; LF2024 se ne koristi jer bi vjerovatno već sadržao
+  same požare iz 2024 (curenje informacije). Ovo se navodi u svakom izvještaju o TEST-u.
+- Kod: `wildfire_rl.test_gate` otvara `test` samo uz taj config (sha256 zakucan); svaki korak lanca
+  bez njega odbija TEST. `scripts/build_test2024_cohort.py`: kapija ponovljivosti na 2023 (mora dati
+  tačno 20 VALIDATION epizoda), pa kohorta 2024. 26 + 12 novih testova napisano prije koda.
+
+## 2026-12-17 (kasnije) — faza 5 završena (ADR-084): VALIDATION presuda `not_worse`
+
+- Jedna ocjena na 20 VALIDATION požara (2023); filter prolazi 7 (13 varijanti); ulazi provjereni 20/20.
+- Hibrid A − `downwind` na B=2: **−0,16 pp** [−0,67; +0,14], iznad granice −2 pp → **nije lošiji**;
+  „bolji" se ne tvrdi. B=1 identitet tačan, 0 nedozvoljenih akcija, sigurnost jednaka.
+- Spašeni udio je vrlo mali za sve politike (~0,3–0,5 %). Sljedeće: ADR-085 (TEST 2024), uz odluku.
+
+## 2026-12-17 — faza 5: ADR-084 prihvaćen (VALIDATION jednom), kod i testovi spremni
+
+- Korisnik je izabrao: „nije lošiji od `downwind`" u granici 2 pp (B=2), a „bolji" samo ako to
+  opravda drugi test (fiksni redoslijed); test tek od 5 požara, inače samo opis.
+- Config `configs/frozen/task-052-real-validation-v1.json` (sha256 `9698725d…`) zamrznut prije
+  preuzimanja VALIDATION ulaza; runner čita split iz configa; 39 testova prolazi.
+- Sljedeće: korisnik preuzima ulaze ([komande](NEXT_SESSION.md)), pa `prepare` i jedna ocjena.
+
+## 2026-12-16 — faza 4 završena (ADR-083): kapija za VALIDATION prolazi
+
+- Stvarni FEDS TRAIN: 98/98 požara učitano; filter ≥ 500 ćelija prolazi 46 požara (81 varijanta).
+- Hibrid A − `downwind` na B=2: **+0,07 pp** [−0,48; +0,71] (16 bolje, 10 gore, 20 isto); B=1 identitet
+  tačan na svih 81 varijanti; 0 nedozvoljenih akcija; 0 izgubljenih jedinica; sigurnost jednaka.
+- Kapija D6 (tehnički + A ≥ `downwind` + sigurnost) **prolazi**. Spašeni udio je mali za sve politike
+  (~2 % na B=2), pa su razlike male; ovo je razvojni rezultat, ne potvrda.
+- Sljedeće: ADR-084 (plan za VALIDATION 2023, jednom), uz odluku korisnika.
+
+## 2026-12-15 (večer) — faza 4: ADR-083 prihvaćen, kod i testovi spremni (ništa nije pokrenuto)
+
+- Korisnik je prihvatio D1–D7; ADR-083 je prihvaćen, config `configs/frozen/task-052-real-train-v1.json`
+  (sha256 `527968ab…`) zamrznut prije ijedne politike na stvarnom požaru.
+- Kod: `real_cases.py` (cijeli raster 256×256, vjetar 0,10, 2 varijante, filter 500, urbana zona 91),
+  `scripts/run_task052_real_train.py` (`prepare`, `run`, kapija D6); 26 novih testova prolazi.
+- Provjera učitavanja (bez simulacije): 98/98 TRAIN požara na 256×256, 60 h, 0 ćelija izvan mape.
+- Sljedeće: korisnik pokreće `prepare` i `run` ([komande](NEXT_SESSION.md)).
+
+## 2026-12-15 (kasnije) — PR #35 spojen; završna faza pripremljena (ništa nije pokrenuto)
+
+- PR #35 (TASK-007, H2 potvrđena) je spojen u `main`; izvještaj i poster vode s postignutim.
+- Grana `f/task-052-real-fires`: [program završne faze](research/FINAL_PHASE_PLAN.md) i ADR-083
+  (prijedlog) za fazu 4. Provjera učitavanja: 98/98 stvarnih TRAIN požara se učitava (rasteri 256×256 kao trening,
+  60 h), urbano gorivo u 60/98. Čeka odluke D1–D7, pa testovi i kod.
 
 ## 2026-12-15 — TASK-007 završen (ADR-082): H2 podržana u simulatoru
 

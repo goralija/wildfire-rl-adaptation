@@ -1,0 +1,246 @@
+{
+  "adr": "ADR-085",
+  "analysis": {
+    "A_minus_downwind": {
+      "B1": {
+        "A_mean": 0.013694903506832189,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "downwind_mean": 0.013694903506832189,
+        "fires": 19,
+        "mean": 0.0,
+        "mean_without_largest": 0.0,
+        "median": 0.0,
+        "negative": 0,
+        "p": 1.0,
+        "positive": 0,
+        "seed_max": 0.0,
+        "seed_min": 0.0,
+        "sign_test_p": 1.0,
+        "win_share": 0.0,
+        "zero": 19
+      },
+      "B2": {
+        "A_mean": 0.020336471946967454,
+        "ci95": [
+          -0.0011209313418122256,
+          0.009820482712831282
+        ],
+        "downwind_mean": 0.01630797890830162,
+        "fires": 19,
+        "mean": 0.004028493038665832,
+        "mean_without_largest": 0.002739951440206292,
+        "median": 6.349206349206349e-05,
+        "negative": 4,
+        "p": 0.13738626137386262,
+        "positive": 10,
+        "seed_max": 0.00769344825947441,
+        "seed_min": -0.0019268629237149699,
+        "sign_test_p": 0.1795654296875,
+        "win_share": 0.5263157894736842,
+        "zero": 5
+      },
+      "B4": {
+        "A_mean": 0.021938019531292773,
+        "ci95": [
+          -0.000538456353952086,
+          0.011024129023816446
+        ],
+        "downwind_mean": 0.017245715749062095,
+        "fires": 19,
+        "mean": 0.004692303782230672,
+        "mean_without_largest": 0.0032098695266717225,
+        "median": 0.0003705613500527368,
+        "negative": 4,
+        "p": 0.11488851114888511,
+        "positive": 12,
+        "seed_max": 0.008514520595322634,
+        "seed_min": -0.0016994809514238691,
+        "sign_test_p": 0.076812744140625,
+        "win_share": 0.631578947368421,
+        "zero": 3
+      }
+    },
+    "behaviour": {
+      "A_B1": {
+        "fire_out_early": 0,
+        "mean_lines": 1.0,
+        "second_action_as_downwind_share": 1.0
+      },
+      "A_B2": {
+        "fire_out_early": 0,
+        "mean_lines": 2.0,
+        "second_action_as_downwind_share": 0.17058823529411765
+      },
+      "A_B4": {
+        "fire_out_early": 0,
+        "mean_lines": 3.9970588235294118,
+        "second_action_as_downwind_share": 0.1588235294117647
+      }
+    },
+    "best_rule_B2": "sector2",
+    "budget_one_check": {
+      "identical_cases_required": 34,
+      "mismatches": [],
+      "n_mismatches": 0,
+      "ok": true,
+      "rule_no_dispatch_at_0h": 0
+    },
+    "decision": {
+      "accepted_fires": 19,
+      "better": false,
+      "budget": 2,
+      "ci95": [
+        -0.0011209313418122256,
+        0.009820482712831282
+      ],
+      "fires_loaded": 39,
+      "fires_total": 39,
+      "invalid_actions_A": 0,
+      "margin": 0.02,
+      "mean": 0.004028493038665832,
+      "non_inferior": true,
+      "p": 0.13738626137386262,
+      "safety": true,
+      "technical": true,
+      "test_allowed": true,
+      "verdict": "not_worse"
+    },
+    "descriptive": {
+      "A_minus_v3_B2": {
+        "ci95": [
+          -0.008581938411659716,
+          0.019495326924961934
+        ],
+        "fires": 19,
+        "mean": 0.003793684706877047,
+        "mean_without_largest": -0.0021716596910162493,
+        "median": 0.0,
+        "negative": 9,
+        "p": 0.6798320167983202,
+        "positive": 7,
+        "seed_max": 0.007417219887703768,
+        "seed_min": -0.000988728626561841,
+        "sign_test_p": 0.803619384765625,
+        "win_share": 0.3684210526315789,
+        "zero": 3
+      },
+      "v3_minus_downwind_B2": {
+        "ci95": [
+          -0.015366817467524368,
+          0.013663457225144011
+        ],
+        "fires": 19,
+        "mean": 0.00023480833178878458,
+        "mean_without_largest": 0.006010311418367295,
+        "median": 0.0007027027027027027,
+        "negative": 8,
+        "p": 0.9739026097390261,
+        "positive": 10,
+        "seed_max": 0.0029893595024457218,
+        "seed_min": -0.003231594248958907,
+        "sign_test_p": 0.8145294189453125,
+        "win_share": 0.5263157894736842,
+        "zero": 1
+      }
+    },
+    "means": {
+      "A_B1": 0.013694903506832189,
+      "A_B2": 0.020336471946967454,
+      "A_B4": 0.021938019531292773,
+      "downwind_B1": 0.013694903506832189,
+      "downwind_B2": 0.01630797890830162,
+      "downwind_B4": 0.017245715749062095,
+      "sector0_B2": 0.013204258931875042,
+      "sector1_B2": 0.006711331994070572,
+      "sector2_B2": 0.017392742019133055,
+      "sector3_B2": 0.0021515462241602115,
+      "sector4_B2": 0.008611822617299689,
+      "sector5_B2": 0.0010023287289290135,
+      "sector6_B2": 0.017350057889242928,
+      "sector7_B2": 0.007711117677088533,
+      "v3_B2": 0.016542787240090406
+    },
+    "safety": {
+      "B2": {
+        "close_call_diff_ci95": [
+          -0.07105263157894737,
+          0.034210526315789476
+        ],
+        "close_call_diff_mean": -0.010526315789473684,
+        "non_inferior": true,
+        "units_lost_A_per_seed": 0.0,
+        "units_lost_downwind": 0
+      },
+      "B4": {
+        "close_call_diff_ci95": [
+          -0.10789473684210527,
+          0.042105263157894736
+        ],
+        "close_call_diff_mean": -0.02631578947368421,
+        "non_inferior": true,
+        "units_lost_A_per_seed": 0.0,
+        "units_lost_downwind": 0
+      }
+    },
+    "urban": {
+      "fires": 1,
+      "priority_loss": {
+        "P": 0.9816176470588234,
+        "downwind": 1.0,
+        "toward_zone": 0.9852941176470589
+      },
+      "saved": {
+        "P": 0.07946697981149095,
+        "downwind": 0.015180265654648957,
+        "toward_zone": 0.10398196825001814
+      },
+      "variants": 2
+    }
+  },
+  "code_commit": "b2ea12c0009a9b33dd045c5c6352ab3e2e138985",
+  "config": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.worktrees/task-051-budget-learning/configs/frozen/task-052-real-test-v1.json",
+  "config_sha256": "843e73ecbbf2e11b6ed0142859274340038fc76bd0157f764836664bc9bdcd64",
+  "cpu_seconds_all_jobs": 3866.7,
+  "data": "39 real FEDS TEST fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); spread by the project CA; TEST 2024 scored once under ADR-085; fuel LANDFIRE LF2023, the pre-event map (LF2024 would likely contain the 2024 fires: information leakage)",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "workers": 3
+  },
+  "prepared": {
+    "accepted_fires": 19,
+    "cases": 34,
+    "fires_below_floor": [
+      "fpa-fod-401401509-little-yamsay",
+      "fpa-fod-401408778-little-valley",
+      "fpa-fod-401410982-deer-springs",
+      "fpa-fod-401412431-cougar-creek",
+      "fpa-fod-401413880-coyote",
+      "fpa-fod-401415169-alexander-mountain",
+      "fpa-fod-401415287-broom-canyon",
+      "fpa-fod-401416060-skeleton",
+      "fpa-fod-401416373-0604-elk-lane",
+      "fpa-fod-401416435-town-gulch",
+      "fpa-fod-401416625-paddock",
+      "fpa-fod-401421392-wood",
+      "fpa-fod-401421528-sage-hen",
+      "fpa-fod-401422100-firestone",
+      "fpa-fod-401422109-buck-creek",
+      "fpa-fod-401422420-logan",
+      "fpa-fod-401422688-point",
+      "fpa-fod-401424721-yellow-lake",
+      "fpa-fod-401425258-valley",
+      "fpa-fod-401431777-horton"
+    ],
+    "fires_loaded": 39,
+    "fires_total": 39,
+    "set_fingerprint": "b081de7f3ae202aad0b2cfffc9f2381115365855a3bcfde4f1151438b8dc65c4",
+    "urban_variants": 2
+  },
+  "schema_version": "task-052-real-train/1.0",
+  "task": "TASK-052",
+  "wall_seconds_this_invocation": 1294.6
+}

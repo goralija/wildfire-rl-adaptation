@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch checksum-pinned FEDS-CONUS layers for the train/validation years only."""
+"""Fetch checksum-pinned FEDS-CONUS layers for the train/validation years.
+
+The TEST year 2024 is fetched only with ``--test-plan`` naming the frozen ADR-085 plan.
+"""
 
 from __future__ import annotations
 
@@ -19,11 +22,29 @@ ALLOWED_YEARS = tuple(sorted(set().union(*(checksums for checksums in FEDS_FILE_
 DEFAULT_CACHE = Path(__file__).resolve().parents[1] / ".local/feds-conus"
 
 
-def fetch_archive(year: int, layer: str, output_dir: Path) -> Path:
+def _test_pins(test_plan):
+    try:
+        from wildfire_rl.test_gate import feds_md5_pins
+    except ModuleNotFoundError:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+        from wildfire_rl.test_gate import feds_md5_pins
+    return feds_md5_pins(test_plan)
+
+
+def allowed_years(test_plan=None) -> tuple[int, ...]:
+    """The train/validation years; 2024 only under the frozen ADR-085 plan."""
+    if test_plan is None:
+        return ALLOWED_YEARS
+    pins = _test_pins(test_plan)
+    return tuple(sorted(set().union(*(checksums for checksums in pins.values()))))
+
+
+def fetch_archive(year: int, layer: str, output_dir: Path, *, md5_pins=None) -> Path:
     """Download one allowed archive and atomically install it after MD5 verification."""
-    if layer not in FEDS_FILE_MD5:
+    pins = FEDS_FILE_MD5 if md5_pins is None else md5_pins
+    if layer not in pins:
         raise ValueError(f"Unsupported FEDS layer: {layer}")
-    expected_md5 = FEDS_FILE_MD5[layer].get(year)
+    expected_md5 = pins[layer].get(year)
     if expected_md5 is None:
         raise ValueError(
             f"Year {year} is not in the approved train/validation archive set "
@@ -70,13 +91,22 @@ def fetch_archive(year: int, layer: str, output_dir: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--year", type=int, choices=ALLOWED_YEARS, nargs="+", required=True)
+    parser.add_argument("--year", type=int, nargs="+", required=True)
     parser.add_argument("--layer", choices=tuple(FEDS_FILE_MD5), default="perimeter")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_CACHE)
+    parser.add_argument("--test-plan", type=Path, default=None,
+                        help="the frozen ADR-085 plan; needed only for the TEST year 2024")
     args = parser.parse_args(argv)
     try:
+        pins = None if args.test_plan is None else _test_pins(args.test_plan)
+        years = allowed_years(args.test_plan)
         for year in args.year:
-            fetch_archive(year, args.layer, args.out_dir)
+            if year not in years:
+                raise ValueError(
+                    f"Year {year} is not in the approved archive set ({', '.join(map(str, years))}); "
+                    "test-year data are not fetched without the ADR-085 plan."
+                )
+            fetch_archive(year, args.layer, args.out_dir, md5_pins=pins)
     except Exception as exc:
         print(f"FEDS fetch failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1

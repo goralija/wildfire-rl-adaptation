@@ -13,6 +13,11 @@ sources:
 ---
 # Projektni kontekst
 
+## Najnovije — 2026-12-17, ADR-083–085: stvarni požari i završni izvještaj
+
+- svih 6 faza ADR-078 je završeno. Na stvarnim FEDS požarima hibrid A (zaključan, bez treninga na stvarnim podacima) je „nije lošiji“ od `downwind` na TRAIN 2018–19, VALIDATION 2023 i TEST 2024 (ocijenjen jednom; +0,40 pp na B=2, najviše spašeno od svih politika; ADR-083–085). Odgovor na glavno pitanje (RQ-001): budžet djeluje i hibrid ga koristi bolje od pravila, ali poseban trening po budžetu ne pomaže (H1 nije potvrđena); RQ-002: H2 potvrđena.
+- Završni izvještaj: [FINAL_REPORT](../docs/research/FINAL_REPORT.md); posteri koriste jednostavne nazive („RL agent“, „hibrid“, „pravilo niz vjetar“), a tabela pojmova u izvještaju ih veže za interne (v3, hibrid A, `downwind`).
+
 ## Najnovije — 2026-12-13, ADR-079/080: hibrid A i dotrening B na T2 (TASK-057)
 
 - **Plan prije podataka (ADR-079):** test skup T2 od 187 požara (seedovi 76000–76325, 328
@@ -210,6 +215,8 @@ common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
   *2026-12-15:* TASK-007 je urađen (ADR-081/082): H2 je podržana u simulatoru (gubitak sintetičke
   zone ~4 pp manji, bez mjerljive cijene), a pravilo `toward_zone` čuva zonu još više
   ([preostali posao](../docs/research/PROJECT_REMAINING_WORK.md)).
+  *2026-12-15:* završna faza pripremljena (docs/research/FINAL_PHASE_PLAN.md, ADR-083 prijedlog);
+  ništa nije pokrenuto, odluke D1–D7 prije koda.
 
 ## Šta prvo raditi
 

@@ -1,0 +1,269 @@
+{
+  "adr": "ADR-083",
+  "analysis": {
+    "A_minus_downwind": {
+      "B1": {
+        "A_mean": 0.014476799617467041,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "downwind_mean": 0.01447679961746704,
+        "fires": 46,
+        "mean": 0.0,
+        "mean_without_largest": 0.0,
+        "median": 0.0,
+        "negative": 0,
+        "p": 1.0,
+        "positive": 0,
+        "seed_max": 0.0,
+        "seed_min": 0.0,
+        "sign_test_p": 1.0,
+        "win_share": 0.0,
+        "zero": 46
+      },
+      "B2": {
+        "A_mean": 0.020531451745472634,
+        "ci95": [
+          -0.004849163059326493,
+          0.007144696787482246
+        ],
+        "downwind_mean": 0.019879311472874955,
+        "fires": 46,
+        "mean": 0.0006521402725976825,
+        "mean_without_largest": -0.001132901520878391,
+        "median": 0.0,
+        "negative": 10,
+        "p": 0.8314168583141686,
+        "positive": 16,
+        "seed_max": 0.005687145358056713,
+        "seed_min": -0.004246281705035212,
+        "sign_test_p": 0.32693958282470703,
+        "win_share": 0.34782608695652173,
+        "zero": 20
+      },
+      "B4": {
+        "A_mean": 0.021989375843441388,
+        "ci95": [
+          -0.004860007684216615,
+          0.008663865068808348
+        ],
+        "downwind_mean": 0.02071838487532469,
+        "fires": 46,
+        "mean": 0.0012709909681166962,
+        "mean_without_largest": -0.0007800188674014565,
+        "median": 4.9800796812749006e-05,
+        "negative": 10,
+        "p": 0.6946305369463054,
+        "positive": 23,
+        "seed_max": 0.006235923633115531,
+        "seed_min": -0.004285094742751156,
+        "sign_test_p": 0.03508203336969018,
+        "win_share": 0.5,
+        "zero": 13
+      }
+    },
+    "behaviour": {
+      "A_B1": {
+        "fire_out_early": 20,
+        "mean_lines": 1.0,
+        "second_action_as_downwind_share": 1.0
+      },
+      "A_B2": {
+        "fire_out_early": 23,
+        "mean_lines": 2.0,
+        "second_action_as_downwind_share": 0.2111111111111111
+      },
+      "A_B4": {
+        "fire_out_early": 23,
+        "mean_lines": 3.9839506172839507,
+        "second_action_as_downwind_share": 0.20493827160493827
+      }
+    },
+    "best_rule_B2": "sector0",
+    "budget_one_check": {
+      "identical_cases_required": 81,
+      "mismatches": [],
+      "n_mismatches": 0,
+      "ok": true,
+      "rule_no_dispatch_at_0h": 0
+    },
+    "descriptive": {
+      "A_minus_v3_B2": {
+        "ci95": [
+          -0.006907628866970963,
+          0.007261650973400032
+        ],
+        "fires": 46,
+        "mean": 0.00019352007063198112,
+        "mean_without_largest": 0.0024035416109744463,
+        "median": 0.0,
+        "negative": 18,
+        "p": 0.9588041195880412,
+        "positive": 20,
+        "seed_max": 0.00882297475907273,
+        "seed_min": -0.00371913314477447,
+        "sign_test_p": 0.8714146793645341,
+        "win_share": 0.43478260869565216,
+        "zero": 8
+      },
+      "v3_minus_downwind_B2": {
+        "ci95": [
+          -0.007699439125608202,
+          0.0089585716043256
+        ],
+        "fires": 46,
+        "mean": 0.00045862020196570054,
+        "mean_without_largest": -0.0017369093323190378,
+        "median": 0.0,
+        "negative": 20,
+        "p": 0.9151084891510849,
+        "positive": 19,
+        "seed_max": 0.004802301326694896,
+        "seed_min": -0.0031358294010160183,
+        "sign_test_p": 1.0,
+        "win_share": 0.41304347826086957,
+        "zero": 7
+      }
+    },
+    "gate_D6": {
+      "accepted_fires": 46,
+      "budget": 2,
+      "fires_loaded": 98,
+      "fires_total": 98,
+      "invalid_actions_A": 0,
+      "passes": true,
+      "performance": true,
+      "safety": true,
+      "technical": true
+    },
+    "means": {
+      "A_B1": 0.014476799617467041,
+      "A_B2": 0.020531451745472634,
+      "A_B4": 0.021989375843441388,
+      "downwind_B1": 0.01447679961746704,
+      "downwind_B2": 0.019879311472874955,
+      "downwind_B4": 0.02071838487532469,
+      "sector0_B2": 0.024806258777966356,
+      "sector1_B2": 0.008851256504412404,
+      "sector2_B2": 0.01130091223895078,
+      "sector3_B2": 0.007654090346720959,
+      "sector4_B2": 0.012693074758429394,
+      "sector5_B2": 0.014829854452533086,
+      "sector6_B2": 0.017243991681337813,
+      "sector7_B2": 0.009984580017475255,
+      "v3_B2": 0.020337931674840652
+    },
+    "safety": {
+      "B2": {
+        "close_call_diff_ci95": [
+          -0.02826086956521739,
+          0.02608695652173913
+        ],
+        "close_call_diff_mean": 0.0,
+        "non_inferior": true,
+        "units_lost_A_per_seed": 0.0,
+        "units_lost_downwind": 0
+      },
+      "B4": {
+        "close_call_diff_ci95": [
+          -0.05543478260869565,
+          0.03152173913043478
+        ],
+        "close_call_diff_mean": -0.009782608695652175,
+        "non_inferior": true,
+        "units_lost_A_per_seed": 0.0,
+        "units_lost_downwind": 0
+      }
+    },
+    "urban": {
+      "fires": 3,
+      "priority_loss": {
+        "P": 0.9825711951447247,
+        "downwind": 0.9976190476190476,
+        "toward_zone": 1.0
+      },
+      "saved": {
+        "P": 0.002859209204423148,
+        "downwind": 0.006624418154581997,
+        "toward_zone": 0.0009591720295252525
+      },
+      "variants": 6
+    }
+  },
+  "code_commit": "35b27a88b516c53661bdb305e63d6d22127a0a7b",
+  "config": "configs/frozen/task-052-real-train-v1.json",
+  "config_sha256": "527968abf8e4d242b48588d49fed96dcaee246d8b630bb8ef6162b2e1928cc89",
+  "cpu_seconds_all_jobs": 9384.5,
+  "data": "98 real FEDS TRAIN fires (FEDS start, LANDFIRE fuel and terrain, gridMET weather); spread by the project CA; no VALIDATION or TEST data",
+  "environment": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "workers": 3
+  },
+  "prepared": {
+    "accepted_fires": 46,
+    "cases": 81,
+    "fires_below_floor": [
+      "fpa-fod-400300427-plateau",
+      "fpa-fod-400300631-ranch",
+      "fpa-fod-400300764-buzzard",
+      "fpa-fod-400300963-coal-hollow",
+      "fpa-fod-400301084-prospect",
+      "fpa-fod-400301086-kiwah",
+      "fpa-fod-400301104-stewart-creek",
+      "fpa-fod-400301199-murdock",
+      "fpa-fod-400302402-silver-creek",
+      "fpa-fod-400302446-416",
+      "fpa-fod-400302636-bears",
+      "fpa-fod-400302686-boot",
+      "fpa-fod-400303584-goldstone",
+      "fpa-fod-400303631-bacon-rind",
+      "fpa-fod-400303711-gold-hill",
+      "fpa-fod-400303744-rattlesnake-creek",
+      "fpa-fod-400303807-ryan",
+      "fpa-fod-400303966-cabin-lake",
+      "fpa-fod-400304799-rabbit-foot",
+      "fpa-fod-400306102-rattlesnake",
+      "fpa-fod-400306199-obi",
+      "fpa-fod-400307379-weston-pass",
+      "fpa-fod-400307462-indian-valley",
+      "fpa-fod-400307488-red-canyon",
+      "fpa-fod-400307776-bull-draw",
+      "fpa-fod-400308544-winter-camp",
+      "fpa-fod-400309598-buffalo-pasture",
+      "fpa-fod-400309614-howe-ridge",
+      "fpa-fod-400310578-ok-bar",
+      "fpa-fod-400310583-organ",
+      "fpa-fod-400310945-goose-creek",
+      "fpa-fod-400311017-goshute-cave",
+      "fpa-fod-400312231-jack-knife",
+      "fpa-fod-400313254-lakeside",
+      "fpa-fod-400313293-dollar-ridge",
+      "fpa-fod-400313301-bear-trap",
+      "fpa-fod-400313842-north-eden",
+      "fpa-fod-400370314-mile-post-twenty-two",
+      "fpa-fod-400389704-hwy-94",
+      "fpa-fod-400501480-decker",
+      "fpa-fod-400502172-roberts",
+      "fpa-fod-400503581-coldwater",
+      "fpa-fod-400504417-shady",
+      "fpa-fod-400505027-pine-lodge",
+      "fpa-fod-400505059-river",
+      "fpa-fod-400505118-cove-creek",
+      "fpa-fod-400508306-lookout-point",
+      "fpa-fod-400508892-north-hills",
+      "fpa-fod-400509040-moss-ranch",
+      "fpa-fod-400509143-ridgetop",
+      "fpa-fod-400513361-243-command",
+      "fpa-fod-400513488-sage"
+    ],
+    "fires_loaded": 98,
+    "fires_total": 98,
+    "set_fingerprint": "ae6950e8cb1ff8886f1815f026c8133e60bd2d990517fd527c6ca9d420eaefcd",
+    "urban_variants": 6
+  },
+  "schema_version": "task-052-real-train/1.0",
+  "task": "TASK-052",
+  "wall_seconds_this_invocation": 3140.3
+}

@@ -168,11 +168,22 @@ def legend(svg, x, y, items):
         x += 44 + 7.5 * len(label)
 
 
+# Plain-language display names (the data file keeps the internal step and test names).
+STEP_LABEL = {"v1\nručne ekipe": "ručne\nekipe", "podešavanje\nK1–K3": "podešene\npostavke",
+              "v2\nbuldožeri": "buldožeri", "v3\nduže učenje": "buldožeri,\nduže učenje",
+              "v3 sam\ntest 1": "samo RL\n(56 novih)", "hibrid A\nT2": "hibrid\n(187 novih)",
+              "dotrening B\nT2": "hibrid + trening\n(187 novih)"}
+FT_LABEL = {"ft1 − osnova, B=1": "B=1: naspram početnog agenta",
+            "ft4 − osnova, B=4": "B=4: naspram početnog agenta",
+            "ft1 − kontrola, B=1": "B=1: naspram istog treninga na B=2",
+            "ft4 − kontrola, B=4": "B=4: naspram istog treninga na B=2"}
+
+
 def fig_journey(d, path):
-    svg = Svg(900, 520, "Put od v1 do hibrida: razlika prema downwind na B=2")
-    svg.text(24, 30, "Put od v1 do hibrida: agent − downwind na B=2 (pp)", 18, INK, weight="bold")
-    svg.text(24, 52, "Tačke: 3 ili 10 nezavisno treniranih agenata; crtica: prosjek. "
-                     "Lijevo trening požari (in-sample), desno novi požari (test).", 13, INK2)
+    svg = Svg(900, 520, "Put projekta: razlika prema pravilu niz vjetar na B=2")
+    svg.text(24, 30, "Od prvog pokušaja do hibrida: razlika prema pravilu „niz vjetar“ (B=2, pp)", 18, INK, weight="bold")
+    svg.text(24, 52, "Tačka = jedan nezavisno treniran agent; crtica = prosjek. Lijevo: požari na kojima je agent "
+                     "učio; desno: novi požari.", 13, INK2)
     x0, x1, top, bot = 80, 880, 90, 430
     lo, hi = -5.0, 2.5
     ymap = lambda v: top + (hi - v) / (hi - lo) * (bot - top)  # noqa: E731
@@ -183,11 +194,11 @@ def fig_journey(d, path):
     ntrain = sum(1 for s in steps if s["set"] == "train")
     svg.rect(x0 + ntrain * col, top - 10, (n - ntrain) * col, bot - top + 10, "#f4f4f4")
     yaxis(svg, x0, x1, ymap, lo, hi, 1.0, "%+.0f")
-    svg.text(x0 + ntrain * col / 2, top - 16, "trening požari (provjere učenja)", 12, INK2, "middle")
-    svg.text(x0 + ntrain * col + (n - ntrain) * col / 2, top - 16, "novi požari (test)", 12, INK2, "middle")
+    svg.text(x0 + ntrain * col / 2, top - 16, "požari na kojima je učio", 12, INK2, "middle")
+    svg.text(x0 + ntrain * col + (n - ntrain) * col / 2, top - 16, "novi požari (pravi test)", 12, INK2, "middle")
     svg.line(x0 + ntrain * col, ymap(1.0), x1, ymap(1.0), INK2, 1, "5 4")
     svg.text(x0 + ntrain * col - 6, ymap(1.0) + 4, "prag 1 pp", 12, INK2, "end")
-    svg.text(x0 + 4, ymap(0) - 6, "= downwind", 12, INK2)
+    svg.text(x0 + 4, ymap(0) - 6, "= kao pravilo niz vjetar", 12, INK2)
     for i, s in enumerate(steps):
         cx = x0 + (i + 0.5) * col
         for j, v in enumerate(s["seeds"]):
@@ -198,15 +209,15 @@ def fig_journey(d, path):
             svg.line(cx, ymap(100 * s["ci95"][0]), cx, ymap(100 * s["ci95"][1]), INK, 1.5)
         svg.line(cx - 18, ymap(100 * s["mean"]), cx + 18, ymap(100 * s["mean"]), INK, 3, cap="round")
         svg.text(cx + 30, ymap(100 * s["mean"]) + 4, "%+.2f" % (100 * s["mean"]), 12, INK, "start", "bold")
-        svg.text(cx, bot + 22, s["step"], 12, INK, "middle")
-    svg.text(24, 505, "v1 i podešavanje: ručne ekipe (S0); od v2: buldožeri, standoff 7 (S2). "
-                      "Test: vertikalna crta = 95% interval (seed × požar).", 12, INK2)
+        svg.text(cx, bot + 22, STEP_LABEL.get(s["step"], s["step"]), 12, INK, "middle")
+    svg.text(24, 505, "RL = agent treniran pojačanim učenjem; hibrid = prvu jedinicu šalje pravilo, ostale RL agent. "
+                      "Vertikalna crta = 95% interval.", 12, INK2)
     svg.save(path)
 
 
 def fig_tests(d, path):
-    svg = Svg(900, 460, "Novi požari: razlika prema downwind po budžetu, s 95% intervalom")
-    svg.text(24, 30, "Novi požari: politika − downwind po budžetu (pp, 95% interval)", 18, INK, weight="bold")
+    svg = Svg(900, 460, "Novi požari: razlika prema pravilu niz vjetar po budžetu, s 95% intervalom")
+    svg.text(24, 30, "Novi požari: razlika prema pravilu „niz vjetar“ po budžetu B (pp)", 18, INK, weight="bold")
     svg.text(24, 52, "Nijedna razlika ne prelazi preregistrovani prag (prosjek ≥ 1 pp i donja granica > 0).",
              13, INK2)
     x0, x1, top, bot = 80, 880, 110, 380
@@ -215,8 +226,8 @@ def fig_tests(d, path):
     yaxis(svg, x0, x1, ymap, lo, hi, 1.0, "%+.0f")
     svg.line(x0, ymap(1.0), x1, ymap(1.0), INK2, 1, "5 4")
     svg.text(x1 - 4, ymap(1.0) - 6, "prag 1 pp", 12, INK2, "end")
-    series = [("v3", S1, "v3 sam (test 1, 56 požara)"), ("A", S2, "hibrid A (T2, 187)"),
-              ("B", S3, "dotrening B (T2, 187)")]
+    series = [("v3", S1, "samo RL agent (56 požara)"), ("A", S2, "hibrid (187 požara)"),
+              ("B", S3, "hibrid + trening (187 požara)")]
     legend(svg, 80, 84, [(lab, c) for _, c, lab in series])
     col = (x1 - x0) / 3
     for k, b in enumerate(("1", "2", "4")):
@@ -232,21 +243,21 @@ def fig_tests(d, path):
                            t["better"], t["worse"]))
             txt = "%+.2f" % (100 * t["mean"])
             svg.text(x, ymap(100 * t["ci95"][0]) + 16, txt, 12, INK, "middle")
-    svg.text(x0 + col / 2, bot + 44, "A i B = downwind po konstrukciji", 12, INK2, "middle", italic=True)
-    svg.text(24, 445, "Test 1 i T2 su različiti skupovi požara; poređenje v3 s A/B je opisno.", 12, INK2)
+    svg.text(x0 + col / 2, bot + 44, "jedna jedinica: hibrid = pravilo", 12, INK2, "middle", italic=True)
+    svg.text(24, 445, "B = broj jedinica (budžet). RL agent i hibridi su testirani na različitim novim požarima.", 12, INK2)
     svg.save(path)
 
 
 def fig_wins(d, path):
     rows = []
-    for key, name in (("v3", "v3 sam, test 1"), ("A", "hibrid A, T2"), ("B", "dotrening B, T2")):
+    for key, name in (("v3", "samo RL agent (56)"), ("A", "hibrid (187)"), ("B", "hibrid + trening (187)")):
         for b in ("2", "4"):
             t = d["tests"][key]["budgets"][b]
             rows.append(("%s, B=%s" % (name, b), t))
-    svg = Svg(900, 120 + 44 * len(rows), "Broj požara gdje je politika bolja, ista ili lošija od downwind")
-    svg.text(24, 30, "Na koliko požara je politika bolja od downwind?", 18, INK, weight="bold")
-    svg.text(24, 52, "Opisno (zapisano unaprijed, ne odlučuje). Brojevi su požari; prosjek preko varijanti "
-                     "i 10 agenata.", 13, INK2)
+    svg = Svg(900, 120 + 44 * len(rows), "Broj požara gdje je politika bolja, ista ili lošija od pravila niz vjetar")
+    svg.text(24, 30, "Na koliko novih požara je politika bolja od pravila „niz vjetar“?", 18, INK, weight="bold")
+    svg.text(24, 52, "Brojevi su požari (u zagradi: koliko novih požara). Opisna mjera, zapisana unaprijed; "
+                     "ne odlučuje.", 13, INK2)
     x0, x1 = 230, 860
     legend(svg, x0, 84, [("bolja", GOOD), ("ista", MID), ("lošija", BAD)])
     for i, (name, t) in enumerate(rows):
@@ -268,10 +279,10 @@ def fig_wins(d, path):
 
 
 def fig_loss(d, path):
-    svg = Svg(900, 430, "Razlika po požaru prema tome koliko downwind spasi, B=2")
-    svg.text(24, 30, "Gdje se gubi: razlika po požaru prema uspjehu downwind (B=2)", 18, INK, weight="bold")
+    svg = Svg(900, 430, "Razlika po požaru prema tome koliko spasi pravilo niz vjetar, B=2")
+    svg.text(24, 30, "Gdje RL agent gubi: razlika po požaru prema pravilu „niz vjetar“ (B=2)", 18, INK, weight="bold")
     svg.text(24, 52, "Svaka tačka je jedan novi požar (prosjek varijanti i 10 agenata).", 13, INK2)
-    panels = [("v3", "v3 agent sam (test 1)"), ("A", "hibrid A (T2)")]
+    panels = [("v3", "samo RL agent (56 novih požara)"), ("A", "hibrid (187 novih požara)")]
     lo, hi = -40.0, 15.0
     for k, (key, title) in enumerate(panels):
         x0 = 80 + k * 420
@@ -282,31 +293,31 @@ def fig_loss(d, path):
         for v in (0, 20, 40, 60, 80):
             svg.text(xmap(v), bot + 18, "%d%%" % v, 12, INK2, "middle")
         svg.text((x0 + x1) / 2, top - 10, title, 14, INK, "middle", "bold")
-        svg.text((x0 + x1) / 2, bot + 38, "downwind spasi (%)", 12, INK2, "middle")
+        svg.text((x0 + x1) / 2, bot + 38, "koliko spasi pravilo niz vjetar (%)", 12, INK2, "middle")
         for dw, diff in d["loss_scatter_B2"][key]:
             svg.circle(xmap(min(100 * dw, 80)), ymap(max(min(100 * diff, hi), lo)), 4, S1 if diff >= 0 else BAD,
                        opacity=0.75, tip="downwind %.1f%%, razlika %s" % (100 * dw, pp(diff)))
-    svg.text(24, 415, "Plava = politika bolja, crvena = lošija; y u pp, isti raspon u oba panela. "
+    svg.text(24, 415, "Plava = bolja od pravila, crvena = lošija; y u pp. "
                       "Tačke ispod −40 pp su na donjoj ivici (2 lijevo: do −42; 3 desno: do −51).",
              12, INK2)
     svg.save(path)
 
 
 def fig_signal(d, path):
-    svg = Svg(900, 440, "Provjera signala: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila")
-    svg.text(24, 30, "Provjera signala (bez učenja): šta se uopšte može naučiti?", 18, INK, weight="bold")
-    svg.text(24, 52, "Dobitak izbora iz opažanja nad najboljim fiksnim pravilom, trening požari, "
-                     "95% interval po požarima (ADR-074).", 13, INK2)
+    svg = Svg(900, 440, "Šta se može naučiti: dobitak izbora iz opažanja naspram najboljeg fiksnog pravila")
+    svg.text(24, 30, "Šta se uopšte može naučiti? Provjera prije treninga", 18, INK, weight="bold")
+    svg.text(24, 52, "Koliko više spasi izbor sektora prema onome što agent vidi, nego najbolje fiksno pravilo "
+                     "(95% interval).", 13, INK2)
     x0, x1, top, bot = 80, 880, 100, 360
     lo, hi = -3.0, 6.5
     ymap = lambda v: top + (hi - v) / (hi - lo) * (bot - top)  # noqa: E731
     yaxis(svg, x0, x1, ymap, lo, hi, 1.0, "%+.0f")
     svg.line(x0, ymap(1.0), x1, ymap(1.0), INK2, 1, "5 4")
-    legend(svg, 80, 84, [("kNN", S1), ("ridge", S2)])
+    legend(svg, 80, 84, [("metoda najbližih susjeda", S1), ("linearni model", S2)])
     svg.text(x0 + 2 * (x1 - x0) / 6, ymap(1.0) - 6, "prag 1 pp", 12, INK2, "middle")
     groups = [(s, dec) for s in ("S0", "S1", "S2") for dec in ("prva (0 h)", "druga (12 h)")]
     col = (x1 - x0) / len(groups)
-    names = dict(S0="S0 ručne, 4", S1="S1 buldožer, 4", S2="S2 buldožer, 7")
+    names = dict(S0="ručne ekipe", S1="buldožeri, odmak 4", S2="buldožeri, odmak 7")
     for k, (s, dec) in enumerate(groups):
         cx = x0 + (k + 0.5) * col
         svg.text(cx, bot + 20, dec, 12, INK, "middle")
@@ -317,18 +328,18 @@ def fig_signal(d, path):
             x = cx + (j - 0.5) * 28
             svg.line(x, ymap(100 * r["ci95"][0]), x, ymap(100 * r["ci95"][1]), color, 2.5, cap="round")
             svg.circle(x, ymap(100 * r["gain"]), 6, color, tip="%s %s %s: %s" % (s, dec, method, pp(r["gain"])))
-    svg.text(24, 425, "Samo druga odluka (12 h) s buldožerima ima naučiv dobitak; prva (0 h) nigdje. "
-                      "Odatle ideja hibrida.", 12, INK2)
+    svg.text(24, 425, "Odmak = koliko ćelija ispred vatre se gradi linija. Samo druga odluka (12 h) s buldožerima ima "
+                      "dobitak; prva (0 h) nigdje → hibrid.", 12, INK2)
     svg.save(path)
 
 
 def fig_finetune(d, path):
     rows = d["finetune"]
-    svg = Svg(900, 120 + 50 * len(rows), "Fine-tuning po budžetu na testu 1 (ADR-077)")
-    svg.text(24, 30, "Fine-tuning za zadani budžet (C2, C2k), test 1 (pp, 95% interval)", 18, INK, weight="bold")
-    svg.text(24, 52, "Pitanje profesora: pomaže li dodatni trening za B=1 ili B=4? Nijedan test ne prolazi "
-                     "(Holm p u zagradi).", 13, INK2)
-    x0, x1 = 260, 860
+    svg = Svg(900, 120 + 50 * len(rows), "Dodatni trening za zadani budžet B na 56 novih požara")
+    svg.text(24, 30, "Pomaže li dodatni trening za zadani budžet B? (H1, pp, 95% interval)", 18, INK, weight="bold")
+    svg.text(24, 52, "56 novih požara. Desno od 0 = trening za taj budžet pomaže. Nijedan test ne prelazi prag "
+                     "(p u zagradi).", 13, INK2)
+    x0, x1 = 330, 840
     lo, hi = -2.0, 3.0
     xmap = lambda v: x0 + (v - lo) / (hi - lo) * (x1 - x0)  # noqa: E731
     top, bot = 80, 90 + 50 * len(rows)
@@ -341,7 +352,7 @@ def fig_finetune(d, path):
     svg.text(xmap(1.0) + 4, top + 10, "prag 1 pp", 12, INK2)
     for i, r in enumerate(rows):
         y = top + 30 + i * 50
-        svg.text(x0 - 12, y + 5, "%s (%.2f)" % (r["test"], r["p_holm"]), 13, INK, "end")
+        svg.text(x0 - 12, y + 5, "%s (%.2f)" % (FT_LABEL.get(r["test"], r["test"]), r["p_holm"]), 13, INK, "end")
         svg.line(xmap(100 * r["ci95"][0]), y, xmap(100 * r["ci95"][1]), y, S1, 2.5, cap="round")
         svg.circle(xmap(100 * r["mean"]), y, 7, S1, tip="%s: %s" % (r["test"], pp(r["mean"])))
         svg.text(xmap(100 * r["ci95"][1]) + 10, y + 4, "%+.2f" % (100 * r["mean"]), 12, INK, "start", "bold")

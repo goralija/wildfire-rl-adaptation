@@ -45,8 +45,13 @@ DEFAULT_UNITS: List[Tuple[int, float]] = [(DOZER, 30.0), (HAND_CREW, 60.0),
                                           (HAND_CREW, 90.0), (DOZER, 120.0)]
 
 
-def _check_splits(splits: Sequence[str]) -> Tuple[str, ...]:
+def _check_splits(splits: Sequence[str], test_plan: Optional[Path] = None) -> Tuple[str, ...]:
+    """TRAIN/VALIDATION as before; TEST only alone and under the frozen ADR-085 plan."""
+    from . import test_gate
     splits = tuple(splits)
+    if splits == (test_gate.TEST_SPLIT,):
+        test_gate.require_test_plan(test_plan)
+        return splits
     if not splits or any(split not in ALLOWED_SPLITS for split in splits):
         raise ValueError("Only TRAIN or VALIDATION cases can be loaded; TEST stays closed.")
     return splits
@@ -163,16 +168,23 @@ def crop_centre_lonlat(grid: dict, r0: int, c0: int, size: int = CROP) -> Tuple[
 
 def build_real_episode(inputs: Dict[str, Any],
                        unit_protocol: Sequence[Tuple[int, float]] = DEFAULT_UNITS,
-                       horizon: int = HORIZON,
+                       horizon: int = HORIZON, *, crop_size: int = CROP,
+                       wind_adjustment: float = REAL_WIND_ADJUSTMENT,
+                       test_plan: Optional[Path] = None,
                        ) -> Tuple[EpisodeSpec, Dict[str, Any]]:
-    """Convert one verified ``load_case_inputs`` result into an EpisodeSpec and metadata."""
+    """Convert one verified ``load_case_inputs`` result into an EpisodeSpec and metadata.
+
+    ``crop_size`` and ``wind_adjustment`` keep the ADR-028 defaults (128, 0.3); TASK-052
+    (ADR-083, D3/D7) uses the full 256 x 256 raster and the training wind factor 0.1.
+    """
     split = inputs["split"]
-    _check_splits((split,))
+    _check_splits((split,), test_plan)
     scenario_id = inputs["scenario_id"]
     scar_tile, front_tile = inputs["scar"], inputs["front"]
     initial_tile = scar_tile | front_tile
-    r0, c0 = crop_window(initial_tile)
-    window = (slice(r0, r0 + CROP), slice(c0, c0 + CROP))
+    size = int(crop_size)
+    r0, c0 = crop_window(initial_tile, size)
+    window = (slice(r0, r0 + size), slice(c0, c0 + size))
 
     fuel_tile, unknown_tile = map_fuel_codes(inputs["fuel"])
     _, unknown_crop = map_fuel_codes(inputs["fuel"][window])
@@ -184,11 +196,11 @@ def build_real_episode(inputs: Dict[str, Any],
 
     # Local hour from the crop centre, not the FPA-FOD discovery point (evaluation-only).
     grid = inputs["receipt"]["grid"]
-    longitude, latitude = crop_centre_lonlat(grid, r0, c0)
+    longitude, latitude = crop_centre_lonlat(grid, r0, c0, size)
     # load_case_inputs has matched the record to initial_state_time.
     start = episode_start_utc(inputs["weather"])
     weather = weather_from_segments(inputs["weather"]["segments"], start, longitude,
-                                    horizon + TAIL_DECISIONS)
+                                    horizon + TAIL_DECISIONS, wind_adjustment)
 
     spec = EpisodeSpec(landscape=landscape, weather=weather, scar=scar, front=front,
                        units=[(int(kind), float(minute)) for kind, minute in unit_protocol],
@@ -201,7 +213,7 @@ def build_real_episode(inputs: Dict[str, Any],
         "split": split,
         "crop_offset_row": r0,
         "crop_offset_col": c0,
-        "crop_size": CROP,
+        "crop_size": size,
         "fuel_code_histogram": {int(code): int(count) for code, count in zip(codes, counts)},
         "unknown_fuel_codes_crop": unknown_crop,
         "unknown_fuel_codes_tile": unknown_tile,
@@ -218,7 +230,7 @@ def build_real_episode(inputs: Dict[str, Any],
         "latitude": latitude,
         "lonlat_source": "crop centre from receipt grid (not the FPA-FOD discovery point)",
         "start_time_utc": start.isoformat(),
-        "wind_adjustment": REAL_WIND_ADJUSTMENT,
+        "wind_adjustment": float(wind_adjustment),
         "seed": spec.seed,
         "input_receipt_sha256": inputs["receipt_sha256"],
     }
@@ -230,27 +242,33 @@ def load_real_episode_specs(splits: Sequence[str] = ("train", "validation"),
                             manifest_path: Path = MANIFEST, weather_path: Path = WEATHER,
                             input_root: Path = INPUT_ROOT,
                             scenario_ids: Optional[Sequence[str]] = None,
+                            crop_size: int = CROP,
+                            wind_adjustment: float = REAL_WIND_ADJUSTMENT,
+                            test_plan: Optional[Path] = None,
                             ) -> List[Tuple[EpisodeSpec, Dict[str, Any]]]:
     """Load verified real cases as ``(EpisodeSpec, metadata)``, in manifest order per split.
 
     ``scenario_ids`` restricts loading to the named cases (unknown names raise).
     """
-    splits = _check_splits(splits)
+    splits = _check_splits(splits, test_plan)
     wanted = set(scenario_ids) if scenario_ids is not None else None
     found = set()
     episodes = []
     for split in splits:
-        cases = load_split_cases(split, manifest_path)
+        cases = load_split_cases(split, manifest_path, test_plan=test_plan)
         records = load_weather_records(split, manifest_path=manifest_path,
-                                       weather_path=weather_path)
+                                       weather_path=weather_path, test_plan=test_plan)
         for scenario_id in cases:
             if wanted is not None and scenario_id not in wanted:
                 continue
             inputs = load_case_inputs(scenario_id, split=split, manifest_path=manifest_path,
                                       weather_path=weather_path, input_root=input_root,
-                                      cases=cases, weather_records=records)
-            episodes.append(build_real_episode(inputs, unit_protocol))
+                                      cases=cases, weather_records=records,
+                                      test_plan=test_plan)
+            episodes.append(build_real_episode(inputs, unit_protocol, crop_size=crop_size,
+                                               wind_adjustment=wind_adjustment,
+                                               test_plan=test_plan))
             found.add(scenario_id)
     if wanted is not None and wanted - found:
-        raise ValueError("Not TRAIN/VALIDATION manifest cases: %s" % sorted(wanted - found))
+        raise ValueError("Not manifest cases of %s: %s" % (splits, sorted(wanted - found)))
     return episodes

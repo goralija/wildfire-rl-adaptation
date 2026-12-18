@@ -12,6 +12,7 @@
 - [TASK-051 analiza gubitaka](TASK_051_LOSS_ANALYSIS.md) - 2026-12-12, opisno: agent gubi na rijetkim požarima gdje `downwind` pogađa tačno; prvu jedinicu u 75% slučajeva šalje u drugi, najčešće susjedni sektor.
 - [TASK-051 historija](TASK_051_HISTORY.md) - 2026-12-12: hronološki zapis cijelog TASK-051, pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi i lekcije.
 - [Završni izvještaj, sintetički dio](FINAL_REPORT_SYNTHETIC.md) - TASK-009, 2026-12-13: cijela priča ADR-071–080 (v1 → v3, provjera signala, test 1, analiza gubitaka, hibrid A i dotrening B na T2), grafikoni u `reports/figures/`, poster i ograde.
+- [Program završne faze](FINAL_PHASE_PLAN.md) - 2026-12-15: stvarni TRAIN, VALIDATION i TEST 2024 korak po korak, odluke D1–D7, raspored i rizici; PDF u `reports/figures/final-phase-plan.pdf`.
 - [Šta je ostalo i od čega zavisi](PROJECT_REMAINING_WORK.md) - 2026-12-13: početni plan, odgovori na RQ-001/RQ-002, faze 4–6 i njihovi uslovi, TASK-007 (zašto nije rađen, opcije), administracija; PDF u `reports/figures/project-remaining-work.pdf`.
 - [Plan poslije TASK-051](ROADMAP_AFTER_TASK051.md) - ADR-078, stanje faza ažurirano 2026-12-13 (faze 1, 2a, 2b završene; ADR-079/080: hibrid A i dotrening B na T2 ne prolaze prag, opisno bolji na 57–63% požara): faze A → B → sinteza → stvarni TRAIN → VALIDATION → TEST 2024, s uslovima prelaska; test skupovi od 187 požara.
 - [Izbor platforme](PLATFORM_CHOICE.md) - TASK-055/ADR-070: sva mjerenja `timed` naspram `dispatch` i razlog za `dispatch`.

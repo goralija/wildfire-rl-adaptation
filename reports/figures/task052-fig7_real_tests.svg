@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Stvarni požari: hibrid minus pravilo niz vjetar po fazi, 95% interval, granica −2 pp"><title>Stvarni požari: hibrid minus pravilo niz vjetar po fazi, 95% interval, granica −2 pp</title>
+<rect width="100%%" height="100%%" fill="#ffffff"/>
+<text x="24.0" y="30.0" font-size="18" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Stvarni požari: hibrid (pravilo + RL) minus pravilo „niz vjetar“ (pp)</text>
+<text x="24.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Presuda „nije lošiji“ traži donju granicu intervala iznad −2 pp (crtkano), zapisano prije podataka.</text>
+<line x1="250.0" y1="100.0" x2="250.0" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="250.0" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-2,5</text>
+<line x1="326.2" y1="100.0" x2="326.2" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="326.2" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-2,0</text>
+<line x1="402.5" y1="100.0" x2="402.5" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="402.5" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-1,5</text>
+<line x1="478.8" y1="100.0" x2="478.8" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="478.8" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-1,0</text>
+<line x1="555.0" y1="100.0" x2="555.0" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="555.0" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">-0,5</text>
+<line x1="631.2" y1="100.0" x2="631.2" y2="400.0" stroke="#8c8c8c" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="631.2" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">0</text>
+<line x1="707.5" y1="100.0" x2="707.5" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="707.5" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+0,5</text>
+<line x1="783.8" y1="100.0" x2="783.8" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="783.8" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+1,0</text>
+<line x1="860.0" y1="100.0" x2="860.0" y2="400.0" stroke="#e6e6e6" stroke-width="1" stroke-linecap="butt"/>
+<text x="860.0" y="418.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+1,5</text>
+<line x1="326.2" y1="100.0" x2="326.2" y2="400.0" stroke="#ec4647" stroke-width="1.5" stroke-dasharray="6 4" stroke-linecap="butt"/>
+<text x="332.2" y="112.0" font-size="12" fill="#ec4647" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">granica −2 pp</text>
+<text x="637.2" y="112.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">= kao pravilo niz vjetar</text>
+<text x="555.0" y="440.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">razlika u spašenoj površini, procentni poeni (desno = hibrid bolji)</text>
+<circle cx="256.0" cy="80.0" r="6.0" fill="#257de0" fill-opacity="1.00" stroke="#257de0" stroke-width="2"></circle>
+<text x="268.0" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">B = 2 (glavni test)</text>
+<circle cx="442.5" cy="80.0" r="6.0" fill="#00b894" fill-opacity="1.00" stroke="#00b894" stroke-width="2"></circle>
+<text x="454.5" y="84.0" font-size="13" fill="#191919" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">B = 4 (opisno)</text>
+<text x="236.0" y="144.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">TRAIN 2018–19</text>
+<text x="236.0" y="162.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">46 požara · prošao provjeru</text>
+<line x1="557.3" y1="140.0" x2="740.2" y2="140.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="641.2" cy="140.0" r="7.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>TRAIN 2018–19, B2: +0,07 pp [−0,48; +0,71]</title></circle>
+<text x="750.2" y="144.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+0,07 pp</text>
+<line x1="557.1" y1="162.0" x2="763.4" y2="162.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="650.6" cy="162.0" r="5.0" fill="#00b894" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>TRAIN 2018–19, B4: +0,13 pp [−0,49; +0,87]</title></circle>
+<text x="236.0" y="244.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">VALIDATION 2023</text>
+<text x="236.0" y="262.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">7 požara · nije lošiji</text>
+<line x1="528.6" y1="240.0" x2="653.0" y2="240.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="606.3" cy="240.0" r="7.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>VALIDATION 2023, B2: −0,16 pp [−0,67; +0,14]</title></circle>
+<text x="663.0" y="244.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">−0,16 pp</text>
+<line x1="558.9" y1="262.0" x2="659.2" y2="262.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="614.2" cy="262.0" r="5.0" fill="#00b894" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>VALIDATION 2023, B4: −0,11 pp [−0,47; +0,18]</title></circle>
+<text x="236.0" y="344.0" font-size="14" fill="#191919" text-anchor="end" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">TEST 2024</text>
+<text x="236.0" y="362.0" font-size="12" fill="#666666" text-anchor="end" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">19 požara · nije lošiji</text>
+<line x1="614.2" y1="340.0" x2="781.0" y2="340.0" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="692.7" cy="340.0" r="7.0" fill="#257de0" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>TEST 2024, B2: +0,40 pp [−0,11; +0,98]</title></circle>
+<text x="791.0" y="344.0" font-size="13" fill="#191919" text-anchor="start" font-weight="bold" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">+0,40 pp</text>
+<line x1="623.0" y1="362.0" x2="799.4" y2="362.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="702.8" cy="362.0" r="5.0" fill="#00b894" fill-opacity="1.00" stroke="#ffffff" stroke-width="2"><title>TEST 2024, B4: +0,47 pp [−0,05; +1,10]</title></circle>
+<text x="24.0" y="462.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal" style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Tačka = prosjek, linija = 95% interval (10 agenata × požari). Svaka faza je ocijenjena jednom; hibrid nikad nije treniran na stvarnim požarima.</text>
+</svg>

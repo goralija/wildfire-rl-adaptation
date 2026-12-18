@@ -2829,3 +2829,325 @@ izgubljena jedinica (P, K i V).
 4. Ograde: zona je sintetička (maska vrijednosti, ne naselje), jedna težina (10), jedan učenik
    (MaskablePPO, 10.112 odluka dotreninga). Zaključak o H1 (ADR-077–080) se ne mijenja. T3 je
    iskorišten; seedovi 78000+ ostaju slobodni. Sljedeće po dogovoru: faza 4 (stvarni TRAIN).
+
+## ADR-083 — Faza 4: hibrid A na stvarnim FEDS TRAIN požarima (TASK-052) (2026-12-15)
+
+**Status:** prihvaćeno kao plan 2026-12-15, **prije** ijedne politike na stvarnom požaru. Korisnik je
+prihvatio odluke D1–D7 (2026-12-15). Plan je zamrznut u `configs/frozen/task-052-real-train-v1.json`
+(sha256 `527968abf8e4d242b48588d49fed96dcaee246d8b630bb8ef6162b2e1928cc89`) i više se ne mijenja; svaka izmjena ide u dopunu ovog ADR-a prije rezultata.
+Program cijele završne faze: [FINAL_PHASE_PLAN](../research/FINAL_PHASE_PLAN.md). Grana
+`f/task-052-real-fires`, PR #36.
+
+**Razlog za fazu 4 (D1, ADR-078 traži zapis jer prag ADR-079 nije prođen):** uslov 2 timske definicije
+„gotovo" (2026-12-06) traži provjeru na stvarnim TRAIN početcima, a protokol predviđa stvarne podatke.
+Faza 4 se opravdava tim uslovom, ne pragom ADR-079.
+
+**Pitanje:** radi li politika naučena na sintetičkim požarima tehnički ispravno na stvarnim
+početcima (FEDS obod i front, LANDFIRE gorivo i teren, gridMET vrijeme), i kako se hibrid A odnosi
+prema `downwind` na 98 stvarnih TRAIN požara? Širenje vatre je i dalje naš CA simulator.
+
+**Provjera izvodljivosti (2026-12-15, samo učitavanje, bez simulacije):** rasteri su 256×256 (180 m)
+za svih 98 požara. Novi kod (`real_cases.load_real_line_cases`, cijeli raster, vjetar 0,10) učitava
+98/98 požara: mapa 256×256, 60 h vremena, nijedna ćelija početne vatre izvan mape (medijan 116 ćelija
+do ruba, 1 požar bliže od 20). Kod 35 požara dio fronta leži na negorivoj ćeliji (CA je ne pali);
+to se bilježi po požaru u manifestu. Urbano gorivo 91 je u isječku 128×128 bilo kod 60/98 požara; na
+cijelom rasteru se broji pri pripremi.
+
+**Plan (D2–D7, zamrznut):**
+1. **Podaci:** samo 98 TRAIN požara iz `data/manifests/feds-episode-cohort-v1.json` (sha256 u configu),
+   gridMET `feds-episode-weather-train-v1.json` (sha256 u configu), rasteri i maske provjereni
+   checksumom (`feds_simfire_setup`). VALIDATION i TEST se ne otvaraju; kod odbija sve osim TRAIN.
+2. **Mapa (D7):** cijeli raster 256×256 (ista veličina kao trening v3), bez isječka 128×128.
+3. **Vjetar (D3):** midflame = 0,10 × gridMET vjetar na 10 m (kao trening i ADR-031).
+4. **Varijante (D5):** 2 CA sjemena po požaru (`spread_variant`, sol `TASK052-train`).
+5. **Filter (D4):** varijanta se ocjenjuje ako no-op vatra za 60 h izgori ≥ 500 novih ćelija; požar
+   ako bar jedna varijanta prođe. Požari ispod praga se navode s rastom; ništa se ne izbacuje poslije
+   rezultata. Ako prođe manje od 20 požara, `run` odbija pokretanje, a sljedeći korak se odlučuje u
+   dopuni ovog ADR-a prije ikakvog poređenja.
+6. **Okruženje:** `DispatchLineEnv` S2 (buldožeri, standoff 7, trend obilježja, 82 vrijednosti),
+   odluke u 0/12/24/36 h. **Bez treninga na stvarnim požarima.**
+7. **Politike (D2):** primarno hibrid A (10 v3 modela iz ADR-079, isti sha256) i `downwind` na B=1, 2, 4;
+   opisno v3 sam i 8 sektorskih pravila na B=2; na urbanom podskupu (gorivo 91 izvan početne vatre,
+   ≥ 20 ćelija zone izgori u no-op) P iz ADR-082 (10 modela, sha256 u configu), `toward_zone` i
+   `downwind` u `PriorityLineEnv` s težinom 10, na B=2, samo opisno.
+8. **Mjera:** spašeni udio (`saved_fraction`) s no-op referencom istog sjemena; jedinica je požar
+   (prosjek varijanti, pa 10 sjemena).
+9. **Kapija za VALIDATION (D6):** prolazi samo ako vrijedi sve troje:
+   - *tehnički:* svih 98 TRAIN požara učitano, B=1 identitet hibrida A i `downwind` prolazi, A nema
+     nedozvoljenih akcija (opservacije su konačne; okruženje to provjerava);
+   - *učinak:* prosjek po požarima (A − `downwind`) na B=2 ≥ 0;
+   - *sigurnost:* na B=2 gornja 95% granica razlike bliskih susreta ≤ 0,25 i izgubljene jedinice po
+     sjemenu ne više od `downwind` (pravilo ADR-079).
+   Prolaz otvara pisanje plana za VALIDATION (ADR-084); ne pokreće VALIDATION.
+10. **Statistika:** TRAIN je razvojni skup, pa je sve opisno: prosjek, medijan, 95% interval
+    (bootstrap sjeme × požar), sign-flip p, bolji/gori/isti požari, min i max po sjemenu; bez Holma.
+11. **Računanje:** `prepare` u `.venv` (rasterio, pyproj; učitavanje i no-op vatre, ~10–20 min), `run` u
+    `rl-venv` (~11–12 hiljada epizoda, ~2–4 h na 3 radnika), iz korisnikovog terminala; posao koji je
+    završen se ne ponavlja (nastavak istom komandom).
+12. **Ograničenja:** stvarni početni uslovi, gorivo, teren i vrijeme, ali širenje je CA sa zamrznutom
+    kalibracijom ADR-031; nije dokaz o stvarnom gašenju. TRAIN požari su ranije korišteni (ADR-031/032),
+    pa su razvojni skup. v3 agenti nisu vidjeli stvarne mješavine goriva, urbano gorivo ni stvarne oblike
+    početne vatre.
+
+**Kod i testovi (2026-12-15, prije pokretanja):** `src/wildfire_rl/real_cases.py` (`line_case`,
+`load_real_line_cases`, `urban_zone`, `build_real_set`), `synthetic_real_cases.build_real_episode`
+dobija opcije `crop_size` i `wind_adjustment` (stari podrazumijevani 128 i 0,3 ostaju), skripta
+`scripts/run_task052_real_train.py` (`prepare`, `run`, `check_config`, `job_plan`, `analyse`).
+26 testova u `tests/test_real_cases.py` napisano je prije koda (konstante, mapa i vjetar, odbijanje
+TEST-a, varijante i filter, urbana zona, kapija D6 na redovima s poznatim efektom, config, cijeli
+runner); testovi s torchom i lokalnim podacima su u `tests/ci_expected_skips.txt`.
+
+**Dopuna — priprema (2026-12-15, korisnikov terminal, `prepare` u `.venv`, 77 s; nijedna politika nije
+pokrenuta):** 98/98 TRAIN požara učitano i provjereno. Filter ≥ 500 no-op ćelija prolazi **46 požara**
+(81 varijanta: 35 požara s obje, 11 s jednom); 52 požara su ispod praga (18 ispod 100 ćelija, 34 između
+100 i 499) i navedeni su u manifestu s rastom. 46 ≥ 20, pa se ocjena pokreće po planu, bez izmjene.
+Rast no-op vatre (sve varijante): medijan 378 ćelija, 25–75 % 103–900, najviše 7.190; 1 varijanta
+dodiruje rub mape. Urbano gorivo 91 postoji kod 87 požara, ali u no-op vatri gori kod 14; urbani
+podskup (≥ 20 izgorjelih ćelija zone) ima **3 požara / 6 varijanti** (Camp, Woolsey, Viewpoint), pa
+je P na urbanoj zoni samo ilustracija. Manifest `reports/synthetic/task-052-real-train-manifest.json`
+(sha256 `869fdefc…`, kod `d3e66f5`, config `527968ab…`); `real-train.pkl` 579 MB. Procjena ocjene:
+~4.200 epizoda, ~1 h na 3 radnika.
+
+**Dopuna — rezultat (2026-12-16, korisnikov terminal, `run` u `rl-venv`, 3 radnika, 52 min, 63 posla;
+izvještaj `reports/synthetic/task-052-real-train-v1.json`, sha256 `6040b319…`). Kapija D6 PROLAZI:**
+- *Tehnički:* 98/98 požara učitano; B=1 identitet hibrida A i `downwind` tačan na svih 81 varijanti
+  (0 razlika); 0 nedozvoljenih akcija; 0 izgubljenih jedinica.
+- *Učinak:* A − `downwind` na B=2 = **+0,07 pp** (95% [−0,48; +0,71], sign-flip p 0,83; bolji na 16,
+  gori na 10, isti na 20 od 46 požara; po sjemenu −0,42 do +0,57 pp). Prag D6 (≥ 0) je ispunjen; razlika
+  nije statistički različita od nule. B=4: +0,13 pp [−0,49; +0,87], bolji na 23, gori na 10.
+- *Sigurnost:* razlika bliskih susreta na B=2 0,00 [−0,03; +0,03] ≤ 0,25; izgubljenih jedinica 0 i 0.
+- *Opisno (B=2):* spašeni udio je mali za sve politike: `downwind` 1,99 %, A 2,05 %, v3 sam 2,03 %,
+  najbolje sektorsko pravilo `sector0` 2,48 %, ostala 0,77–1,72 %. Kod oko polovine epizoda linija ne
+  spasi ništa (medijan 0; `downwind` B=2: 52 % epizoda s nulom, 12 % iznad 5 %, najviše 36,8 %). A drugu
+  jedinicu šalje kao `downwind` u 21 % slučajeva. v3 − `downwind` +0,05 pp [−0,77; +0,90].
+- *Urbani podskup (3 požara, 6 varijanti, ilustracija):* gubitak zone P 98,3 %, `downwind` 99,8 %,
+  `toward_zone` 100 %; na tim velikim požarima linije gotovo ne mijenjaju urbanu štetu.
+- *Tumačenje:* politika naučena na sintetičkim požarima radi tehnički ispravno na stvarnim početnim
+  uslovima i nije lošija od pravila, uz istu sigurnost. Na stvarnim TRAIN požarima u našem CA (vjetar
+  0,10) linije buldožera spase malo, pa su razlike između politika male. Ovo je razvojni rezultat
+  (TRAIN), ne potvrda. Prolaz kapije otvara pisanje plana za VALIDATION (ADR-084); VALIDATION se ne
+  pokreće bez tog plana i odluke korisnika.
+
+## ADR-084 — Faza 5: VALIDATION 2023, jednom (TASK-052) (2026-12-17)
+
+**Status:** prihvaćeno kao plan 2026-12-17, **prije** preuzimanja ijednog VALIDATION ulaza i prije
+ijedne politike na VALIDATION požaru. Korisnik je izabrao pitanje („jednak ili malo bolji, uz opravdane
+razloge"), granicu 2 pp i pravilo za mali uzorak (test od 5 požara). Plan je zamrznut u
+`configs/frozen/task-052-real-validation-v1.json` (sha256 `9698725d756ba70796e1134703e118028e367845e0944747a1ac5bf5f6b36435`). VALIDATION se ocjenjuje **jednom**;
+poslije rezultata se ništa ne mijenja.
+
+**Razlog:** kapija D6 faze 4 je prošla (ADR-083, dopune); protokol (ADR-078) ocjenjuje VALIDATION
+jednom sa zaključanom politikom.
+
+**Plan:**
+1. **Sve kao faza 4** (ADR-083): isti v3 i P modeli (sha256), isti hibrid A, `downwind`, 8 pravila, v3
+   sam, urbani podskup; cijeli raster 256×256, vjetar 0,10, 2 varijante, filter ≥ 500 ćelija, S2
+   okruženje, iste mjere, statistika i pravilo sigurnosti. Bez treninga. Nova sol `TASK052-validation`.
+2. **Podaci:** 20 VALIDATION požara iz istog manifesta (sha256 `013be9a1…`). LANDFIRE gorivo i teren
+   preuzimaju se ponovo i porede s commitanim izvještajem ranije gradnje
+   (`configs/frozen/feds-validation-input-reference-v1.json`, sha256 u configu); poklapanja se bilježe.
+   Na TRAIN-u su se gorivo i teren poklopili 98/98; hash npz maske se ne ponavlja između gradnji (0/98),
+   pa se maske bilježe brojem ćelija. Vrijeme: novi gridMET fajl iz arhiva 2023
+   (`--split validation`); njegov sha256 ide u manifest i u dopunu ovog ADR-a prije ocjene.
+3. **Glavno pitanje (neinferiornost):** donja granica 95% intervala (bootstrap sjeme × požar) prosjeka
+   po požarima (A − `downwind`) spašenog udjela na B=2 je **iznad −2 pp**, tehničke provjere prolaze
+   (svih 20 požara učitano, B=1 identitet, 0 nedozvoljenih akcija) i sigurnost nije lošija (pravilo
+   ADR-079). Tada je presuda **„nije lošiji"** (jednak u granici od 2 pp).
+4. **Drugo pitanje, samo ako je prvo prošlo (fiksni redoslijed, bez dodatne korekcije):** **„bolji"**
+   ako je sign-flip p < 0,05, prosjek ≥ 0 i donja granica intervala > 0. „Malo bolji" se tvrdi samo
+   tada; inače se poboljšanje prijavljuje samo opisno.
+5. **Mali uzorak:** ako filter prođe manje od 5 požara, testa nema; rezultat je samo opisan (presuda
+   „descriptive_only"). Filter se ne mijenja.
+6. **Presude:** `better`, `not_worse`, `not_shown` (donja granica ≤ −2 pp), `failed_check` (tehnička
+   provjera ili sigurnost pala), `descriptive_only`. Svaka se prijavljuje s istom težinom.
+7. **Uvijek prijavljeno:** prosjek, medijan, interval, p, bolji/gori/isti požari, min i max po sjemenu,
+   B=1 i B=4, v3 i pravila na B=2, urbani podskup, požari ispod praga s rastom.
+8. **Ograničenja:** širenje je CA sa zamrznutom kalibracijom ADR-031, ne stvarno gašenje; 20 VALIDATION
+   požara je jednom ocijenjeno u SimFire studiji (ADR-031, drugi simulator i pitanje, nikad ove
+   politike); malo požara → široki intervali; „nije lošiji u granici 2 pp" je slabija tvrdnja od
+   „jednak".
+
+**Kod i testovi (2026-12-17, prije preuzimanja):** `real_cases` dozvoljava TRAIN i VALIDATION (TEST se
+odbija); runner čita split iz configa (`paths_for`, `compare_receipts`, presuda `_decision`); 13 novih
+testova napisano je prije koda (konstante, sol, presude na redovima s poznatim efektom, mali uzorak,
+config, referenca ulaza, poređenje hasheva). Svih 39 testova u `tests/test_real_cases.py` prolazi.
+
+**Koraci (korisnikov terminal):** preuzimanje ulaza (`data-venv`: FEDS 2023 slojevi, LANDFIRE za 20
+požara, gridMET 2023, uzorkovanje vremena), zatim `prepare` (`.venv`) → dopuna ovog ADR-a (sha256
+vremena, poklapanje ulaza, broj požara) → `run` (`rl-venv`, jednom) → dopuna s presudom.
+
+**Dopuna — ulazi (2026-12-17, prije `prepare` i prije ijedne politike):** FEDS 2023 slojevi su
+preuzeti i MD5 se slaže (obod `ad32170e…`, front `f3be707e…`). Ponovno preuzimanje LANDFIRE goriva za
+20 požara iz 2023. nije uspjelo: servis `Landfire_LF2022` je ukinut (HTTP 404 za svih 20; u katalogu
+LANDFIRE-a folder LF2022 više ne postoji). LF2023 se ne koristi, jer vjerovatno već sadrži posljedice
+samih požara iz 2023 (curenje informacije). Umjesto toga korišteni su originalni VALIDATION folderi
+ranije gradnje (Harun, 2026-11-03, LF2022 gorivo, LF2020 teren). Provjera: gorivo i teren se po sha256
+poklapaju sa zamrznutom referencom kod **20/20** požara, a početne FEDS maske su **po sadržaju
+identične** maskama koje je ovaj računar upravo izgradio iz FEDS 2023 (20/20). Plan se ne mijenja; samo
+je izvor fajlova ranija, provjerena gradnja. Naši djelimični folderi (samo maske) su u
+`.local/backups/validation-masks-local-build-2026-12-17/`.
+
+**Dopuna — priprema (2026-12-17, `prepare` u `.venv`, 20 s; nijedna politika nije pokrenuta):**
+20/20 VALIDATION požara učitano; gorivo i teren se poklapaju s referencom 20/20. gridMET 2023
+arhive imaju iste sha256 kao ranija gradnja (`38ec9385…`, `7ca76850…`, `55bedefb…`); vremenski fajl
+`feds-episode-weather-validation-v1.json` ima sha256 `b8f166199a10d9310680394d1b67e0515f0896757a61edf39ca098331ea5326a`
+(20 požara, 80 segmenata). Filter ≥ 500 ćelija prolazi **7 požara** (13 varijanti); 13 požara je ispod
+praga (rast no-op vatre: medijan 232, 25–75 % 128–677, najviše 1.879 ćelija), navedeni su u manifestu.
+7 ≥ 5, pa se **test radi** po planu. Urbani podskup je prazan (0 varijanti), pa urbanih poslova nema.
+Kod 9 požara dio fronta leži na negorivoj ćeliji (bilježi se). Manifest
+`reports/synthetic/task-052-real-validation-manifest.json` (sha256 `7a18e3ec…`, kod `65a6678`, config
+`9698725d…`). Sljedeće: **jedna** ocjena (`run`, `rl-venv`, ~10–20 min).
+
+**Dopuna — rezultat (2026-12-17, jedna ocjena, `run` u `rl-venv`, 3 radnika, 10 min; izvještaj
+`reports/synthetic/task-052-real-validation-v1.json`, sha256 `eea8e779…`). Presuda: `not_worse` —
+hibrid A nije lošiji od `downwind` u granici 2 pp.**
+- *Glavni test:* A − `downwind` na B=2 = **−0,16 pp**, 95% [−0,67; +0,14]; donja granica −0,67 pp je
+  iznad −2 pp, tehničke provjere prolaze (20/20 učitano, B=1 identitet tačan na svih 13 varijanti,
+  0 nedozvoljenih akcija) i sigurnost je jednaka (razlika bliskih susreta 0 [0; 0], 0 izgubljenih
+  jedinica). 7 požara: 2 bolja, 1 gori, 4 ista; po sjemenu −0,24 do +0,05 pp.
+- *Drugi test („bolji"):* ne prolazi (p 1,0, prosjek < 0), pa se poboljšanje ne tvrdi.
+- *Opisno:* spašeni udio je vrlo mali za sve politike: `downwind` 0,48 %, A 0,31 %, v3 sam 0,10 %,
+  `sector0` 0,50 %, ostala pravila 0–0,08 %. B=4: A − `downwind` −0,11 pp [−0,47; +0,18]. A − v3 sam
+  +0,21 pp (prvi potez po pravilu pomaže i ovdje). Urbani podskup prazan.
+- *Tumačenje:* na novim stvarnim požarima (2023) zaključana politika radi tehnički ispravno, sigurno je
+  i jednaka pravilu u unaprijed zapisanoj granici. Kao na TRAIN-u, linije u našem CA na ovim požarima
+  spase malo, pa su razlike male; uzorak je 7 požara. Ništa se poslije ovog rezultata ne mijenja.
+  Sljedeće: ADR-085 (TEST 2024, jednom, na kraju), uz odluku korisnika i tima.
+
+
+## ADR-085 — Faza 6: TEST 2024, jednom i posljednji (TASK-052) (2026-12-17)
+
+**Status:** prihvaćeno kao plan 2026-12-17, **prije** ijednog zapisa o požaru iz 2024, FEDS 2024 sloja,
+LANDFIRE ulaza ili gridMET vrijednosti za 2024. Korisnik je izabrao: pitanje, granicu i pravilo za mali
+uzorak **isto kao VALIDATION** (ADR-084); gorivo **LF2023**, uz zahtjev da se u izvještajima jasno kaže
+zašto (da ne bi curile informacije); kohortu **po istim pravilima, bez gornje granice, uz provjeru** da
+isti kod na 2023. tačno ponavlja VALIDATION kohortu. Plan je zamrznut u
+`configs/frozen/task-052-real-test-v1.json` (sha256 `843e73ecbbf2e11b6ed0142859274340038fc76bd0157f764836664bc9bdcd64`).
+TEST se ocjenjuje **jednom**, posljednji; poslije rezultata se ništa ne mijenja i nema drugog TEST runa.
+
+**Razlog:** VALIDATION je dao presudu `not_worse` (ADR-084, dopune); protokol (ADR-078) na kraju
+ocjenjuje TEST 2024 jednom, sa zaključanom politikom.
+
+**Plan:**
+1. **Sve kao faze 4 i 5:** isti v3 i P modeli (sha256), hibrid A, `downwind`, 8 pravila, v3 sam,
+   urbani podskup; cijeli raster 256×256, vjetar 0,10, 2 varijante, filter ≥ 500 ćelija, S2 okruženje,
+   iste mjere, statistika i pravilo sigurnosti. Bez treninga. Nova sol `TASK052-test`.
+2. **Odluka (isto kao ADR-084):** neinferiornost: donja granica 95% intervala (bootstrap sjeme × požar)
+   prosjeka po požarima (A − `downwind`) spašenog udjela na B=2 iznad **−2 pp**, tehničke provjere
+   prolaze i sigurnost nije lošija → `not_worse`. Samo tada (fiksni redoslijed): `better` ako je
+   sign-flip p < 0,05, prosjek ≥ 0 i donja granica > 0. Ako filter prođe **manje od 5 požara**, testa
+   nema → `descriptive_only`. Ostale presude: `not_shown`, `failed_check`. Sve s istom težinom.
+3. **Kohorta 2024 — ista pravila, bez gornje granice:** FPA-FOD (isti servis i izdanje
+   FPA_FOD_20260615): godina 2024, ≥ 5.000 akri, 10 zapadnih država, MTBS ID, poznat datum i lokacija →
+   spoj s FEDS 2024 (jedan jedini FEDS požar, `t_st` −1/+2 dana od otkrića, obod unutar 3 km u prvih
+   24 h; nepromijenjena funkcija `_feds_crosswalk`) → pet uzastopnih 12-satnih stanja do +48 h →
+   jedan zapis po FEDS požaru (najmanji `fod_id`). Svaki takav požar ulazi; broj se ne zna unaprijed i
+   bilježi se u izvještaju kohorte i dopuni prije ulaza. Slučaj čije početno stanje ne stane u mapu
+   256×256 × 180 m navodi se s razlogom i ne ocjenjuje (pravilo zapisano sada, prije podataka).
+4. **Kapija ponovljivosti (prije ijednog zapisa iz 2024):** isti kod na 2023. mora dati (a) tačno 56
+   redova VALIDATION okvira (isti `fod_id`, isti nazivi, države, datumi, ID-evi i MTBS ID; koordinate do
+   1e-9 stepeni, jer ih servis vraća s drugim zaokruživanjem — provjereno 2026-12-17 na metapodacima:
+   21 od 56 se razlikuje tek u 15. decimali) i (b) tačno 20 VALIDATION epizoda iz
+   `feds-episode-cohort-v1.json` (isti `scenario_id` skup i iste reference evaluacije). Ako ne →
+   stop i izvještaj korisniku; 2024. se ne otvara.
+5. **Gorivo LF2023 — zašto (mora stajati u svakom izvještaju o TEST-u):** LANDFIRE LF2023 opisuje
+   pejzaž do kraja 2023, dakle **prije** požara iz 2024. LF2024 se **ne koristi**, jer bi vjerovatno već
+   sadržao same požare iz 2024 (izgorjele površine ponovo mapirane kao poremećeno gorivo), pa bi
+   politika „vidjela" ishod po kojem se ocjenjuje — curenje informacije. LF2022 (VALIDATION) više ne
+   postoji na servisu. Zato se izdanje goriva razlikuje od TRAIN (LF2016) i VALIDATION (LF2022); to je
+   ograničenje, ne izbor napravljen po rezultatima. Teren: LF2020, kao ranije.
+6. **FEDS 2024:** isto Zenodo izdanje (zapis 22921773) kao 2018/2019/2023; MD5 zakucani unaprijed:
+   obod `d5508cd4b7c6ef7e839e62d1d1e990e6`, front `24eeea4f3f781bb848ce2330484b9b99`.
+7. **Brava:** TEST je u kodu otvoren **samo** uz ovaj zamrznuti config (sha256 zakucan u
+   `wildfire_rl.test_gate`); bez njega svaki korak (kohorta, FEDS, LANDFIRE, gridMET, učitavanje, runner)
+   odbija `test`. TRAIN i VALIDATION fajlovi se ne mijenjaju; TEST ulazi idu u odvojene foldere
+   (`.local/feds-simfire-cases-test2024`, `.local/gridmet/feds-episode-weather-test2024-v1.json`).
+8. **Tehničke provjere:** svaki slučaj kohorte koji stane u mapu se učita i navede; B=1 identitet A
+   prema `downwind`; 0 nedozvoljenih akcija. Slučaj čiji se ulazi ne mogu preuzeti je pala tehnička
+   provjera, ne tiho izbacivanje.
+9. **Uvijek prijavljeno:** kao ADR-084, plus opis kohorte (broj u FPA-FOD filteru, status FEDS spoja po
+   zapisu, broj s pet stanja, duplikati, slučajevi koji ne staju u mapu).
+10. **Ograničenja:** širenje je CA sa zamrznutom kalibracijom ADR-031, ne stvarno gašenje; drugo izdanje
+    goriva (tačka 5); veličina kohorte nije poznata unaprijed, pa intervali mogu biti široki; „nije
+    lošiji u granici 2 pp" je slabija tvrdnja od „jednak".
+
+**Koraci:** testovi prije koda (brava, kapija ponovljivosti, graditelj kohorte, LF2023 za 2024, runner
+za ADR-085) → kod → commit. Zatim iz korisnikovog terminala: (1) kapija ponovljivosti na 2023; samo ako
+prođe: (2) FEDS 2024 slojevi (MD5), (3) kohorta 2024 → dopuna ovog ADR-a (broj požara, sha256
+manifesta), (4) LANDFIRE LF2023 + LF2020 i gridMET 2024, uzorkovanje vremena, (5) `prepare` → dopuna,
+(6) `run` **jednom** → dopuna s presudom.
+
+**Kod i testovi (2026-12-17, prije ijednog podatka iz 2024; commit `d6a2ffc`):** `wildfire_rl.test_gate`
+drži zakucan sha256 ovog configa, MD5 FEDS 2024, LF2023 servis i gridMET godine 2023–2025;
+`require_test_plan` odbija nedostajući ili izmijenjen plan. Brava je ugrađena u FPA upit, FEDS putanje
+i preuzimanje (2024 samo iz lokalnog fajla s MD5, nikad daljinski), LANDFIRE graditelj (gorivo po
+splitu: LF2016 / LF2022 / LF2023; slučaj koji ne stane u mapu je naveden kao `does_not_fit_map`),
+gridMET preuzimanje i uzorkovanje, učitavanje (`feds_simfire_setup`, `synthetic_real_cases`,
+`real_cases`) i runner (`check_config` za ADR-085, `test_scope`, `check_cohort_report`). Izbor epizoda
+je izdvojen u `select_full_48h_cases` i dijeli ga stari manifest i novi graditelj, pa je pravilo isto.
+`tests/test_test2024_gate.py` (26) i 12 novih testova u `tests/test_real_cases.py` napisani su prije
+koda; među njima i provjera da commitani crosswalk 2023 kroz novi graditelj daje tačno 20 VALIDATION
+epizoda. Cijeli skup: 585 testova, 16 preskočenih (torch ili lokalni podaci), 1 poznati Windows pad
+(`test_feds_crosswalk`, putanja).
+
+**Dopuna — kapija ponovljivosti prošla (2026-12-17, prije ijednog zapisa iz 2024; commit `363d929`):**
+`build_test2024_cohort.py replicate` (`.venv`, iz agentove sesije: čita samo 2023, nekoliko minuta).
+FPA-FOD upit za 2023 daje **56 redova, identičnih** zamrznutom VALIDATION okviru (0 nedostaje, 0 viška,
+0 razlika; najveća razlika koordinata 1,4e-14 stepeni). FEDS 2023 spoj: 20 jedinstvenih, 36 bez
+kandidata; pet stanja i jedan zapis po FEDS požaru daju **tačno 20 VALIDATION epizoda** iz
+`feds-episode-cohort-v1.json` (isti `scenario_id`, iste reference evaluacije; 0 duplikata). Izvještaj
+`reports/real-fire-data/test2024-replication-2023-v1.json` (sha256 `a71e4b5d…`, `records_2024_read:
+false`). FPA servis povremeno vraća HTTP 500 (i uvijek na `resultOffset` + `orderByFields`); graditelj
+zato čita jednu stranu uz provjeru broja zapisa i ponavlja isti upit (upit i pravila su isti).
+Kapija je prošla, pa se 2024. smije otvoriti po koracima 2–6.
+
+**Dopuna — kohorta TEST 2024 (2026-12-17, korisnikov terminal, `.venv`; prije LANDFIRE i gridMET ulaza
+i prije ijedne politike):** FEDS 2024 slojevi preuzeti, MD5 se slaže (obod `d5508cd4…`, 354.233.904 B;
+front `24eeea4f…`, 94.044.592 B). FPA-FOD filter za 2024 daje **109** zapisa; FEDS spoj: **40**
+jedinstvenih, 69 bez kandidata, 0 dvosmislenih; svih 40 ima pet 12-satnih stanja; 0 duplikata. Kohorta
+ima **40 TEST požara** (OR 15, AZ 7, ID 6, NV 3, CA 2, UT 2, WA 2, CO 2, NM 1; početna stanja od
+2024-04-22 do 2024-12-15, pa treba samo gridMET 2024). Manifest
+`data/manifests/feds-episode-cohort-test2024-v1.json` sha256
+`1aa371fb2e7dc45135d303563656bffc4614a6d201a04e1f30cc97cbab48396d`; izvještaj
+`reports/real-fire-data/test2024-cohort-build-v1.json` (sha256 `2d5d1fb1…`, popis svih 109 zapisa sa
+statusom spoja). Pravila, filter i broj se poslije ovoga ne mijenjaju. Sljedeće: provjera mape, LANDFIRE
+LF2023 + LF2020, gridMET 2024, uzorkovanje vremena.
+
+**Dopuna — provjera mape (2026-12-17, korisnikov terminal; prije ulaza i politika):** od 40 TEST požara
+**39** staje u mapu 256×256 × 180 m. `fpa-fod-401530231-monkey-creek` ne staje: početni obod
+(~2.949 ha, front ~31 km) prelazi istočnu ivicu mape za ~1,0 km. Po pravilu zapisanom prije podataka
+(tačka 3) navodi se i ne ocjenjuje; mapa se ne siječe niti povećava. Izvještaj
+`reports/real-fire-data/feds-simfire-grid-preflight-test2024-v1.json` (sha256 `447469ba…`, manifest
+`1aa371fb…`). Tehnička provjera se odnosi na 39 požara koji staju.
+
+**Dopuna — ulazi i priprema (2026-12-17; nijedna politika nije pokrenuta):** LANDFIRE LF2023 gorivo i
+LF2020 teren provjereni za **39/39** požara koji staju u mapu (`feds-simfire-input-test-coverage-v1.json`,
+sha256 `9adb2acb…`; Monkey Creek `does_not_fit_map`). gridMET 2024 arhive: th `e17044c7…`, vs
+`b341fef1…`, fm100 `64603153…`; vremenski fajl `feds-episode-weather-test2024-v1.json` sha256
+`131c89345dccbc8c8069908ddd70a9f4105ce4311918243e1a865ee68193accc` (39 požara, 156 segmenata).
+`prepare` (`.venv`, 34 s): **39/39 učitano**, gorivo i teren 39/39 prema izvještaju pokrivenosti,
+filter ≥ 500 ćelija prolazi **19 požara** (34 varijante); 19 ≥ 5, pa se **test radi**. Urbani
+podskup: 2 varijante (1 požar). Manifest `reports/synthetic/task-052-real-test-manifest.json` (sha256
+`0887f858…`, config `843e73ec…`). Prvi pokušaj `prepare` je pao prije ikakvog rezultata, jer
+`build_real_episode` nije dobio plan (brava je ispravno odbila); ispravka `78244d9` samo prosljeđuje plan
+i ne mijenja nijedan broj. Manifest bilježi `f97cf9d` kao HEAD jer je ispravka tada još bila
+necommitana. Sljedeće: **jedna** ocjena (`run`, `rl-venv`).
+
+**Dopuna — rezultat (2026-12-17, jedna ocjena, `run` u `rl-venv`, 3 radnika, 22 min; izvještaj
+`reports/synthetic/task-052-real-test-v1.json`, sha256 `3ca7d64e…`, kod `b2ea12c`, config `843e73ec…`).
+Presuda: `not_worse` — hibrid A nije lošiji od `downwind` u granici 2 pp; na TEST-u je u prosjeku
+ispred svih politika.**
+- *Glavni test:* A − `downwind` na B=2 = **+0,40 pp**, 95% [−0,11; +0,98]; donja granica je daleko
+  iznad −2 pp, tehničke provjere prolaze (39/39 učitano, B=1 identitet tačan na svih 34 varijante,
+  0 nedozvoljenih akcija), sigurnost nije lošija (razlika bliskih susreta −0,01 [−0,07; +0,03],
+  0 izgubljenih jedinica). 19 požara: **10 boljih, 4 gora, 5 istih**; po sjemenu −0,19 do +0,77 pp.
+- *Drugi test („bolji"):* p = 0,14 i donja granica < 0, pa se „bolji" formalno ne tvrdi.
+- *Opisno:* spašeni udio na B=2: **A 2,03 %**, `downwind` 1,63 %, v3 sam 1,65 %, najbolje pravilo
+  `sector2` 1,74 %, ostala 0,10–1,74 %. B=4: A − `downwind` +0,47 pp [−0,05; +1,10] (12/4/3).
+  A − v3 sam +0,38 pp. Urbani podskup (1 požar, 2 varijante): gubitak zone P 98,2 %, `toward_zone`
+  98,5 %, `downwind` 100 %.
+- *Tumačenje:* na 2024, koju projekat nikad prije nije otvorio, zaključana politika bez treninga na
+  stvarnim požarima radi tehnički ispravno, sigurno je i nije lošija od pravila; smjer razlike je u
+  njenu korist (10 od 14 požara s razlikom), ali uzorak od 19 požara ne dozvoljava tvrdnju „bolja".
+  Gorivo je LF2023 (prije događaja; LF2024 bi vjerovatno sadržao same požare iz 2024 — curenje).
+  Ništa se poslije ovog rezultata ne mijenja; drugog TEST runa nema.

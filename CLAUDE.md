@@ -7,7 +7,9 @@ title: Claude project entry point
 Follow [AGENTS.md](AGENTS.md). Read [index.md](index.md) and
 [knowledge/project-context.md](knowledge/project-context.md), then the current
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md) and task-specific links.
-Current state lives in docs/STATUS.md and docs/NEXT_SESSION.md (latest: 2026-12-12,
+Latest (2026-12-17): all six ADR-078 phases are done; hybrid A is not_worse than downwind on real TRAIN, VALIDATION
+and TEST 2024 (scored once, ADR-083-085); final report docs/research/FINAL_REPORT.md and poster
+reports/figures/final-poster.html; PR #36 awaits Harun's merge. Current state lives in docs/STATUS.md and docs/NEXT_SESSION.md (latest: 2026-12-12,
 ADR-077: TASK-051 finished, no primary benefit on the 65 held-out fires; ADR-078: the team's
 plan is phases 1 (pre-register hybrid A and fine-tune B, build test set T2 with 187 fires) ->
 2a -> 2b -> 3 synthesis -> 4 real TRAIN -> 5 VALIDATION once -> 6 TEST 2024 last, each phase
@@ -22,6 +24,8 @@ priority areas; ADR-081 plan, ADR-082 result, PR #35): on T3 (187 fires) the age
 weight loses ~4 pp less of the zone than the unweighted control at B=2 and B=4 (Holm p 0.0002, H2 supported),
 with no measurable cost in total damage; the simple rule toward_zone protects the zone ~12 pp more. Simulator
 and synthetic zone only. Next (team decision): phase 4 (real TRAIN), then VALIDATION and TEST 2024 as planned.
+2026-12-15: final phase prepared on branch f/task-052-real-fires (docs/research/FINAL_PHASE_PLAN.md,
+ADR-083 proposal, nothing run); decisions D1-D7 come before any code.
 TEST 2024 stays closed; VALIDATION only pre-registered; merges are Harun's.
 Keep decisions and evidence in the
 repository, following [maintenance](knowledge/maintenance.md). This file is a routing

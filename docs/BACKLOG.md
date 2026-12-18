@@ -4,6 +4,18 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
+## 2026-12-15 (kasnije) — završna faza (faze 4–6)
+
+| ID | Stanje | Sljedeće |
+| --- | --- | --- |
+| TASK-052 (faza 4) | **završeno** (ADR-083 dopune): kapija D6 prolazi; A − `downwind` B=2 +0,07 pp, sigurnost jednaka | — |
+| TASK-052 (faza 6, TEST 2024) | **završeno** (ADR-085 dopune): `not_worse`, A − `downwind` B=2 +0,40 pp [−0,11; +0,98], 19 požara | — |
+| TASK-009 (izvještaj i poster) | **završeno**: [FINAL_REPORT](research/FINAL_REPORT.md), `reports/figures/final-poster.html` | merge PR #36 (Harun) |
+| TASK-052 (faza 5, VALIDATION) | **završeno** (ADR-084 dopune): presuda `not_worse`, A − `downwind` B=2 −0,16 pp [−0,67; +0,14], 7 požara | ADR-085: TEST 2024 |
+| VALIDATION (faza 5) | čeka kapiju D6 | ADR-084, preuzimanje 20 požara, jedno pokretanje |
+| TEST 2024 (faza 6) | **završeno** (ADR-085 dopune): presuda `not_worse`, A − `downwind` B=2 +0,40 pp [−0,11; +0,98], 19 požara, 10/4/5 | završni izvještaj, poster, merge (Harun) |
+| Završetak | čeka | izvještaj, poster, Google dokument, merge, backup `.local` |
+
 ## 2026-12-15 — TASK-007 završen; sljedeća je faza 4
 
 | ID | Stanje | Sljedeće |

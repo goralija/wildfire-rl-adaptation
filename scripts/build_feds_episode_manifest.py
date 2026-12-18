@@ -55,34 +55,14 @@ def _one_record_per_feds_fire(
     return [case for case in cases if case["scenario_id"] in kept_ids], excluded
 
 
-def build_episode_manifest(
-    frame: dict[str, Any],
-    crosswalk: dict[str, Any],
-    *,
-    frame_sha256: str,
-    crosswalk_sha256: str,
-) -> dict[str, Any]:
-    if frame.get("schema_version") != "fpa-feds-candidate-frame/1.0":
-        raise ValueError("Unexpected FPA-FOD candidate-frame schema.")
-    if crosswalk.get("schema_version") != "fpa-feds-fle-crosswalk/1.0":
-        raise ValueError("Unexpected FPA-FOD/FEDS crosswalk schema.")
-    if frame.get("candidate_frame", {}).get("test_year_not_loaded") is not True:
-        raise ValueError("Candidate frame must affirm that test-year records were not loaded.")
-    if crosswalk.get("test_cases_loaded") is not False:
-        raise ValueError("Crosswalk must affirm that test cases were not loaded.")
-    if crosswalk.get("pre_agent_data_gate", {}).get("pass") is not True:
-        raise ValueError("The pre-agent train/validation data gate has not passed.")
-    if set(crosswalk.get("audited_splits", [])) != {"train", "validation"}:
-        raise ValueError("A complete train/validation crosswalk is required.")
-    frame_cases = frame.get("cases", [])
-    crosswalk_cases = crosswalk.get("cases", [])
-    if len(frame_cases) != frame.get("case_count"):
-        raise ValueError("Candidate-frame rows do not match its declared case count.")
-    if len(crosswalk_cases) != frame.get("case_count"):
-        raise ValueError("Crosswalk does not cover the complete candidate frame.")
-    if any(case.get("split") not in {"train", "validation"} for case in frame_cases):
-        raise ValueError("Candidate frame contains a test or unknown split.")
+def select_full_48h_cases(
+    frame_cases: list[dict[str, Any]], crosswalk_cases: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Episodes with one unique FEDS match and five 12-hour states (before deduplication).
 
+    Shared by the TRAIN/VALIDATION manifest and the ADR-085 TEST cohort builder, so both
+    apply the same rule.
+    """
     by_scenario = {case.get("scenario_id"): case for case in frame_cases}
     if None in by_scenario or len(by_scenario) != len(frame_cases):
         raise ValueError("Candidate frame has missing or duplicate scenario IDs.")
@@ -129,6 +109,39 @@ def build_episode_manifest(
                 },
             }
         )
+
+    return selected_cases
+
+
+def build_episode_manifest(
+    frame: dict[str, Any],
+    crosswalk: dict[str, Any],
+    *,
+    frame_sha256: str,
+    crosswalk_sha256: str,
+) -> dict[str, Any]:
+    if frame.get("schema_version") != "fpa-feds-candidate-frame/1.0":
+        raise ValueError("Unexpected FPA-FOD candidate-frame schema.")
+    if crosswalk.get("schema_version") != "fpa-feds-fle-crosswalk/1.0":
+        raise ValueError("Unexpected FPA-FOD/FEDS crosswalk schema.")
+    if frame.get("candidate_frame", {}).get("test_year_not_loaded") is not True:
+        raise ValueError("Candidate frame must affirm that test-year records were not loaded.")
+    if crosswalk.get("test_cases_loaded") is not False:
+        raise ValueError("Crosswalk must affirm that test cases were not loaded.")
+    if crosswalk.get("pre_agent_data_gate", {}).get("pass") is not True:
+        raise ValueError("The pre-agent train/validation data gate has not passed.")
+    if set(crosswalk.get("audited_splits", [])) != {"train", "validation"}:
+        raise ValueError("A complete train/validation crosswalk is required.")
+    frame_cases = frame.get("cases", [])
+    crosswalk_cases = crosswalk.get("cases", [])
+    if len(frame_cases) != frame.get("case_count"):
+        raise ValueError("Candidate-frame rows do not match its declared case count.")
+    if len(crosswalk_cases) != frame.get("case_count"):
+        raise ValueError("Crosswalk does not cover the complete candidate frame.")
+    if any(case.get("split") not in {"train", "validation"} for case in frame_cases):
+        raise ValueError("Candidate frame contains a test or unknown split.")
+
+    selected_cases = select_full_48h_cases(frame_cases, crosswalk_cases)
 
     selected_cases, excluded_duplicates = _one_record_per_feds_fire(selected_cases)
     counts = {

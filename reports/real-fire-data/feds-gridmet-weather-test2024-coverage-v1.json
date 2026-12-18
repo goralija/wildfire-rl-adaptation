@@ -1,0 +1,129 @@
+{
+  "by_split": {
+    "test": {
+      "episode_count": 39,
+      "sampled_12h_segment_count": 156
+    }
+  },
+  "case_level_values": "ignored local cache: feds-episode-weather-test2024-v1.json",
+  "cases_not_fitting_map": [
+    "fpa-fod-401530231-monkey-creek"
+  ],
+  "cell_distance_km_by_case": {
+    "fpa-fod-401401509-little-yamsay": 1.309,
+    "fpa-fod-401404363-wildcat": 1.693,
+    "fpa-fod-401407393-salt": 1.774,
+    "fpa-fod-401408778-little-valley": 0.53,
+    "fpa-fod-401410600-lake": 2.075,
+    "fpa-fod-401410966-wilder": 1.691,
+    "fpa-fod-401410982-deer-springs": 0.34,
+    "fpa-fod-401412431-cougar-creek": 1.525,
+    "fpa-fod-401412670-durkee": 1.09,
+    "fpa-fod-401412777-jack-canyon-mutual-aid": 1.902,
+    "fpa-fod-401413310-romero": 2.199,
+    "fpa-fod-401413620-courtrock": 0.604,
+    "fpa-fod-401413792-big-horn": 1.7,
+    "fpa-fod-401413822-thompson": 1.323,
+    "fpa-fod-401413880-coyote": 1.538,
+    "fpa-fod-401415169-alexander-mountain": 1.721,
+    "fpa-fod-401415287-broom-canyon": 1.994,
+    "fpa-fod-401415733-bucktail": 1.214,
+    "fpa-fod-401416060-skeleton": 2.22,
+    "fpa-fod-401416373-0604-elk-lane": 0.616,
+    "fpa-fod-401416435-town-gulch": 2.041,
+    "fpa-fod-401416625-paddock": 1.54,
+    "fpa-fod-401421392-wood": 0.69,
+    "fpa-fod-401421403-jones": 1.15,
+    "fpa-fod-401421411-mineral": 1.807,
+    "fpa-fod-401421436-rail-ridge": 0.78,
+    "fpa-fod-401421528-sage-hen": 1.66,
+    "fpa-fod-401421542-berry": 2.196,
+    "fpa-fod-401422100-firestone": 1.227,
+    "fpa-fod-401422109-buck-creek": 1.848,
+    "fpa-fod-401422166-davis": 2.255,
+    "fpa-fod-401422303-bridge": 1.41,
+    "fpa-fod-401422420-logan": 1.063,
+    "fpa-fod-401422654-siphon": 2.469,
+    "fpa-fod-401422688-point": 0.993,
+    "fpa-fod-401424721-yellow-lake": 1.76,
+    "fpa-fod-401425067-rosie": 2.05,
+    "fpa-fod-401425258-valley": 0.171,
+    "fpa-fod-401431777-horton": 1.571
+  },
+  "cell_selection": {
+    "test": {
+      "distinct_cells": 39,
+      "maximum_distance_km": 2.468744762842917
+    }
+  },
+  "created_utc": "2026-12-17T11:41:09.043206+00:00",
+  "distinct_cells_all_splits": 39,
+  "episode_manifest": "data/manifests/feds-episode-cohort-test2024-v1.json",
+  "episode_manifest_sha256": "1aa371fb2e7dc45135d303563656bffc4614a6d201a04e1f30cc97cbab48396d",
+  "kind": "weather_input_coverage_and_provenance_not_simulation_or_physical_validation",
+  "limitations": [
+    "gridMET is daily and approximately 4 km; each 12-hour interval uses one sampled daily cell.",
+    "10 m wind and NFDRS 100-hour fuel moisture are proxies, not measured SimFire midflame wind or FBFM13 fine-fuel moisture.",
+    "FEDS `t` has no timezone; it is read as the nominal 01:30/13:30 local solar overpass (TASK-027). Lon/15 ignores the equation of time and swath-edge time spread; segment midpoints stay at least 3.2 h from the MST day boundary over the cohort, so daily labels do not depend on it.",
+    "Raw weather presence does not validate SimFire spread or any suppression counterfactual."
+  ],
+  "mapping_status": "raw_values_only_no_wind_adjustment_factor_selected",
+  "pre_start_records": 39,
+  "sampled_value_ranges": {
+    "fm100": {
+      "maximum": 14.100000000000001,
+      "minimum": 3.0
+    },
+    "th": {
+      "maximum": 357.0,
+      "minimum": 1.0
+    },
+    "vs": {
+      "maximum": 6.4,
+      "minimum": 1.3
+    }
+  },
+  "schema_version": "feds-gridmet-weather-coverage/1.0",
+  "source": {
+    "access": "official annual NetCDF archives",
+    "archives": [
+      {
+        "file": "th_2024.nc",
+        "sha256": "e17044c7f17b186287571dcd5eeccfef14370fc039f5627b98389587e76c2218",
+        "size_bytes": 28201155,
+        "source_url": "https://www.northwestknowledge.net/metdata/data/th_2024.nc"
+      },
+      {
+        "file": "vs_2024.nc",
+        "sha256": "b341fef1d74c7d38d0ea1c97da28871aed902dee684640b6a242efb241a0ed35",
+        "size_bytes": 60532431,
+        "source_url": "https://www.northwestknowledge.net/metdata/data/vs_2024.nc"
+      },
+      {
+        "file": "fm100_2024.nc",
+        "sha256": "646031539fec6c8ba6cae5d9598534799d7ae50cbc174afda70b49e419d273de",
+        "size_bytes": 138309040,
+        "source_url": "https://www.northwestknowledge.net/metdata/data/fm100_2024.nc"
+      }
+    ],
+    "dataset": "gridMET daily surface meteorology",
+    "source_note": "gridMET daily labels correspond approximately to MST day boundaries; FEDS naive `t` (00:00/12:00) is the AM/PM VIIRS overpass label in local solar time (fireatlas v1.4.1), converted to UTC as 01:30/13:30 local solar time minus longitude / 15 h.",
+    "variables": {
+      "fm100": "100-hour dead fuel moisture, percent",
+      "th": "wind-from direction, degrees clockwise from north",
+      "vs": "10 m wind speed, m/s"
+    }
+  },
+  "temporal_mapping": {
+    "agent_visibility": "ADR-030: at decision k a policy observes the latest daily record (pre_start or an earlier segment) whose label is strictly earlier than segment k's label; the upcoming segment's record is simulator forcing only",
+    "decision_step_hours": 12,
+    "feds_time_reference": "feds_t_viirs_overpass_local_solar/v1",
+    "horizon_hours": 48,
+    "interpretation": "ex-post historical forcing, not a forecast available to crews at decision time",
+    "pre_start_record": "the gridMET day before segment 0's daily label, same per-case cell; observation only, never simulator forcing",
+    "segment_start": "UTC instant of the start-state VIIRS overpass (01:30 AM / 13:30 PM local solar time at the weather sample longitude), then 12-hour steps",
+    "segment_weather_sample": "six-hour midpoint of each 12-hour interval mapped to the fixed MST daily label"
+  },
+  "test_cases_loaded": true,
+  "weather_file_sha256": "131c89345dccbc8c8069908ddd70a9f4105ce4311918243e1a865ee68193accc"
+}

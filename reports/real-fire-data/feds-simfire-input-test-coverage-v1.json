@@ -1,0 +1,336 @@
+{
+  "all_cases_verified": true,
+  "cases": [
+    {
+      "fuel_sha256": "fe1dbf5df63723c62699c4d873f550b9a55d24e690cc628e7efa83fb4fc702d7",
+      "mask_sha256": "757204d7179e535f16c2c2e0c23229b8df50cc10ce9e337ca6567f5f1210a8f8",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401401509-little-yamsay/input-receipt.json",
+      "scenario_id": "fpa-fod-401401509-little-yamsay",
+      "status": "verified",
+      "terrain_sha256": "4e683b8159cc470e09034a0b83bd0bb452ef387493aeda8cc07d1e869b851dfb"
+    },
+    {
+      "fuel_sha256": "43610d0800f5a4ac40d487d02c8d28f68a18309e5f998761b8160c7e535bae95",
+      "mask_sha256": "549aa2da416ee42ba135b3c20e117cb15279b37344b2aa36fe1ea4bff698629c",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401404363-wildcat/input-receipt.json",
+      "scenario_id": "fpa-fod-401404363-wildcat",
+      "status": "verified",
+      "terrain_sha256": "8821083db4e138f6bef87b8483acf79b2d0dad3a06eea372702be45d37de9841"
+    },
+    {
+      "fuel_sha256": "04d6151ef13fa16329ee87d8df8d2c8a9b9de9f80b3f0335b7f0cb732b638281",
+      "mask_sha256": "c435e35b5f9e7477cb4dc0d1c71aca7fe585cec0f07e7418314b133786ae54d2",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401407393-salt/input-receipt.json",
+      "scenario_id": "fpa-fod-401407393-salt",
+      "status": "verified",
+      "terrain_sha256": "30afaf103276188235ee98731fee073bd3d13109a7126da1e3bbe6952bfe21e9"
+    },
+    {
+      "fuel_sha256": "12f34a4cc1e78d563b0815bec91c8074d35b10ba240e0ce2320f5168610ab0eb",
+      "mask_sha256": "325906dbdc570ed6fcc1f7428dc244f2a517ad76b5c9ad8066012568fd1bdda4",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401408778-little-valley/input-receipt.json",
+      "scenario_id": "fpa-fod-401408778-little-valley",
+      "status": "verified",
+      "terrain_sha256": "c819029bb8efbf06a3841562b5c84e3cbbb00c63959338fd8b19b2c3f68c7e58"
+    },
+    {
+      "fuel_sha256": "7d68b3518ba2d6892b9a805f6a8f3670991163873647b2ef26d7f02142bf8f36",
+      "mask_sha256": "c02d44b31a202b071057433d3c58ef4b489259b81e0d0a6011117faceff6ceee",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401410600-lake/input-receipt.json",
+      "scenario_id": "fpa-fod-401410600-lake",
+      "status": "verified",
+      "terrain_sha256": "468b63582febd8228331f29b81037bd5764b7e6f6ffb1742b510ab069d5f2d4b"
+    },
+    {
+      "fuel_sha256": "98bfb2c1f3e3d75f329a4d04fa66f8b3e5eae8d589163b8799e3b6cff39f057e",
+      "mask_sha256": "20fc07b5c583e3075d0c0d253b19c00bda748415bfb6e046dd6d0e19e54fc1cb",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401410966-wilder/input-receipt.json",
+      "scenario_id": "fpa-fod-401410966-wilder",
+      "status": "verified",
+      "terrain_sha256": "3d731cf4b88cf519b4669901ffe1f4f5058989cd208fcad898e3f8746069d35e"
+    },
+    {
+      "fuel_sha256": "1cb1ee7fa7d3348694f306772931b9b558287a8963521bacf6eb63668b600ab5",
+      "mask_sha256": "85ec87fe32dde919995dc993394d12279b0af917dd414551815ae266af1f1abd",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401410982-deer-springs/input-receipt.json",
+      "scenario_id": "fpa-fod-401410982-deer-springs",
+      "status": "verified",
+      "terrain_sha256": "0d00cc406acb9d6ee21f10be4035f6d40091ecff0707a218151d74843daffc23"
+    },
+    {
+      "fuel_sha256": "0b526d3b688bd2a28d6d58dd982ac662ded47232e4885f9877feefcf267c5367",
+      "mask_sha256": "e25a351f3b648d80366575329e4a7fc991f5da07ea4fcb3e97f7040a3a928a90",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401412431-cougar-creek/input-receipt.json",
+      "scenario_id": "fpa-fod-401412431-cougar-creek",
+      "status": "verified",
+      "terrain_sha256": "9ac760d50759479787b3a6b404ef5628f7c0b96ed50b45ab0f69da8d9986e0b8"
+    },
+    {
+      "fuel_sha256": "02a4b88b07d6ffbdff7f664e19ae3b222289022e9b38b763c6d3a9b80dbaa275",
+      "mask_sha256": "c559621a55ef202fa22a3da4e2a058e52dc8757decd124da6b4a33fac9533cc2",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401412670-durkee/input-receipt.json",
+      "scenario_id": "fpa-fod-401412670-durkee",
+      "status": "verified",
+      "terrain_sha256": "1a7b30b7088b6a7ae3b1c60c0bda8862a543e087729f448c5a9a7c3904a1346f"
+    },
+    {
+      "fuel_sha256": "0c84f462787c3273f1a173c1011d31a0aefab08e180b5adbc179a7b8b4515f55",
+      "mask_sha256": "89178018d563db26f8e159e9095fac857c3700eddf37f643a3e39bcebc3a3986",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401412777-jack-canyon-mutual-aid/input-receipt.json",
+      "scenario_id": "fpa-fod-401412777-jack-canyon-mutual-aid",
+      "status": "verified",
+      "terrain_sha256": "f0ce4a81cea79ddfcfb845c80e539f3cbcf2700cc2c37cc5b041edf36c0be66d"
+    },
+    {
+      "fuel_sha256": "1720d1f8b237391bae41624d6a0f6af6bf551018f9e7dc5992447bc0ed99edf6",
+      "mask_sha256": "651ca30f81e6918cd6f13390c24f593a58603dc2250d4937cd57061f150700e9",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401413310-romero/input-receipt.json",
+      "scenario_id": "fpa-fod-401413310-romero",
+      "status": "verified",
+      "terrain_sha256": "c483b9e8d39c2c29faae76c48a1741a7486fcfaf0d20c6b1760ae1a239fd0e07"
+    },
+    {
+      "fuel_sha256": "df257a2f14a89ac1224bbe5c0f2802b0b06fac0056cc7a77802c701d0b094272",
+      "mask_sha256": "e612b6bbc2dbb0f84861bb43c610cc238f4a9196c3553861c3e41d8ab0225deb",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401413620-courtrock/input-receipt.json",
+      "scenario_id": "fpa-fod-401413620-courtrock",
+      "status": "verified",
+      "terrain_sha256": "31f51e39c91ea72a410aa06066fcc480efd4823209dbccc21e1ab648798f15be"
+    },
+    {
+      "fuel_sha256": "223e7953312248da31a3bd93e462018721dad8e89446233b5915f62c88d01f98",
+      "mask_sha256": "693858cb2978ae668aa31c211485f203d1447dcb435fd8b92512b929ff1d8f3a",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401413792-big-horn/input-receipt.json",
+      "scenario_id": "fpa-fod-401413792-big-horn",
+      "status": "verified",
+      "terrain_sha256": "10ba70e483cabfaec6be6b307c56e9c5bebdf4a8a4eb1d4991df6c6fc4d8d487"
+    },
+    {
+      "fuel_sha256": "be11225c7974418f04b670e379ad5a7da97f52f2cde1bd44a3572225f8ac2aed",
+      "mask_sha256": "dc3fb16279634b5573cdc2f3a54ad9103ceeabe82b6bcfbdbfa1b7e97136a137",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401413822-thompson/input-receipt.json",
+      "scenario_id": "fpa-fod-401413822-thompson",
+      "status": "verified",
+      "terrain_sha256": "d718e3c928acffb4b663f9a0a3eb187b58183387abfd8550dfa41dc59f849448"
+    },
+    {
+      "fuel_sha256": "1aecca290f614d62912470bf8e2051e4fe4a86b38d8918b421a5be828812812a",
+      "mask_sha256": "496d4a0ff441062800a3067931dfdde48287e60036da2fcc26b3f374ec56af6e",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401413880-coyote/input-receipt.json",
+      "scenario_id": "fpa-fod-401413880-coyote",
+      "status": "verified",
+      "terrain_sha256": "a61634d7df938d34cb77144c2c547afdc4d532829563360382c782ec2b398558"
+    },
+    {
+      "fuel_sha256": "253a2f8af150b10b5f968cbea17c3a13ec4493d80814c3291678de247ee36a85",
+      "mask_sha256": "3988927233613dd57303dcb3b89ca904b61f58d82652bd9f26bd1a418e4365e4",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401415169-alexander-mountain/input-receipt.json",
+      "scenario_id": "fpa-fod-401415169-alexander-mountain",
+      "status": "verified",
+      "terrain_sha256": "39c1ab8227a1881f460a46c10353b5b769d79c3595f1246fec1636fb75a5ed28"
+    },
+    {
+      "fuel_sha256": "8b8a4f9bc0c8588c07bd0fdced2b96c8e9f39533d5ed47c3cecd98c92ab170df",
+      "mask_sha256": "f7be4a7beba63f7be2564cadbd41694f4df0da0d2a7118ded5568f2508a04cea",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401415287-broom-canyon/input-receipt.json",
+      "scenario_id": "fpa-fod-401415287-broom-canyon",
+      "status": "verified",
+      "terrain_sha256": "a7e2489552246740cf75490afde0a3c7427ff30ee777d2b60dbf08d882b8fdf5"
+    },
+    {
+      "fuel_sha256": "21842f012184350249014bff76d41e2350e5edd71eb86ebc01fd7614041088ea",
+      "mask_sha256": "00174194a7a51b1f119f9ca8a704decda9ed1a75f4e8908e3a256cec8df899bd",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401415733-bucktail/input-receipt.json",
+      "scenario_id": "fpa-fod-401415733-bucktail",
+      "status": "verified",
+      "terrain_sha256": "0c38612588ef646e8b3951f690d7aefaed1390c07d0ee8788b8a8abd63fc6eef"
+    },
+    {
+      "fuel_sha256": "636385aa0373fcae9feed25d8465a262c49c5662743af6738a31e2d13510ac37",
+      "mask_sha256": "c2fb322e8c17b78e72e4b890323de7bd58debb74d1451e0b5e50990d9c823800",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401416060-skeleton/input-receipt.json",
+      "scenario_id": "fpa-fod-401416060-skeleton",
+      "status": "verified",
+      "terrain_sha256": "b082f27772d2e581e381250309ab05776faad42f7e55498d6b172a7ebfc359e8"
+    },
+    {
+      "fuel_sha256": "f50b87bd33da592fd82453a15f1f73c4edaf25440a73a75749b83d30f9bc18ad",
+      "mask_sha256": "fc70b929f7ebc6830b59d6c2f4ee1534d2d0097f2cd9109efd3dea399dae0d82",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401416373-0604-elk-lane/input-receipt.json",
+      "scenario_id": "fpa-fod-401416373-0604-elk-lane",
+      "status": "verified",
+      "terrain_sha256": "980ae36cd9130c9af607091d0f1498a4fcfe457855ccadaa662b3249b3801b85"
+    },
+    {
+      "fuel_sha256": "ffc0494e63f20b10e1f317acc6481d7b263c9276efe01ed0d8b92b253a17d6e0",
+      "mask_sha256": "ae0573beb98202dd478b519ebc6a15098c1e6de6fde89f0e9ff2a27677962bf2",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401416435-town-gulch/input-receipt.json",
+      "scenario_id": "fpa-fod-401416435-town-gulch",
+      "status": "verified",
+      "terrain_sha256": "6344c5d17e16699a959771b670af05c7986132be4fd8d217d77ece35ae9be76c"
+    },
+    {
+      "fuel_sha256": "30d1455e66505c821c1f9821ecdaef8e914ddd2e5e53885362d5b9c360655665",
+      "mask_sha256": "a091e88c33b8ee0a398d2546a06cb3a211839a2ba2881eed0f336f045d9b0725",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401416625-paddock/input-receipt.json",
+      "scenario_id": "fpa-fod-401416625-paddock",
+      "status": "verified",
+      "terrain_sha256": "7657f817fb9caade86d02e5c87574e99117b5e8a0d57b0fb90019b2980e9d6bc"
+    },
+    {
+      "fuel_sha256": "e23ead8b7520adfff23b6e513dbf1494711069cf66ae39d33cb85186ca8b6d77",
+      "mask_sha256": "c027f2b16963b8a477432e1290e106b33d9b386aad154568c047cc0b6b0b610a",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401421392-wood/input-receipt.json",
+      "scenario_id": "fpa-fod-401421392-wood",
+      "status": "verified",
+      "terrain_sha256": "9c7ee3baef1ece138442f50a0b4aca130cdb48255d3cd7571ab21e79a868980e"
+    },
+    {
+      "fuel_sha256": "bc6de9239160b67628e121f5a54045382b92bc8f676101676b6e08bed674900a",
+      "mask_sha256": "9a10941e16ca221043fbda60d54a2129ad48ae1ba21ca7a564834d7c55f10650",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401421403-jones/input-receipt.json",
+      "scenario_id": "fpa-fod-401421403-jones",
+      "status": "verified",
+      "terrain_sha256": "002d95e22401f45a90cc64f3fc08089df17fa0de2a5f5f69a99f9185cdcfe382"
+    },
+    {
+      "fuel_sha256": "d366906e1ae4b180b814da4ab3ee2de17ea859a3f5b5b89dbec433c7c90bef9c",
+      "mask_sha256": "dcf78eda0207adc3bf3620d0acfd4eed74ac5eb364ec0484a2c69c94eadcee62",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401421411-mineral/input-receipt.json",
+      "scenario_id": "fpa-fod-401421411-mineral",
+      "status": "verified",
+      "terrain_sha256": "6c30a3b22739ccebfad9210ac393472f7953482efd30b3f2e7a59640d8ca0e4c"
+    },
+    {
+      "fuel_sha256": "c98a2bb481e51621d69dbf71a70e1a6826cd73bddf1c7e2d4006a63513192a76",
+      "mask_sha256": "a45517da49fc6a053f315237f15ce80f67e7758e4c0d29fa4ce17a31c119dc6f",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401421436-rail-ridge/input-receipt.json",
+      "scenario_id": "fpa-fod-401421436-rail-ridge",
+      "status": "verified",
+      "terrain_sha256": "6fca2ce20f4134cbdf5516c50ec80fe44fd475fb49f4a41da25cc9183e8b611b"
+    },
+    {
+      "fuel_sha256": "06d252a62de8af988c934606e46bd83658659f09aa8215a3153e86ac5e4f0845",
+      "mask_sha256": "6188b1d8e24d39c2863ae0daa83272e407263f9c06a3ac11434a57eeee4302f3",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401421528-sage-hen/input-receipt.json",
+      "scenario_id": "fpa-fod-401421528-sage-hen",
+      "status": "verified",
+      "terrain_sha256": "ad04e8eb7b0f88a5c65c4897f2b500fc64fd03a9ebe3aaf3172b40a46b78f453"
+    },
+    {
+      "fuel_sha256": "d28b9a4a0820ccdabc82cbec12f7113d52597f4b1b466e2778a90c34e9e48293",
+      "mask_sha256": "7292edaacaea1d67fa1d97e2f4b58d53fbdf00b8b8d4da29f284a5d6c43f573e",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401421542-berry/input-receipt.json",
+      "scenario_id": "fpa-fod-401421542-berry",
+      "status": "verified",
+      "terrain_sha256": "e50215be213a8d6baf6dd5b895a3a93a35b1bb0e80a0b45e1f4e1bdad2788a62"
+    },
+    {
+      "fuel_sha256": "8260550f555a8258e1d6bf9a8d0e1d4327a8388d76984ce56bb8b01f32d5866e",
+      "mask_sha256": "126f21b0deda713f5e28107d8efb2d02bcfedcbec0da26a22f8bc52f07cac57c",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401422100-firestone/input-receipt.json",
+      "scenario_id": "fpa-fod-401422100-firestone",
+      "status": "verified",
+      "terrain_sha256": "dabf90d3bd6cd01459bd1c0143d9370eb49ecbc56f17216d7772a358ba6cc70b"
+    },
+    {
+      "fuel_sha256": "c6751e42f31dd425528c3f34e393ca2d5de9dcc25156d5de2b1773d2577d2917",
+      "mask_sha256": "259f8e15f0e4b1e3f18b33c9451379addcf3154e7454036a86d31131245dec21",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401422109-buck-creek/input-receipt.json",
+      "scenario_id": "fpa-fod-401422109-buck-creek",
+      "status": "verified",
+      "terrain_sha256": "ab9a5390d1e626e2e402492f3e9f5d40bb625be2b61433eb1c9180fb181580ed"
+    },
+    {
+      "fuel_sha256": "1e662c7de6a13d163d1eca6bb059527b8cf345be5be8b9981c85f872f3428e18",
+      "mask_sha256": "5cf65996f38c652a72506a753be011c6b6555311d2f029da83b972332116f4db",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401422166-davis/input-receipt.json",
+      "scenario_id": "fpa-fod-401422166-davis",
+      "status": "verified",
+      "terrain_sha256": "9a2b976d205dd69c139f1e0920c196b6fad830d1dc4fd46d4c787c1ac4563758"
+    },
+    {
+      "fuel_sha256": "7c4be95309b9eef71de8299cd69a05f89ac27124f71a17a6dd9e682a25777822",
+      "mask_sha256": "66f41398d5bd5d23b9fc4ba3e3bf19dd45a8b128359f310929dcd89bf62c7af6",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401422303-bridge/input-receipt.json",
+      "scenario_id": "fpa-fod-401422303-bridge",
+      "status": "verified",
+      "terrain_sha256": "163fa1e9b46cfe5573bc0260ebfa716759d97dac40e7f7b52b75293fcf1c010d"
+    },
+    {
+      "fuel_sha256": "f46b69dbe995420f076ee57eb8f3807b1f9cdf016d52608a70c27054ed6f2bf5",
+      "mask_sha256": "73fc3bbdce63a56037df6eb7d73a8ecbe83c7a98f9ce23cc25f9dd7cb86091e7",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401422420-logan/input-receipt.json",
+      "scenario_id": "fpa-fod-401422420-logan",
+      "status": "verified",
+      "terrain_sha256": "75101efd6acdaefdffaa8c374db990219d6db60404c74c5d87a3f6b12c6ac285"
+    },
+    {
+      "fuel_sha256": "fa86ed57756e0cbbbb4a4f86744dbc3ccbbc93bdea8c2b658836fd28040fb6a2",
+      "mask_sha256": "b0895864a634002198612ddac6d87e4f0d28f032b4c16e1f8d6349de3f745fff",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401422654-siphon/input-receipt.json",
+      "scenario_id": "fpa-fod-401422654-siphon",
+      "status": "verified",
+      "terrain_sha256": "396fa34c3a2a9ec7d7693faa783a9efa84ba497c58db02da8f20a767041a32fb"
+    },
+    {
+      "fuel_sha256": "a12ce10ec976112c87f75b6465a78aba0783cae095c4c174e20e6274cb2c8563",
+      "mask_sha256": "6598845b06ece1d2933e9736d379a2502d991c8f241c2f72c55edde15058bed1",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401422688-point/input-receipt.json",
+      "scenario_id": "fpa-fod-401422688-point",
+      "status": "verified",
+      "terrain_sha256": "fd54bfe698a5a1bfb3923200f56601fcec18b0890420fb3d1d715d1215b35672"
+    },
+    {
+      "fuel_sha256": "0e16e15f38c36135153eeca9e330528d420fa312634d1e40918cc3c598d10522",
+      "mask_sha256": "88855f8fd4cc685e6c4da6b2d5ee864185f6d3eac8470674bf8c0e06428f3939",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401424721-yellow-lake/input-receipt.json",
+      "scenario_id": "fpa-fod-401424721-yellow-lake",
+      "status": "verified",
+      "terrain_sha256": "2535fc1c83a19b3b8e5eee8dd1f43cfb24265cc19f4a0da752c316fd7bd41f70"
+    },
+    {
+      "fuel_sha256": "a5c169ea0aa7f57dc3284b65d3790af21f86c2158aee4ebfd74436809ee85ace",
+      "mask_sha256": "685d3387a8ee343331f33b0b86d1b985df1e3153994868a1a85311b16263cb1e",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401425067-rosie/input-receipt.json",
+      "scenario_id": "fpa-fod-401425067-rosie",
+      "status": "verified",
+      "terrain_sha256": "7d0d7b7dfc30e1f1a9ec73c24eb3c990fb1fb124a257c33773901dededd758ca"
+    },
+    {
+      "fuel_sha256": "a66f64e463cafa7805142a6f6368b42e0df7a909ee6ba0ac1f4733bd8c128ba4",
+      "mask_sha256": "7b79dfb699c4c5d6727bcdcf17e846bdabe51e4bffd4964f62b5776f202fc1ff",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401425258-valley/input-receipt.json",
+      "scenario_id": "fpa-fod-401425258-valley",
+      "status": "verified",
+      "terrain_sha256": "a31c62864204981e30fce1d950f26d0337103c45dc1b9c50095f48bfc806f5d8"
+    },
+    {
+      "fuel_sha256": "bc45da26f363e53a69aef954259e21db25f40a1a001eae81bdb8f6e77dfaeae3",
+      "mask_sha256": "19062d0ee1865e150d8fde6cf185562758cb2df7383447e2143784c38bd0d986",
+      "receipt": "C:/Users/Korisnik/Desktop/wildfire-rl-adaptation/.local/feds-simfire-cases-test2024/fpa-fod-401431777-horton/input-receipt.json",
+      "scenario_id": "fpa-fod-401431777-horton",
+      "status": "verified",
+      "terrain_sha256": "0e119caa305e7e5d1a58b0825c87c3630b53a526de6d73cfbc61e3adfdd71097"
+    },
+    {
+      "scenario_id": "fpa-fod-401530231-monkey-creek",
+      "status": "does_not_fit_map"
+    }
+  ],
+  "failed_case_count": 0,
+  "fuel_release": "LF2023",
+  "fuel_rule": "LANDFIRE LF2023 is the pre-event fuel map for the 2024 TEST fires; LF2024 is not used because it would likely already contain those fires (information leakage) (ADR-085)",
+  "kind": "landfire_input_fetch_and_validation_not_simulation_or_physical_validation",
+  "limitations": [
+    "FEDS initial states are satellite-derived estimates, not ground truth.",
+    "LANDFIRE products are candidate fuel/terrain layers, not field-verified event-date measurements.",
+    "Successful raster validation does not validate SimFire spread or suppression outcomes."
+  ],
+  "not_fitting_case_count": 1,
+  "schema_version": "feds-simfire-input-coverage/1.0",
+  "selected_case_count": 40,
+  "split": "test",
+  "test_cases_loaded": true,
+  "verified_case_count": 39
+}
