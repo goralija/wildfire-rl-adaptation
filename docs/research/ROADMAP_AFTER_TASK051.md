@@ -2,7 +2,7 @@
 type: Playbook
 title: "Plan rada poslije TASK-051: faze s uslovima prelaska (dogovor tima 2026-12-12, ADR-078)"
 description: "Dogovoreni redoslijed: hibrid A (bez treninga), dotrening B, sinteza, stvarni TRAIN požari, VALIDATION jednom, TEST 2024 na kraju. Svaka faza ima uslov koji mora biti ispunjen prije sljedeće; novi sintetički test skupovi imaju 187 požara."
-status: current
+status: historical
 sources:
   - resource: /docs/specs/DECISION_RECORDS.md
   - resource: /docs/research/TASK_051_HISTORY.md
@@ -11,6 +11,10 @@ sources:
   - resource: /reports/synthetic/task-051-budget-learning-v1.json
 ---
 # Plan rada poslije TASK-051
+
+**Svih šest faza je završeno.** Ovaj plan čuva ranije uslove prelaska.
+Skup T3, prvobitno predviđen kao rezerva, iskorišten je za provjeru zaštite zone (TASK-007).
+[Dnevnik eksperimenata](EXPERIMENT_LOG.md) povezuje planove s rezultatima.
 
 Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polazište je
 [historija TASK-051](TASK_051_HISTORY.md).
@@ -33,7 +37,7 @@ Dogovor tima je od 2026-12-12 ([ADR-078](../specs/DECISION_RECORDS.md)), a polaz
      - 72000–72199 (trening), 72990–72992 (pilot), 73000–73099 (stari test);
      - 74000–74001 (jedinični testovi, mapa 64×64, sol `TASK051-test`).
    - Opseg 74000–75999 se ne koristi za test skupove.
-   - Stari test (73000–73099, 65 požara) je iskorišten i ostaje samo za historiju.
+   - U prvom testu (73000–73099) ocijenjeno je 56 od 65 početnih požara. Taj skup se više ne koristi.
 4. **Svaki test skup se gleda jednom po unaprijed zapisanom planu.** Rezultat se prijavljuje
    kakav god bude, uz sve ranije rezultate.
 5. **Stvarni podaci:** TRAIN (FEDS 2018–2019) se smije koristiti slobodno; VALIDATION samo

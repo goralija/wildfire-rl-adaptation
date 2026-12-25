@@ -11,7 +11,14 @@ sources:
 ---
 # FPA-FOD, FEDS-CONUS i FLE — crosswalk i pre-agent gate
 
-## Trenutna odluka — 2026-11-03
+**Naknadna provjera.** [ADR-029](../specs/DECISION_RECORDS.md) poništio je rezultate
+ADR-022–028. Nakon ispravke uzorkovanja vremena korištena je
+[kohorta od 98 TRAIN i 20 VALIDATION požara](../../data/manifests/feds-episode-cohort-v1.json).
+Važeći izvještaji za SimFire su [provjera rasta](../../reports/real-fire-data/feds-simfire-train-growth-gate-v1.json)
+i [poređenje politika](../../reports/real-fire-data/feds-simfire-budget-benchmark-adr030-v1.json).
+U nastavku je stanje u trenutku pripreme podataka.
+
+## Prvobitna odluka — 2026-11-03
 
 **Originalna 60-case FPA-FOD kohorta ne prolazi prag:** lokalni audit nad kompletnim,
 checksum-verifikovanim FEDS arhivama nalazi 19/40 train i 7/20 validation slučajeva.
@@ -136,7 +143,7 @@ navode 119 zapisa; skripte uzimaju slučajeve iz manifesta, pa višak zapisa ne 
   svaki posmatrani dan. Ovdje zato nema podešavanja svakog požara prema njegovom
   završnom obodu. [W.I.S.E. evaluacija](https://doi.org/10.1071/WF26072).
 
-## Gateovi i sadašnje stanje
+## Provjere prije ispravke uzorkovanja iz gridMET-a
 
 Završena je checksum-verifikacija FEDS `lf_fireline` sloja za 2018/2019/2023. Tačan
 početni front postoji za 119/119 epizoda; fronti se nalaze unutar jedne 375m izvorne
@@ -157,6 +164,8 @@ historijski forcing ostaje skriven od policy observacija. Jedan kratki SimFire n
 smoke sa demo vjetrom/vlagom potvrđuje samo integraciju inputa; to nije spread validacija.
 Detalji su u [environment record](SIMFIRE_ENVIRONMENT.md) i
 [gridMET provenance](../../reports/real-fire-data/feds-gridmet-weather-coverage-v1.json).
+
+### Historijski zapis do ADR-022, rezultati poništeni u ADR-029
 
 Pre-agent data gate je prošao za prošireni okvir, a inputi su postavljeni: LANDFIRE
 fuel/terrain i početne FEDS maske postoje za 99/99 TRAIN slučajeva. Zatim je kohortni

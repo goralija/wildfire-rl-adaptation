@@ -4,9 +4,10 @@ title: Sintetičko CA trening okruženje s fizički ograničenim jedinicama (v1,
 ---
 # Sintetičko CA trening okruženje (v1)
 
-Status: **implementirano i korišteno za policy-v1 (2026-11-05)**, grana
-`codex/synthetic-ca-training`. Rezultati su u ADR-028 dopunama i
-[izvještajima](../../reports/synthetic/index.md).
+**Historijska specifikacija iz novembra 2026.** [ADR-029](../specs/DECISION_RECORDS.md)
+poništio je rezultate ADR-022–028 zbog greške u uzorkovanju vremena. Za završni eksperiment
+vidi [opis okruženja `dispatch`](DISPATCH_CONTROL_ENV.md) i [rezultate](FINAL_REPORT.md).
+
 Ovo je vlastiti, pojednostavljeni probabilistički cellular-automaton (CA) simulator.
 Nije Cell2Fire, nije SimFire i nije fizički validiran. Odluka je zapisana u ADR-028.
 

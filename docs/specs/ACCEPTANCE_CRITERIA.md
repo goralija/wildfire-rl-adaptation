@@ -5,6 +5,16 @@ status: draft
 ---
 # Kriteriji prihvata i trag zahtjeva
 
+## Dokazi nakon završne ocjene
+
+- AC-006 pokriva [provjeru Firehose modela](../research/FIREHOSE_VERIFICATION.md).
+- Za AC-007 pogledati [poređenje početnog agenta i dotreniranih modela](../../reports/synthetic/task-051-budget-learning-v1.json)
+  na platformi `dispatch`. Poređenje je provedeno za deset sjemena. H1 nije potvrđena.
+- Za AC-008 pogledati [gubitak zone i promjenu ukupno spašenog udjela](../../reports/synthetic/task-007-priority-v1.json)
+  te [tumačenje rezultata](../research/FINAL_REPORT_SYNTHETIC.md). H2 je podržana za P u odnosu na K na T3.
+
+## Prvobitni kriteriji i bilješke iz oktobra 2026.
+
 | ID | Provjerljivi kriterij | Veza | Zadatak |
 | --- | --- | --- | --- |
 | AC-001 | README vodi do statusa, protokola, rubrike i odluka | G-003, FR-001 | TASK-001 |

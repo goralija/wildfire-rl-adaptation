@@ -4,13 +4,17 @@ title: 'Stvarni požari: pregled kandidata i mali uzorci'
 ---
 # Stvarni požari: kandidati, CFSDS pilot i mali uzorci
 
-## Aktivni SimFire/FEDS data gate — 2026-11-03
+Ovdje su sačuvani prvi pokušaji izbora podataka. Za naknadnu provjeru na proširenoj kohorti
+vidi [indeks rezultata](index.md) i [odluke ADR-030–032](../../docs/specs/DECISION_RECORDS.md).
+Završna provjera hibrida opisana je u [dnevniku eksperimenata](../../docs/research/EXPERIMENT_LOG.md).
+
+## Prvobitna provjera pokrivenosti SimFire/FEDS podacima — 2026-11-03
 
 Odvojeno od historijskih CFSDS/Cell2Fire replaya, novi korisnički usmjereni put koristi
 FPA-FOD početne podatke i FEDS-CONUS 12-satne tokove. U test-excluded kohorti 13/40
 train i 7/20 validation slučajeva imaju jedinstveni FEDS match s najmanje dva
 uzastopna stanja prema strogom 24h startnom pravilu. Pošto su minimumi 20/8,
-pre-agent data gate **ne prolazi u oba splita**; ne pokretati SimFire agent/no-op rad.
+ta početna kohorta nije zadovoljila uslov za nastavak.
 FLE incidentni sažetak je prisutan za 0/40 train i 13/20 validation, ali to nije
 line-level geometrija. [Audit i protokol](../../docs/research/FPA_FEDS_CROSSWALK.md),
 [combined JSON](fpa-feds-fle-crosswalk-v1.json) i [sačuvanu validation pretragu kandidata](fpa-feds-fle-crosswalk-validation-candidate-search-v1.json).
@@ -21,7 +25,7 @@ Candidate manifest: data/manifests/real-fire-candidates.json.
 
 ## Odabrani CFSDS put i prvi replay
 
-Glavni izvor je sada CFSDS v1.1 jer se uklapa u Canadian FBP/Cell2Fire. Preliminarni
+Za taj raniji pokušaj izabran je CFSDS v1.1 radi kompatibilnosti s Canadian FBP/Cell2Fire. Preliminarni
 screen iz 2014–2024 dao je 44 kandidata (do pet po godini; 20 train, 9 validation,
 15 test po godini cijelog požara); kohorta nije iscrpna niti zaključana za benchmark.
 Pogledaj [kohort manifest](../../data/manifests/cfsds-v1_1-pilot-cohort.json) i

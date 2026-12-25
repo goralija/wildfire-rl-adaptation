@@ -16,13 +16,24 @@ učenja (TASK-050), da tim kroz review izabere **jedno**:
 - **A:** `TimedLineEnv` (PR #26, ADR-066): linija koju gradi jedna ekipa, bez putovanja;
 - **B:** `DispatchLineEnv` (ovaj PR, #28): prava native ekipa koja putuje, gradi i povlači se.
 
-Oba PR-a su bazirana direktno na #29 (TASK-053) i ne zavise jedan od drugog. Spaja se tačno
-jedan. Plan je u [HANDOFF](../../HANDOFF.md). **Nema treninga ni novog eksperimenta.**
+Obje varijante polazile su od PR-a #29 (TASK-053). Tim je 7. decembra izabrao
+`dispatch` za TASK-051 i spojio PR #28 u `main` (ADR-070). Iako je `timed` postigao veći
+spašeni udio, `dispatch` je reagovao na promjenu budžeta i modelirao putovanje ekipe.
+[Poređenje platformi](PLATFORM_CHOICE.md) daje mjerenja i obrazloženje odluke.
 
-**Odluka 2026-12-07 (ADR-070):** tim je izabrao **ovo okruženje** za TASK-051, a PR #28 je
-spojen u `main`. `timed` je mjerno jači, a `dispatch` je izabran jer reaguje na budžet i
-mnogo je realniji ([sva mjerenja i razlog](PLATFORM_CHOICE.md)). PR #26 ostaje otvoren kao
-rezerva.
+## Koja verzija opažanja pripada kojem modelu
+
+| Ugovor | Broj ulaza | Šta agent vidi |
+| --- | ---: | --- |
+| `dispatch-line-v2` | 74 | 10 globalnih obilježja i po 8 za svaki od 8 sektora |
+| `dispatch-line-v3` | 82 | Osnovnih 74 i promjenu širenja od prethodne odluke u svakom sektoru |
+| `dispatch-line-v3p` | 92 | Ulaze v3 i još 10 obilježja prioritetne zone za P i K |
+
+U [okruženju](../../src/wildfire_rl/dispatch_control.py) opcija `trend_features` uključuje osam
+dodatnih ulaza. [Plan v3](../../configs/frozen/task-051-budget-learning-v3.json) koristi tu opciju.
+Za TASK-007 [proširenje modela](../../src/wildfire_rl/priority.py) postavlja početne težine
+deset novih ulaza na nulu. P i K polaze od istog modela za svako sjeme i vide istu zonu.
+[Plan za T3](../../configs/frozen/task-007-priority-v1.json) zadaje težinu 10 za P i 1 za K.
 
 ## Ugovor (`dispatch-line-v2`)
 

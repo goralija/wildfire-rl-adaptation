@@ -4,27 +4,16 @@ title: Rad na projektu
 ---
 # Rad na projektu
 
-**Aktuelno — 2026-12-13, ADR-079/080 (TASK-057):**
-- Faze 1, 2a i 2b su završene. Hibrid A (`downwind` u 0 h, zatim v3 agent) i dotrening B su
-  ocijenjeni na novom test skupu T2 (187 požara). **Nijedan od 4 primarna testa ne prolazi prag**:
-  A +0,89 / +0,60 pp, B +0,64 / +0,19 pp na B=2 / B=4.
-- Opisno su A i B bolji od `downwind` na 57–63% požara (svih 10 seedova A iznad), a B ne dodaje
-  ništa preko A. Faza 3 je gotova ([izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), grafikoni i
-  poster u `reports/figures/`); faza 4 traži izričitu odluku tima.
-- Kod: `src/wildfire_rl/hybrid.py`, `scripts/run_task057_hybrid.py`; lanac PR-ova #30 → #34 spojen u `main` 2026-12-14.
-- **TASK-007 (RQ-002 / H2, 2026-12-15, ADR-081/082, PR #35):** na T3 (187 požara) agent dotreniran s
-  težinom zone gubi ~4 pp manje zone od kontrole bez težine na B=2 i B=4 (Holm p 0,0002, H2
-  podržana), bez mjerljive cijene u ukupnoj šteti; pravilo `toward_zone` čuva zonu ~12 pp više.
-  Samo simulator i sintetička zona. Sljedeće (odluka tima): faza 4 (stvarni TRAIN).
-- **Završna faza (2026-12-15, grana f/task-052-real-fires):** program u
-  docs/research/FINAL_PHASE_PLAN.md, ADR-083 prijedlog; ništa nije pokrenuto; odluke D1–D7 prije koda.
-
-**Ranije — 2026-12-12, ADR-077/078:**
-- TASK-051 je završen; na 65 eval požara nijedan primarni test ne prolazi.
-- Plan tima je u [ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md): faza 1
-  (preregistracija hibrida A i dotreninga B i novi test skup T2 od 187 požara) → 2a → 2b → 3
-  sinteza → 4 stvarni TRAIN → 5 VALIDATION jednom → 6 TEST 2024 na kraju. Svaka faza ima uslov
-  prelaska.
+**Stanje nakon ADR-085.** Svih šest faza iz ADR-078 je završeno.
+- Na prvom testu ocijenjeno je 56 od 65 početnih požara. Na T2 nijedan od četiri primarna
+  testa nije prošao prag. H1 nije potvrđena.
+- Na T3 je H2 podržana za P u odnosu na K. Gubitak sintetičke zone manji je za oko 4 pp
+  na oba budžeta. Pravilo `toward_zone` izgubilo je oko 12 pp manje zone od P.
+- U simulatoru s početnim stanjima iz FEDS-a hibrid A prošao je razvojnu provjeru na TRAIN-u.
+  VALIDATION 2023 i TEST 2024 ocijenjeni su po jednom. Na B=2 potvrđena je neinferiornost
+  prema `downwind` u granici 2 pp. Prednost nije potvrđena.
+- Za pregled koristi [dnevnik eksperimenata](docs/research/EXPERIMENT_LOG.md) i
+  [završni izvještaj](docs/research/FINAL_REPORT.md).
 - Cijela historija je u [TASK_051_HISTORY](docs/research/TASK_051_HISTORY.md). Stanje i koraci:
 [STATUS](docs/STATUS.md), [NEXT_SESSION](docs/NEXT_SESSION.md); povratak:
 [TASK_051_RESTORE_V2](docs/research/TASK_051_RESTORE_V2.md) i tag `task051-v3-beats-downwind`.

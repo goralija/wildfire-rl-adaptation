@@ -1,8 +1,8 @@
 ---
 type: Playbook
 title: "Program završne faze: stvarni FEDS požari (faze 4–6), korak po korak"
-description: "Šta je urađeno, šta je ostalo i kako tačno ide završna faza: stvarni TRAIN 2018–2019 (faza 4), VALIDATION 2023 jednom (faza 5), TEST 2024 jednom (faza 6), uslovi prelaska, odluke, komande, raspored i rizici. Pripremljeno 2026-12-15, ništa nije pokrenuto."
-status: current
+description: "Šta je urađeno, šta je ostalo i kako tačno ide završna faza: stvarni TRAIN 2018–2019 (faza 4), VALIDATION 2023 jednom (faza 5), TEST 2024 jednom (faza 6), uslovi prelaska, odluke, komande, raspored i rizici. Historijski plan od 2026-12-15. Faze 4–6 su završene."
+status: historical
 sources:
   - resource: /docs/research/ROADMAP_AFTER_TASK051.md
   - resource: /docs/research/PROJECT_REMAINING_WORK.md
@@ -12,9 +12,10 @@ sources:
 ---
 # Program završne faze: stvarni požari (faze 4–6)
 
-Pripremljeno 2026-12-15 na grani `f/task-052-real-fires` (iz `main` poslije PR #35). **Ništa nije
-pokrenuto.** Plan faze 4 je u [ADR-083](../specs/DECISION_RECORDS.md) (prijedlog, čeka odluke iz
-tačke 3 ispod).
+**Plan od 15. decembra 2026.** Faze 4–6 završene su 17. decembra prema ADR-083–085.
+Komande ispod čuvaju tadašnji postupak. Za pregled koristiti
+[dnevnik eksperimenata](EXPERIMENT_LOG.md) i [završni izvještaj](FINAL_REPORT.md).
+VALIDATION i TEST su već ocijenjeni po jednom.
 
 ## 1. Šta smo do sada odradili
 

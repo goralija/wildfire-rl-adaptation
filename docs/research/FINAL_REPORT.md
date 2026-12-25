@@ -8,6 +8,9 @@ sources:
   - resource: /docs/research/FINAL_REPORT_SYNTHETIC.md
   - resource: /docs/research/TASK_051_HISTORY.md
   - resource: /docs/research/ROADMAP_AFTER_TASK051.md
+  - resource: /src/wildfire_rl/line_damage.py
+  - resource: /src/wildfire_rl/dispatch_control.py
+  - resource: /src/wildfire_rl/priority.py
   - resource: /reports/synthetic/task-052-real-train-v1.json
   - resource: /reports/synthetic/task-052-real-validation-v1.json
   - resource: /reports/synthetic/task-052-real-test-v1.json
@@ -44,11 +47,12 @@ Svi brojevi dolaze iz commitanih izvještaja; grafikoni i njihove tabele brojeva
 5. **Izbor prve odluke.** Provjera signala u ispitanim postavkama nije pokazala prednost nad
    pravilom u 0 h. U 12 h zabilježen je dobitak od 2–3 pp s buldožerima. To je motivisalo
    podjelu odluka između pravila i agenta.
-6. **Sigurnost:** nijedna naučena politika ni u jednoj fazi nije izgubila jedinicu; bliski susreti
-   su svuda unutar unaprijed zapisane granice.
-7. **Način rada je i sam rezultat:** svaki plan, mjera i prag zapisani su prije mjerenja (ADR i
-   zamrznut config sa sha256), testovi su pisani prije koda, svaki test skup je gledan jednom, a
-   TEST 2024 je bio zaključan u kodu dok plan nije zamrznut.
+6. **Sigurnost u simulatoru.** Na TEST-u 2024 hibrid A i `downwind` nisu izgubili nijednu
+   jedinicu. Razlika u broju bliskih susreta na B=2 iznosila je −0,01 po epizodi
+   (95% interval od −0,07 do +0,03).
+7. **Provjera rezultata.** [Dnevnik eksperimenata](EXPERIMENT_LOG.md) povezuje zamrznute
+   planove i rezultate. U završnoj provjeri hibrida VALIDATION 2023 i TEST 2024 ocijenjeni
+   su po jednom, prema ADR-084 i ADR-085.
 
 ![Put projekta](../../reports/figures/task052-fig0_project_map.svg)
 
@@ -69,7 +73,7 @@ Posteri i grafikoni koriste jednostavne nazive; u ADR-ovima i kodu stoje interni
 | 56 / 187 novih požara | test 1 / T2 (i T3 za zonu) | odvojeni sintetički test skupovi |
 | težina zone 10 / 1 | P / K | oba agenta vide zonu, a razlikuje se težina zone u nagradi |
 | 2018–19 (provjera), 2023 (potvrda), 2024 (završni test) | TRAIN, VALIDATION, TEST 2024 | stvarni FEDS požari |
-| pp | procentni poeni | razlika u spašenom udjelu površine naspram „ne radi ništa“ |
+| pp | procentni poeni | razlika između dva postotka, npr. 2,03 % − 1,63 % = 0,40 pp |
 
 ## 1. Pitanje
 
@@ -88,8 +92,12 @@ Posteri i grafikoni koriste jednostavne nazive; u ADR-ovima i kodu stoje interni
   (`DispatchLineEnv`, ADR-070). U 0, 12, 24 i 36 h agent šalje sljedeću jedinicu u jedan od 8
   sektora oko požara ili ne radi ništa, dok ima budžeta B ∈ {1, 2, 4}. Jedinice putuju, grade
   liniju brzinom koja zavisi od goriva i povlače se pred vatrom.
-- **Mjera.** Spašeni udio: koliko je manje izgorjelo nego bez ikakve intervencije, uz istu
-  nasumičnost vatre.
+- **Spašeni udio.** Za isti požar i istu nasumičnost širenja prvo brojimo nove ćelije koje
+  bi izgorjele bez intervencije (`N`). U štetu uz intervenciju (`D`) ulaze sve novozapaljene
+  ćelije i ćelije izgrađene linije koje bi bez intervencije izgorjele. Preklapanje se broji
+  jednom. Ćelije opožarene prije početka epizode izuzete su iz oba broja.
+  [Obračun štete](../../src/wildfire_rl/line_damage.py) daje spašeni udio `(N − D) / N`.
+  Negativan rezultat znači veću štetu nego bez intervencije.
 - **Poređenje.** 8 fiksnih sektora i `downwind` (sektor u koji vjetar nosi vatru), najjače pravilo
   na trening požarima.
 - **Pravila igre (od početka do kraja):**
@@ -194,8 +202,8 @@ napravljen po rezultatima.
 - **Tehnički ispravno u sve tri faze:** svaki požar koji staje u mapu je učitan (98/98, 20/20, 39/39);
   na B=1 hibrid A je tačno jednak `downwind` na svakoj varijanti (provjera da kod radi kako je zamišljeno);
   nijedna nedozvoljena akcija.
-- **Sigurno:** 0 izgubljenih jedinica; razlika bliskih susreta oko nule (TEST −0,01 [−0,07; +0,03]).
-- **TEST 2024:** hibrid A spašava najviše od svih politika (2,03 %), ispred najboljeg fiksnog pravila
+- **Sigurnost u simulatoru.** Na B=2 hibrid A zadovoljio je sigurnosni uslov u sve tri faze.
+- **TEST 2024.** Hibrid A imao je najveći prosječni spašeni udio (2,03 %), ispred najboljeg fiksnog pravila
   (1,74 %), v3 samog (1,65 %) i `downwind` (1,63 %). Pozitivna razlika na 10 od 14 požara gdje razlika
   postoji. Drugi korak („bolji“) ne prolazi (p = 0,14, donja granica −0,11 pp), pa se poboljšanje
   prijavljuje opisno.
@@ -239,8 +247,9 @@ Za B=2 na TEST-u donja granica 95% intervala (−0,11 pp) prelazi prag neinferio
 
 - **Širenje vatre je CA simulator projekta** sa zamrznutom kalibracijom (ADR-031), ne fizički
   validiran model; rezultat ne govori o stvarnom gašenju.
-- **Jedinice su skriptovani buldožeri;** jedan učenik (MaskablePPO, mreža 64×64), opažanje od 82
-  vrijednosti.
+- **Opažanja i akcije.** Agent MaskablePPO bira sektor ili čeka, a skripta upravlja kretanjem
+  i radom buldožera. Model v3 prima 82 vrijednosti. P i K primaju još deset podataka o zoni,
+  ukupno 92. Razlikuje ih težina zone u nagradi.
 - **Malo požara po fazi** (46, 7, 19 u ocjeni), pa su intervali široki; „nije lošiji u granici 2 pp“
   je slabija tvrdnja od „jednak“.
 - **Izdanje goriva se razlikuje po fazama** (LF2016 / LF2022 / LF2023), iz razloga u 5.2.

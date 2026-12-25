@@ -25,15 +25,15 @@ sources:
   Prednost nije potvrđena.
 - Završni izvještaj: [FINAL_REPORT](../docs/research/FINAL_REPORT.md); posteri koriste jednostavne nazive („RL agent“, „hibrid“, „pravilo niz vjetar“), a tabela pojmova u izvještaju ih veže za interne (v3, hibrid A, `downwind`).
 
-## Najnovije — 2026-12-13, ADR-079/080: hibrid A i dotrening B na T2 (TASK-057)
+## Ranije — 2026-12-13, ADR-079/080: hibrid A i dotrening B na T2 (TASK-057)
 
 - **Plan prije podataka (ADR-079):** test skup T2 od 187 požara (seedovi 76000–76325, 328
   slučajeva); primarno A i B − `downwind` na B=2 i B=4, Holm preko 4, prosjek kao mjera.
 - **Rezultat (ADR-080):** nijedan test ne prolazi. A +0,89 / +0,60 pp, B +0,64 / +0,19 pp.
-  - Opisno su A i B bolji na 57–63% požara; sigurnost je jednaka.
-  - B − A je negativno: dotrening ne pomaže.
-- **Tumačenje:** prepuštanje prve odluke pravilu pretvara −1,65 pp (ADR-077) u mali plus; više
-  treninga ne pomaže. Rezultat važi za simulator s buldožerima.
+  - Opisno su A i B bolji na 57–63% požara. Obje varijante zadovoljile su sigurnosni uslov.
+  - B − A iznosi −0,25 pp na B=2 i −0,41 pp na B=4. Dotrening nije pokazao dodatnu korist.
+- **Tumačenje.** Hibrid A na T2 i osnovni agent u ADR-077 ocijenjeni su na različitim
+  požarima. Razlika njihovih prosjeka ne izdvaja učinak prve odluke.
 
 ## Ranije — 2026-12-12, ADR-078: plan dalje po fazama
 
@@ -42,7 +42,7 @@ sources:
 - Novi sintetički test skupovi imaju 187 požara.
 - Historija: [TASK_051_HISTORY](../docs/research/TASK_051_HISTORY.md).
 
-## Najnovije — 2026-12-12, ADR-077: TASK-051 završen
+## Ranije — 2026-12-12, ADR-077: TASK-051 završen
 
 Od 65 početnih požara u test je ušlo 56 (95 slučajeva). U postavci S2 s buldožerima
 (učenik K1e, 60.000 odluka) nijedan primarni test nije prošao prag.
@@ -53,7 +53,7 @@ Od 65 početnih požara u test je ušlo 56 (95 slučajeva). U postavci S2 s buld
 Prednost iz provjere učenja (trening požari) se nije prenijela na nove požare. Nalaz važi za
 simulator.
 
-## Najnovije — 2026-12-10, ADR-073–076: dijagnoza, buldožeri, agent nadmašuje `downwind`
+## Ranije — 2026-12-10, ADR-073–076: dijagnoza i provjera na trening požarima
 
 - **Zamrznute postavke ne uče:** provjera v1 FAIL, a podešavanje NONE.
 - **[Dijagnoza](../docs/research/TASK_051_DIAGNOSIS.md):** ručne ekipe grade ~4 ćelije linije, a
@@ -117,7 +117,7 @@ razlika s testovima. Native CA i common-control bridge nisu isti zadatak: razlik
 budžetu (roster jedinica naspram broja linija), ritmu odluka, urbanom gorivu, vjetru,
 izrezu, seedu i vremenu u opažanju. Bez promjene ponašanja i bez treninga; tim bira fazu B.
 
-## Trenutno stanje — 2026-12-01, ADR-062
+## Ranije — 2026-12-01, ADR-062
 
 [TASK-049](../docs/research/ACTION_VALUE_ROBUSTNESS.md) je zadnja završena provjera.
 Frozen CA model daje 10,76% prema 8,70% najjače reference preko tri širenja, ali
@@ -176,7 +176,7 @@ common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
   predvidjeti iz opservacije. Tadašnji plan TASK-028–033 i odluke:
   [sažetak](../docs/research/review-2026-11-11/SUMMARY.md).
 
-## Ranije — sintetički CA trening (ADR-028), 2026-11-05
+## Sintetički CA trening iz ADR-028, rezultati poništeni u ADR-029
 
 - **Trening.** Agent se trenira samo na proceduralno generisanim sintetičkim požarima,
   u vlastitom CA simulatoru ([spec](../docs/research/SYNTHETIC_CA_ENV.md)):
@@ -194,10 +194,11 @@ common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
     upola manje bliskih susreta od direct_flank.
 - **Granica.** Jaz kalibracije prema FEDS-u je velik (medijan IoU 0.27–0.30 na 48h).
   Detalji su u ADR-028 i [izvještajima](../reports/synthetic/index.md).
-- **Odnos prema ranijem radu.** Koraci 5–8 ispod su historijski i ostaju na snazi kao
-  dokaz da SimFire gate pada.
 
-## Stanje koraka 5–8 — 2026-11-04
+## Koraci 5–8 od 4. novembra 2026., rezultati poništeni u ADR-029
+
+Za ponovljene provjere vidi [ADR-031 i ADR-032](../docs/specs/DECISION_RECORDS.md).
+Sljedeći zapis opisuje stanje prije ispravke uzorkovanja podataka iz gridMET-a.
 
 - **Kalibracija (korak 5) je FAIL.** Nakon dijagnoze i preregistrovane 3×3 mreže
   (ADR-023/024) nijedan zajednički SimFire parametar ne pobjeđuje persistence i elipsu
@@ -211,24 +212,17 @@ common-control bridge; nije zamijenio SimFire kao fizički potvrđen model.
   no-op, fine-tuning po budžetu nema mjerljive koristi, a downwind heuristika je jednako
   dobra ili bolja ([sažetak](../reports/real-fire-data/feds-simfire-policy-benchmark-v1.json)).
 
-## Šta je potvrđeno, a šta nije
+## Granice zaključaka
 
-- Ulazi i no-op rezultati su reproducibilni na drugom računaru (isti hashovi, isti IoU).
-- Benchmark je determinističan; politike dobijaju iste scenarije, budžete, opservacije i seed.
-- Nije potvrđena fizička kalibracija SimFire-a, korist RL-a u stvarnom gašenju, niti
-  korist prilagodbe budžetu. FEDS su satelitske procjene, gridMET je grubi proxy.
-- Prioritetna područja (TASK-007), gradnja linije kroz vrijeme i TEST evaluacija nisu rađeni.
-  *2026-12-15:* TASK-007 je urađen (ADR-081/082): H2 je podržana u simulatoru (gubitak sintetičke
-  zone ~4 pp manji, bez mjerljive cijene), a pravilo `toward_zone` čuva zonu još više
-  ([preostali posao](../docs/research/PROJECT_REMAINING_WORK.md)).
-  *2026-12-15:* završna faza pripremljena (docs/research/FINAL_PHASE_PLAN.md, ADR-083 prijedlog);
-  ništa nije pokrenuto, odluke D1–D7 prije koda.
+FEDS daje satelitske procjene, a vrijeme iz gridMET-a predstavlja približne uslove.
+Fizička kalibracija SimFire-a i korist RL-a u stvarnom gašenju nisu potvrđene.
+[Dnevnik eksperimenata](../docs/research/EXPERIMENT_LOG.md) povezuje završene provjere
+budžeta, prioritetne zone i hibrida s planovima i rezultatima.
 
-## Šta prvo raditi
+## Prijedlozi iz novembra 2026.
 
-Aktuelni prijedlog i granice su u [NEXT_SESSION](../docs/NEXT_SESSION.md) i
-[BACKLOG](../docs/BACKLOG.md). Stari TASK-028–033 prijedlozi ispod potiču iz
-pregleda 2026-11-11 i historijski su; ne određuju naredni posao nakon ADR-062.
+Sljedeće tačke čuvaju raniji plan. Za stanje nakon ADR-085 pogledati
+[STATUS](../docs/STATUS.md) i [NEXT_SESSION](../docs/NEXT_SESSION.md).
 
 1. Timski odlučiti o growth-aware gateu ili modelu zaustavljanja prije tvrdnje o
    kalibraciji, i o tome da li stress scenarij ostaje radni simulator.

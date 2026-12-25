@@ -1,5 +1,12 @@
 # Promjene baze znanja
 
+## 2026-12-25: definicije mjera i trag eksperimenata
+
+[Dnevnik eksperimenata](docs/research/EXPERIMENT_LOG.md) povezuje zamrznute planove s
+[rezultatima](reports/synthetic/index.md). Izvještaji pojašnjavaju obračun štete,
+gubitak zone i broj [ulaza po modelu](docs/research/DISPATCH_CONTROL_ENV.md).
+U indeksima su odvojeni rezultati koje je poništio ADR-029.
+
 ## 2026-12-25: ispravke uzoraka, zaključaka i statusa projekta
 
 [Historija](docs/research/TASK_051_HISTORY.md) razlikuje 65 početnih i 56 ocijenjenih požara.

@@ -43,7 +43,7 @@ prijedloge i otvorene odluke. [Pravila održavanja](knowledge/maintenance.md) i
 1. Za novi računar/kolegu počni od [HANDOFF](HANDOFF.md); zatim pročitaj
    [trenutno stanje](docs/STATUS.md) i [upute za narednu sesiju](docs/NEXT_SESSION.md).
 2. Pogledaj [istraživački protokol](docs/research/PROTOCOL.md),
-   [provjeru simulatora](docs/research/SIMULATOR_AUDIT.md) i [odluke](docs/specs/DECISION_RECORDS.md).
+   [rubriku](docs/research/REQUIREMENTS_AND_RUBRIC.md), [provjeru simulatora](docs/research/SIMULATOR_AUDIT.md) i [odluke](docs/specs/DECISION_RECORDS.md).
 3. Za FPA-FOD/FEDS-CONUS podatke vidi
    [crosswalk](docs/research/FPA_FEDS_CROSSWALK.md) i [SimFire okruženje](docs/research/SIMFIRE_ENVIRONMENT.md).
    Raniji TRAIN no-op screen je poništen (ADR-029); važeći gate je ADR-031, a benchmark
@@ -52,10 +52,11 @@ prijedloge i otvorene odluke. [Pravila održavanja](knowledge/maintenance.md) i
 
 ## Pokretanje bez dodatnih biblioteka
 
-Python >=3.11 za jezgru i CA put; SimFire put traži pinovani Python 3.9
-([SIMFIRE_ENVIRONMENT](docs/research/SIMFIRE_ENVIRONMENT.md)). Najnoviji lokalni environment receipt koristi Python 3.12.4/macOS
-ARM64; u repozitoriju postoji i raniji Python 3.13 snapshot.
-Iz korijena repozitorija:
+Za osnovne testove i mali pilot dovoljan je Python 3.11 ili noviji. Ove komande pokreću
+`synthetic-v1` s unaprijed zadanim pravilima. Za pregled rezultata glavnog istraživanja
+koristi [dnevnik eksperimenata](docs/research/EXPERIMENT_LOG.md) i [sačuvane izvještaje](reports/synthetic/index.md).
+
+Iz korijena repozitorija pokreni sljedeće komande.
 
 ```sh
 python3 -m venv .venv
@@ -93,26 +94,25 @@ Za GIS raster/weather obradu instaliraj dodatni `geo` extra zajedno s RL-om:
 To daje `rasterio`, `geopandas`, `pyproj`, `xarray`, `rioxarray`, `netCDF4` i CDS API
 klijent u istom modernom `.venv`; GIS paketi nisu potrebni legacy Firehose Dockeru.
 
-## Postojeći model i dataset
+## Šta je jedna intervencija
 
-[Legacy Firehose runtime nalaz](docs/research/FIREHOSE_VERIFICATION.md): 12 uspješnih kratkih
-rollouta, ponovljiv seed, budžetski no-op i nepromijenjene težine. [Docker runbook](docker/firehose/README.md)
-čuva build i inference komande. Nije bilo treniranja.
+U glavnom istraživanju agent u 0, 12, 24 i 36 h može poslati jednu jedinicu u jedan od osam
+sektora ili sačekati. Budžet B označava broj dostupnih jedinica. U završnoj postavci
+buldožer putuje do sektora, gradi liniju i po potrebi se povlači. Nakon potrošnje budžeta
+ostaje dostupno čekanje, a posljedice se prate do kraja horizonta od 60 h. Detalji su u
+[opisu okruženja](docs/research/DISPATCH_CONTROL_ENV.md) i [obračunu štete](src/wildfire_rl/line_damage.py).
 
-[Dataset data card](docs/research/DATASET.md): postojeća mapa 400 ćelija, terrain/fuel
-inputi i 130 weather fajlova; zadani test koristi samo bazni Weather.csv. RL iskustvo
-nastaje interakcijom, a train/validation/test scenariji tek trebaju biti zamrznuti.
+U malom pilotu iz gornjih komandi jedna intervencija tretira jednu ćeliju. Tretman ne briše
+već nastalu štetu. Za taj model važe [pravila pilota](docs/specs/BUSINESS_RULES.md).
 
-## Šta se računa kao intervencija
+## Ranije provjere
 
-Ovaj legacy/synthetic ugovor tretira jednu gorivu ili aktivno zapaljenu ćeliju: trajno je uklanja iz
-širenja; cijena je jedna jedinica budžeta. Nema putovanja ekipa, trajanja gradnje,
-probabilističkog neuspjeha ni realističnog utroška vode. No-op je besplatan i uvijek
-dostupan. Nakon potrošnje budžeta simulacija nastavlja do gašenja ili horizonta.
-Sva ikad zapaljena površina ostaje u šteti, čak i kada se kasnije ugasi.
-To nije nova SimFire operativna akcija. Predloženi sektor-front/ekipa/linija ugovor
-čeka prolaz data gatea i opisan je u [FEDS crosswalk protokolu](docs/research/FPA_FEDS_CROSSWALK.md).
-Legacy detalji: [pravila](docs/specs/BUSINESS_RULES.md).
+- [Firehose](docs/research/FIREHOSE_VERIFICATION.md) je provjeren u izolovanom
+  [Docker okruženju](docker/firehose/README.md). [Opis podataka](docs/research/DATASET.md)
+  odnosi se na taj model.
+- [SimFire](docs/research/SIMFIRE_ENVIRONMENT.md) koristi zasebno okruženje s Pythonom 3.9.
+  Za rezultate nakon ispravke uzorkovanja vremena vidi ADR-031/032 u
+  [odlukama](docs/specs/DECISION_RECORDS.md).
 
 ## Sadržaj repozitorija
 
@@ -120,11 +120,11 @@ Legacy detalji: [pravila](docs/specs/BUSINESS_RULES.md).
 | --- | --- |
 | `src/wildfire_rl/` | sintetički engine, baseline politike, evaluacija, optional Gym/RL |
 | `tests/` | budžet, šteta, statistika, reproducibilnost, Gym i kratko učenje |
-| `configs/` | male JSON konfiguracije i predloženi splitovi |
+| `configs/` | konfiguracije pilota i zamrznuti planovi eksperimenata u `frozen/` |
 | `data/manifests/` | porijeklo, verzije i hash vrijednosti; bez velikih podataka |
 | `docs/specs/` | cilj, zahtjevi, arhitektura, pravila i odluke |
 | `docs/research/` | literatura, protokol, simulator audit, rubrika |
-| `reports/` | mali provjereni rezultati i plan postera |
+| `reports/` | sačuvani rezultati, manifesti i grafikoni |
 | `requirements/` | tačne verzije provjerenog optional environmenta |
 | `external/`, `runs/`, `artifacts/` | lokalni ignorisani kod trećih strana, izlazi i modeli |
 | `private/` | ignorisani originalni mail i slika rubrike; ne objavljivati |

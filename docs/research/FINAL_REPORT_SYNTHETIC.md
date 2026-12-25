@@ -15,6 +15,9 @@ sources:
   - resource: /reports/synthetic/task-057-hybrid-B-v1.json
   - resource: /reports/synthetic/task-057-t2-manifest.json
   - resource: /reports/figures/task057-synthesis-data.json
+  - resource: /src/wildfire_rl/line_damage.py
+  - resource: /src/wildfire_rl/priority.py
+  - resource: /configs/frozen/task-007-priority-v1.json
   - resource: /reports/synthetic/task-007-priority-v1.json
   - resource: /reports/synthetic/task-007-t3-manifest.json
 ---
@@ -31,8 +34,8 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
 
 ## Glavni nalazi i šta smo postigli
 
-1. **Oba istraživačka pitanja iz protokola imaju preregistrovan odgovor.** Svaki plan, mjera i prag
-   su zapisani prije mjerenja (ADR-077, 079–082), a svaki test skup je gledan jednom.
+1. **Planovi provjere.** Za oba istraživačka pitanja unaprijed su zadani primarni testovi,
+   mjere i pragovi. [Dnevnik eksperimenata](EXPERIMENT_LOG.md) povezuje planove i rezultate.
 2. **H2 je podržana na sintetičkom skupu T3 (ADR-082).** Oba agenta vide zonu. Agent P
    tokom treninga daje zoni desetostruku težinu, a kontrola K jednaku kao ostatku površine.
    Na 187 požara P je u prosjeku izgubio oko 4 procentna poena (pp) manje zone od K na oba
@@ -41,10 +44,10 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
    spašeni udio u prosjeku je bio veći za 0,89 pp na B=2 i 0,60 pp na B=4.
    Obje razlike su ispod unaprijed zadanog praga od 1 pp.
 4. **H1 nije potvrđena.** Dodatni trening za zadani budžet nije pokazao pouzdanu korist.
-5. **Sigurnost:** nijedna naučena politika nije izgubila jedinicu, a bliski susreti su svuda unutar
-   preregistrovane granice.
-6. **Ponovljivost:** kod s testovima napisanim prije koda, zamrznuti configovi s hashovima, manifesti
-   test skupova i svi izvještaji su u repozitoriju.
+5. **Sigurnost u simulatoru.** Na prvom testu i T2 naučene politike zadovoljile su sigurnosni
+   uslov. Na T3 ni P ni K nisu izgubili nijednu jedinicu.
+6. **Ponovljivost.** U repozitoriju su kod, testovi, zamrznute konfiguracije i sažeci rezultata.
+   Modeli i pojedinačni zapisi epizoda čuvaju se lokalno.
 
 ## Sažetak
 
@@ -74,8 +77,9 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
   pred vatrom.
 - **Odluke:** u 0, 12, 24 i 36 h agent bira „ništa“ ili jedan od 8 sektora oko požara za sljedeću
   jedinicu, dok ima budžeta B ∈ {1, 2, 4}.
-- **Mjera uspjeha:** spašeni udio, tj. koliko je manje izgorjelo nego bez intervencije
-  (`saved_fraction`, ista nasumičnost kao no-op).
+- **Spašeni udio** računa se prema istom požaru bez intervencije. U štetu ulaze novozapaljene
+  ćelije i ćelije linije koje bi bez intervencije izgorjele. Svaka se broji samo jednom.
+  [Obračun štete](../../src/wildfire_rl/line_damage.py) isključuje početno opožarenu površinu.
 - **Pravila za poređenje:** 8 fiksnih sektora i `downwind` (sektor u koji vjetar nosi vatru).
   `downwind` je bio najbolje pravilo na trening požarima na svim budžetima.
 - **Učenik:** MaskablePPO (sb3_contrib), mreža 64×64, 10 nezavisnih seedova po varijanti.
@@ -103,9 +107,15 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
   - razlika po požaru (prosjek varijanti širenja, pa 10 agenata);
   - dvostrani upareni sign-flip test, Holm korekcija preko primarnih testova, dvonivojski
     bootstrap (agent × požar) za 95% interval.
-- **„Pomaže“** znači: Holm p < 0,05 **i** prosjek ≥ 1 pp **i** donja granica intervala > 0, uz
-  sigurnosni uslov (bliski susreti ne više od +0,25 po epizodi, izgubljene jedinice ne više od
-  pravila).
+- **Pragovi za korist.** Za prvi test i T2 tražena je razlika od najmanje 1 pp u spašenom
+  udjelu, a za T3 smanjenje gubitka zone za najmanje 3 pp. U oba slučaja donja granica
+  95% intervala mora biti iznad nule i p nakon Holmove korekcije ispod 0,05.
+  Za [prvi test](../../configs/frozen/task-051-budget-learning-v3.json) i
+  [T2](../../configs/frozen/task-057-hybrid-v1.json) vrijedi i sigurnosni uslov. Gornja granica
+  95% intervala razlike u broju bliskih susreta smije biti najviše +0,25 po epizodi. Broj
+  izgubljenih jedinica za svako sjeme ne smije premašiti rezultat pravila `downwind`.
+  [Plan za T3](../../configs/frozen/task-007-priority-v1.json) odvojeno prati promjenu
+  ukupnog spašenog udjela. Pad veći od 2 pp posebno se ističe i ne odlučuje o H2.
 - **Uvijek se prijavljuje**, bez uticaja na odluku: medijan, broj požara bolje/isto/lošije, sign
   test na broju pobjeda, raspon po agentima.
 
@@ -216,10 +226,12 @@ tim je izabrao `downwind`. Za kasnije odluke preregistrovane su dvije varijante 
   NWCG tablicama), a ručne ekipe u ovoj postavci gotovo ne djeluju.
 - **Učenik:** jedna porodica (MaskablePPO), mreža 64×64, ograničeno računanje (~33 h za v3, ~8,5 h
   za B).
-- **Opažanje:** 82 vrijednosti, bez slike vatre; bogatije opažanje nije probano.
+- **Opažanje.** Model v3 prima 82 vrijednosti. Za ispitivanje H2 oba agenta dobivaju još
+  deset obilježja zone, ukupno 92 ([opis ulaza](DISPATCH_CONTROL_ENV.md)).
 - **Test skupovi:** isti generator i populacija kao trening (novi seedovi), pa tvrdnje važe za
   simulator, ne za stvarne požare.
-- **Mjera:** spašeni udio bez težina (bez urbanih područja ili vrijednosti imovine).
+- **Mjere.** U RQ-001 pratimo ukupni spašeni udio bez težina. U RQ-002 glavna mjera je
+  gubitak zone. Ukupni spašeni udio prikazuje moguću cijenu te zaštite.
 - **RQ-002 / H2 (odjeljak 10):** zona je sintetička maska vrijednosti na putu vatre, ne naselje;
   jedna težina (10) i jedan učenik. Stvarni požari imaju malo urbanog goriva, pa se rezultat ne
   prenosi direktno na zaštitu naselja.
@@ -240,20 +252,25 @@ ukupne štete.
 **H2 je podržana za P u odnosu na K na B=2 i B=4.** Oba agenta vide istu sintetičku zonu.
 
 **Kako smo to izveli (sve zapisano prije podataka, ADR-081):**
-- **Zona:** krug poluprečnika 8 ćelija na putu vatre, u nasumično izabranom smjeru (nije uvijek niz
-  vjetar). Zona je samo vrijednost: vatra se širi isto kao bez nje.
-- **Agent vidi zonu:** 10 novih vrijednosti u opažanju (smjer, udaljenost, koliko je izgorjelo).
-  Novi ulazi kreću od nule, pa je agent na startu tačno v3 i jedina razlika je ono što nauči.
+- **Zona.** U nasumično izabranom sektoru s odgovarajućim ćelijama bira se centar na putu
+  vatre. Zonu čine gorive ćelije unutar poluprečnika od 8 ćelija, izvan početne opožarene
+  površine. Oznaka zone ne mijenja širenje vatre.
+- **Opažanje.** Oba agenta vide deset dodatnih obilježja zone, uključujući smjer i udaljenost.
+  Početne težine tih ulaza su nula, pa oba modela prije dotreninga daju iste odluke kao v3.
 - **Čisto poređenje:** P (zona vrijedi 10×) naspram K (isti agent, isti trening, zona vrijedi 1×),
   po 10 nezavisnih agenata.
 - **Novi test skup T3:** 187 požara koje agenti nikad nisu vidjeli; prag ≥ 3 pp, Holm preko 2 testa.
+
+[Gubitak zone](../../src/wildfire_rl/priority.py) dijeli štetu unutar zone brojem ćelija
+zone koje bi izgorjele bez intervencije. Vrijednost 82,9% izražava prosječan omjer prema toj
+referentnoj šteti. Manji rezultat znači bolju zaštitu zone.
 
 **Rezultat (ADR-082):**
 
 | | B=2 | B=4 |
 |---|---:|---:|
-| gubitak zone, K (bez težine) | 86,9% | 86,0% |
-| gubitak zone, **P (s težinom)** | **82,9%** | **82,0%** |
+| gubitak zone, K (težina 1) | 86,9% | 86,0% |
+| gubitak zone, **P (težina 10)** | **82,9%** | **82,0%** |
 | **P čuva više zone** | **+4,04 pp** [+2,38; +5,89] | **+4,00 pp** [+2,43; +5,73] |
 | Holm p | 0,0002 | 0,0002 |
 | požari gdje je P bolji / lošiji | 113 / 49 | 124 / 41 |
@@ -261,13 +278,14 @@ ukupne štete.
 | ukupno spašeno, P − K (95% interval) | −0,12 pp [−1,26; +1,03] | −0,18 pp [−1,25; +0,90] |
 
 **Šta smo pokazali:**
-1. **Agent je naučio štititi prioritetnu zonu.** Sva tri preregistrovana uslova su ispunjena na oba
-   budžeta, a efekat je prisutan kod svih 10 nezavisno treniranih agenata.
+1. **P je izgubio manje zone od K.** Sva tri unaprijed zadana uslova ispunjena su na oba
+   budžeta. Razlika je išla u korist P za svih deset sjemena treninga.
 2. **Ukupna spašena površina.** Oba intervala za P − K uključuju nulu. Podaci su u skladu
    i s manjim padom i s manjim porastom ukupnog spašenog udjela.
-3. **Agent mijenja ponašanje u pravom smjeru:** prvu jedinicu prema zoni šalje u 30% slučajeva,
-   naspram 23% bez težine i 19–20% kod v3.
-4. **Sigurnost.** P i K nisu izgubili nijednu jedinicu. Razlika u broju bliskih susreta bila je unutar zadane granice.
+3. **Prva odluka.** P je prvu jedinicu usmjerio prema zoni u 30% slučajeva, K u 23%,
+   a v3 u 19–20%.
+4. **Sigurnost.** P i K nisu izgubili nijednu jedinicu. Razlika P − K u prosječnom broju
+   bliskih susreta po epizodi iznosila je −0,005 na B=2 i −0,001 na B=4 (ADR-082).
 
 **Poređenje s pravilom `toward_zone` je opisno.** Na B=2 pravilo je izgubilo 70,5% zone,
 a P 82,9%. Pravilo je tako sačuvalo 12,4 pp više zone. Ukupni spašeni udio iznosio je 9,0%

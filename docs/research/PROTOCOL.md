@@ -8,19 +8,18 @@ sources:
 ---
 # Istraživački protokol — draft v1, 2026-10-28
 
-## Aktivni protokol nakon ADR-022 — 2026-11-03
+## Kako čitati ovaj protokol
 
-Ovaj draft je originalni synthetic/Firehose adaptacioni protokol. Aktivni plan je sada
-SimFire sa real-derived FPA-FOD početnim uslovima i FEDS-CONUS istorijskim tokom;
-sažetak definicija, akcija i metrika je u
-[FPA-FOD/FEDS crosswalk i no-op gate dokumentu](FPA_FEDS_CROSSWALK.md). Prošireni
-candidate frame prolazi pre-agent data coverage gateom sa 99 train i 20 validation
-match-eva. Međutim, TRAIN-only SimFire no-op screen je pao prema persistence/elipsa
-referencama; vidjeti [ADR-022](../specs/DECISION_RECORDS.md) i
-[screen report](../../reports/real-fire-data/feds-simfire-train-noop-screen-v1.json).
-Zato se ovaj v1 draft ne smatra odobrenjem za benchmark PPO. Prvo treba dijagnosticirati
-no-op neslaganje i ponoviti unaprijed dokumentovan zajednički TRAIN gate. Validation
-rasteri i test split ostaju zatvoreni do propisanih narednih koraka.
+Ovaj nacrt čuva početna istraživačka pitanja i ranije prijedloge. Za provedene eksperimente
+koristi [dnevnik s vezama na zamrznute planove i rezultate](EXPERIMENT_LOG.md).
+[Završni izvještaj](FINAL_REPORT.md) povezuje pitanja s testovima i ograničenjima.
+
+- [ADR-029](../specs/DECISION_RECORDS.md) poništio je rezultate ADR-022–028 zbog greške u
+  uzorkovanju vremena iz gridMET-a. Za SimFire važe ponovljena [provjera rasta](../../reports/real-fire-data/feds-simfire-train-growth-gate-v1.json)
+  i [poređenje politika](../../reports/real-fire-data/feds-simfire-budget-benchmark-adr030-v1.json) iz ADR-031/032.
+- Za učenje po budžetu i zaštitu zone korištena je platforma [`dispatch`](DISPATCH_CONTROL_ENV.md).
+  Hibrid je zatim provjeren u simulatoru s početnim stanjima iz FEDS-a. Završna ocjena je
+  zaključena prema ADR-085.
 
 ## FEDS metrike rasta, elipsa i gate (TASK-022, ADR-030, 2026-11-09)
 

@@ -17,7 +17,8 @@ sources:
 
 [PR #36](https://github.com/goralija/wildfire-rl-adaptation/pull/36) spojen je u `main` 18. decembra.
 U izvještajima su pojašnjeni broj ocijenjenih požara, poređenje P i K i granica
-neinferiornosti. Rezultati eksperimenata ostali su nepromijenjeni.
+neinferiornosti. [Dnevnik eksperimenata](research/EXPERIMENT_LOG.md) povezuje planove i
+sačuvane rezultate. Zapisi ispod prate ranije faze obrnutim vremenskim redom.
 
 ## 2026-12-17 (završno) — završni izvještaj i poster
 
@@ -27,7 +28,7 @@ neinferiornosti. Rezultati eksperimenata ostali su nepromijenjeni.
   grafikona `reports/figures/task052-fig0,7–10` (`scripts/plot_task052_real_fires.py`).
 - Izvještaj i posteri su postavljeni oko **glavnog pitanja iz početnog protokola** (RQ-001: prilagodba budžetima intervencija; RQ-002: prioritetna područja), ne oko „buldožera“. Grafikoni i posteri koriste jednostavne nazive; veza s internim je u tabeli „Pojmovi i nazivi“ u izvještaju.
 
-## 2026-12-17 (kraj) — faza 6 završena (ADR-085): TEST 2024 presuda `not_worse`, A ispred svih politika
+## 2026-12-17 (kraj) — faza 6 završena (ADR-085): TEST 2024, neinferiornost hibrida A u granici 2 pp
 
 - Od 40 požara iz kohorte 2024. u mapu je stalo 39. Požar Monkey Creek nije u cijelosti stao u mapu.
   Nakon provjere rasta u završnu ocjenu ušlo je 19 požara.

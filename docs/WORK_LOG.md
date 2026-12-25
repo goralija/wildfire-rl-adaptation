@@ -4,6 +4,11 @@ title: Work log
 ---
 # Work log
 
+2026-12-25 — Definicije spašenog udjela i gubitka zone provjerene su u kodu.
+[Dnevnik eksperimenata](research/EXPERIMENT_LOG.md) dopunjen je za TASK-051, TASK-007 i
+TASK-052 prema sačuvanim planovima i rezultatima. Upute za rad sada upućuju na završene
+ocjene. Eksperimenti na podacima FEDS-a nisu ponavljani.
+
 2026-12-25 — Ispravljena tabela događaja u historiji TASK-051. Broj požara prije i poslije
 filtriranja provjeren je u zapisu uzorka. Sažeci su usklađeni s rezultatima za T2, T3 i FEDS
 te sa spajanjem PR-a #36. Bez promjene metoda ili ponavljanja ocjena.

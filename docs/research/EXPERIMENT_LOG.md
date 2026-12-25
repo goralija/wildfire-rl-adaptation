@@ -4,6 +4,32 @@ title: Experiment log
 ---
 # Experiment log
 
+## TASK-052 — provjera sa stvarnim početnim stanjima, 16–17. decembra 2026.
+
+Hibrid A je u svim fazama koristio iste modele bez dodatnog treninga. Širenje vatre i
+intervencije simulirani su u CA okruženju. Razlike su u procentnim poenima spašenog
+udjela za A u odnosu na `downwind` pri B=2.
+
+| Skup i plan | Učitano | Ocijenjeno | Razlika i 95% interval | Ishod |
+| --- | ---: | ---: | --- | --- |
+| [TRAIN 2018–19](../../configs/frozen/task-052-real-train-v1.json) | 98 | 46 | +0,07 [−0,48; +0,71] | [Razvojna provjera D6 prošla](../../reports/synthetic/task-052-real-train-v1.json) |
+| [VALIDATION 2023](../../configs/frozen/task-052-real-validation-v1.json) | 20 | 7 | −0,16 [−0,67; +0,14] | [`not_worse`](../../reports/synthetic/task-052-real-validation-v1.json) |
+| [TEST 2024](../../configs/frozen/task-052-real-test-v1.json) | 39 | 19 | +0,40 [−0,11; +0,98] | [`not_worse`](../../reports/synthetic/task-052-real-test-v1.json) |
+
+Od 40 požara u [kohorti za 2024.](../../data/manifests/feds-episode-cohort-test2024-v1.json)
+jedan nije stao u mapu. Korištena je karta goriva LF2023 jer prethodi požarima iz 2024.
+U ocjenu su ušli požari s barem jednom varijantom u kojoj bez intervencije izgori najmanje
+500 novih ćelija. VALIDATION i TEST zadovoljili su kriterij neinferiornosti u granici 2 pp.
+Prednost nije potvrđena. Detalji su u [ADR-083–085](../specs/DECISION_RECORDS.md).
+
+## TASK-007 — zaštita prioritetne zone, 15. decembra 2026.
+
+[Plan](../../configs/frozen/task-007-priority-v1.json) poredi P i K uz jednako opažanje zone.
+Skup [T3](../../reports/synthetic/task-007-t3-manifest.json) obuhvata 187 sintetičkih požara
+(321 slučaj). Smanjenje gubitka zone za P prema K iznosi 4,04 pp na B=2 i 4,00 pp na B=4
+(Holm p = 0,0002 za oba testa). [Rezultat](../../reports/synthetic/task-007-priority-v1.json)
+podržava H2 za to poređenje. Oba intervala razlike u ukupnom spašenom udjelu uključuju nulu.
+
 ## TASK-057 — hibrid A i dotrening B na T2, 2026-12-12/13 (ADR-079, ADR-080)
 
 - **Plan:** ADR-079 i config `task-057-hybrid-v1.json` (`c178fe9e…`), commitani prije gradnje T2.
@@ -25,6 +51,14 @@ title: Experiment log
 
   Nijedan test ne prolazi. Sigurnost je neinferiorna. B − A: −0,25 / −0,41 pp.
 - **Lokalno:** `.local/task-057/run-1/` (T2, poslovi, checkpointi B, logovi treninga, redovi).
+
+## TASK-051 — završna ocjena v3, 11. decembra 2026.
+
+[Plan v3](../../configs/frozen/task-051-budget-learning-v3.json) i
+[rezultat](../../reports/synthetic/task-051-budget-learning-v1.json) dokumentuju 56 ocijenjenih
+požara od 65 početnih (95 slučajeva). Broj 65 u [ADR-077](../specs/DECISION_RECORDS.md) odnosi se na
+uzorak prije filtriranja. Na B=2 razlika v3 prema `downwind` iznosila je −1,65 pp.
+Nijedan od šest primarnih testova nije pokazao korist prema zadanim kriterijima (ADR-077).
 
 ## TASK-051 — plan zamrznut, trening nije pokrenut, 2026-12-08 (ADR-072)
 

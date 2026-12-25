@@ -2,7 +2,7 @@
 type: Research Note
 title: "Šta je ostalo do kraja projekta i od čega zavisi (stanje 2026-12-13, poslije faze 3)"
 description: "Pregled početnog plana (RQ-001/H1, RQ-002/H2, podjela stvarnih podataka), šta je urađeno, koje odgovore imamo, šta je ostalo (faze 4–6, TASK-007, TASK-056, administracija) i od koje odluke zavisi svaka stavka. Uključuje objašnjenje zašto prioritetna područja (TASK-007) nisu rađena i opcije za njih."
-status: current
+status: historical
 sources:
   - resource: /docs/research/PROTOCOL.md
   - resource: /docs/research/ROADMAP_AFTER_TASK051.md
@@ -13,6 +13,9 @@ sources:
   - resource: /docs/research/CA_CONTROL_PARITY.md
 ---
 # Šta je ostalo do kraja projekta i od čega zavisi
+
+**Historijski pregled.** Faze 4–6 su završene. Aktuelno stanje je u
+[STATUS](../STATUS.md), a rezultati u [završnom izvještaju](FINAL_REPORT.md).
 
 Stanje: 2026-12-13, poslije faze 3 (ADR-078 plan); dopunjeno 2026-12-14 (merge, detaljan plan) i
 2026-12-15 (TASK-007 urađen, ADR-082). Tačka 5 ispod je historija odluke. PDF verzija:

@@ -7,7 +7,8 @@ title: "Završeno istraživanje i pregled rezultata"
 [PR #36](https://github.com/goralija/wildfire-rl-adaptation/pull/36) spojen je u `main`
 18. decembra 2026. [Završni izvještaj](research/FINAL_REPORT.md) i
 [poster](../reports/figures/final-poster.html) su u repozitoriju. VALIDATION 2023 i TEST 2024
-ocijenjeni su po jednom. Za pregled koristiti [sačuvani rezultat TEST-a](../reports/synthetic/task-052-real-test-v1.json).
+ocijenjeni su po jednom. Za pregled koristiti [dnevnik eksperimenata](research/EXPERIMENT_LOG.md)
+i [sačuvani rezultat TEST-a](../reports/synthetic/task-052-real-test-v1.json).
 
 Status opcionalnog Google dokumenta i kopije `.local` nije potvrđen u repozitoriju.
 Starije upute u nastavku bilježe tok rada. Postupak ocjenjivanja je završen.

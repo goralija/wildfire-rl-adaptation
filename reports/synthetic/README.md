@@ -4,9 +4,9 @@ title: Sintetičko CA okruženje — trening i jednokratni test (ADR-028)
 ---
 # Sintetičko CA okruženje — trening i test
 
-Rezultati treninga na sintetičkim požarima i jednokratnog testa na stvarnim FEDS
-slučajevima. Svi ishodi su simulirani; ništa nije fizička validacija. Odluke i brojevi
-su u ADR-028 i njegovim dopunama u [odlukama](../../docs/specs/DECISION_RECORDS.md).
+**Historijski zapis.** [ADR-029](../../docs/specs/DECISION_RECORDS.md) poništio je rezultate
+ADR-028 zbog greške u uzorkovanju podataka gridMET. Fajlovi ispod sačuvani su radi
+sljedivosti. Za važeće rezultate koristi [indeks izvještaja](index.md).
 
 - `acceptance-main1-best.json` - PPO od nule protiv heuristika, sjemena 0–255: FAIL.
 - `acceptance-policy-v1.json` - BC + PPO; izjednačeno s direct_flank (FAIL), jasno bolje od no-op.
