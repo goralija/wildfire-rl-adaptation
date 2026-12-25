@@ -33,11 +33,10 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
 
 1. **Oba istraživačka pitanja iz protokola imaju preregistrovan odgovor.** Svaki plan, mjera i prag
    su zapisani prije mjerenja (ADR-077, 079–082), a svaki test skup je gledan jednom.
-2. **Hipoteza H2 je potvrđena** (RQ-002, prioritetna područja, ADR-082): agent koji zna da je zona
-   vrijedna naučio je da je čuva. Na 187 potpuno novih požara gubi **4,0 pp manje prioritetne zone**
-   od istog agenta bez te informacije, na oba budžeta (Holm p 0,0002), kod **svih 10 nezavisno
-   treniranih agenata**, **bez ikakvog gubitka ukupne spašene površine**. Ovo je preregistrovani
-   pozitivan rezultat učenja.
+2. **H2 je podržana na sintetičkom skupu T3 (ADR-082).** Oba agenta vide zonu. Agent P
+   tokom treninga daje zoni desetostruku težinu, a kontrola K jednaku kao ostatku površine.
+   Na 187 požara P je u prosjeku izgubio oko 4 procentna poena (pp) manje zone od K na oba
+   budžeta (Holm p = 0,0002). Razlika u ukupno spašenoj površini nije statistički utvrđena.
 3. **Hibrid agenta i pravila** (prvu jedinicu šalje `downwind`, dalje agent) pretvorio je agenta koji
    je gubio od pravila (−1,65 pp) u politiku koja je **iznad pravila kod svih 10 agenata** i bolja na
    58–63% od 187 novih požara (+0,89 pp na B=2). Prag od 1 pp nije prođen, pa je to opisni nalaz.
@@ -67,9 +66,9 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
 6. **Sigurnost** je u svim varijantama jednaka pravilu (0 izgubljenih jedinica).
 7. **Ograda:** sve važi za sintetički CA simulator sa skriptovanim buldožerima. Stvarni FEDS
    VALIDATION i TEST 2024 nisu korišteni.
-8. Tačke 1–7 odgovaraju na RQ-001 / H1 iz [protokola](PROTOCOL.md). **Drugo pitanje (RQ-002 / H2,
-   prioritetna područja) je potvrđeno** (odjeljak 10): agent dotreniran s težinom zone gubi ~4 pp
-   manje zone, bez gubitka ukupne spašene površine.
+8. Rezultati za RQ-001 i RQ-002 iz [protokola](PROTOCOL.md) odnose se na različite ciljeve.
+   Odjeljak 10 prikazuje poređenje P i K za zaštitu zone i odvojeno poređenje s pravilom
+   `toward_zone`.
 
 ## 1. Pitanje i simulator
 
@@ -93,11 +92,15 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
 
   | Uloga | Skup | Korišten za |
   |---|---|---|
-  | trening | 134 požara (seedovi 72000–72199, 376 slučajeva) | trening i provjere učenja („validacija“) |
-  | test 1 | 56 ocijenjenih požara (73000–73099, 95 slučajeva) | ADR-077, jednom |
-  | T2 | 187 požara (76000–76325, 328 slučajeva) | ADR-079/080, jednom |
-  | T3 | od seeda 77000 | netaknut (rezerva) |
-  | stvarni FEDS VALIDATION, TEST 2024 | — | **nisu korišteni** |
+  | trening | 119 od 134 požara (72000–72199, 376 slučajeva) | trening i provjere učenja |
+  | test 1 | 56 od 65 požara (73000–73099, 95 slučajeva) | ADR-077 |
+  | T2 | 187 požara (76000–76325, 328 slučajeva) | hibrid i dotrening, ADR-079/080 |
+  | T3 | 187 požara (321 slučaj) | prioritetna zona, ADR-081/082 |
+
+  U TASK-051 požar ulazi u uzorak ako barem jedna varijanta bez intervencije zahvati
+  500 ili više novih ćelija. Od 65 početnih testnih požara devet nije imalo takvu varijantu.
+  [Zapis uzorka](../../reports/synthetic/task-051-budget-learning-v1.json) sadrži sve isključene
+  varijante. Kasnije provjere na podacima FEDS opisane su u odjeljku 9.
 
 - **Statistika:**
   - razlika po požaru (prosjek varijanti širenja, pa 10 agenata);
@@ -243,13 +246,13 @@ požare. Prošao je sve tri provjere: kapiju na TRAIN-u 2018–19, VALIDATION 20
 TEST 2024 („nije lošiji“, +0,40 pp, najviše spašeno od svih politika). Sve je u
 [završnom izvještaju](FINAL_REPORT.md), odjeljak 5.
 
-## 10. Prioritetna područja: hipoteza H2 potvrđena (TASK-007, ADR-081, ADR-082)
+## 10. Zaštita prioritetne zone na T3 (TASK-007, ADR-081, ADR-082)
 
 **Pitanje (protokol, RQ-002):** može li agent naučiti da čuva prioritetno područje, i koliko to
 košta u ukupnoj šteti? **H2:** prioritetna adaptacija smanjuje gubitke u zoni, uz moguće povećanje
 ukupne štete.
 
-**Odgovor: da. H2 je potvrđena na oba budžeta, i to bez ikakve cijene u ukupnoj šteti.**
+**H2 je podržana za P u odnosu na K na B=2 i B=4.** Oba agenta vide istu sintetičku zonu.
 
 **Kako smo to izveli (sve zapisano prije podataka, ADR-081):**
 - **Zona:** krug poluprečnika 8 ćelija na putu vatre, u nasumično izabranom smjeru (nije uvijek niz
@@ -270,24 +273,24 @@ ukupne štete.
 | Holm p | 0,0002 | 0,0002 |
 | požari gdje je P bolji / lošiji | 113 / 49 | 124 / 41 |
 | agenti (od 10) gdje je P bolji | 10 | 10 |
-| ukupno spašeno, P − K | −0,1 pp (nije razlika) | −0,2 pp (nije razlika) |
+| ukupno spašeno, P − K (95% interval) | −0,12 pp [−1,26; +1,03] | −0,18 pp [−1,25; +0,90] |
 
 **Šta smo pokazali:**
 1. **Agent je naučio štititi prioritetnu zonu.** Sva tri preregistrovana uslova su ispunjena na oba
    budžeta, a efekat je prisutan kod svih 10 nezavisno treniranih agenata.
-2. **Zaštita je besplatna.** H2 je dozvoljavala da ukupna šteta poraste; nije porasla. P spašava
-   praktično istu ukupnu površinu kao K i `downwind` (10,7%, 10,8% i 10,3%; razlike nisu
-   značajne), a gubi 6,6 pp manje zone od `downwind`.
+2. **Ukupna spašena površina.** Oba intervala za P − K uključuju nulu. Podaci su u skladu
+   i s manjim padom i s manjim porastom ukupnog spašenog udjela.
 3. **Agent mijenja ponašanje u pravom smjeru:** prvu jedinicu prema zoni šalje u 30% slučajeva,
    naspram 23% bez težine i 19–20% kod v3.
-4. **Sigurnost je ista:** nijedna izgubljena jedinica, bliski susreti bez razlike.
+4. **Sigurnost.** P i K nisu izgubili nijednu jedinicu. Razlika u broju bliskih susreta bila je unutar zadane granice.
 
-**Poređenje s pravilom koje gađa samo zonu (sekundarno, opisno):** pravilo „prema zoni" šalje svaku
-jedinicu prema zoni. Ono čuva još više zone (70,5% gubitka), ali spašava manje ukupne površine (9,0%
-naspram 10,7% kod P; razlika nije statistički potvrđena). Agent P tako nudi drugačiji kompromis:
-**bolju zaštitu zone od `downwind` i od svih ostalih naučenih politika, bez odricanja od ukupne
-površine.** Ograde: zona je sintetička, korištena je jedna težina (10), sve je u simulatoru; medijan
-efekta po požaru je ~1 pp, pa najveći dio dobitka dolazi iz požara gdje je zona direktno na udaru.
+**Poređenje s pravilom `toward_zone` je opisno.** Na B=2 pravilo je izgubilo 70,5% zone,
+a P 82,9%. Pravilo je tako sačuvalo 12,4 pp više zone. Ukupni spašeni udio iznosio je 9,0%
+za pravilo i 10,7% za P. Ta razlika nije statistički potvrđena.
+
+[Izvještaj za T3](../../reports/synthetic/task-007-priority-v1.json) daje i raspodjelu učinka.
+Medijan razlike K − P u gubitku zone bio je 0,69 pp na B=2 i 1,21 pp na B=4. Dio požara s
+velikim dobitkom podiže prosjek na oko 4 pp.
 
 ## Reproducibilnost
 

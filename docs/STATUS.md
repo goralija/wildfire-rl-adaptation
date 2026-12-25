@@ -203,8 +203,9 @@ sources:
 
 ## 2026-12-12 — TASK-051 završen: rezultat na novim požarima (ADR-077)
 
-Puni run v3 je završen (164/164 poslova, ~33 h). Ocjena je na 65 eval požara 73000–73099, koje
-nijedan raniji korak nije koristio ([izvještaj](../reports/synthetic/task-051-budget-learning-v1.json)):
+Puni run v3 je završen (164/164 poslova, ~33 h). Od 65 novih požara (73000–73099) njih 56 imalo je
+barem jednu varijantu s rastom od najmanje 500 ćelija bez intervencije. Svih šest primarnih testova
+obuhvatilo je tih 56 požara ([95 slučajeva](../reports/synthetic/task-051-budget-learning-v1.json)).
 
 | | Agent | `downwind` | Razlika |
 |---|---:|---:|---:|

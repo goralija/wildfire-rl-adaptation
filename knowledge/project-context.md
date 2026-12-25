@@ -37,10 +37,9 @@ sources:
 
 ## Najnovije — 2026-12-12, ADR-077: TASK-051 završen
 
-Na 65 eval požara (postavka S2 s buldožerima, učenik K1e, 60.000 odluka) nijedan primarni test
-ne prolazi:
-- C1: osnova −1,65 pp prema `downwind` na B=2, CI [−4,8; +1,2]; bolja na 31 od 56 požara s
-  razlikom;
+Od 65 početnih požara u test je ušlo 56 (95 slučajeva). U postavci S2 s buldožerima
+(učenik K1e, 60.000 odluka) nijedan primarni test nije prošao prag.
+- C1: osnova −1,65 pp prema `downwind` na B=2, CI [−4,8; +1,2], bolja na 31 od 56 požara.
 - C2: fine-tuning po B nije pokazan (najbliže B=4 prema kontroli, +0,95 pp, Holm 0,37);
 - C3: sigurnost neinferiorna.
 

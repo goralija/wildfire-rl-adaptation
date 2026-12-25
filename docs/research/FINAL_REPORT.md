@@ -1,7 +1,7 @@
 ---
 type: Research Note
 title: "Završni izvještaj: prilagodba RL agenta budžetima intervencija i zaštiti prioritetnih područja, od simulatora do stvarnih požara 2024 (TASK-051, TASK-057, TASK-007, TASK-052; ADR-070–085)"
-description: "Cijeli projekat na jednom mjestu: pitanje, način rada, svaki korak s idejom koju je testirao i onim što je otvorio, sintetički rezultati (H2 potvrđena, hibrid A), stvarni FEDS požari TRAIN 2018–19, VALIDATION 2023 i TEST 2024 (jednom), poređenje sa SimFire studijom, ograde i reproducibilnost."
+description: "Cijeli projekat na jednom mjestu: pitanje, način rada, svaki korak s idejom koju je testirao i onim što je otvorio, sintetički rezultati (poređenje P i K na T3, hibrid A), stvarni FEDS požari TRAIN 2018–19, VALIDATION 2023 i TEST 2024 (jednom), poređenje sa SimFire studijom, ograde i reproducibilnost."
 status: current
 sources:
   - resource: /docs/specs/DECISION_RECORDS.md
@@ -34,9 +34,10 @@ Svi brojevi dolaze iz commitanih izvještaja; grafikoni i njihove tabele brojeva
    fiksno pravilo i 1,63 % za `downwind` (B=2). Razlika prema `downwind` je **+0,40 pp**
    [−0,11; +0,98]; bolji je na **10** požara, lošiji na 4, isti na 5. Presuda: **„nije lošiji“**;
    „bolji“ se po planu ne tvrdi (p = 0,14).
-3. **Hipoteza H2 je potvrđena** (prioritetna područja, ADR-082): agent koji zna da je zona vrijedna
-   gubi **4,0 pp manje zone** na 187 novih požara, kod svih 10 agenata, bez gubitka ukupne spašene
-   površine (Holm p 0,0002).
+3. **H2 je podržana u poređenju P i K na 187 sintetičkih požara (T3, ADR-082).** Oba agenta
+   vide zonu. Agent P, koji tokom treninga daje zoni veću težinu, izgubio je u prosjeku oko
+   4 pp manje zone od kontrole K na oba budžeta (Holm p = 0,0002). Jednostavno pravilo
+   `toward_zone` sačuvalo je još oko 12 pp više zone od P.
 4. **Odgovor na glavno pitanje (RQ-001, budžeti):** budžet djeluje i naučena politika ga koristi
    bolje od pravila (B=1 → B=4: hibrid A +5,1 pp, `downwind` +4,5 pp, 187 novih požara), ali poseban
    fine-tuning za zadani budžet ne donosi dokazivu korist ni prema osnovnom agentu ni prema kontroli
@@ -69,7 +70,7 @@ Posteri i grafikoni koriste jednostavne nazive; u ADR-ovima i kodu stoje interni
 | trening za zadani budžet | fine-tuning C2 / C2k | dodatni trening za B=1 ili B=4, naspram početnog agenta i istog treninga na B=2 |
 | ručne ekipe → podešene postavke → buldožeri → duže učenje | v1 → K1–K3 → v2 → v3 | koraci učenja na trening požarima |
 | 56 / 187 novih požara | test 1 / T2 (i T3 za zonu) | odvojeni sintetički test skupovi |
-| agent koji zna da zona vrijedi 10× / bez te informacije | P / K | RQ-002, dotrening s težinom zone ili bez nje |
+| težina zone 10 / 1 | P / K | oba agenta vide zonu, a razlikuje se težina zone u nagradi |
 | 2018–19 (provjera), 2023 (potvrda), 2024 (završni test) | TRAIN, VALIDATION, TEST 2024 | stvarni FEDS požari |
 | pp | procentni poeni | razlika u spašenom udjelu površine naspram „ne radi ništa“ |
 
@@ -114,7 +115,7 @@ Posteri i grafikoni koriste jednostavne nazive; u ADR-ovima i kodu stoje interni
 | 4 | Test 1, 56 novih požara (ADR-077) | Prenosi li se prednost v3? Pomaže li fine-tuning po budžetu? | v3 −1,65 pp; fine-tuning nije pokazan (H1) | Zašto gubi? |
 | 5 | Analiza gubitaka | Gdje i zašto agent gubi? | Mijenja prvu odluku u 75 % slučajeva i gubi tamo gdje pravilo pogađa | Vratiti prvu odluku pravilu |
 | 6 | Hibrid A i dotrening B, T2 (ADR-079/080) | Podjela posla: pravilo prvo, agent poslije | A +0,89 pp, svih 10 agenata iznad pravila, 108:66 požara; B ne dodaje | Najbolja politika projekta → kandidat za stvarne požare |
-| 7 | Prioritetna zona, T3 (ADR-081/082) | Uči li agent jasno zadan cilj? | **H2 potvrđena:** 4,0 pp manje zone, bez cijene | Učenje vrijedi kad cilj i informacija postoje |
+| 7 | Prioritetna zona, T3 (ADR-081/082) | Mijenja li težina zone u nagradi njenu zaštitu? | P gubi oko 4 pp manje zone od K na oba budžeta | H2 je podržana za sintetičku zonu |
 | 8 | Stvarni TRAIN (ADR-083) | Radi li zaključani hibrid A na stvarnim početcima? | Kapija D6 prolazi: tehnički ispravno, +0,07 pp, sigurno | Smije se na VALIDATION |
 | 9 | VALIDATION 2023 (ADR-084) | Nije li lošiji od pravila na novim stvarnim požarima? | **Nije lošiji** (−0,16 pp, granica −2 pp) | Smije se na TEST |
 | 10 | TEST 2024 (ADR-085) | Isto pitanje, jednom, na godini koju niko nije gledao | **Nije lošiji**, +0,40 pp, **najviše spašeno od svih politika** | Kraj plana ADR-078 |
@@ -138,9 +139,10 @@ zato je za stvarne požare tim izabrao **neinferiornost** kao pitanje, uz „bol
 
 ![Put od v1 do hibrida](../../reports/figures/task057-fig1_journey.svg)
 
-**H2 je potvrđena.** Kad nagrada kaže šta je vrijedno i agent to vidi, učenje daje mjerljiv i
-dosljedan dobitak: 4,0 pp manje izgorjele prioritetne zone na B=2 i B=4, kod svih 10 agenata, uz istu
-ukupnu spašenu površinu (odjeljak 10 sintetičkog izvještaja).
+**Na T3 je P izgubio 4,04 pp manje zone od K na B=2 i 4,00 pp manje na B=4.** Smjer razlike
+bio je isti kod svih deset parova agenata. Za ukupni spašeni udio razlike P − K iznosile su
+−0,12 pp i −0,18 pp. Oba 95% intervala uključuju nulu. Detalji su u odjeljku 10
+[sintetičkog izvještaja](FINAL_REPORT_SYNTHETIC.md).
 
 ## 5. Stvarni požari: TRAIN, VALIDATION i TEST 2024
 
@@ -238,8 +240,8 @@ na stvarnim podacima, (2) formalnu neinferiornost umjesto „nema razlike“, i 
    informacijom. Ta ideja je izdržala put od sintetičkih do stvarnih požara.
 2. **Dodatni trening se ne prenosi sam od sebe.** v3 i dotrening B su podigli rezultat na trening
    požarima, ali ne na novim. Generalizacija je došla iz strukture (hibrid), ne iz više koraka PPO-a.
-3. **Kad je cilj jasan, agent ga uči (H2).** Prioritetna zona je jedini primarni test koji je prošao
-   prag, i to s velikom marginom i bez cijene.
+3. **Zaštita zone zavisi od izbora poređenja.** P je na oba budžeta izgubio manje sintetičke
+   zone od K. U odvojenom opisnom poređenju najviše zone sačuvalo je pravilo `toward_zone`.
 4. **Simulator → stvarnost je moguć za odluke, ne za brojeve.** Zaključana politika radi ispravno i
    sigurno na stvarnim početcima i nije lošija od pravila. Apsolutni dobici su mali jer su i dobici
    linija na ovim požarima mali.

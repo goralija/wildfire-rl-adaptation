@@ -1,7 +1,7 @@
 ---
 type: Research Note
-title: "TASK-051 — potpuna historija razvoja (2026-12-07 do 2026-12-12)"
-description: "Hronološki zapis cijelog TASK-051 i nastavka TASK-057 (hibrid A, dotrening B, ADR-079/080): plan, review, svi pokušaji (v1, podešavanje, v2, v3), dijagnoza, provjera signala, puni run, analiza gubitaka; pozitivni i negativni rezultati, korišteno i nekorišteno, bugovi, prekidi i lekcije."
+title: "TASK-051 i nastavak istraživanja (2026-12-07 do 2026-12-17)"
+description: "Razvoj i ocjena agenta, hibrid A na T2, prioritetna zona na T3 i završna provjera u simulatoru s početnim uslovima iz FEDS-a."
 status: current
 sources:
   - resource: /docs/specs/DECISION_RECORDS.md
@@ -20,21 +20,21 @@ sources:
 ---
 # TASK-051: potpuna historija razvoja
 
-Ovo je zapis za historiju projekta i za buduće radove. Obuhvata i ono što je uspjelo i ono što
-nije, i ono što se koristi u zaključku i ono što se ne koristi. Kanonske odluke su ADR-072 do
-ADR-078 u [DECISION_RECORDS](../specs/DECISION_RECORDS.md).
+Odjeljci 1–15 prate TASK-051 i TASK-057. Odjeljak 16 obrađuje prioritetnu zonu (TASK-007),
+a odjeljci 17–19 provjere na podacima FEDS (TASK-052). Odluke su u
+[ADR-071 do ADR-085](../specs/DECISION_RECORDS.md).
 
 ## Pitanje
 
 > Može li RL agent koji raspoređuje B jedinica protiv požara spasiti više od jednostavnih pravila, i
 > pomaže li dodatni trening (fine-tuning) za zadani B?
 
-Sve je rađeno na **sintetičkom CA simulatoru** (`DispatchLineEnv`, platforma `dispatch`,
-ADR-070). Agent odlučuje u 0, 12, 24 i 36 h: no-op ili jedan od 8 sektora oko požara. Metrika je
-naplaćeni spašeni udio u odnosu na no-op. Stvarni požari (FEDS VALIDATION i TEST 2024) nisu
-korišteni.
+U simulatoru `DispatchLineEnv` agent u 0, 12, 24 i 36 h bira jedan od osam sektora ili
+preskače intervenciju. Spašeni udio mjeri se u odnosu na isti požar bez intervencije.
+Trening je bio sintetički. U završnim provjerama početna stanja dolaze iz FEDS-a,
+a širenje požara i učinak intervencija i dalje simulira CA model.
 
-## Pregled po fazama
+## Pregled sintetičkih faza do prve sinteze
 
 | # | Faza | Datum | Ishod | Koristi se u zaključku? | Zapis |
 |---|---|---|---|---|---|
@@ -54,7 +54,7 @@ korišteni.
 | 14 | TASK-057 faza 2b: dotrening B na T2 | 13.12 | B +0,64 / +0,19 pp; nijedan od 4 testa ne prolazi (Holm); B − A negativno | **da (rezultat)** | ADR-080, task-057-hybrid-B-v1 |
 | 15 | Faza 3: sinteza (TASK-009) | 13.12 | izvještaj, 6 grafikona, poster | — | FINAL_REPORT_SYNTHETIC, reports/figures |
 
-## Tok ideja i odluka (presjek poslije svakog koraka)
+## Tok ideja i odluka do prve sinteze
 
 Svaki red je jedan korak. **Ko je odlučio** je prepisano iz statusa ADR-a; „po pravilu“ znači da je
 ishod mehanički slijedio kriterij zapisan prije mjerenja.
@@ -69,7 +69,7 @@ ishod mehanički slijedio kriterij zapisan prije mjerenja.
 | 6 | **buldožeri** i veći standoff (S1/S2), provjera signala bez učenja | s ručnim ekipama nema šta da se nauči | korisnik 2026-12-09 (ADR-074); S2 izabran po pravilu | S1, S2 prolaze; naučiva je samo **druga odluka** (+2–3 pp) | v2 |
 | 7 | v2: S2, K1, 20k odluka | prva postavka s naučivim signalom | po pravilu ADR-074 (ADR-075) | **FAIL** na TRAIN: agent = `downwind` | odluka korisnika |
 | 8 | v3: više istraživanja (K1e), 60k odluka | „moramo nadmašiti `downwind`“ | korisnik 2026-12-09 (ADR-076) | **PASS** na TRAIN: +1,6 do +1,8 pp | puni run |
-| 9 | puni run v3, test na 65 novih požara | pošteni test generalizacije | po planu (ADR-077) | **nijedan primarni test**: −1,65 pp (B=2); sigurnost OK | analiza gubitaka |
+| 9 | puni run v3, test na 56 novih požara | pošteni test generalizacije | po planu (ADR-077) | **nijedan primarni test**: −1,65 pp (B=2); sigurnost OK | analiza gubitaka |
 | 10 | analiza gubitaka (opisno) | zašto se prednost nije prenijela | korisnik | agent mijenja prvu odluku u 75% slučajeva i tu gubi | plan tima |
 | 11 | **hibrid A** (prva odluka pravilu) i **dotrening B** (samo odluke od 12 h); novi test skup od 187 požara | prva odluka je nenaučiva (ADR-074), a tu agent gubi | korisnik i tim 2026-12-12 (ADR-078) | — | preregistracija |
 | 12 | preregistracija A i B, T2 | plan prije podataka | po ADR-078; mjera i B=2/B=4 korisnik 2026-12-12 (ADR-079) | T2: 187 požara | 2a |
@@ -80,10 +80,11 @@ ishod mehanički slijedio kriterij zapisan prije mjerenja.
 **Gdje su rezultati mjereni:**
 - **TRAIN (in-sample):** koraci 3, 4, 7, 8. Ovo je uloga „validacije“: biranje i provjera prije
   testa.
-- **Sintetički test:** korak 9 (65 požara, 73000–73099) i koraci 13–14 (T2, 187 požara,
-  76000–76325).
-- **Stvarni FEDS VALIDATION i TEST 2024 nisu korišteni ni u jednom koraku** (zatvoreni po planu,
-  faze 5 i 6).
+- Prvi sintetički test obuhvatio je 56 požara (korak 9). Na T2 su ocijenjeni hibrid A i
+  dotrening B (koraci 13–14), a na T3 zaštita prioritetne zone (korak 16). Svaki od ta dva
+  odvojena skupa ima 187 požara.
+- Na početnim stanjima iz FEDS-a ocijenjeno je 46 požara iz skupa TRAIN 2018–19,
+  7 iz VALIDATION 2023 i 19 iz TEST 2024 (koraci 17–19). Zaključani hibrid A nije dodatno treniran.
 
 ## 1. Plan i freeze (ADR-071, ADR-072)
 
@@ -94,11 +95,12 @@ ishod mehanički slijedio kriterij zapisan prije mjerenja.
   - C3: sigurnost kao uslov neinferiornosti.
 - **Statistika:** 6 primarnih testova, upareni sign-flip po požarima, Holm, dvonivojski
   bootstrap. „Pomaže“ znači p < 0,05 poslije Holma, prosjek ≥ 1 pp i donja granica > 0.
-- **Uzorak:**
-  - trening: seedovi 72000–72199, 134 prihvaćena požara, 376 slučajeva;
-  - test: seedovi 73000–73099, 65 požara, 95 slučajeva;
-  - prag rasta ≥ 500 ćelija;
-  - varijante širenja preko soli (`TASK051-train`, `TASK051-eval`).
+- **Uzorak.** Svaka varijanta širenja morala je bez intervencije zahvatiti barem 500 novih
+  ćelija. Požar ulazi u analizu ako je barem jedna varijanta prošla taj prag.
+  - Za trening (72000–72199) ostalo je 119 od 134 požara, ukupno 376 slučajeva.
+  - Za test (73000–73099) ostalo je 56 od 65 požara, ukupno 95 slučajeva.
+  - [Zapis uzorka](../../reports/synthetic/task-051-budget-learning-v1.json) navodi prihvaćene
+    slučajeve i isključene varijante za `TASK051-train` i `TASK051-eval`.
 - **Učenik v1:** MaskablePPO s `common_control_rl.PPO_SETTINGS` (lr 1e-4, batch 16, 2 epohe,
   clip 0,1, ent 0,001), 20.000 odluka osnova i 5.000 fine-tune, 10 seedova.
 - **Timing pilot:** 0,73 s po odluci, procjena ~35 h.
@@ -187,7 +189,7 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 
 - **Run:** 164/164 poslova, ~33 h (10.12. 12:08 do 11.12. 20:51), u korisnikovom terminalu.
   Nijedan posao nije morao nastaviti od checkpointa.
-- **Test:** 65 novih požara (95 slučajeva), oko 9.200 epizoda.
+- Svih šest primarnih testova obuhvatilo je istih 56 požara (95 slučajeva).
 
 | Test | Rezultat | Prolazi |
 |---|---|:---:|
@@ -339,14 +341,15 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 | Podešavanje ugašeno na 8.300 od 20.000 odluka | isto | ponovljeno iz korisnikovog terminala |
 | Ocjena v3 ugašena, a drugi korak se nije pokrenuo | isto, plus komanda nije poslana | ponovljeno ručno |
 | CI pao 3× | novi RL testovi nisu bili na listi preskakanja | lista dopunjena |
-| Historija repozitorija prepisana (Harun) | promjena autora | sadržaj identičan; lokalne grane od prije su zastarjele |
 
 ## Šta se koristi, a šta ne
 
-- **Koristi se kao zaključak:** ADR-077 (test na 65 požara), dijagnoza, provjera signala, analiza
+- **Koristi se kao zaključak:** ADR-077 (test na 56 požara), dijagnoza, provjera signala, analiza
   gubitaka (opisno).
 - **Koristi se kao zaključak (TASK-057):** ADR-080 (A i B na T2, 187 požara), uz opisne mjere
-  (broj pobjeda, medijan). T2 je iskorišten; T3 (77000+) je netaknut.
+  (broj pobjeda, medijan).
+- **Prioritetna zona (TASK-007).** Za poređenje P i K korišten je T3 (187 požara, 321 slučaj,
+  ADR-082).
 - **Ne koristi se dalje:** B modeli (`.local/task-057/run-1/checkpoints/seed*-B.zip`), jer B nije
   bolji od A; ostaju za historiju.
 - **Koristi se kao osnova za dalje:** v3 modeli (`run-3`), opcije okruženja (`crew`, `standoff`,
