@@ -4,6 +4,10 @@ title: Work log
 ---
 # Work log
 
+2026-12-25 — Ispravljena tabela događaja u historiji TASK-051. Broj požara prije i poslije
+filtriranja provjeren je u zapisu uzorka. Sažeci su usklađeni s rezultatima za T2, T3 i FEDS
+te sa spajanjem PR-a #36. Bez promjene metoda ili ponavljanja ocjena.
+
 2026-12-12/13 — TASK-057 faze 1, 2a i 2b po ADR-078 (korisnik: „faze 1, 2a, 2b i 3, redom, uz
 uslove prelaska“). Korisnik je prije podataka izabrao primarne testove na B=2 i B=4 i prosjek kao
 mjeru, uz obavezno prijavljivanje broja pobjeda i medijana. Prva gradnja T2 iz Claude Code-a je

@@ -1,19 +1,16 @@
 ---
 type: Handoff
-title: "Naredni korak — faza 6: TEST 2024 po ADR-085 (2026-12-17)"
+title: "Završeno istraživanje i pregled rezultata"
 ---
-# Naredni korak
+# Pregled rezultata
 
-## 2026-12-17 (završno) — izvještaj i poster gotovi; ostaje merge (Harun)
+[PR #36](https://github.com/goralija/wildfire-rl-adaptation/pull/36) spojen je u `main`
+18. decembra 2026. [Završni izvještaj](research/FINAL_REPORT.md) i
+[poster](../reports/figures/final-poster.html) su u repozitoriju. VALIDATION 2023 i TEST 2024
+ocijenjeni su po jednom. Za pregled koristiti [sačuvani rezultat TEST-a](../reports/synthetic/task-052-real-test-v1.json).
 
-Urađeno: `docs/research/FINAL_REPORT.md`, `reports/figures/final-poster.html|pdf`, grafikoni task052-fig0/7–10.
-Ostaje po želji korisnika: Google doc, backup `.local`, PR #36 iz drafta u review; merge samo uz Harunov OK.
-
-## 2026-12-17 (kraj) — svih 6 faza završeno; sljedeće izvještaj i merge (Harun)
-
-TEST 2024 je ocijenjen jednom (ADR-085 dopune, `not_worse`, A +0,40 pp na B=2). Ostaje: odjeljak
-„Stvarni požari" u završnom izvještaju (TRAIN/VALIDATION/TEST tabela, poređenje sa SimFire studijom,
-zašto LF2023), poster, Google doc, backup `.local`, PR #36 iz drafta → review; merge samo uz Harunov OK.
+Status opcionalnog Google dokumenta i kopije `.local` nije potvrđen u repozitoriju.
+Starije upute u nastavku bilježe tok rada. Postupak ocjenjivanja je završen.
 
 ## 2026-12-17 (kasnije) — kohorta TEST 2024: 40 požara; sljedeće mapa, LANDFIRE LF2023, gridMET 2024
 

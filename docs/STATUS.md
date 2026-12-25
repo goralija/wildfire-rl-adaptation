@@ -1,6 +1,6 @@
 ---
 type: Project Status
-title: Trenutno stanje — 2026-12-17
+title: Trenutno stanje — 2026-12-25
 sources:
 - resource: /docs/research/TASK_051_PLAN.md
 - resource: /configs/frozen/task-051-budget-learning-v1.json
@@ -13,7 +13,11 @@ sources:
 - resource: /reports/real-fire-data/action-value-robustness-v1.json
 - resource: /docs/specs/DECISION_RECORDS.md
 ---
-# Trenutno stanje — 2026-12-17
+# Trenutno stanje — 2026-12-25
+
+[PR #36](https://github.com/goralija/wildfire-rl-adaptation/pull/36) spojen je u `main` 18. decembra.
+U izvještajima su pojašnjeni broj ocijenjenih požara, poređenje P i K i granica
+neinferiornosti. Rezultati eksperimenata ostali su nepromijenjeni.
 
 ## 2026-12-17 (završno) — završni izvještaj i poster
 
@@ -25,7 +29,8 @@ sources:
 
 ## 2026-12-17 (kraj) — faza 6 završena (ADR-085): TEST 2024 presuda `not_worse`, A ispred svih politika
 
-- Jedna ocjena na 39 TEST požara iz 2024 (od 40 u kohorti; Monkey Creek ne staje u mapu); filter prolazi 19.
+- Od 40 požara iz kohorte 2024. u mapu je stalo 39. Požar Monkey Creek nije u cijelosti stao u mapu.
+  Nakon provjere rasta u završnu ocjenu ušlo je 19 požara.
 - Hibrid A − `downwind` na B=2: **+0,40 pp** [−0,11; +0,98] → **nije lošiji**; 10 boljih, 4 gora, 5 istih.
   „Bolji" se formalno ne tvrdi (p 0,14). Spašeni udio: A 2,03 %, najbolje pravilo 1,74 %, `downwind` 1,63 %.
 - Tehnički ispravno i sigurno. Gorivo LF2023 (pre-event; LF2024 bi curio). Plan ADR-078 je izvršen do kraja.

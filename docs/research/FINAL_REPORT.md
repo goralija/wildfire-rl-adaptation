@@ -25,28 +25,25 @@ Svi brojevi dolaze iz commitanih izvještaja; grafikoni i njihove tabele brojeva
 
 ## Šta smo postigli (jedna strana)
 
-1. **Politika naučena samo u simulatoru prenosi se na stvarne požare koje nikad nije vidjela.**
-   Hibrid A (prvu jedinicu šalje pravilo `downwind`, dalje odlučuje naučeni agent) prošao je sve
-   tri unaprijed zapisane provjere na stvarnim FEDS požarima, bez ijednog koraka treninga na njima:
-   kapiju na TRAIN-u (2018–19), VALIDATION 2023 i **TEST 2024**, koji je otvoren i ocijenjen jednom,
-   na kraju.
-2. **Na TEST-u 2024 hibrid A je spasio najviše od svih politika:** 2,03 % naspram 1,74 % za najbolje
-   fiksno pravilo i 1,63 % za `downwind` (B=2). Razlika prema `downwind` je **+0,40 pp**
-   [−0,11; +0,98]; bolji je na **10** požara, lošiji na 4, isti na 5. Presuda: **„nije lošiji“**;
-   „bolji“ se po planu ne tvrdi (p = 0,14).
+1. **Hibrid A ocijenjen je u simulatoru s početnim stanjima iz FEDS-a.** Pravilo `downwind`
+   šalje prvu jedinicu, a naučeni agent odlučuje dalje. Hibrid je prošao razvojnu provjeru na
+   TRAIN-u (2018–19). Na VALIDATION 2023 i TEST 2024 zadovoljio je kriterij neinferiornosti
+   u odnosu na `downwind` uz dopušteni zaostatak od 2 procentna poena (pp) na B=2.
+2. **Na TEST-u 2024 prednost hibrida nije statistički potvrđena.** Na 19 požara hibrid je imao
+   najveći prosječni spašeni udio (2,03 %), ispred najboljeg fiksnog sektora (1,74 %) i
+   `downwind` (1,63 %). Razlika prema `downwind` iznosila je **+0,40 pp** uz 95% interval
+   od −0,11 do +0,98 pp (p = 0,14). Hibrid je bio bolji na 10 požara, lošiji na 4 i isti na 5.
 3. **H2 je podržana u poređenju P i K na 187 sintetičkih požara (T3, ADR-082).** Oba agenta
    vide zonu. Agent P, koji tokom treninga daje zoni veću težinu, izgubio je u prosjeku oko
    4 pp manje zone od kontrole K na oba budžeta (Holm p = 0,0002). Jednostavno pravilo
    `toward_zone` sačuvalo je još oko 12 pp više zone od P.
-4. **Odgovor na glavno pitanje (RQ-001, budžeti):** budžet djeluje i naučena politika ga koristi
-   bolje od pravila (B=1 → B=4: hibrid A +5,1 pp, `downwind` +4,5 pp, 187 novih požara), ali poseban
-   fine-tuning za zadani budžet ne donosi dokazivu korist ni prema osnovnom agentu ni prema kontroli
-   iste dužine (H1 nije potvrđena, ADR-077/080). Taj jasan negativan odgovor govori gdje se učenje
-   isplati: u odlukama s informacijom i kod eksplicitnog cilja (H2).
-5. **Ključna ideja projekta je strukturna:** provjera signala bez učenja pokazala je da se prva
-   odluka ne može naučiti preko pravila, a druga može. Vraćanjem prve odluke pravilu isti agenti su
-   prešli s −1,65 pp na +0,89 pp na novim sintetičkim požarima, a na stvarnim požarima ostali su
-   ispravni, sigurni i barem jednako dobri kao pravilo.
+4. **H1 nije potvrđena.** Dodatni trening za određeni budžet nije pokazao pouzdanu korist
+   u odnosu na osnovnog agenta ili kontrolu s jednako dugim treningom (ADR-077).
+   Na T2 je povećanje budžeta s jedne na četiri jedinice povećalo prosječni spašeni udio
+   za 5,1 pp kod hibrida A i 4,5 pp kod `downwind`. To je opisno poređenje (ADR-080).
+5. **Izbor prve odluke.** Provjera signala u ispitanim postavkama nije pokazala prednost nad
+   pravilom u 0 h. U 12 h zabilježen je dobitak od 2–3 pp s buldožerima. To je motivisalo
+   podjelu odluka između pravila i agenta.
 6. **Sigurnost:** nijedna naučena politika ni u jednoj fazi nije izgubila jedinicu; bliski susreti
    su svuda unutar unaprijed zapisane granice.
 7. **Način rada je i sam rezultat:** svaki plan, mjera i prag zapisani su prije mjerenja (ADR i
@@ -62,7 +59,7 @@ Posteri i grafikoni koriste jednostavne nazive; u ADR-ovima i kodu stoje interni
 | Na posteru i grafikonima | Interni naziv | Značenje |
 |---|---|---|
 | budžet B | B | broj jedinica (buldožera) koje se mogu poslati: 1, 2 ili 4 |
-| pravilo „niz vjetar“ | `downwind` | jedinica uvijek ide u sektor u koji vjetar nosi vatru; najjače jednostavno pravilo |
+| pravilo „niz vjetar“ | `downwind` | jedinica ide u sektor u koji vjetar nosi vatru |
 | najbolje fiksno pravilo | `sector0` … `sector7` | uvijek isti sektor, izabran naknadno, samo za poređenje |
 | (samo) RL agent | v3 (K1e, 60.000 odluka) | MaskablePPO agent koji odlučuje o svim jedinicama |
 | hibrid (pravilo + RL) | hibrid A | prvu jedinicu šalje pravilo „niz vjetar“, ostale RL agent |
@@ -111,31 +108,30 @@ Posteri i grafikoni koriste jednostavne nazive; u ADR-ovima i kodu stoje interni
 | 0 | SimFire studija (ADR-030–032) | Može li PPO u SimFire-u na stvarnim požarima biti bolji od heuristike? | Nijedan od 6 primarnih testova ne odbacuje; linije mijenjaju malo (najbolja heuristika 194 ha od 7.416 ha) | Treba brži simulator s realnijom intervencijom → CA platforma |
 | 1 | Izbor platforme (ADR-070) | Koji model intervencije reaguje na budžet i realan je? | `dispatch`: jedinice putuju, kopaju, povlače se; reaguje na budžet | Platforma za sve dalje korake, i sintetičke i stvarne |
 | 2 | v1 → v3 (ADR-072–076) | Može li PPO naučiti raspoređivanje? | v1 i v2 ne; v3 (buldožeri, više istraživanja) +1,69 pp na trening požarima | Treba provjera na novim požarima |
-| 3 | Provjera signala (ADR-074) | Šta se iz opažanja **uopšte** može naučiti, bez učenja? | Prva odluka (0 h): ništa preko pravila. Druga (12 h): +2–3 pp | Ključ za hibrid |
+| 3 | Provjera signala (ADR-074) | Šta se iz opažanja **uopšte** može naučiti, bez učenja? | U 0 h prag U2 nije dostignut. U 12 h dobitak s buldožerima iznosi 2–3 pp. | Ključ za hibrid |
 | 4 | Test 1, 56 novih požara (ADR-077) | Prenosi li se prednost v3? Pomaže li fine-tuning po budžetu? | v3 −1,65 pp; fine-tuning nije pokazan (H1) | Zašto gubi? |
 | 5 | Analiza gubitaka | Gdje i zašto agent gubi? | Mijenja prvu odluku u 75 % slučajeva i gubi tamo gdje pravilo pogađa | Vratiti prvu odluku pravilu |
-| 6 | Hibrid A i dotrening B, T2 (ADR-079/080) | Podjela posla: pravilo prvo, agent poslije | A +0,89 pp, svih 10 agenata iznad pravila, 108:66 požara; B ne dodaje | Najbolja politika projekta → kandidat za stvarne požare |
+| 6 | Hibrid A i dotrening B, T2 (ADR-079/080) | Pomaže li podjela odluka? | A je na B=2 u prosjeku +0,89 pp iznad `downwind`. Nijedan od četiri testa nije prošao prag. | Tim je odabrao A za provjeru na podacima FEDS |
 | 7 | Prioritetna zona, T3 (ADR-081/082) | Mijenja li težina zone u nagradi njenu zaštitu? | P gubi oko 4 pp manje zone od K na oba budžeta | H2 je podržana za sintetičku zonu |
 | 8 | Stvarni TRAIN (ADR-083) | Radi li zaključani hibrid A na stvarnim početcima? | Kapija D6 prolazi: tehnički ispravno, +0,07 pp, sigurno | Smije se na VALIDATION |
 | 9 | VALIDATION 2023 (ADR-084) | Nije li lošiji od pravila na novim stvarnim požarima? | **Nije lošiji** (−0,16 pp, granica −2 pp) | Smije se na TEST |
-| 10 | TEST 2024 (ADR-085) | Isto pitanje, jednom, na godini koju niko nije gledao | **Nije lošiji**, +0,40 pp, **najviše spašeno od svih politika** | Kraj plana ADR-078 |
+| 10 | TEST 2024 (ADR-085) | Da li hibrid zadovoljava isti kriterij na novom skupu? | Neinferiornost u granici 2 pp. Razlika od +0,40 pp nije dokaz prednosti. | Kraj plana ADR-078 |
 
 ## 4. Sintetički dio ukratko
 
 Detalji, tabele i grafikoni 1–6 su u [sintetičkom izvještaju](FINAL_REPORT_SYNTHETIC.md). Ovdje su
 koraci koji su odredili završni dio.
 
-**Provjera signala je odredila arhitekturu.** Bez ikakvog učenja ona mjeri da li se iz opažanja može
-izabrati bolje od najboljeg fiksnog pravila. Prva odluka (0 h) ni u jednoj postavci nema naučiv
-dobitak, a druga (12 h) s buldožerima ima +2–3 pp. To objašnjava i zašto je v3 sam gubio: mijenjao je
-baš odluku koja se ne može naučiti.
+**Provjera signala (ADR-074).** Pri prvoj odluci (0 h) ni kNN ni ridge nisu ispunili
+kriterij U2 za prednost nad najboljim fiksnim izborom. Za drugu odluku (12 h) u postavkama s buldožerima
+izmjeren je dobitak od 2–3 pp. Nalaz se odnosi na ispitane metode i dostupna opažanja.
 
 ![Provjera signala](../../reports/figures/task057-fig2_signal_check.svg)
 
-**Hibrid A je pretvorio gubitak u dobitak, bez novog treninga.** Isti v3 modeli, uz pravilo za prvu
-jedinicu, na 187 potpuno novih požara (T2) daju +0,89 pp (B=2) i +0,60 pp (B=4) iznad `downwind`,
-iznad pravila kod svih 10 agenata. Preregistrovani prag (≥ 1 pp) nije pređen, pa je to opisni nalaz;
-zato je za stvarne požare tim izabrao **neinferiornost** kao pitanje, uz „bolji“ samo kao drugi korak.
+**Hibrid A na T2.** U odnosu na `downwind`, v3 je u prvom testu na B=2 imao razliku −1,65 pp.
+Hibrid A je na T2 imao +0,89 pp na B=2 i +0,60 pp na B=4. Rezultati dolaze s različitih skupova
+požara pa se iz njihove razlike ne može izdvojiti učinak prve odluke. Na T2 nijedna razlika
+nije dostigla unaprijed zadani prag od 1 pp.
 
 ![Put od v1 do hibrida](../../reports/figures/task057-fig1_journey.svg)
 
@@ -203,21 +199,19 @@ napravljen po rezultatima.
   (1,74 %), v3 samog (1,65 %) i `downwind` (1,63 %). Pozitivna razlika na 10 od 14 požara gdje razlika
   postoji. Drugi korak („bolji“) ne prolazi (p = 0,14, donja granica −0,11 pp), pa se poboljšanje
   prijavljuje opisno.
-- **Pošteno o TRAIN-u i VALIDATION-u:** tamo je najbolje fiksno pravilo (`sector0`, izabrano poslije)
-  spasilo više od A (2,48 % i 0,50 %); A je bio u rangu `downwind`. Na VALIDATION-u svi spašavaju vrlo
-  malo (≤ 0,5 %), jer prolazi samo 7 požara.
-- **Prva odluka po pravilu pomaže i ovdje:** A − v3 sam je +0,21 pp na VALIDATION-u i +0,38 pp na
-  TEST-u, isto kao u simulatoru.
+- Na TRAIN-u i VALIDATION-u najveći prosječni spašeni udio imalo je naknadno izabrano
+  pravilo `sector0` (2,48 % i 0,50 %). Na VALIDATION-u je u ocjenu ušlo sedam požara.
+- **Opisno poređenje s v3 na istim požarima.** Na B=2 razlika A − v3 iznosila je +0,21 pp
+  na VALIDATION-u i +0,38 pp na TEST-u.
 
 ![Broj požara](../../reports/figures/task052-fig10_real_wins.svg)
 
-### 5.4 Zašto su razlike male
+### 5.4 Šta znači granica od 2 pp
 
-Linije na ovim stvarnim početcima spase oko 2 % izgorjelog (u SimFire studiji 194 ha od 7.416 ha, oko
-2,6 %). Požari koji prolaze filter su veliki i brzi, a dvije do četiri linije u 36 h mijenjaju malo.
-Zato su i razlike među politikama male u apsolutnom iznosu, a granica od 2 pp je zadana prema tome šta
-bi bila praktično važna razlika. Rezultat zato treba čitati kao: **politika iz simulatora je na
-stvarnim početcima ispravna, sigurna i barem jednako dobra kao pravilo, a na 2024 u prosjeku najbolja.**
+Za B=2 na TEST-u donja granica 95% intervala (−0,11 pp) prelazi prag neinferiornosti
+(−2 pp), ali je ispod nule. Uz zadovoljene tehničke i sigurnosne uslove to daje presudu
+`not_worse`. Za presudu `better` donja granica morala je biti iznad nule i p ispod 0,05.
+[Rezultat TEST-a](../../reports/synthetic/task-052-real-test-v1.json) ne ispunjava te uslove.
 
 ## 6. Odnos prema SimFire studiji (ADR-030–032)
 
@@ -227,26 +221,19 @@ stvarnim početcima ispravna, sigurna i barem jednako dobra kao pravilo, a na 20
 | Trening | PPO na 98 stvarnih TRAIN požara | samo sintetički požari; **nijedan stvarni** |
 | Pitanje | razlikuje li se PPO od heuristike (6 testova, Holm) | neinferiornost s granicom 2 pp, pa „bolji“ |
 | Stvarni požari | TRAIN, VALIDATION | TRAIN, VALIDATION i **TEST 2024** |
-| Nalaz | PPO se ne razlikuje od slučajne legalne linije ni od najbolje heuristike | hibrid A nije lošiji od pravila nigdje; na TEST-u u prosjeku najbolji |
-
-Obje studije vide isto: na ovim stvarnim požarima linije mijenjaju malo, pa se naučene politike i
-jednostavna pravila malo razlikuju. Ovaj projekat dodaje tri stvari: (1) prenos bez ikakvog treninga
-na stvarnim podacima, (2) formalnu neinferiornost umjesto „nema razlike“, i (3) netaknut TEST 2024.
+| Nalaz | Nije utvrđena prednost PPO-a nad slučajnom linijom ili najboljom heuristikom | Na VALIDATION i TEST skupu potvrđena je neinferiornost prema `downwind` u granici 2 pp |
 
 ## 7. Šta to znači
 
-1. **Struktura je važnija od količine treninga.** Najveći pomak u projektu napravila je ideja, ne
-   računanje: odluku koja se ne može naučiti prepustiti pravilu, a agentu ostaviti odluke s
-   informacijom. Ta ideja je izdržala put od sintetičkih do stvarnih požara.
-2. **Dodatni trening se ne prenosi sam od sebe.** v3 i dotrening B su podigli rezultat na trening
-   požarima, ali ne na novim. Generalizacija je došla iz strukture (hibrid), ne iz više koraka PPO-a.
+1. **Podjela odluka ostaje kandidat za dalja ispitivanja.** Na T2 hibrid A je imao veći
+   prosječni spašeni udio od `downwind` na oba budžeta. Oba intervala razlike uključuju nulu.
+2. **Dodatni trening nije pokazao prednost.** Na istom skupu T2 dotrening B zaostao je za
+   hibridom A u prosjeku 0,25 pp na B=2 i 0,41 pp na B=4. Poređenje je sekundarno.
 3. **Zaštita zone zavisi od izbora poređenja.** P je na oba budžeta izgubio manje sintetičke
    zone od K. U odvojenom opisnom poređenju najviše zone sačuvalo je pravilo `toward_zone`.
-4. **Simulator → stvarnost je moguć za odluke, ne za brojeve.** Zaključana politika radi ispravno i
-   sigurno na stvarnim početcima i nije lošija od pravila. Apsolutni dobici su mali jer su i dobici
-   linija na ovim požarima mali.
-5. **Za praksu (oprezno):** `downwind` za prvu jedinicu je jak i siguran izbor; učenje ima smisla za
-   kasnije odluke, kad se vidi kuda je vatra krenula, i za jasno zadane prioritete.
+4. **Domet provjere na FEDS-u.** Hibrid je prošao provjere s novim početnim stanjima bez
+   dodatnog treninga. Širenje vatre i intervencije su simulirani, pa iz ovih rezultata
+   ne možemo procijeniti učinak ekipa na terenu.
 
 ## 8. Ograde
 

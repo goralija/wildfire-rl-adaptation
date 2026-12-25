@@ -8,27 +8,24 @@ Istražujemo može li prilagodba unaprijed treniranog RL agenta **različitim bu
 intervencija** smanjiti opožarenu površinu u odnosu na početni agent i heuristike,
 uz posebno ispitivanje zaštite prioritetnih područja.
 
-**Stanje (2026-12-17):** svih 6 faza ADR-078 je završeno. Na stvarnim FEDS požarima hibrid A (zaključan, bez treninga na stvarnim podacima) je „nije lošiji“ od `downwind` na TRAIN 2018–19, VALIDATION 2023 i TEST 2024 (ocijenjen jednom; +0,40 pp na B=2, najviše spašeno od svih politika; ADR-083–085). Odgovor na glavno pitanje (RQ-001): budžet djeluje i hibrid ga koristi bolje od pravila, ali poseban trening po budžetu ne pomaže (H1 nije potvrđena); RQ-002: H2 potvrđena. Sve je u [završnom izvještaju](docs/research/FINAL_REPORT.md); [završni poster](reports/figures/final-poster.html) i grafikoni su u `reports/figures/`. Merge PR #36 čeka Haruna.
+## Glavni nalazi
 
-**Stanje (2026-12-13):** faze 1, 2a i 2b plana su završene (ADR-079/080, TASK-057). Na novom test
-skupu T2 (187 sintetičkih požara) hibrid u kojem prvu jedinicu šalje `downwind`, a dalje odlučuje
-v3 agent, je +0,89 pp (B=2) i +0,60 pp (B=4) iznad `downwind`. Dotrening B daje +0,64 / +0,19 pp.
-Nijedan od 4 preregistrovana testa ne prolazi prag od 1 pp; opisno su oba bolja na 57–63% požara.
-Sinteza je gotova: [završni izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), grafikoni i poster
-u `reports/figures/`. Sljedeća je odluka tima o stvarnim podacima (faza 4). Ranije:
+- **Budžet intervencija (H1).** Dodatni trening za određeni budžet nije pokazao pouzdanu
+  korist. U zasebnom testu na 187 sintetičkih požara (T2) hibrid A koristi pravilo
+  `downwind` za prvu odluku, a naučenog agenta za kasnije odluke. Ni hibrid ni njegova
+  dodatno trenirana verzija B nisu dostigli prag za prednost nad pravilom.
+- **Prioritetna zona (H2).** Na 187 drugih sintetičkih požara (T3) oba agenta su vidjela
+  zonu. Agent P je tokom treninga davao zoni veću težinu od kontrole K. Na oba budžeta
+  P je izgubio oko 4 procentna poena (pp) manje zone od K. Pravilo `toward_zone`
+  sačuvalo je još oko 12 pp više zone od P.
+- **Završna provjera.** Na 19 požara s početnim stanjima iz FEDS-a za 2024. hibrid A je
+  na B=2 imao za 0,40 pp veći prosječni spašeni udio od `downwind` (95% interval od −0,11 do
+  +0,98 pp). Ispunjen je kriterij neinferiornosti u granici 2 pp. Prednost nije potvrđena.
+  Širenje požara i intervencije su simulirani. Simulator nije fizički validiran.
 
-**Stanje (2026-12-12):** plan dalje je u [ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md)
-(ADR-078), a sljedeće je faza 1. TASK-051 je završen (ADR-077). Na novim požarima PPO agent s
-buldožerima dostiže nivo `downwind`, ali ga pouzdano ne nadmašuje (−1,65 pp prosjek, bolji na 31
-od 56 požara s razlikom). Fine-tuning po budžetu nije pokazan, a sigurnost je jednaka pravilu
-([STATUS](docs/STATUS.md)). Ranije stanje (2026-12-08): aktivni pravac je sintetički CA. Tim je izabrao `dispatch` platformu,
-realnu ekipu koja putuje, kopa i povlači se ([izbor](docs/research/PLATFORM_CHOICE.md), ADR-070).
-[Provjera budžeta](docs/research/BUDGET_RESPONSE_CHECK.md) pokazuje da na većim požarima budžet
-djeluje (ADR-068). Sljedeći je preregistrovan pilot učenja i fine-tuninga po budžetu
-([plan TASK-051](docs/research/TASK_051_PLAN.md), zamrznut prije treninga, ADR-072; trening još
-nije pokrenut). SimFire put (ADR-031/032) nije dao
-pouzdanu RL prednost. Simulatori nisu fizički validirani; TEST 2024 i novi VALIDATION ostaju
-zatvoreni. Stanje PR-ova: [HANDOFF](HANDOFF.md).
+Svih šest faza je završeno. Dostupni su [završni izvještaj](docs/research/FINAL_REPORT.md),
+[sintetički rezultati](docs/research/FINAL_REPORT_SYNTHETIC.md),
+[poster](reports/figures/final-poster.html) i [historija istraživanja](docs/research/TASK_051_HISTORY.md).
 
 Tim: Amar Hodžić, Belmin Durmo, Harun Goralija. Predmet MPVI.
 

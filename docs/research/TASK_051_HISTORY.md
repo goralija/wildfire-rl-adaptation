@@ -66,12 +66,12 @@ ishod mehanički slijedio kriterij zapisan prije mjerenja.
 | 3 | provjera učenja v1 (ručne ekipe) | da li agent uopšte uči | po pravilu (ADR-072 dopuna) | **FAIL** na TRAIN: 2,3–2,8% naspram slučajnog 2,6% | podešavanje |
 | 4 | podešavanje učenika K1–K3 | optimizer se nije pomjerao | korisnik 2026-12-08 (ADR-073) | **NONE** na TRAIN: uči, ali nije bolji od slučajnog | dijagnoza |
 | 5 | dijagnoza: zašto nema učenja | treba uzrok, ne nova podešavanja | korisnik | ekipe grade ~4 ćelije linije; izbor zavisi od neopaženog seeda | provjera signala |
-| 6 | **buldožeri** i veći standoff (S1/S2), provjera signala bez učenja | s ručnim ekipama nema šta da se nauči | korisnik 2026-12-09 (ADR-074); S2 izabran po pravilu | S1, S2 prolaze; naučiva je samo **druga odluka** (+2–3 pp) | v2 |
+| 6 | **buldožeri** i veći standoff (S1/S2), provjera signala bez učenja | provjeriti uticaj brzine gradnje linije | korisnik 2026-12-09 (ADR-074); S2 izabran po pravilu | S1 i S2 prolaze prag U2 za drugu odluku (+2–3 pp) | v2 |
 | 7 | v2: S2, K1, 20k odluka | prva postavka s naučivim signalom | po pravilu ADR-074 (ADR-075) | **FAIL** na TRAIN: agent = `downwind` | odluka korisnika |
 | 8 | v3: više istraživanja (K1e), 60k odluka | „moramo nadmašiti `downwind`“ | korisnik 2026-12-09 (ADR-076) | **PASS** na TRAIN: +1,6 do +1,8 pp | puni run |
 | 9 | puni run v3, test na 56 novih požara | pošteni test generalizacije | po planu (ADR-077) | **nijedan primarni test**: −1,65 pp (B=2); sigurnost OK | analiza gubitaka |
 | 10 | analiza gubitaka (opisno) | zašto se prednost nije prenijela | korisnik | agent mijenja prvu odluku u 75% slučajeva i tu gubi | plan tima |
-| 11 | **hibrid A** (prva odluka pravilu) i **dotrening B** (samo odluke od 12 h); novi test skup od 187 požara | prva odluka je nenaučiva (ADR-074), a tu agent gubi | korisnik i tim 2026-12-12 (ADR-078) | — | preregistracija |
+| 11 | **hibrid A** (prva odluka pravilu) i **dotrening B** (samo odluke od 12 h); novi test skup od 187 požara | prva odluka nije prošla prag U2 (ADR-074) | korisnik i tim 2026-12-12 (ADR-078) | — | preregistracija |
 | 12 | preregistracija A i B, T2 | plan prije podataka | po ADR-078; mjera i B=2/B=4 korisnik 2026-12-12 (ADR-079) | T2: 187 požara | 2a |
 | 13 | hibrid A na T2 | bez treninga | po planu (ADR-079 dopuna) | +0,89 / +0,60 pp; prag nije prođen; bolji na 108/117 od 187 | 2b po planu |
 | 14 | dotrening B na T2 | agent u A vidi stanja na koja nije treniran | po planu (ADR-080) | +0,64 / +0,19 pp; prag nije prođen; B − A negativno | sinteza, pa odluka tima o fazi 4 |
@@ -164,7 +164,7 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 | U2 druga odluka (kNN / ridge) | +0,6 / −0,5 pp | +3,0 / +2,9 pp | +3,0 / +2,0 pp |
 | prolazi | ne | da | **da (izabrano)** |
 
-- **Prva odluka** ni u jednoj postavci nema naučivu prednost.
+- **Prva odluka** ni u jednoj postavci nije prošla prag U2.
 - **U3 = 0:** isto pravilo je najbolje na B=2 i B=4. Ovo je bio rani znak da C2 vjerovatno neće
   proći.
 - **Nekorišteno dalje:** S1. Prošao je, ali S2 ima stabilniji signal (donja granica +1,2 naspram
@@ -209,9 +209,8 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 - 5 požara nosi 58% gubitaka. To su požari gdje `downwind` spasi ≥ 30%; agent tu gubi na svih 9.
   Gdje `downwind` spasi < 5%, agent je bolji na 16 od 20.
 - Agent u 75% slučajeva šalje prvu jedinicu drugdje, najčešće u susjedni sektor (139 od 202),
-  iako prva odluka nema naučivu prednost (ADR-074).
-- **B=4 (opisno):** +0,19 pp za osnovu i +0,57 pp za ft4, oba bez značajnosti. Agent je „barem
-  jednako dobar“.
+  a pri toj odluci kriterij U2 nije ispunjen (ADR-074).
+- Na B=4 razlike prema `downwind` iznose +0,19 pp za osnovu i +0,57 pp za ft4. Nijedna nije statistički značajna.
 - **Korištenje budžeta:** B4 − B1 je +5,4 pp za agenta naspram +3,9 pp za `downwind`.
 - Najgori požari nisu posebni po vidljivim osobinama (vjetar, front, gorivo).
 
@@ -245,10 +244,9 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
   - prvi put je na novom test skupu politika s agentom iznad `downwind` na svih 10 seedova;
   - hibrid je bolji na 108 (B=2) i 117 (B=4) od 187 požara, a lošiji na 66;
   - medijan je +0,40 i +0,71 pp;
-  - sigurnost je jednaka pravilu.
-- **Šta to znači:** uklanjanje prve odluke iz ruku agenta je pretvorilo −1,65 pp (ADR-077, drugi
-  test skup) u mali, dosljedan plus. To potvrđuje analizu gubitaka, ali efekat je ispod
-  preregistrovanog praga.
+  - sigurnost je unutar zadane granice.
+- U prvom testu v3 je na B=2 zaostao 1,65 pp za pravilom. Hibrid A na T2 bio je 0,89 pp
+  iznad pravila. Različiti skupovi požara ograničavaju ovo poređenje na opis rezultata.
 
 ## 14. TASK-057 faza 2b — dotrening B i konačni rezultat (ADR-080)
 
@@ -263,10 +261,9 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
     prenosi na nove (kao ADR-077).
 - **Pozitivno (opisno):**
   - sve četiri varijante su bolje od `downwind` na 57–63% od 187 požara, s pozitivnim medijanom;
-  - sigurnost je jednaka;
-  - prepuštanje prve odluke pravilu je pretvorilo −1,65 pp u +0,89 pp.
-- **Lekcija:** jedini korisni zahvat je bio strukturni (ko donosi prvu odluku), a ne više treninga.
-  Efekat od ~0,5–0,9 pp je stvaran po broju pobjeda, ali ispod praga od 1 pp koji je tim zadao.
+  - oba pristupa zadovoljavaju sigurnosni kriterij.
+- Većina pobjeda po požarima nije bila dovoljna za prolaz. Prosječne razlike od +0,19 do
+  +0,89 pp bile su ispod zadanog praga od 1 pp.
 
 ## 15. Faza 3 i usklađivanje s početnim planom (2026-12-13/14)
 
@@ -306,7 +303,8 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 
 ## 18. TASK-052 — faza 5, VALIDATION 2023 jednom (ADR-084, 2026-12-17)
 
-- Plan prije podataka: „nije lošiji" u granici 2 pp, pa „bolji" samo uz test; test od 5 požara.
+- Plan je predvidio provjeru neinferiornosti u granici 2 pp, zatim test prednosti.
+  Za test je trebalo najmanje pet požara.
 - LANDFIRE servis LF2022 je ukinut; korišteni su provjereni folderi ranije gradnje (gorivo i teren
   20/20 po hashu, maske identične po sadržaju).
 - Filter prolazi 7 od 20 požara. Presuda `not_worse`: A − `downwind` B=2 −0,16 pp [−0,67; +0,14];
@@ -366,18 +364,16 @@ Pronađeno prije bilo kakvog dugog runa; svako je potvrđeno testom koji je prvo
 
 ## Lekcije za buduće radove
 
-1. **Provjera signala prije treninga** (U1/U2) bi odmah otkrila da s ručnim ekipama nema šta da
-   se nauči.
-2. **Odvojen test je presudan:** in-sample prednost (+1,7 pp) nije preživjela.
-3. **Prva odluka bez informacije** (sat 0) se ne može naučiti bolje od pravila. Agent je ipak
-   „preuči“ i tu gubi.
+1. **Provjera signala prije treninga** može rano otkriti postavke koje ne prolaze zadani prag.
+2. **Odvojen test je presudan.** Prednost od 1,7 pp na trening požarima nije se prenijela na prvi test.
+3. **Vrijeme odluke je važno.** S buldožerima je provjera U2 pokazala prednost u 12 h.
+   Pri prvoj odluci u 0 h ispitane metode nisu zadovoljile taj kriterij.
 4. **Dugi runovi na laptopu:** pokretati iz vlastitog terminala, s checkpointima i uz praćenje
    memorije.
 5. **Mjeru i pragove odrediti unaprijed.** Robusnije mjere (medijan, broj pobjeda) mogu biti
    primarne, ali samo ako su zapisane prije testa (ADR-078).
-
-6. **Struktura prije treninga (TASK-057):** kad je prva, nenaučiva odluka vraćena pravilu, isti
-   modeli su s −1,65 pp prešli na +0,89 pp. Dodatni trening (B) nije dodao ništa.
+6. **Učinak dotreninga treba mjeriti na istim požarima.** Na T2 je B u prosjeku zaostao
+   za hibridom A za 0,25 pp na B=2 i 0,41 pp na B=4.
 7. **Mali, dosljedan efekat nije isto što i prolaz praga:** 58–63% pobjeda i svih 10 seedova iznad
    `downwind`, ali prosjek je ispod 1 pp. Oboje se prijavljuje, a odluka ide po unaprijed zapisanoj
    mjeri.

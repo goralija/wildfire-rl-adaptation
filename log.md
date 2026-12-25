@@ -1,5 +1,12 @@
 # Promjene baze znanja
 
+## 2026-12-25: ispravke uzoraka, zaključaka i statusa projekta
+
+[Historija](docs/research/TASK_051_HISTORY.md) razlikuje 65 početnih i 56 ocijenjenih požara.
+[Sintetički izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md) prikazuje poređenje P i K na T3,
+a [završni izvještaj](docs/research/FINAL_REPORT.md) objašnjava kriterij neinferiornosti na
+VALIDATION i TEST skupu. [Status](docs/STATUS.md) bilježi spajanje PR-a #36.
+
 ## 2026-12-13: faza 3, sinteza (TASK-009)
 
 Dodani su [završni izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), `scripts/plot_task057_synthesis.py`,

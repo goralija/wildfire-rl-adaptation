@@ -4,22 +4,16 @@ title: Handoff za nastavak projekta
 ---
 # Handoff za nastavak projekta
 
-Stanje **2026-12-17**: svih 6 faza ADR-078 je završeno. Na stvarnim FEDS požarima hibrid A (zaključan, bez treninga na stvarnim podacima) je „nije lošiji“ od `downwind` na TRAIN 2018–19, VALIDATION 2023 i TEST 2024 (ocijenjen jednom; +0,40 pp na B=2, najviše spašeno od svih politika; ADR-083–085). Odgovor na glavno pitanje (RQ-001): budžet djeluje i hibrid ga koristi bolje od pravila, ali poseban trening po budžetu ne pomaže (H1 nije potvrđena); RQ-002: H2 potvrđena. Izvještaj: [FINAL_REPORT](docs/research/FINAL_REPORT.md); posteri `reports/figures/final-poster.html` i `task057-poster.html` (s PDF-om). Grana `f/task-052-real-fires`, PR #36 (draft); merge samo uz Harunov OK. Nijedan run nije aktivan.
+Svih šest faza iz ADR-078 je završeno. [PR #36](https://github.com/goralija/wildfire-rl-adaptation/pull/36)
+spojen je u `main` 18. decembra 2026. Za rezultate i ograničenja pogledati
+[završni izvještaj](docs/research/FINAL_REPORT.md) i [sintetički dio](docs/research/FINAL_REPORT_SYNTHETIC.md).
+VALIDATION 2023 i TEST 2024 ocijenjeni su po jednom. Za pregled koristiti sačuvane rezultate.
 
-Stanje **2026-12-13**: faze 1, 2a i 2b iz ADR-078 su završene (ADR-079, ADR-080; TASK-057, PR #34
-složen na #33). Na test skupu T2 (187 požara) ni hibrid A ni dotrening B ne prolaze preregistrovani
-prag (A +0,89 / +0,60 pp, B +0,64 / +0,19 pp na B=2 / B=4), a opisno su bolji od `downwind` na
-57–63% požara. Faza 3 je gotova ([izvještaj](docs/research/FINAL_REPORT_SYNTHETIC.md), grafikoni i poster u
-`reports/figures/`); sljedeća je odluka tima o fazi 4. Nijedan run nije aktivan;
-lokalni podaci su u `.local/task-057/run-1/` (T2, checkpointi B, logovi). T3 (77000+) je netaknut.
+[Historija istraživanja](docs/research/TASK_051_HISTORY.md) povezuje faze i odluke.
+Tačke povratka su tagovi `task051-v3-beats-downwind` i `task051-v2-downwind-level`.
+Lokalni fajlovi za T2, checkpointi B i logovi opisani su pod putanjom `.local/task-057/run-1/`.
 
-Ranije stanje **2026-12-12**: TASK-051 je završen (ADR-077), a plan dalje je ADR-078 i
-[ROADMAP_AFTER_TASK051](docs/research/ROADMAP_AFTER_TASK051.md). Sljedeće je faza 1:
-preregistracija hibrida A i dotreninga B i novi test skup T2 od 187 požara. Historija je u
-[TASK_051_HISTORY](docs/research/TASK_051_HISTORY.md). Nijedan run nije aktivan. PR-ovi
-#30 → #31 → #32 → #33 su složeni i otvoreni. Tačke povratka su
-tagovi `task051-v3-beats-downwind` i `task051-v2-downwind-level`. Tekst ispod opisuje stanje
-2026-12-08 i važi za historiju. Repozitorij je kanonski izvor; Google dokument je sažetak za čitanje.
+Sljedeći pregled opisuje ranije stanje od 8. decembra 2026. i tadašnje planove.
 
 ## Gdje je projekat (jedan pasus)
 

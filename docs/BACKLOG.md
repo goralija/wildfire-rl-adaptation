@@ -4,17 +4,16 @@ title: Naredni zadaci
 ---
 # Naredni zadaci
 
-## 2026-12-15 (kasnije) — završna faza (faze 4–6)
+## 2026-12-18 — završene faze 4–6
 
-| ID | Stanje | Sljedeće |
-| --- | --- | --- |
-| TASK-052 (faza 4) | **završeno** (ADR-083 dopune): kapija D6 prolazi; A − `downwind` B=2 +0,07 pp, sigurnost jednaka | — |
-| TASK-052 (faza 6, TEST 2024) | **završeno** (ADR-085 dopune): `not_worse`, A − `downwind` B=2 +0,40 pp [−0,11; +0,98], 19 požara | — |
-| TASK-009 (izvještaj i poster) | **završeno**: [FINAL_REPORT](research/FINAL_REPORT.md), `reports/figures/final-poster.html` | merge PR #36 (Harun) |
-| TASK-052 (faza 5, VALIDATION) | **završeno** (ADR-084 dopune): presuda `not_worse`, A − `downwind` B=2 −0,16 pp [−0,67; +0,14], 7 požara | ADR-085: TEST 2024 |
-| VALIDATION (faza 5) | čeka kapiju D6 | ADR-084, preuzimanje 20 požara, jedno pokretanje |
-| TEST 2024 (faza 6) | **završeno** (ADR-085 dopune): presuda `not_worse`, A − `downwind` B=2 +0,40 pp [−0,11; +0,98], 19 požara, 10/4/5 | završni izvještaj, poster, merge (Harun) |
-| Završetak | čeka | izvještaj, poster, Google dokument, merge, backup `.local` |
+| Zadatak | Rezultat |
+| --- | --- |
+| TASK-052, TRAIN (ADR-083) | Razvojna provjera D6 prošla, 46 požara, A − `downwind` na B=2 +0,07 pp |
+| TASK-052, VALIDATION 2023 (ADR-084) | `not_worse`, 7 požara, −0,16 pp [−0,67; +0,14] |
+| TASK-052, TEST 2024 (ADR-085) | `not_worse`, 19 požara, +0,40 pp [−0,11; +0,98] |
+| TASK-009 | [Izvještaj](research/FINAL_REPORT.md) i [poster](../reports/figures/final-poster.html) su na `main` nakon spajanja [PR-a #36](https://github.com/goralija/wildfire-rl-adaptation/pull/36) |
+
+Status opcionalnih stavki i raniji planovi su u [uputama za nastavak](NEXT_SESSION.md).
 
 ## 2026-12-15 — TASK-007 završen; sljedeća je faza 4
 

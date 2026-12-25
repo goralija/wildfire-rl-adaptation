@@ -8,10 +8,10 @@ okf_version: "0.2"
 - [Završni izvještaj](docs/research/FINAL_REPORT.md) - 2026-12-17: cijeli projekat (RQ-001 budžeti, RQ-002 prioritet, simulator i stvarni požari TRAIN / VALIDATION / TEST 2024), svaki korak s idejom, poster `reports/figures/final-poster.html`.
 - [Završni izvještaj (sintetički dio)](docs/research/FINAL_REPORT_SYNTHETIC.md) - TASK-009 (2026-12-13, dopuna 2026-12-15): pitanje, metoda, svi pokušaji, rezultati na testu 1 i T2, prioritetna zona (RQ-002) na T3, grafikoni, poster i ograde.
 - [Program završne faze](docs/research/FINAL_PHASE_PLAN.md) - 2026-12-15: faze 4–6 (stvarni požari), odluke, raspored.
-- [Šta je ostalo do kraja projekta](docs/research/PROJECT_REMAINING_WORK.md) - 2026-12-13: preostale stavke, zavisnosti i odluke tima (faza 4, TASK-007).
-- [Plan poslije TASK-051 i stanje faza](docs/research/ROADMAP_AFTER_TASK051.md) - ADR-078–080 (2026-12-13): hibrid A i dotrening B na T2 (187 požara) ne prolaze prag; opisno bolji od `downwind` na 57–63% požara; sljedeća je sinteza.
-- [TASK-051 historija](docs/research/TASK_051_HISTORY.md) - sve faze TASK-051 i TASK-057, pozitivni i negativni rezultati, lekcije.
-- [TASK-051: plan učenja i fine-tuninga po budžetu](docs/research/TASK_051_PLAN.md) - ADR-072 (zamrznuto): ciljevi C1–C3, uzorak, učenik, statistika, pilot i računanje (~35 h); trening čeka korisnikov znak.
+- [Pregled preostalih zadataka od 13. decembra](docs/research/PROJECT_REMAINING_WORK.md) - raniji plan i tadašnje procjene.
+- [Plan poslije TASK-051](docs/research/ROADMAP_AFTER_TASK051.md) - faze iz ADR-078 i kriteriji prelaska.
+- [Historija istraživanja](docs/research/TASK_051_HISTORY.md) - od TASK-051 do provjera na podacima FEDS, uključujući sastav uzoraka i ograničenja rezultata.
+- [TASK-051, plan učenja po budžetu](docs/research/TASK_051_PLAN.md) - ciljevi C1–C3, uzorak i statistički plan prije treninga.
 - [TASK-055: izbor platforme `dispatch`](docs/research/PLATFORM_CHOICE.md) - ADR-070: sva mjerenja `timed` naspram `dispatch`; `timed` jači, `dispatch` izabran jer reaguje na budžet i realniji je.
 - [TASK-056: CA naspram SimFire-a](docs/research/CA_VS_SIMFIRE_EVIDENCE.md) - postojeći dokazi na 61 TRAIN požaru (ADR-048, arhiva), ograde i plan poštenog mjerenja; preflight podataka.
 - [TASK-054: `dispatch` okruženje](docs/research/DISPATCH_CONTROL_ENV.md) - ADR-069/070: `DispatchLineEnv`, izabrana platforma za TASK-051 (PR #28, spojen).
@@ -29,8 +29,8 @@ okf_version: "0.2"
 - [Sažeti projektni kontekst](knowledge/project-context.md) - Najnoviji nalazi, ograničenja i predloženi nastavak.
 - [Handoff za kolegu](HANDOFF.md) - Prenosiv nastavak bez chat historije.
 - [Trenutno stanje](docs/STATUS.md) - Šta radi, dokazi i ograničenja.
-- [Naredna sesija](docs/NEXT_SESSION.md) - izbor okruženja za TASK-050 (`timed` ili `dispatch`), zatim preregistracija TASK-051; definicija završetka projekta.
-- [Prioriteti i prihvat](docs/BACKLOG.md) - Status zadataka; sljedeće izbor platforme i TASK-051.
+- [Pregled rezultata](docs/NEXT_SESSION.md) - završena ocjena i ranije upute.
+- [Prioriteti i prihvat](docs/BACKLOG.md) - rezultati završnih faza i raniji planovi.
 
 ## Pronađi detalje i dokaze
 

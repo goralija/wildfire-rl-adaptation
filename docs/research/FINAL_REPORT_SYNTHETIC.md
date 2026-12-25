@@ -37,12 +37,10 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
    tokom treninga daje zoni desetostruku težinu, a kontrola K jednaku kao ostatku površine.
    Na 187 požara P je u prosjeku izgubio oko 4 procentna poena (pp) manje zone od K na oba
    budžeta (Holm p = 0,0002). Razlika u ukupno spašenoj površini nije statistički utvrđena.
-3. **Hibrid agenta i pravila** (prvu jedinicu šalje `downwind`, dalje agent) pretvorio je agenta koji
-   je gubio od pravila (−1,65 pp) u politiku koja je **iznad pravila kod svih 10 agenata** i bolja na
-   58–63% od 187 novih požara (+0,89 pp na B=2). Prag od 1 pp nije prođen, pa je to opisni nalaz.
-4. **Jasno pitanje fine-tuninga po budžetu (H1):** u ovom simulatoru dodatni trening za zadani budžet
-   ne donosi dokazivu korist. Negativan odgovor je jednako vrijedan: govori gdje se učenje isplati
-   (odluke s informacijom, eksplicitni cilj) a gdje ne.
+3. **Hibrid A na T2** prepušta prvu odluku pravilu `downwind`. U odnosu na to pravilo
+   spašeni udio u prosjeku je bio veći za 0,89 pp na B=2 i 0,60 pp na B=4.
+   Obje razlike su ispod unaprijed zadanog praga od 1 pp.
+4. **H1 nije potvrđena.** Dodatni trening za zadani budžet nije pokazao pouzdanu korist.
 5. **Sigurnost:** nijedna naučena politika nije izgubila jedinicu, a bliski susreti su svuda unutar
    preregistrovane granice.
 6. **Ponovljivost:** kod s testovima napisanim prije koda, zamrznuti configovi s hashovima, manifesti
@@ -54,16 +52,15 @@ commitanih izvještaja u `reports/synthetic/`; grafikoni i njihova tabela brojev
    jednostavnog pravila `downwind`, i pomaže li dodatni trening za zadani B?
 2. **Agent sam ne nadmašuje pravilo na novim požarima.** Na trening požarima je bio +1,7 pp iznad
    `downwind`, a na 56 novih požara **−1,65 pp** (ADR-077). Fine-tuning po budžetu nije pokazan.
-3. **Uzrok je prva odluka.** Provjera signala bez učenja (ADR-074) pokazuje da se u 0 h ništa ne
-   može naučiti preko pravila, a u 12 h može (+2–3 pp). Agent ipak u 75% slučajeva mijenja prvu
-   odluku i tu gubi.
+3. **Prva odluka je mogući izvor gubitka.** Agent u 75% slučajeva bira drugačiji početni
+   sektor od pravila. Pri toj odluci provjera signala nije pokazala pouzdanu prednost (ADR-074).
 4. **Hibrid** (prvu jedinicu šalje `downwind`, dalje odlučuje isti agent) na 187 potpuno novih
    požara je **+0,89 pp (B=2)** i **+0,60 pp (B=4)** iznad `downwind`. Bolji je na 108 i 117
    požara, a lošiji na 66, i iznad pravila kod svih 10 agenata.
 5. **Prag nije prođen.** Ni hibrid ni dotrening ne prolaze preregistrovani prag (prosjek ≥ 1 pp,
    Holm p < 0,05, donja granica > 0). Dodatni trening samo za odluke od 12 h ne dodaje ništa
    (B − A = −0,25 pp).
-6. **Sigurnost** je u svim varijantama jednaka pravilu (0 izgubljenih jedinica).
+6. Naučene politike zadovoljile su sigurnosni prag. Nijedna jedinica nije izgubljena.
 7. **Ograda:** sve važi za sintetički CA simulator sa skriptovanim buldožerima. Stvarni FEDS
    VALIDATION i TEST 2024 nisu korišteni.
 8. Rezultati za RQ-001 i RQ-002 iz [protokola](PROTOCOL.md) odnose se na različite ciljeve.
@@ -129,9 +126,9 @@ opažanja može izabrati bolje od najboljeg fiksnog pravila:
 
 ![Provjera signala](../../reports/figures/task057-fig2_signal_check.svg)
 
-- S ručnim ekipama (S0) nema naučivog dobitka.
-- S buldožerima (S1, S2) se može naučiti samo **druga odluka (12 h)**: +2 do +3 pp.
-- Prva odluka (0 h) ni u jednoj postavci nema naučiv dobitak.
+- U 0 h nijedna postavka nije prošla prag U2.
+- U 12 h postavke s buldožerima (S1, S2) ostvarile su dobitak od 2 do 3 pp.
+  Postavka s ručnim ekipama (S0) nije prošla prag.
 
 ## 4. Test 1: v3 agent na novim požarima (ADR-077)
 
@@ -153,19 +150,13 @@ opažanja može izabrati bolje od najboljeg fiksnog pravila:
 
 - **Gdje se gubi:** gubitak nose rijetki požari na kojima `downwind` spasi mnogo (≥ 30%). Na njima
   agent gubi na svih 9, a na požarima gdje `downwind` spasi malo, agent je češće bolji.
-- **Zašto:** agent u 75% slučajeva šalje prvu jedinicu drugdje, najčešće u susjedni sektor, iako
-  prva odluka nema naučivu prednost.
+- **Prva odluka.** Agent u 75% slučajeva šalje prvu jedinicu u drugi sektor, najčešće susjedni.
 - **Hibrid (desni panel):** veliki gubici na požarima gdje `downwind` pogađa uglavnom nestaju.
 
 ## 6. Hibrid A i dotrening B na T2 (ADR-079, ADR-080)
 
-**Čime smo se vodili.** Dva nalaza su ukazala na isto mjesto:
-- provjera signala (odjeljak 3): prva odluka (0 h) nema šta da se nauči preko pravila, a druga
-  (12 h) ima +2–3 pp;
-- analiza gubitaka (odjeljak 5): agent gubi upravo zato što u 75% slučajeva mijenja prvu odluku.
-
-Zaključak je bio: neka prvu odluku donosi pravilo, a agent samo one gdje ima informaciju. Tim je
-to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne ocjene (ADR-079).
+Provjera signala i analiza gubitaka motivisale su provjeru hibrida. Za prvu odluku u 0 h
+tim je izabrao `downwind`. Za kasnije odluke preregistrovane su dvije varijante (ADR-078/079).
 
 | | Hibrid A | Dotrening B |
 |---|---|---|
@@ -209,21 +200,15 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
 
 ## 7. Šta to znači
 
-1. **Struktura je važnija od količine treninga.** Jedini zahvat koji je pomjerio rezultat na novim
-   požarima je strukturni: nenaučiva prva odluka je vraćena pravilu. Isti modeli su tako prešli s
-   −1,65 pp na +0,89 pp. Ograda: to su dva različita test skupa, pa je poređenje opisno.
-2. **Dodatni trening se ne prenosi.** Dvaput (v3 i B) je trening podigao rezultat na trening
-   požarima, a na novim nije. S ovim simulatorom i ovom količinom podataka PPO preuči detalje
-   trening požara.
-3. **Hibrid je „barem jednako dobar i češće bolji“, ali nije dokazano bolji.** Efekat od ~0,5–0,9
-   pp je dosljedan (većina požara, svi agenti), ali ispod praga od 1 pp koji je tim zadao prije
-   mjerenja. Po planu se to ne smije prikazati kao prolaz testa.
-4. **Budžet pomaže svima:** B4 − B1 je +4,5 pp za `downwind`, +5,1 pp za hibrid A. Fine-tuning za
-   određeni budžet ne pomaže.
-5. **Za praksu (oprezno):** pravilo `downwind` je jak početni izbor. Učenje ima smisla samo tamo
-   gdje odluka ima informaciju (kad se vidi kuda je vatra krenula).
-6. **Kad je cilj jasno zadan, agent ga uči (H2).** Kad nagrada kaže šta je vrijedno i agent to vidi
-   u opažanju, učenje daje mjerljiv i dosljedan dobitak na novim požarima (odjeljak 10).
+1. **Rezultati s različitih skupova.** Razlike prema `downwind` na B=2 iznose −1,65 pp za
+   v3 na prvom testu i +0,89 pp za hibrid A na T2. Iz te usporedbe ne možemo izdvojiti
+   koliko je promjena prve odluke doprinijela rezultatu.
+2. **Na istom skupu T2** dotrening B u prosjeku je zaostao za hibridom A na oba budžeta.
+   Nijedan od četiri primarna testa prema `downwind` nije prošao prag.
+3. **Promjena budžeta.** Pri prelasku s B=1 na B=4 spašeni udio porastao je za 4,5 pp kod
+   `downwind` i 5,1 pp kod hibrida A. Ta opisna razlika ne testira korist dotreninga za
+   pojedinačni budžet.
+4. **Prioritetna zona.** Poređenje P i K na T3 podržava H2 za sintetičku zonu (odjeljak 10).
 
 ## 8. Ograde
 
@@ -241,10 +226,10 @@ to dogovorio kao dvije opcije (ADR-078), preregistrovane zajedno prije ijedne oc
 
 ## 9. Šta je slijedilo (faze 4–6)
 
-Tim je odlučio (ADR-083, D1) da hibrid A, zaključan i bez ikakvog treninga, ide na stvarne FEDS
-požare. Prošao je sve tri provjere: kapiju na TRAIN-u 2018–19, VALIDATION 2023 („nije lošiji“) i
-TEST 2024 („nije lošiji“, +0,40 pp, najviše spašeno od svih politika). Sve je u
-[završnom izvještaju](FINAL_REPORT.md), odjeljak 5.
+Zaključani hibrid A prošao je razvojnu provjeru na početnim stanjima iz FEDS-a 2018–19.
+Na VALIDATION 2023 i TEST 2024 zadovoljio je kriterij neinferiornosti prema `downwind` u
+granici 2 pp na B=2. Prednost nije potvrđena. Rezultati i izbor ulaza za simulaciju
+opisani su u odjeljku 5 [završnog izvještaja](FINAL_REPORT.md).
 
 ## 10. Zaštita prioritetne zone na T3 (TASK-007, ADR-081, ADR-082)
 
